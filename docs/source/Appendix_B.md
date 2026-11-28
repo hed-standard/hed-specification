@@ -4,6 +4,8 @@ This appendix summarizes the error codes used by HED validators and other tools.
 
 A code marked with a star (`*`) is a warning. A warning reports something that an annotator or a schema developer should look at; it does not make the annotation or the schema invalid, and a tool MAY let the user suppress warnings. Every other code is an error.
 
+An annotation or a schema that breaks more than one rule may fit more than one reason or more than one code. Which one a validator reports depends on the order of its checks, which this specification does not fix: a validator MAY report any reason or code that fits. The notes under some codes name such pairs; a pair that no note names is allowed too.
+
 HED-compliant tools may assume that it if a HED annotation has been properly validated, it will comply with the rules of the HED specification. Annotators and analysts are mainly concerned with HED validation errors relating to incorrectly annotated events. See [B.1: HED validation errors](#b1-hed-validation-errors) for a listing of errors keyed to the HED specification.
 
 HED-compliant tools assume that the HED schemas available on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository are error-free, and that schema errors can only occur due to failure to locate or read a HED schema.
@@ -300,7 +302,7 @@ Note: For the purpose of `Onset`/`Offset` matching, `Def` or `Def-expand` tags w
 **j.** An `Inset` tag is not grouped with a `Def` tag or a `Def-expand` group corresponding to an ongoing `Onset`.\
 **k.** An `Onset`, `Inset`, `Offset`, or `Delay` tag appears in an annotation for a table without an `onset` or equivalent column.\
 **l.** A `Duration` or `Delay` tag group contains extra tags or groups, or is missing the required group. A `Delay` group that does not contain `Onset`, `Offset`, or `Inset` MUST have exactly one inner group, so `(Delay/2 s)` alone is an error.\
-**m.** An `Offset`, `Onset`, `Inset`, `Duration`, or `Delay` tag appears with other top-level tags, except that a `Delay` MAY be paired with a `Duration`, `Onset`, `Offset`, or `Inset`.\
+**m.** More than one of the tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` appears in the same group (`(Def/X, Onset, Offset)`, `(Duration/3 s, Onset, (Red))`), except that one `Delay` MAY be paired with one `Duration`, `Onset`, `Offset`, or `Inset`.\
 **n.** In a timeline table (a table with an `onset` or equivalent column), a `Duration` or `Delay` tag has a value that cannot be converted to the default units of its unit class (non-numeric value, invalid units, or units with no `conversionFactor`, such as `month` or `year`), so the delayed onset (`Delay`) or the end time (`Duration`) cannot be placed on the table's timeline. A `Duration` tag in a descriptor table MAY use any valid unit of its unit class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is `n/a`. A `Duration` tag MAY appear in such a row.
 
@@ -320,11 +322,10 @@ See [3.2.4 Tags that take values](./03_HED_formats.md#324-tags-that-take-values)
 
 ### VALUE_INVALID
 
-**a.** The value substituted for a placeholder (`#`) is not valid.\
-**b.** A tag value is incompatible with the specified value class.\
-**c.** A tag value with no value class is assumed to be textClass and contains invalid characters.\
-**d.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
-**e.** A value in a table column annotated by a sidecar value entry is invalid, in any row whose value is not `n/a` or blank, including rows whose assembled annotation does not use the column. Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
+**a.** A tag value is incompatible with the specified value class.\
+**b.** A tag value with no value class is assumed to be textClass and contains invalid characters.\
+**c.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
+**d.** A value in a table column annotated by a sidecar value entry is invalid, in any row whose value is not `n/a` or blank, including rows whose assembled annotation does not use the column. Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
 
 See [3.2.4 Tags that take values](./03_HED_formats.md) for more information.
 
@@ -340,10 +341,10 @@ This section is organized by the type of schema format that results in the error
 
 (WARNING)
 
-**a.** An `annotation` value uses a prefix that is not a row of the Prefixes section.\
+**a.** The property of an `annotation` value (the `prefix:id` before the blank) has a prefix that is not a row of the Prefixes section.\
 **b.** The `prefix:id` of an `annotation` value is not a row of the External annotations section. A bare external term such as `glotto:afro1255` falls here; write `skos:exactMatch glotto:afro1255`.\
 **c.** A `dc:source` value names no row of the Sources section: it neither begins with a row's `source` name nor contains a URL under a row's `link`.\
-**d.** A value in prefix notation (`prefix:term`) has a prefix that is not a row of the Prefixes section, or the value of a SKOS mapping property (`skos:exactMatch`, `skos:closeMatch`) is not in prefix notation at all (`skos:exactMatch C25499`, `skos:exactMatch https://example.org/C25499`).
+**d.** The value of a SKOS mapping property (`skos:exactMatch`, `skos:closeMatch`) is not in prefix notation (`skos:exactMatch C25499`, `skos:exactMatch https://example.org/C25499`), or its prefix is not a row of the Prefixes section.
 
 The Prefixes, External annotations, and Sources rows of a partnered library's standard schema count as the library's own. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 
