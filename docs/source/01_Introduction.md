@@ -49,7 +49,7 @@ class: tip
 
 ```
 
-Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter2:Terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
+Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter 2: Terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
 
 A major improvement in vocabulary design was the adoption of the requirement that individual nodes or terms in the HED vocabulary must be unique. This allows users to use individual node names (short form) rather than the full paths to the schema root during annotation, resulting in substantially simpler, more readable annotations.
 
@@ -81,7 +81,7 @@ Most experiments have a limited number of distinct event types, which are often 
 
 ## 1.4. HED design principles
 
-The more than decade-long effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
+More than a decade of effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
 
 ```{admonition} **The PASS principles for HED design.**
 ---
