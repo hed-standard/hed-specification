@@ -28,7 +28,7 @@ HED schema developers are mainly concerned with errors and inconsistencies in th
 
 **Notes:**
 
-1. Different parts of a HED string have different rules for acceptable characters. For example tag names must satisfy the rules for the HED name class. The values used after tag names depend on the value classes of the tag and the unit classes of the tag.
+1. Different parts of a HED string have different rules for acceptable characters. For example tag names MUST satisfy the rules for the HED name class. The values used after tag names depend on the value classes of the tag and the unit classes of the tag.
 2. A textClass value containing a parenthesis, number sign, or tilde is CHARACTER_INVALID under the value class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 3. The character sets named here and in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as [`character_sets.json`](_static/character_sets.json). A validator reporting this error names the character, its position, and the set it failed.
 
@@ -40,7 +40,7 @@ HED schema developers are mainly concerned with errors and inconsistencies in th
 
 ### COMMA_MISSING
 
-HED tag groups and tags must be separated with commas. In the following `A`, `B`, `C`, and `D` represent HED expressions.
+HED tag groups and tags MUST be separated with commas. In the following `A`, `B`, `C`, and `D` represent HED expressions.
 
 **a.** Two tag groups are not separated by commas: (`A`, `B`)(`C`, `D`).\
 **b.** A tag and a tag group are not separated by commas: `A`(`B`,`D`).
@@ -93,10 +93,10 @@ See [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag) f
 
 (WARNING)
 
-A schema element has been deprecated and should not be used. When an element is updated, its description is updated to include the reason for deprecation and a suggested path for updating usage.
+A schema element has been deprecated and SHOULD NOT be used. When an element is updated, its description is updated to include the reason for deprecation and a suggested path for updating usage.
 
-**a.** A tag has been deprecated and an alternative method of tagging should be used. See tag description for how to replace.\
-**b.** A unit or unit modifier has been deprecated and an alternative should be used.
+**a.** A tag has been deprecated and an alternative method of tagging SHOULD be used. See tag description for how to replace.\
+**b.** A unit or unit modifier has been deprecated and an alternative SHOULD be used.
 
 See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for the rule and [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom) for additional information about the `deprecatedFrom` schema attribute.
 
@@ -117,7 +117,7 @@ See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-or
 
 ### PLACEHOLDER_INVALID
 
-**a.** A `#` appears in a place that it should not (such as in the `HED` column of a table).\
+**a.** A `#` appears in a place where it is not allowed (such as in the `HED` column of a table).\
 **b.** A JSON sidecar has a placeholder (`#`) in the HED dictionary for a categorical column.\
 **c.** A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column.\
 **d.** A placeholder (`#`) is used in JSON sidecar or definition, but its parent in the schema does not have a placeholder child, or its parent is a user extension (`Item/Blech/#`).\
@@ -510,7 +510,7 @@ Schema loading errors can occur because the file is inaccessible or cannot be pa
 
 Python tools generally raise a `HedFileError` exception when a failure to load the schema occurs. The calling programs are responsible for deciding how to handle such a failure. The exception carries a code that says what failed. The code is `SCHEMA_LOAD_FAILED` when the schemas of a version specification cannot be combined; for a file that is missing or cannot be parsed it is a code of the Python tools that is not listed in this appendix.
 
-JavaScript tools in contrast are mainly used for validation of HED annotations in data. These tools are mainly called by the [BIDS](https://bids.neuroimaging.io/) validator. If a **BIDS dataset uses HED**, it must provide a HED version specification in the `dataset_description.json` file. If the HED JavaScript validator cannot load a valid HED schema based on this specification it reports a `SCHEMA_LOAD_FAILED` issue.
+JavaScript tools in contrast are mainly used for validation of HED annotations in data. These tools are mainly called by the [BIDS](https://bids.neuroimaging.io/) validator. If a **BIDS dataset uses HED**, it MUST provide a HED version specification in the `dataset_description.json` file. If the HED JavaScript validator cannot load a valid HED schema based on this specification it reports a `SCHEMA_LOAD_FAILED` issue.
 
 ## B.3. Differences for earlier schema versions
 
@@ -524,7 +524,7 @@ This paragraph covers the released unpartnered library schema, SCORE `1.0.0`; a 
 - Standard schemas < `8.5.0` and library schemas partnered with them: the `allowedCharacter` names a standard value class declares do not define its characters, because these declarations predate the named sets; validators use the defaults recorded for each standard value class in the `value_class_defaults` section of [`character_sets.json`](_static/character_sets.json) (see [A.7.3. Names and value class defaults](./Appendix_A.md#a73-names-and-value-class-defaults)). `dateTimeClass` allows `digits`, `T`, `hyphen`, `colon`, `period`, `Z`, and `plus`, although these versions declare only the first four. `nameClass` allows `letters`, `digits`, `hyphen`, and `underscore`, and `nonascii` from standard schema `8.3.0`, although the released `8.3.0` and `8.4.0` rows omit it. `textClass` values use the `text` character set, not `value-text`; the `8.0.0` to `8.2.0` schemas enumerate `letters`, `digits`, `blank`, `+`, `-`, `:`, `;`, `.`, `/`, `(`, `)`, `?`, `*`, `%`, `$`, `@` (no underscore), and validators have always applied `text` there and still do. A textClass value containing a parenthesis, number sign, or tilde is therefore not CHARACTER_INVALID under the value class, but the substituted string is still parsed as HED, so tools report the structural error instead (PARENTHESES_MISMATCH, PLACEHOLDER_INVALID, or CHARACTER_INVALID for the tilde). See [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), [A.1.3. Value classes](./Appendix_A.md#a13-value-classes), and [A.1.4.1. allowedCharacter](./Appendix_A.md#a141-allowedcharacter).
 - Standard schemas < `8.3.0`: `Delay` and `Duration` do not carry the `requireChild` schema attribute (before `8.3.0`) or the `topLevelTagGroup` schema attribute (before `8.2.0`). The `requireValue`, `tagGroup`, and `topLevelTagGroup` fields of [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) supply what these schemas lack, so the rules of 3.2.8 apply to every standard schema version >= `8.0.0`. A `Delay` or `Duration` tag with no value is TAG_REQUIRES_CHILD (b). See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6.2. Tag fields](./Appendix_A.md#a62-tag-fields).
 - Standard schema `8.0.0`, whose `timeUnits` units carry no `conversionFactor`: in a timeline table, a `Duration` or `Delay` value with no unit, or in the default unit written as its symbol `s` or as its name `second` or `seconds`, is taken as is; a value in a modified form (`ms`) or in any other unit is an error, TEMPORAL_TAG_ERROR (n). See [3.2.8.4. Duration and Delay](./03_HED_formats.md#3284-duration-and-delay).
-- Standard schemas < `8.3.0`: these schemas define the `required` schema attribute. The assembled annotation of each row must include every tag whose schema node has it (REQUIRED_TAG_MISSING), and such a tag MUST NOT appear in the contents of a definition (DEFINITION_INVALID j). No released schema puts the attribute on a tag.
+- Standard schemas < `8.3.0`: these schemas define the `required` schema attribute. The assembled annotation of each row MUST include every tag whose schema node has it (REQUIRED_TAG_MISSING), and such a tag MUST NOT appear in the contents of a definition (DEFINITION_INVALID j). No released schema puts the attribute on a tag.
 
 **Schema validation**
 
@@ -532,7 +532,7 @@ This paragraph covers the released unpartnered library schema, SCORE `1.0.0`; a 
 - Standard schemas < `8.5.0` and library schemas partnered with them: a unit class may list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; these schemas remain valid (`8.3.0` and `8.4.0` list `uV`), and SCHEMA_DUPLICATE_NODE (b) is not reported. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 - Standard schemas < `8.3.0`: the schema properties had other names: `boolProperty` for `boolRange`, and `elementProperty`, `nodeProperty`, `unitClassProperty`, `unitModifierProperty`, `unitProperty`, and `valueClassProperty` for `elementDomain`, `tagDomain`, `unitClassDomain`, `unitModifierDomain`, `unitDomain`, and `valueClassDomain`. No error code applies. See [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for the mapping.
 - Standard schemas < `8.5.0` and library schemas partnered with them: an `annotation` value is not required to have the form `prefix:id value`. Earlier schemas wrote a bare term such as `ncit:C25499`; files partnered with standard schemas before `8.5.0` keep that form, and tools do not check it, so SCHEMA_ANNOTATION_INVALID is not reported. See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation).
-- Standard schemas < `8.3.0`: SCHEMA_RESERVED_INVALID (a) requires less. `Inset` must exist only from `8.2.0`; the `reserved` attribute on every row of `tags` and on `Def` and `Def-expand`, and the `topLevelTagGroup` attribute on `Delay` and `Duration`, are required only from `8.2.0`; `reserved` on the ten organizational reserved tags is required only from `8.3.0`. See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6. Reserved tags file](./Appendix_A.md#a6-reserved-tags-file).
+- Standard schemas < `8.3.0`: SCHEMA_RESERVED_INVALID (a) requires less. `Inset` MUST exist only from `8.2.0`; the `reserved` attribute on every row of `tags` and on `Def` and `Def-expand`, and the `topLevelTagGroup` attribute on `Delay` and `Duration`, are required only from `8.2.0`; `reserved` on the ten organizational reserved tags is required only from `8.3.0`. See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6. Reserved tags file](./Appendix_A.md#a6-reserved-tags-file).
 
 **Schema file formats**
 

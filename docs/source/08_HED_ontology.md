@@ -94,7 +94,7 @@ The prefixes on column names have the following meanings:
 
 Users may add additional columns corresponding to annotation properties from the Dublin Core or the RDF schema (e.g., `dc:comment`) and the HED ontology framework will include them in the ontology. However, these columns do not impact the HED schema.
 
-HED schema developers can develop in either HED MediaWiki or HED TSV (tab-separated-value) file format and can use tools to update the representations; [A.5. TSV file format](./Appendix_A.md#a5-tsv-file-format) describes the columns of each file. Users may NOT assign or modify the `hedId`. When creating a new entity such as a tag, leave the `hedId` column blank. If adding a new tag to the MediaWiki file, schema developers should omit the `hedId`. Tools will assign and validate the `hedId` during the update process.
+HED schema developers can develop in either HED MediaWiki or HED TSV (tab-separated-value) file format and can use tools to update the representations; [A.5. TSV file format](./Appendix_A.md#a5-tsv-file-format) describes the columns of each file. Users may NOT assign or modify the `hedId`. When creating a new entity such as a tag, leave the `hedId` column blank. If adding a new tag to the MediaWiki file, schema developers SHOULD omit the `hedId`. Tools will assign and validate the `hedId` during the update process.
 
 #### 8.1.4.4. Tag TSV file \<--> Ontology
 
@@ -102,7 +102,7 @@ HED TSV files have been expanded to include additional columns to capture all th
 
 ![hed representations](_static/images/HEDRepresentations.png)
 
-The HED ontology represents the entire HED information space in [OWL](https://www.w3.org/TR/owl2-overview/) (Web Ontology Language). The HED ontology is available in both [OWL/RDF](https://www.w3.org/TR/owl2-mapping-to-rdf/) format and [OWL Manchester](https://www.w3.org/TR/owl2-manchester-syntax/) format, but the examples in this specification use OWL Manchester format for readability. Developers must use the HED TSV files to create or update a HED ontology.
+The HED ontology represents the entire HED information space in [OWL](https://www.w3.org/TR/owl2-overview/) (Web Ontology Language). The HED ontology is available in both [OWL/RDF](https://www.w3.org/TR/owl2-mapping-to-rdf/) format and [OWL Manchester](https://www.w3.org/TR/owl2-manchester-syntax/) format, but the examples in this specification use OWL Manchester format for readability. Developers MUST use the HED TSV files to create or update a HED ontology.
 
 The schema elements (tags with their `#` placeholders, unit classes, units, unit modifiers, and value classes) and the structural elements map to classes in the HED ontology. The HED schema attributes, which describe properties and behavior, are mapped to ontology properties as described in [8.2.3. Schema attributes](#823-schema-attributes) section. The schema properties, which describe the schema attributes, map to annotation properties and determine the kind of ontology property that each schema attribute becomes.
 
@@ -156,23 +156,23 @@ header-rows: 1
 * - **Unit class**
   - Defined in the `Unit classes` section of the HED schema.
     * Usually only defined in the standard schema.
-    * Defining schema must define a class extending `HedUnitClass` (`hed:HED_0000006`).
+    * Defining schema MUST define a class extending `HedUnitClass` (`hed:HED_0000006`).
     * Unit classes in the standard schema are subclasses of `StandardUnitClass` (`hed:HED_0010006`).
 * - **Unit**
   - * Defined in the `Unit classes` section of HED schema under its unit class.
     * Usually only defined in the standard schema.
-    * Defining schemas must define a class extending `HedUnit` (`hed:HED_0000007`).
+    * Defining schemas MUST define a class extending `HedUnit` (`hed:HED_0000007`).
     * Units in the standard schema are subclasses of `StandardUnit` (`hed:HED_0010007`).
-    * The class must have the `hasUnitClass` (`hed:HED_0000103`) `ObjectProperty`.
+    * The class MUST have the `hasUnitClass` (`hed:HED_0000103`) `ObjectProperty`.
 * - **Unit modifier**
   - * Defined in the `Unit Modifiers` section of the HED schema.
     * Usually only defined in the standard schema
-    * Defining schemas must define a class extending `HedUnitModifier` (`hed:HED_0000008`).
+    * Defining schemas MUST define a class extending `HedUnitModifier` (`hed:HED_0000008`).
     * Unit modifiers in the standard schema inherit from `StandardUnitModifier` (`hed:HED_0010008`).
 * - **Value class**
   - * Defined in the `Value classes` section of the HED schema.
     * Usually only defined in the standard schema.
-    * Defining schemas must define a class extending `HedValueClass` (`hed:HED_0000009`).
+    * Defining schemas MUST define a class extending `HedValueClass` (`hed:HED_0000009`).
     * Value classes in the standard schema inherit from `StandardValueClass` (`hed:HED_0010009`).
 * - **Schema attribute**
   - Maps as a property in the HED ontology:
@@ -190,7 +190,7 @@ header-rows: 1
 
 ### 8.2.2. HED tags
 
-The HED schema hierarchy is captured by subclassing in the HED ontology. Top-level tag nodes in the HED schema are defined from the `HedTag` class (`hed:HED_0000005`), restricted to the schema they belong to, and so are subclasses of it. A descendant of a top-level tag node is a direct subclass of its parent tag node in the HED schema. The ontology subclass relationship enforces the HED requirement that each tag in the HED schema must satisfy the **is-a** relationship with its parent in the HED schema.
+The HED schema hierarchy is captured by subclassing in the HED ontology. Top-level tag nodes in the HED schema are defined from the `HedTag` class (`hed:HED_0000005`), restricted to the schema they belong to, and so are subclasses of it. A descendant of a top-level tag node is a direct subclass of its parent tag node in the HED schema. The ontology subclass relationship enforces the HED requirement that each tag in the HED schema MUST satisfy the **is-a** relationship with its parent in the HED schema.
 
 The example of this section uses the `Action` tag and its child `Communicate` to illustrate how subclassing is represented in the ontology.
 
@@ -349,7 +349,7 @@ ObjectProperty: hed:HED_0010106
 
 The `hed:HED_0000005` ID is the `HedTag` class, indicating that `suggestedTag` maps one HED tag into another. The `hed:HED_0010704 true` and `hed:HED_0010705 true` provide this information as annotations.
 
-Unlike `DataProperty` and `ObjectProperty` attributes, `AnnotationProperty` attributes are not inherited and do not use domain and range specifications. These must be handled individually by tools as flagged by the HED schema `annotationProperty` property.
+Unlike `DataProperty` and `ObjectProperty` attributes, `AnnotationProperty` attributes are not inherited and do not use domain and range specifications. These MUST be handled individually by tools as flagged by the HED schema `annotationProperty` property.
 
 ````{admonition} **Example** HED Manchester OWL syntax for rooted.
 
@@ -364,9 +364,9 @@ AnnotationProperty: hed:HED_0010502
 
 ### 8.2.4. Other auxiliary sections
 
-The schema-ontology mapping for HED schema units, unit classes, unit modifiers, and value classes is similar to that of HED tags. However, each of these auxiliary items should inherit from a superclass tied to the schema in which they are defined.
+The schema-ontology mapping for HED schema units, unit classes, unit modifiers, and value classes is similar to that of HED tags. However, each of these auxiliary items SHOULD inherit from a superclass tied to the schema in which they are defined.
 
-For example the value classes that are defined in the standard schema should inherit from `StandardValueClass` (`hed:HED_0010009`) not directly from `HedValueClass` (`hed:HED_0000009`).
+For example the value classes that are defined in the standard schema SHOULD inherit from `StandardValueClass` (`hed:HED_0010009`) not directly from `HedValueClass` (`hed:HED_0000009`).
 
 ## 8.3. HED global identifiers
 

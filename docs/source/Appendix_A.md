@@ -253,19 +253,19 @@ class: tip
 1. Commas are not allowed in any values with the exception of
 term descriptions, the descriptions of the rows of the sources, prefixes, and external annotations sections,
 the prologue, and the epilogue in the HED schema and tsv column values
-declared to be of type "list". The latter must be handled specially by tools.
+declared to be of type "list". The latter MUST be handled specially by tools.
 2. A `dateTimeClass` value has the BIDS `Datetime` format, RFC 3339 with an optional offset:
 "YYYY-MM-DDThh:mm:ss[.ffffff][Z|+hh:mm|-hh:mm]", with one to six fractional digits, hour 00-23, and seconds 00-60.
 The regular expression, also the `value_class_words.dateTimeClass` entry of [`character_sets.json`](_static/character_sets.json), is:
 ```text
 ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:2[0-3]|[01][0-9]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,6})?(?:Z|[+-](?:2[0-3]|[01][0-9]):[0-5][0-9])?$
 ```
-3. The date must also exist in the Gregorian calendar (HED specification `4.0.0`): `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
+3. The date MUST also exist in the Gregorian calendar (HED specification `4.0.0`): `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
 The BIDS specification requires validators to reject such dates; HED validators check the calendar after the expression, for every schema version.
 Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `t` or `z`, `+hhmm`, basic format, week dates) are not valid.
 NWB's `isodatetime` type accepts every value of this format.
 4. The `nameClass` is for schema nodes.
-5. Values of `numericClass` must be equivalent to a valid floating point value.
+5. Values of `numericClass` MUST be equivalent to a valid floating point value.
 6. Scientific notation is supported with the `numericClass`.
 7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde may not appear in a value; they are structural characters of HED strings.
 8. No placeholder of a standard schema through `8.5.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
@@ -329,7 +329,7 @@ header-rows: 1
 * - [`requireChild`](#a1411-requirechild)
   - node
   - boolean
-  - A child of this node must be included in the HED tag.
+  - A child of this node MUST be included in the HED tag.
 * - [`reserved`](#a1412-reserved)
   - node
   - boolean
@@ -337,7 +337,7 @@ header-rows: 1
 * - [`rooted`](#a1413-rooted)
   - node
   - node
-  - A top-level library schema node should appear under this standard schema node when merged.
+  - A top-level library schema node appears under this standard schema node when merged.
 * - [`SIUnit`](#a1414-siunit)
   - unit
   - boolean
@@ -361,7 +361,7 @@ header-rows: 1
 * - [`takesValue`](#a1419-takesvalue)
   - node
   - boolean
-  - Placeholder (#) should be replaced by a value.
+  - Placeholder (#) MUST be replaced by a value.
 * - [`topLevelTagGroup`](#a1420-topleveltaggroup)
   - node
   - boolean
@@ -390,7 +390,7 @@ header-rows: 1
 
 #### A.1.4.1. allowedCharacter
 
-The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character should have a separate `allowedCharacter` attribute entry in the schema. The following group designations are allowed as shorthand values:
+The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character MUST have a separate `allowedCharacter` attribute entry in the schema. The following group designations are allowed as shorthand values:
 
 - `letters` designates upper and lower case alphabetic characters (A-Z, a-z).
 - `blank` indicates a space character is allowed.
@@ -403,23 +403,23 @@ For example, the `numericClass` value class includes `allowedCharacter` entries 
 
 #### A.1.4.2. annotation
 
-The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value` (HED specification `4.0.0`): `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value must name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property must be in prefix notation, and the prefix of the term (`ncit:`) must be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
+The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value` (HED specification `4.0.0`): `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value SHOULD name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property SHOULD be in prefix notation, and the prefix of the term (`ncit:`) SHOULD be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
 
 #### A.1.4.3. conversionFactor
 
-The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The attribute value must be a positive numeric value. For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
+The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The attribute value MUST be a positive numeric value. For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
 
 #### A.1.4.4. defaultUnits
 
-The `defaultUnits` attribute specifies which unit should be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. A value that is neither a listed unit nor a derived form of one is an error, and a deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
+The `defaultUnits` attribute specifies which unit SHOULD be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. A value that is neither a listed unit nor a derived form of one is an error, and a deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
 
 #### A.1.4.5. deprecatedFrom
 
-The `deprecatedFrom` attribute indicates that a schema element is deprecated (no longer recommended for use). Its value is the last released schema version in which the element was not deprecated; the element is deprecated in every later version. For example, `$` carries `deprecatedFrom=8.4.0` in HED `8.5.0`, and `degree Celsius` carries `deprecatedFrom=8.2.0` from `8.3.0` on. The attribute value must be a released semantic schema version that is earlier than the current schema version. Since `deprecatedFrom` can be applied to a schema element of any kind and to a schema attribute, it provides a comprehensive deprecation mechanism. Deprecated elements remain in the schema for backward compatibility but are subject to strict usage rules:
+The `deprecatedFrom` attribute indicates that a schema element is deprecated (no longer recommended for use). Its value is the last released schema version in which the element was not deprecated; the element is deprecated in every later version. For example, `$` carries `deprecatedFrom=8.4.0` in HED `8.5.0`, and `degree Celsius` carries `deprecatedFrom=8.2.0` from `8.3.0` on. The attribute value MUST be a released semantic schema version that is earlier than the current schema version. Since `deprecatedFrom` can be applied to a schema element of any kind and to a schema attribute, it provides a comprehensive deprecation mechanism. Deprecated elements remain in the schema for backward compatibility but are subject to strict usage rules:
 
 - Deprecated tags cannot appear as values in `suggestedTag` or `relatedTag` attributes of non-deprecated tags.
 - Deprecated schema attributes, units, unit modifiers, or value classes cannot be applied to non-deprecated elements.
-- Child tags of deprecated tags must themselves be deprecated unless they are moved to a non-deprecated parent.
+- Child tags of deprecated tags MUST themselves be deprecated unless they are moved to a non-deprecated parent.
 
 A validator issues a warning when an annotation uses a deprecated element (see [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules)).
 
@@ -435,19 +435,19 @@ A `hedId` value is the prefix `HED_` followed by a 7 digit integer. The standard
 
 #### A.1.4.8. inLibrary
 
-The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. In unmerged library schemas, nodes cannot have the `inLibrary` attribute. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users should not manually add this attribute to the schema as it is managed automatically by tools. Because `inLibrary` is bookkeeping, it is excluded from the element compatibility comparisons of [3.1.2.4](./03_HED_formats.md#3124-partnered-combinations): an element contributed by more than one library schema of a merge group carries a different `inLibrary` value in each library's merged schema, and the merged result retains one `inLibrary` value for each contributing library. The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
+The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. In unmerged library schemas, nodes cannot have the `inLibrary` attribute. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Because `inLibrary` is bookkeeping, it is excluded from the element compatibility comparisons of [3.1.2.4](./03_HED_formats.md#3124-partnered-combinations): an element contributed by more than one library schema of a merge group carries a different `inLibrary` value in each library's merged schema, and the merged result retains one `inLibrary` value for each contributing library. The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
 
 #### A.1.4.9. isPartOf
 
-The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The value of `isPartOf` must be a valid node in the schema. This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
+The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The value of `isPartOf` MUST be a valid node in the schema. This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
 
 #### A.1.4.10. relatedTag
 
-The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The value must be an existing valid tag in the schema. This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. A tag cannot have `relatedTag` values that reference deprecated tags. The relationship is informational and does not impose validation constraints on annotations.
+The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The value MUST be an existing valid tag in the schema. This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. A tag cannot have `relatedTag` values that reference deprecated tags. The relationship is informational and does not impose validation constraints on annotations.
 
 #### A.1.4.11. requireChild
 
-The `requireChild` attribute indicates that a tag must have at least one child tag when used in an annotation. This attribute enforces structural requirements to ensure annotations are sufficiently specific. For example, a general category tag with `requireChild` cannot be used alone; users must select a more specific descendant. If a tag with the `requireChild` attribute appears without a child in an annotation, an error is generated. This attribute helps maintain annotation quality by preventing overly generic tags from being used when more specific information is required. The `requireChild` attribute is also used for certain tags with placeholder children, such as `Delay`, which are not meaningful without a value.
+The `requireChild` attribute indicates that a tag MUST have at least one child tag when used in an annotation. This attribute enforces structural requirements to ensure annotations are sufficiently specific. For example, a general category tag with `requireChild` cannot be used alone; users MUST select a more specific descendant. If a tag with the `requireChild` attribute appears without a child in an annotation, an error is generated. This attribute helps maintain annotation quality by preventing overly generic tags from being used when more specific information is required. The `requireChild` attribute is also used for certain tags with placeholder children, such as `Delay`, which are not meaningful without a value.
 
 #### A.1.4.12. reserved
 
@@ -455,7 +455,7 @@ The `reserved` attribute indicates that a tag has a specified meaning in the HED
 
 #### A.1.4.13. rooted
 
-The `rooted` attribute specifies where a library schema node should be placed in the standard schema hierarchy during the merging process. The attribute value (e.g., `rooted=Statistical-value`) must be a valid node name in the partnered standard schema. In an unmerged library schema, nodes with the `rooted` attribute must be top-level tags. During merging, these nodes are relocated to appear directly under the specified standard schema node, allowing library-specific terms to be integrated into the appropriate standard schema hierarchy. This mechanism enables library schemas to extend standard schema branches logically while maintaining separate development and versioning.
+The `rooted` attribute specifies where a library schema node is placed in the standard schema hierarchy during the merging process. The attribute value (e.g., `rooted=Statistical-value`) MUST be a valid node name in the partnered standard schema. In an unmerged library schema, nodes with the `rooted` attribute MUST be top-level tags. During merging, these nodes are relocated to appear directly under the specified standard schema node, allowing library-specific terms to be integrated into the appropriate standard schema hierarchy. This mechanism enables library schemas to extend standard schema branches logically while maintaining separate development and versioning.
 
 #### A.1.4.14. SIUnit
 
@@ -463,27 +463,27 @@ The `SIUnit` attribute indicates that a unit is an International System of Units
 
 #### A.1.4.15. SIUnitModifier
 
-The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. These modifiers can be pluralized following standard English rules, so both `kiloseconds` and `kilosecond` are valid. SI unit modifiers must only appear in the unit modifier section of the schema.
+The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. These modifiers can be pluralized following standard English rules, so both `kiloseconds` and `kilosecond` are valid. SI unit modifiers MUST only appear in the unit modifier section of the schema.
 
 #### A.1.4.16. SIUnitSymbolModifier
 
-The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Like all unit modifiers, symbol modifiers are case-sensitive (`M` for mega vs. `m` for milli). A unit symbol with a modifier cannot be pluralized. Unit symbol modifiers must only appear in the unit modifier section of the schema.
+The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Like all unit modifiers, symbol modifiers are case-sensitive (`M` for mega vs. `m` for milli). A unit symbol with a modifier cannot be pluralized. Unit symbol modifiers MUST only appear in the unit modifier section of the schema.
 
 #### A.1.4.17. suggestedTag
 
-The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The attribute values must be valid existing tags in the schema (or in the merged schema for partnered library schemas). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements. A tag cannot use deprecated tags as `suggestedTag` values.
+The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The attribute values MUST be valid existing tags in the schema (or in the merged schema for partnered library schemas). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements. A tag cannot use deprecated tags as `suggestedTag` values.
 
 #### A.1.4.18. tagGroup
 
-The `tagGroup` attribute indicates that a tag must appear within a tag group (enclosed in parentheses) and cannot be used as a standalone tag. This attribute enforces structural requirements for tags that only make sense in association with other tags. For example, temporal offset tags or relational tags might require grouping to establish their context. If a tag with the `tagGroup` attribute appears outside parentheses, an error is generated. This attribute ensures proper semantic grouping and prevents tags from being used in isolation when their meaning depends on association.
+The `tagGroup` attribute indicates that a tag MUST appear within a tag group (enclosed in parentheses) and cannot be used as a standalone tag. This attribute enforces structural requirements for tags that only make sense in association with other tags. For example, temporal offset tags or relational tags might require grouping to establish their context. If a tag with the `tagGroup` attribute appears outside parentheses, an error is generated. This attribute ensures proper semantic grouping and prevents tags from being used in isolation when their meaning depends on association.
 
 #### A.1.4.19. takesValue
 
-The `takesValue` attribute indicates that a node represents a placeholder (`#`) that must be replaced by a user-defined value during annotation. This attribute can only be applied to `#` placeholder nodes. The value that replaces the placeholder must conform to any `valueClass` restrictions (e.g., `numericClass`, `textClass`, `dateTimeClass`) and, if a `unitClass` is specified, may include valid units from that class. Tags with `takesValue` provide a mechanism for annotators to specify measurements, labels, identifiers, and other variable information. The actual schema node that is the parent of the `#` placeholder is said to "take a value."
+The `takesValue` attribute indicates that a node represents a placeholder (`#`) that MUST be replaced by a user-defined value during annotation. This attribute can only be applied to `#` placeholder nodes. The value that replaces the placeholder MUST conform to any `valueClass` restrictions (e.g., `numericClass`, `textClass`, `dateTimeClass`) and, if a `unitClass` is specified, may include valid units from that class. Tags with `takesValue` provide a mechanism for annotators to specify measurements, labels, identifiers, and other variable information. The actual schema node that is the parent of the `#` placeholder is said to "take a value."
 
 #### A.1.4.20. topLevelTagGroup
 
-The `topLevelTagGroup` attribute indicates that a tag must appear in a top-level tag group (not nested within other groups) in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that `Delay` may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)). This attribute is typically associated with tags that have special structural meaning, such as `Definition`, `Onset`, `Offset`, `Inset`, and `Event-context`. The restriction to top-level groups ensures these structural elements are properly positioned for tool processing and prevents nested definitions or temporal event structures.
+The `topLevelTagGroup` attribute indicates that a tag MUST appear in a top-level tag group (not nested within other groups) in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that `Delay` may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)). This attribute is typically associated with tags that have special structural meaning, such as `Definition`, `Onset`, `Offset`, `Inset`, and `Event-context`. The restriction to top-level groups ensures these structural elements are properly positioned for tool processing and prevents nested definitions or temporal event structures.
 
 #### A.1.4.21. unique
 
@@ -491,7 +491,7 @@ The `unique` attribute indicates that a tag or its descendants can appear only o
 
 #### A.1.4.22. unitClass
 
-The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value must be exactly one valid unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`); a placeholder MUST NOT have more than one unit class, and a placeholder with a unit class MUST have `valueClass=numericClass` (specification `4.0.0`). The value MAY be the pseudo unit class `anyUnits`, which makes the placeholder accept a unit from any unit class of the schema. When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. If the replacement value has no units and the unit class has `defaultUnits` defined, tools may assume those default units. The `unitClass` attribute can only be applied to `#` placeholder nodes.
+The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value MUST be exactly one valid unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`); a placeholder MUST NOT have more than one unit class, and a placeholder with a unit class MUST have `valueClass=numericClass` (specification `4.0.0`). The value MAY be the pseudo unit class `anyUnits`, which makes the placeholder accept a unit from any unit class of the schema. When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. If the replacement value has no units and the unit class has `defaultUnits` defined, tools may assume those default units. The `unitClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.23. unitPrefix
 
@@ -503,7 +503,7 @@ The `unitSymbol` attribute indicates that a unit represents an abbreviated symbo
 
 #### A.1.4.25. valueClass
 
-The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value must be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
+The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value MUST be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.26. Deprecated attributes
 
@@ -528,10 +528,10 @@ header-rows: 1
   - Indicates the relationship of the node to its parent.
 * - `recommended`
   - node
-  - Event-level HED strings should include this tag.
+  - Event-level HED strings SHOULD include this tag.
 * - `required`
   - node
-  - Event-level HED string must include this tag.
+  - Event-level HED string MUST include this tag.
 ```
 
 The `default` attribute was not implemented in existing tools. Only the `defaultUnits` for the unit class will be implemented going forward.
@@ -645,7 +645,7 @@ External annotations extend beyond the HED schema's internal structure to enable
 
 Each external annotation entry has four required components (an empty component is reported as a warning):
 
-- **`prefix`**: The prefix identifying the ontology (must match a defined schema prefix)
+- **`prefix`**: The prefix identifying the ontology (MUST match a defined schema prefix)
 - **`id`**: The local identifier for the property within its namespace
 - **`iri`**: The full internationalized resource identifier for the property
 - **`description`**: A clear explanation of the property's meaning and intended use
@@ -657,13 +657,13 @@ External annotations serve multiple purposes:
 3. **Cross-references**: The SKOS mapping properties `skos:exactMatch` and `skos:closeMatch` link a schema element to a term in an external ontology, and properties like `obogo:has_dbxref` enable systematic cross-referencing with external databases
 4. **Licensing**: Properties like `terms:license` formally declare usage rights
 
-The external annotations section works in conjunction with the schema prefixes section. Each annotation must use a prefix that is defined in the schema prefixes section. Tools can use external annotations to generate rich metadata, export schemas to RDF/OWL formats, and integrate HED with broader ontology frameworks.
+The external annotations section works in conjunction with the schema prefixes section. Each annotation SHOULD use a prefix that is defined in the schema prefixes section. Tools can use external annotations to generate rich metadata, export schemas to RDF/OWL formats, and integrate HED with broader ontology frameworks.
 
 The section is required in every schema (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)).
 
 ## A.2. MediaWiki file format
 
-[MediaWiki](https://www.mediawiki.org/wiki/Cheatsheet) is a markdown-like format that was selected as the HED schema editing format because of its flexibility and ability to represent nested or hierarchical relationships. The rules for creating a valid `.mediawiki` specification of a HED schema are given below. The format is line-oriented, meaning that all information about an individual entity should be on a single line. Empty lines and lines containing only blanks are ignored.
+[MediaWiki](https://www.mediawiki.org/wiki/Cheatsheet) is a markdown-like format that was selected as the HED schema editing format because of its flexibility and ability to represent nested or hierarchical relationships. The rules for creating a valid `.mediawiki` specification of a HED schema are given below. The format is line-oriented, meaning that all information about an individual entity MUST be on a single line. Empty lines and lines containing only blanks are ignored.
 
 ### A.2.1. Overall file layout
 
@@ -752,13 +752,13 @@ This epilogue is a place for notes and is ignored in HED processing.
 
 In the above example, `Property` in the `schema` section is a top node because it appears enclosed by three single quotes, while `Informational-property` is a first-level node because its defining line begins with a single asterisk (`*`).
 
-`Sensory-event` in the `schema` section has a `suggestedTag` attribute (shown in curly braces). Similarly, `Property` has an `extensionAllowed` attribute, and the `#` placeholder has a `takesValue` attribute. The `schema attributes` section must include definitions of `suggestedTag`, `extensionAllowed` and `takesValue` or the schema will not validate.
+`Sensory-event` in the `schema` section has a `suggestedTag` attribute (shown in curly braces). Similarly, `Property` has an `extensionAllowed` attribute, and the `#` placeholder has a `takesValue` attribute. The `schema attributes` section MUST include definitions of `suggestedTag`, `extensionAllowed` and `takesValue` or the schema will not validate.
 
-The definition of the `takesValue` attribute has `boolRange`, so a definition of `boolRange` must be included in the `Properties` section or the schema will not validate.
+The definition of the `takesValue` attribute has `boolRange`, so a definition of `boolRange` MUST be included in the `Properties` section or the schema will not validate.
 
 ### A.2.2. MediaWiki header
 
-The first line of the `.mediawiki` file should be a _header_ that starts with the keyword `HED` followed by a blank-separated list of name-value pairs.
+The first line of the `.mediawiki` file MUST be a _header_ that starts with the keyword `HED` followed by a blank-separated list of name-value pairs.
 
 ```{eval-rst}
 .. list-table:: Allowed HED schema header parameters
@@ -772,7 +772,7 @@ The first line of the `.mediawiki` file should be a _header_ that starts with th
      - optional
      - |
        | Name of library used in XML filenames.
-       | The value should only have lowercase alphabetic characters.
+       | The value MUST only have lowercase alphabetic characters.
    * - version
      - required
      - A valid semantic version number of the schema.
@@ -842,7 +842,7 @@ The end of the main HED-specification is marked by the *end-line*:
 !# end schema
 ```
 
-A section separator is a line starting with `!#`. The section separator lines (`!# start schema`, `!# end schema`, `!# end hed`) must only appear once in the file and must appear in that order within the file.
+A section separator is a line starting with `!#`. The section separator lines (`!# start schema`, `!# end schema`, `!# end hed`) MUST only appear once in the file and MUST appear in that order within the file.
 
 The body of the HED specification is located between the `!# start schema` and `!# end schema` section separators. Each specification is a single line in the `.mediawiki` file.
 
@@ -862,9 +862,9 @@ The number of asterisks indicates the level of the node in the subtree. The attr
 
 A schema attribute that has the `boolRange` property appears as its name alone; its presence indicates that it is true. Any other schema attribute is written as a `name=value` pair. An attribute that has several values is written as several `name=value` pairs. The entries within the curly braces are separated by commas.
 
-The characters allowed in a node name are given in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section). Node names cannot contain blanks and must be unique.
+The characters allowed in a node name are given in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section). Node names cannot contain blanks and MUST be unique.
 
-For top nodes and normal nodes, everything after the node name must be contained within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes.
+For top nodes and normal nodes, everything after the node name MUST be contained within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes.
 
 ````{admonition} **Example:** Different types of HED node specifications in .mediawiki format.
 
@@ -948,7 +948,7 @@ The SI units can be modified by SI (International System Units) sub-multiples an
 ```
 ````
 
-A unit must have the `SIUnit` attribute in order to be used with modifiers. If the unit has both the `SIUnit` and `unitSymbol` attributes, then it only can be used with `SIUnitSymbolModifier` modifiers. If the unit has only the `SIUnit` attribute, then it only can be used with the `SIUnitModifier`.
+A unit MUST have the `SIUnit` attribute in order to be used with modifiers. If the unit has both the `SIUnit` and `unitSymbol` attributes, then it only can be used with `SIUnitSymbolModifier` modifiers. If the unit has only the `SIUnit` attribute, then it only can be used with the `SIUnitModifier`.
 
 For example the unit `second` is an `SIUnit` but not a symbol, so `second`, `seconds`, `decasecond` and `decaseconds` are all valid units.
 
@@ -1072,7 +1072,7 @@ The external annotations section is marked by `'''External annotations'''` and d
 
 Each external annotation entry has four required components:
 
-- `prefix`: The ontology designator prefix (must be defined in the prefixes section)
+- `prefix`: The ontology designator prefix (MUST be defined in the prefixes section)
 - `id`: The local identifier for the property
 - `iri`: The full IRI for the property
 - `description`: An explanation of the property's meaning
@@ -1254,7 +1254,7 @@ The `HED` node is the root node of the XML schema.
 
 The filename corresponding to this example is `HED8.0.0.xml`. The file is found in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-Library schemas must include the `library` attribute with the library name in their header line as shown in the following example.
+Library schemas MUST include the `library` attribute with the library name in their header line as shown in the following example.
 
 ````{admonition} **Example:** Version 1.0.0 of HED score library schema in .xml format.
 ```xml
@@ -1307,11 +1307,11 @@ A `<node>` element contains a required `<name>` child element, an optional `<des
 ```
 ````
 
-The `<name>` element text must conform to the rules for naming HED schema nodes. It corresponds to the _node-name_ in the `mediawiki` specification and must not be empty. A `#` value is used to represent value place-holder elements.
+The `<name>` element text MUST conform to the rules for naming HED schema nodes. It corresponds to the _node-name_ in the `mediawiki` specification and MUST NOT be empty. A `#` value is used to represent value place-holder elements.
 
 The `<description>` element has the text contained in the square brackets `[ ]` in the `.mediawiki` node specification. If the `.mediawiki` description is missing or has an empty `[ ]`, the `<description>` element is omitted.
 
-The optional `<attribute>` elements are derived from the attribute list contained in curly braces `{ }` of the `.mediawiki` specification. An `<attribute>` element has a single non-empty `<name></name>` child element whose text value corresponds to the node-name of attribute in the corresponding `.mediawiki` file. If the attribute does not have the `boolRange` property, then the `<attribute>` element should also have one or more child `<value></value>` elements giving the value(s) of the attribute.
+The optional `<attribute>` elements are derived from the attribute list contained in curly braces `{ }` of the `.mediawiki` specification. An `<attribute>` element has a single non-empty `<name></name>` child element whose text value corresponds to the node-name of attribute in the corresponding `.mediawiki` file. If the attribute does not have the `boolRange` property, then the `<attribute>` element MUST also have one or more child `<value></value>` elements giving the value(s) of the attribute.
 
 **Example:** The `requireChild` attribute has the `boolRange` property. In the `.mediawiki` representation it appears as `{requireChild}` if present and is omitted if absent.
 
@@ -1606,7 +1606,7 @@ The `<externalAnnotations>` element contains zero or more `<externalAnnotation>`
 
 Each `<externalAnnotation>` element has four required child elements:
 
-- `<name>`: The ontology designator prefix (must be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
+- `<name>`: The ontology designator prefix (MUST be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
 - `<id>`: The local identifier for the property
 - `<iri>`: The full IRI for the property
 - `<description>`: An explanation of the property's meaning
@@ -1961,7 +1961,7 @@ The `external_annotations` section defines annotation properties from external o
 
 Each external annotation object has four required properties:
 
-- `name`: The ontology designator prefix (must be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
+- `name`: The ontology designator prefix (MUST be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
 - `id`: The local identifier for the property
 - `iri`: The full IRI for the property
 - `description`: An explanation of the property's meaning
@@ -2226,7 +2226,7 @@ dc:	contributor	http://purl.org/dc/elements/1.1/contributor		An entity responsib
 
 Each row has four required columns:
 
-- `prefix`: The ontology designator prefix (must be defined in the Prefixes file)
+- `prefix`: The ontology designator prefix (MUST be defined in the Prefixes file)
 - `id`: The local identifier for the property
 - `iri`: The full IRI for the property
 - `description`: An explanation of the property's meaning
