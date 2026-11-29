@@ -1,6 +1,6 @@
 # 6. Infrastructure and tools
 
-The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This section describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
+The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This chapter describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
 
 In general, tools should either explicitly call HED validation to assure that the input tag strings are valid or should make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
 
@@ -10,7 +10,7 @@ See [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation]
 
 ## 6.1. Basic tag handling
 
-HED-compliant tools should be able to a handle HED string in its equivalent forms and using various valid syntax as described in this section.
+HED-compliant tools should be able to handle a HED string in its equivalent forms and using various valid syntax as described in this section.
 
 ### 6.1.1. Tag forms
 
@@ -22,11 +22,11 @@ HED-compliant tools should be able to handle tags in **long-form**,
 
 Tools may assume that validated HED tags do not have leading, trailing, or consecutive forward slashes in their names.
 
-In addition to being property formed, validated HED strings will correspond to terms in the schemas under which they were validated.
+In addition to being properly formed, validated HED strings will correspond to terms in the schemas under which they were validated.
 
 Tools should not distinguish between variations in case for the same tag term. Only units must have their cases preserved.
 
-Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes
+Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes.
 
 **Note**: At this time it is not required that terms with specified unit classes always have associated units. However, it is implicitly assumed that if the units are omitted in this case, the value has the default units.
 
@@ -92,7 +92,7 @@ The most common types of BIDS tabular files are shown in the following table.
 | `participants.tsv`  | No    | Metadata about one dataset subject.               |
 | `scans.tsv`         | No    | Metadata about one dataset recording.             |
 | `beh.tsv`           | No    | A measurement not associated with an `onset`.     |
-| `samples.tsv `      | No    | Properties of a particular sample (e.g., tissue). |
+| `samples.tsv`       | No    | Properties of a particular sample (e.g., tissue). |
 | `phenotype/xxx.tsv` | No    | A measurement from a particular participant.      |
 
 HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables allow `Onset`, `Inset`, `Offset`, and `Delay` tags in their annotations and receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that these tags are properly matched.
@@ -185,7 +185,7 @@ tags.
 
 HED provides a JavaScript validator in the [hed-javascript](https://github.com/hed-standard/hed-javascript) repository, which is available as an installable package via [npm](https://www.npmjs.com/). The [BIDS validator](https://github.com/bids-standard/bids-validator) incorporates calls to this package to validate HED tags in BIDS datasets.
 
-### 6.3.7. HED python tools
+### 6.3.7. HED Python tools
 
 The [hedtools](https://pypi.org/project/hedtools/) package includes input functions that use [Pandas](https://pandas.pydata.org/) data frames to construct internal representations of HED-annotated tables.
 

@@ -14,7 +14,7 @@ The data annotator's natural view is top-down - identifying a general category a
 
 ![annotator view](_static/images/AnnotatorsView.png)
 
-In the diagram, top-level tags `S1`, `S4`, and `L6` represent general categories and are roots of subtrees organized so that child nodes are more specific terms. HED supports "search generality", so searches may specify an exact match or matches to any term in a particular subtree. In the latter case, a search for `Event` may also match any of its descendents (e.g., `Sensory-event` or `Agent-action`).
+In the diagram, top-level tags `S1`, `S4`, and `L6` represent general categories and are roots of subtrees organized so that child nodes are more specific terms. HED supports "search generality", so searches may specify an exact match or matches to any term in a particular subtree. In the latter case, a search for `Event` may also match any of its descendants (e.g., `Sensory-event` or `Agent-action`).
 
 The [HED schema viewer](https://www.hedtags.org/hed-schema-browser), allows users to focus on top-level categories or expand the hierarchy view to any specified level of detail.
 
@@ -108,14 +108,14 @@ The schema elements (tags with their `#` placeholders, unit classes, units, unit
 
 The mapping of the TSV row and column values to a class in the HED ontology is further explained in the following table:
 
-| TSV<br/>column     |     Row value     | Ontology format                                                                                                                    |
-| ------------------ | :---------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **hedId**          |       *xxx*       | `Class: hed:xxx`                                                                                                                   |
-| **rdfs:label**     |       *yyy*       | `rdfs:label yyy` in the `Annotations` section                                                                                      |
-| **Level**          |        *n*        | Redundant information - can be recovered using class hierarchy.                                                                    |
-| **omn:SubClassOf** |       *zzz*       | The tag is either a `SubClassOf` or `EquivalentTo` *zzz*<br/>but *zzz* is identified in the ontology<br/>by **hedId** rather name. |
-| **Attributes**     | *uuu*, *vvv*, ... | If non-empty, then these appear as restrictions<br/> in the `EquivalentTo`. See [8.2.3. Schema attributes](#823-schema-attributes) |
-| **dc:description** |       *www*       | `dc:description www` in the `Annotations` section.                                                                                 |
+| TSV<br/>column     |     Row value     | Ontology format                                                                                                                         |
+| ------------------ | :---------------: | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **hedId**          |       *xxx*       | `Class: hed:xxx`                                                                                                                        |
+| **rdfs:label**     |       *yyy*       | `rdfs:label yyy` in the `Annotations` section                                                                                           |
+| **Level**          |        *n*        | Redundant information - can be recovered using class hierarchy.                                                                         |
+| **omn:SubClassOf** |       *zzz*       | The tag is either a `SubClassOf` or `EquivalentTo` *zzz*<br/>but *zzz* is identified in the ontology<br/>by **hedId** rather than name. |
+| **Attributes**     | *uuu*, *vvv*, ... | If non-empty, then these appear as restrictions<br/> in the `EquivalentTo`. See [8.2.3. Schema attributes](#823-schema-attributes)      |
+| **dc:description** |       *www*       | `dc:description www` in the `Annotations` section.                                                                                      |
 
 The next section describes the ontology structure in more detail.
 
@@ -188,7 +188,7 @@ header-rows: 1
 
 ```
 
-### 8.2.2. HED Tags
+### 8.2.2. HED tags
 
 The HED schema hierarchy is captured by subclassing in the HED ontology. Top-level tag nodes in the HED schema are defined from the `HedTag` class (`hed:HED_0000005`), restricted to the schema they belong to, and so are subclasses of it. A descendant of a top-level tag node is a direct subclass of its parent tag node in the HED schema. The ontology subclass relationship enforces the HED requirement that each tag in the HED schema must satisfy the **is-a** relationship with its parent in the HED schema.
 

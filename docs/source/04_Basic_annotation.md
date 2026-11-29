@@ -1,16 +1,16 @@
 # 4. Basic annotation
 
-This section illustrates the use of HED tags and discusses various tags that are used to document the structure and organization of electrophysiological experiments. The simplest annotations treat each event as happening at a single point in time. The annotation procedure for such events involves describing what happened during that event.
+This chapter illustrates the use of HED tags and discusses various tags that are used to document the structure and organization of electrophysiological experiments. The simplest annotations treat each event as happening at a single point in time. The annotation procedure for such events involves describing what happened during that event.
 
 This chapter illustrates basic HED descriptions of four types of events that are often annotated using single event markers: **stimulus events**, **response events**, **experiment control events**, and **data features**.
 
-HED also allows more sophisticated models of events that unfold over time using multiple event markers. Downstream analyses often look for neurological effects directly following (or preceding) event markers. The addition of HED context, allows information about events that occur over extended periods of time to propagate to intermediate time points. [Chapter 5: Advanced annotation](05_Advanced_annotation.md#5-advanced-annotation) develops the HED concepts needed to capture these advanced models of events as well as event and task interrelationships.
+HED also allows more sophisticated models of events that unfold over time using multiple event markers. Downstream analyses often look for neurological effects directly following (or preceding) event markers. The addition of HED context allows information about events that occur over extended periods of time to propagate to intermediate time points. [Chapter 5: Advanced annotation](05_Advanced_annotation.md#5-advanced-annotation) develops the HED concepts needed to capture these advanced models of events as well as event and task interrelationships.
 
 ## 4.1. Instantaneous events
 
 This section describes HED annotation of events that are modeled as happening at an instant in time. Sometimes the event marker corresponding to such an event is inserted in the data or held in an external table containing the onset time of some action, relative to the beginning of the data recording. We refer to these events as **time-marked events**. The event marker may also point to the end/offset of some happening or to time between the onset and offset (for example, the maximum velocity point in a participant arm movement or the maximum potential peak of an eye-blink artifact).
 
-A typical example of an experiment using time-marked event annotation is simple target in which geometric shapes of different colors are presented on a computer screen at two-second intervals. After every visual shape presentation, the subject is asked to press the left mouse button if the shape is a green triangle or the right mouse button otherwise. After a block of 30 such presentation-response sequences (trials), the control software sounds a buzzer to indicate that the subject can rest for 2 minutes before continuing to the next block of trials. After the experiment is completed, the experiment runs an eyeblink-detection tool on the EEG data and inserts an event marker at the amplitude maximum of each detected blink artifact.
+A typical example of an experiment using time-marked event annotation is a simple target detection task in which geometric shapes of different colors are presented on a computer screen at two-second intervals. After every visual shape presentation, the subject is asked to press the left mouse button if the shape is a green triangle or the right mouse button otherwise. After a block of 30 such presentation-response sequences (trials), the control software sounds a buzzer to indicate that the subject can rest for 2 minutes before continuing to the next block of trials. After the experiment is completed, the experimenter runs an eyeblink-detection tool on the EEG data and inserts an event marker at the amplitude maximum of each detected blink artifact.
 
 ## 4.2. Sensory presentations
 
@@ -40,7 +40,7 @@ The example HED string above illustrates the most basic form of point event anno
 
 The `Experimental-stimulus` is a `Task-property` tag. Whether a particular sensory event is an experiment stimulus depends on the particular task, hence `Experimental-stimulus` is a `Task-property`. Sensory events that are extraneous to the task can also occur, so it is important to distinguish those that are related to the intent of the task.
 
-The remaining portion of the annotation describes what the sensory presentation is. The `Green` and `Triangle` tags are grouped to indicate specifically that a green triangle is presented. `Visual-presentation` is a `Sensory-property` tag from the `Property` rooted tree. The senses are impacted by the `Sensory-event` should always be indicated, even if it appears to be obvious to the reader. The goal is to facilitate machine-actionable analysis.
+The remaining portion of the annotation describes what the sensory presentation is. The `Green` and `Triangle` tags are grouped to indicate specifically that a green triangle is presented. `Visual-presentation` is a `Sensory-property` tag from the `Property` rooted tree. The senses that are impacted by the `Sensory-event` should always be indicated, even if it appears to be obvious to the reader. The goal is to facilitate machine-actionable analysis.
 
 HED has a number of qualitative relational tags designating spatial features such as `Center-of`, which should always be included if possible. These qualitative terms provide clear search anchors for tools looking for general positional characteristics. Hemispheric and vertical distinctions have particular neurological significance. More detailed size, shape, and position information enhances the annotation. However, actual detailed information requires the specification of a frame of reference, a topic not addressed by the current HED specification.
 
@@ -73,7 +73,7 @@ In deciding what additional information should be included, the annotator should
 
 ```
 
-The `Intended-effect` tag is a `Task-effect-evidence` tag that describes the effect expected to be elicited from the participant experiencing the stimulus. This tag indicates, that based on the specification of the task, we can conclude that the subject will be looking for the triangle (`Target`) and that its appearance is unusual (`Oddball`).
+The `Intended-effect` tag is a `Task-effect-evidence` tag that describes the effect expected to be elicited from the participant experiencing the stimulus. This tag indicates that based on the specification of the task, we can conclude that the subject will be looking for the triangle (`Target`) and that its appearance is unusual (`Oddball`).
 
 Three other tags in the `Task-effect-evidence` are `Computational-evidence`, `External-evidence`, and `Behavioral-evidence`. In many experiments, a subject indicates that something occurs by performing an action such as pushing the left mouse button for a green triangle and the right button otherwise. When the left-mouse button is pushed, one may conclude that the participant has behaved as though the green triangle appears. If the button push is tagged with `Behavioral-evidence`, automated tools can check whether the intended effect agrees with subject behavior. An example of `External-evidence` is annotation by a speech therapist about whether the participant stuttered in a speech experiment. `Computational-evidence` might be generated from BCI annotation.
 
@@ -86,7 +86,13 @@ In many experiments, the participant is asked to press (or select and press) a f
 ```{admonition} **Example:** Version 1 of button press annotation.
 
 **Short form:**
- > *Agent-action, (Participant-response, (Press, Mouse-button))*
+> *Agent-action, (Participant-response, (Press, Mouse-button))*
+
+**Long form:**
+> *Event/<strong>Agent-action</strong>,*\
+> *(Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
+> *(Action/Move/Move-body-part/Move-upper-extremity/<strong>Press</strong>,*\
+> *Item/Object/Man-made-object/Device/IO-device/Input-device/Computer-mouse/<strong>Mouse-button</strong>))*
 
 ```
 
@@ -123,7 +129,7 @@ Other details should be annotated, including whether the subject's left, right, 
 
 Experiments may have experiment control events written into the event record, often automatically by the presentation or control software. In the illustration provided above, a buzzer sounded by the control software indicates that the subject should rest.
 
-```{admonition} **Example:** Version 1 of a simple feedback event.
+```{admonition} **Example:** A buzzer that signals a rest period.
 
 **Short form:**
 > *Sensory-event, Instructional, Auditory-presentation,*\
@@ -179,7 +185,7 @@ The following example illustrates how annotation from a human expert can be anno
 
 ## 4.7. What else?
 
-Most event annotation focuses on basic identification and description of stimuli and the participant's direct response to that stimuli. However, for accurate comparisons across studies, much more information is required and should be documented with HED tags rather than just with text descriptions. This is particularly true if this information is relevant to the experimental intent, varied during the experiment, or likely to evoke a neural response.
+Most event annotation focuses on basic identification and description of stimuli and the participant's direct response to those stimuli. However, for accurate comparisons across studies, much more information is required and should be documented with HED tags rather than just with text descriptions. This is particularly true if this information is relevant to the experimental intent, varied during the experiment, or likely to evoke a neural response.
 
 The example of [Chapter 4.1:Instantaneous events](#41-instantaneous-events), models the sensory presentation of the stimulus images happening at a single point in time. More realistically, the green triangle might be displayed for an extended period (during which other events might occur). Further, the disappearance of the triangle is likely to elicit a neural response. Exactly how this information should be represented is discussed in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 

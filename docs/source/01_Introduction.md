@@ -24,7 +24,7 @@ HED annotations may be included in BIDS (Brain Imaging Data Structure) datasets 
 
 ## 1.2. Brief history of HED
 
-HED was originally proposed by Nima Bigdely-Shamlo in 2010 to support annotation in HeadIT an early public repository for EEG data hosted by the Swartz Center for Computational Neuroscience, UCSD (Bigdely-Shamlo et al., 2013). HED-1G was partially based on CogPO (Turner and Laird, 2012).
+HED was originally proposed by Nima Bigdely-Shamlo in 2010 to support annotation in HeadIT, an early public repository for EEG data hosted by the Swartz Center for Computational Neuroscience, UCSD (Bigdely-Shamlo et al., 2013). HED-1G was partially based on CogPO (Turner and Laird, 2012).
 
 Event annotation in HED-1G was organized around a single hierarchy whose root was the `Time-Locked Event`. Users could extend the HED-1G hierarchy at its deepest (leaf) nodes. First generation HED (HED-1G, versions < `4.0.0`) attempted to describe events using a strictly hierarchical vocabulary.
 
@@ -49,11 +49,11 @@ class: tip
 
 ```
 
-Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browser the vocabulary and explore the overall organization. [Chapter2:Terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
+Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter2:Terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
 
 A major improvement in vocabulary design was the adoption of the requirement that individual nodes or terms in the HED vocabulary must be unique. This allows users to use individual node names (short form) rather than the full paths to the schema root during annotation, resulting in substantially simpler, more readable annotations.
 
-To enable and regulate the extension process, *HED library schemas* were introduced to allow detailed annotation of terms importance to individual user communities without complicating the standard schema. For example, researchers who design and perform experiments to study brain and language, brain and music, or brain dynamics in natural or virtual reality environments have specialized vocabulary requirements. The HED library schema concept may also be used to extend HED annotation to encompass specialized vocabularies used in clinical research and practice.
+To enable and regulate the extension process, *HED library schemas* were introduced to allow detailed annotation of terms of importance to individual user communities without complicating the standard schema. For example, researchers who design and perform experiments to study brain and language, brain and music, or brain dynamics in natural or virtual reality environments have specialized vocabulary requirements. The HED library schema concept may also be used to extend HED annotation to encompass specialized vocabularies used in clinical research and practice.
 
 HED-3G also introduced a number of advanced tagging concepts that allow users to represent events with temporal duration, as well as annotations that represent experimental design.
 
@@ -81,7 +81,7 @@ Most experiments have a limited number of distinct event types, which are often 
 
 ## 1.4. HED design principles
 
-The near decade-long effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
+The more than decade-long effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
 
 ```{admonition} **The PASS principles for HED design.**
 ---

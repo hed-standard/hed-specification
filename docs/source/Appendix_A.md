@@ -505,7 +505,7 @@ The `unitSymbol` attribute indicates that a unit represents an abbreviated symbo
 
 The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value must be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
-#### A.1.4.x. Deprecated attributes
+#### A.1.4.26. Deprecated attributes
 
 In addition to the attributes listed above, some schema attributes have been deprecated and are no longer supported in HED. The following table lists these.
 
@@ -598,9 +598,9 @@ class: tip
   - In either case presence of the property indicates true, and absence indicates false.
 <p></p>
 
-**Schema without a boolean range**:
+**Attributes without a boolean range**:
   - In `.xml`, the attribute appears with both `<name>` and `<value>` in an `<attribute>` section of the schema element.
-  - In `.mediawiki`, the schema element has the `{name =value}` in the element's specification line.
+  - In `.mediawiki`, the schema element has the `{name=value}` in the element's specification line.
   - These schema attributes may appear multiple times in an element with different values if appropriate.
 
 ```
@@ -846,7 +846,7 @@ A section separator is a line starting with `!#`. The section separator lines (`
 
 The body of the HED specification is located between the `!# start schema` and `!# end schema` section separators. Each specification is a single line in the `.mediawiki` file.
 
-The three types of lines in the main specification section are **top-nodes**, **normal-nodes**, and **placeholders**, respectively.
+The three types of lines in the main specification section are **top-nodes**, **normal-nodes**, and **placeholders**.
 
 Empty lines or lines containing only blanks are ignored.
 

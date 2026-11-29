@@ -38,7 +38,7 @@ Without the `withStandard` attribute in the header, a schema is considered unpar
 
 #### 3.1.2.2. Merged vs unmerged
 
-A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.2.1 Partnered vs unpartnered](#3121-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form the schema header includes the *unmerged* attribute as shown here for the XML format:
+A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.2.1. Partnered vs unpartnered](#3121-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form the schema header includes the *unmerged* attribute as shown here for the XML format:
 
 ```xml
 <HED version="2.1.0" library="score" withStandard="8.4.0" unmerged="True">
@@ -166,7 +166,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
 
-A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. A schema's library name or lack there of is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 The header may optionally contain an XSD namespace specification. An unrecognized header attribute does not prevent the schema from loading and does not affect the validation of annotations with that schema. It is an error in schema validation, and a tool that writes the schema writes the attribute and its value unchanged.
 
@@ -226,7 +226,7 @@ component := [modifier] base ["^" digits]
 
 Here `base` is a component of the listed unit and `modifier` is an `SIUnitSymbolModifier`. Thus `cm-per-us`, `mm-per-s^2`, and `mm^3` are valid forms of `m-per-s`, `m-per-s^2`, and `m^3`, while `kmm-per-s` (two modifiers on one component), `m-per-sec` (not a symbol), and `m-per-S` (wrong case) are not. An exponent applies to the prefixed component, so `mm^3` is a cubic millimeter. The conversion factor of a compound form is the listed `conversionFactor` multiplied, for each component, by the modifier's `conversionFactor` raised to that component's exponent, negative for components after `-per-`: `cm-per-us` = 1.0 x 0.01 x (1e-6)^-1 = 10000 `m-per-s`, and `mm^3` = (0.001)^3 = 1e-9 `m^3`. A compound form that breaks these rules is an error. Before specification version `4.0.0`, tools applied the modifier to the whole compound unit string.
 
-If a `SIUnitModifier`, or `SIUnitSymbolModifier` attribute appears in a section other than unit modifier section of the schema, an error occurs.
+If a `SIUnitModifier` or `SIUnitSymbolModifier` attribute appears in a section other than unit modifier section of the schema, an error occurs.
 
 **Unit modifiers are case-sensitive.**
 
@@ -234,7 +234,7 @@ See appendix [A.1.2. Unit modifiers](./Appendix_A.md#a12-unit-modifiers) for add
 
 #### 3.1.4.6. Value classes
 
-The value class definition section specifies rules for the values that are substituted for placeholders (`#`). Examples are special characters that are allowed for numeric values or dates. Placeholders that have no `valueClass` attributes, are assumed to take `textClass` values.
+The value class definition section specifies rules for the values that are substituted for placeholders (`#`). Examples are special characters that are allowed for numeric values or dates. Placeholders that have no `valueClass` attributes are assumed to take `textClass` values.
 
 See appendix [A.1.3. Value classes](./Appendix_A.md#a13-value-classes) for additional details and a listing of values for the standard schema.
 
@@ -375,7 +375,7 @@ A placeholder or its direct parent tag may not be extended in any other way. Thu
 
 If a `unitClass` is specified as an attribute of the `#` node, then the units specified must be valid units for that `unitClass`. A `#` node has at most one unit class (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)), so a unit string is checked against exactly one unit class, unless that class is `anyUnits`, in which case it is checked against every unit class of the schema and a listed unit wins over a derived form.
 
-The characters that may be used in the value that replaces the `#` placeholder must be in the union of the values allowed by the `valueClass` attributes of the`#` node. If units are given, they may place additional restrictions on the allowed values.
+The characters that may be used in the value that replaces the `#` placeholder must be in the union of the values allowed by the `valueClass` attributes of the `#` node. If units are given, they may place additional restrictions on the allowed values.
 
 Units appear after the value. Units with the deprecated `unitPrefix` attribute (`$`) appear before the value. **HED parsers assume that units are separated from values by a single blank regardless of the position of the units.** A value with units is the number, one blank, and the unit: `Duration/3 ms` is valid, while `Duration/3ms` (no blank), `Duration/3  ms` (two blanks), and `Duration/ms` (no value) are errors.
 
@@ -385,7 +385,7 @@ Additional checks are made on the substituted values depending on the `valueClas
 
 The values of HED tag placeholders cannot stand alone, but must include the parent when used in a HED string. For example, the `Label` node in the HED schema has the `#` child. Thus, the value `myLabel` meant to substitute for the `#` child of the `Label` node must include `Label` term when used in a HED tag (e.g., `Label/myLabel` not `myLabel`).
 
-The values substituted for `#` may themselves be schema node names provided they conform with any value class requirements associated with that `#`. Thus, `Label/Item` is a valid HED tag event though `Item`, itself, is a valid top tag. It is the `Label` tag with its value `Item` and is unrelated to the `Item` HED tag. However, `Data-maximum/Item` is not valid because the `#` child of `Data-maximum` has a `valueClass=numericClass` attribute and the `Item` value is not numeric.
+The values substituted for `#` may themselves be schema node names provided they conform with any value class requirements associated with that `#`. Thus, `Label/Item` is a valid HED tag even though `Item`, itself, is a valid top tag. It is the `Label` tag with its value `Item` and is unrelated to the `Item` HED tag. However, `Data-maximum/Item` is not valid because the `#` child of `Data-maximum` has a `valueClass=numericClass` attribute and the `Item` value is not numeric.
 
 Certain value classes allow other special characters in their value specification. These special characters are specified in the schema with the `allowedCharacter` attribute. An example of this is the colon in the `dateTimeClass` value class.
 
@@ -411,7 +411,7 @@ Rule 6 is stated from specification `4.0.0`.
 
 A reserved tag (see [3.2.8. Reserved tags](#328-reserved-tags)) MUST NOT be extended, although it inherits `extensionAllowed` from `Property`: `Onset/Blah` and `Event-context/Blah` are errors. A `#` after a reserved tag that takes no value (`Onset/#`) is also an error in every context. These rules are stated from specification `4.0.0`.
 
-**Examples:** `Item` and `Property` inherit `extensionAllowed`; `Age` has a `#` child.
+**Examples:** `Item` and `Property` have `extensionAllowed`; `Age` has a `#` child.
 
 - `Item/Blech` and `Item/Blech/Blech1/Blech2` are valid extensions, of one and of three levels.
 - `Item/3D-printout` and `Item/Blech/1red` are valid: a term may begin with a digit when it contains a letter.
@@ -434,7 +434,7 @@ Users are free to choose any namespace name made of ASCII letters (see [3.1.1. S
 
 Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.2.3. Merge groups](#3123-merge-groups)).
 
-See [7.5. Library schema in BIDS](./07_Library_schemas.md#75-library-schemas-in-bids) for an example of how the namespace prefix notation is used in BIDS.
+See [7.5. Library schemas in BIDS](./07_Library_schemas.md#75-library-schemas-in-bids) for an example of how the namespace prefix notation is used in BIDS.
 
 ### 3.2.7. Strings and groups
 
@@ -446,7 +446,7 @@ Blanks before and after a comma or a parenthesis are not significant: `(Red,Blue
 
 The validation errors for HED tags and HED strings are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors).
 
-#### 3.2.7.1. Parenthesis and order
+#### 3.2.7.1. Parentheses and order
 
 Any ordering of HED tags and HED tag groups at the same level within a HED string is equivalent. Valid HED strings may have parentheses nested to arbitrary levels (nested groups). The parentheses must be properly nested and matched.
 
@@ -456,9 +456,9 @@ Specific rules of association will be encoded in a future version of the HED spe
 
 #### 3.2.7.2. Tag group attributes
 
-A HED tag corresponding to a schema node with the `tagGroup` attribute must appear inside parentheses (e.g., must be in HED tag group).
+A HED tag corresponding to a schema node with the `tagGroup` attribute must appear inside parentheses (i.e., must be in a HED tag group).
 
-A HED tag corresponding to a schema node with the `topLevelTagGroup` must appear in an unnested HED group in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that a `Delay` tag may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
+A HED tag corresponding to a schema node with the `topLevelTagGroup` attribute must appear in an unnested HED group in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that a `Delay` tag may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
 
 #### 3.2.7.3. Empty tags and groups
 
@@ -593,7 +593,7 @@ The JSON sidecars that are relevant to HED are associated with tables. For examp
 
 In addition to sidecars, HED annotations can also be given in the `HED` column of a table. At validation or analysis time the HED information from both the `HED` column of a table and its associated sidecar are assembled to provide the annotation.
 
-HED validators assume that the annotation dictionary is saved in JSON format and that they comply with the [BIDS sidecar](https://bids-specification.readthedocs.io/en/stable/appendices/hed.html) format. A sidecar that is stored in a file is encoded in UTF-8, as BIDS requires of a JSON file. This statement is made from specification `4.0.0`; earlier versions said nothing about the encoding.
+HED validators assume that the annotation dictionary is saved in JSON format and that it complies with the [BIDS sidecar](https://bids-specification.readthedocs.io/en/stable/appendices/hed.html) format. A sidecar that is stored in a file is encoded in UTF-8, as BIDS requires of a JSON file. This statement is made from specification `4.0.0`; earlier versions said nothing about the encoding.
 
 #### 3.2.9.1. Sidecar entries
 
@@ -672,12 +672,12 @@ the name of another HED-annotated column within the sidecar.
 3. During assembly of a HED annotation for an event, if an `n/a` or blank value appears in a curly brace column,
 the curly brace expression including the curly braces as well as any extra parentheses or commas are removed.
 A value other than `n/a` or blank in a curly brace column is validated in every row, whether or not the row's template substitutes it.
-4. A sidecar column name cannot both appear in a curly braces and have
+4. A sidecar column name cannot both appear in curly braces and have
 an annotation that uses curly braces (to prevent circular references).
 5. The curly braces cannot be used within a `Definition` or an `Event-context` group.
-6. Curly braces can not appear in the HED column of a table.
-7. Curly braces can not be nested.
-8. A pair of curly braces must appear syntactically as a tag and not as the substitution for a place holder.
+6. Curly braces cannot appear in the HED column of a table.
+7. Curly braces cannot be nested.
+8. A pair of curly braces must appear syntactically as a tag and not as the substitution for a placeholder.
 9. The group rules of a structural reserved tag (its anchor, the number of inner groups, and the tags allowed beside it, see [3.2.8](#328-reserved-tags)) are checked on the assembled annotation. A sidecar entry such as `(Duration/#, {stim_desc})` is valid when each annotation of `stim_desc` supplies the required inner group.
 10. A sidecar annotation with curly braces is valid only if it is valid when the annotations of each referenced column are substituted, one referenced column at a time, whether or not a table uses the substituted values.
 
@@ -765,7 +765,7 @@ The value of `"HED"` is a dictionary with the unique values in `"event_type"` ke
 
 Notice use of curly braces in the notation. Here `"stim_file"` must correspond to another HED-annotated column in the sidecar. The `"stim_file"` column is an example of a value column. Its top level dictionary keys are `"LongName"`, `"Description"`, and `"HED"`, and its annotation entry is `"(Image, Face, Pathname/#)"`. This annotation has a single `#`. The filename in the `stim_file` column replaces this `#` when the HED annotation for a line in an associated `events.tsv` file is assembled.
 
-Since `"stim_file"` and `"key"` appear within curly braces in annotations for `"event_type"`, their HED annotations can not use curly braces.
+Since `"stim_file"` and `"key"` appear within curly braces in annotations for `"event_type"`, their HED annotations cannot use curly braces.
 
 The `"dummy_defs"` is an example of a **dummy annotation**. The value of this entry is a dictionary with a `"HED"` key pointing to a dictionary. A dummy annotation is similar in form to a **categorical annotation**, but its keys do not correspond to any table column values. Rather it is used as a container to organize HED definitions.
 
@@ -781,9 +781,9 @@ From specification `4.0.0` these column-name rules apply to every HED-annotated 
 
 An NWB `DynamicTable` requires its column names to be unique, but it accepts names that differ only in leading or trailing whitespace, such as `onset` and ` onset` (with a leading blank); HED treats the name with the whitespace as an error. NWB also accepts an empty column name, which HED treats as a blank name. A column may also be assembled under a name other than its own: the `TimestampVectorData` column named `timestamp` is the equivalent of an `onset` column (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)). An NWB table that has that column and also a separate column named `onset` therefore has two columns assembled as `onset`, which HED treats as a repeated name. The rules on empty lines and on the number of cells in a line are rules about the lines of a text tabular file and apply only to such files: they do not apply to spreadsheets or to NWB tables.
 
-#### 3.2.10.1 Tabular types
+#### 3.2.10.1. Tabular types
 
-Generally each row in a table represents an item and the columns values provide properties of that item. The most common HED-annotated tables represent event markers in an experiment. For example, each BIDS `events.tsv` file contains a table whose rows represent markers on the experimental timeline. The columns contain additional information pertaining to that time marker.
+Generally each row in a table represents an item and the column values provide properties of that item. The most common HED-annotated tables represent event markers in an experiment. For example, each BIDS `events.tsv` file contains a table whose rows represent markers on the experimental timeline. The columns contain additional information pertaining to that time marker.
 
 Another common HED-annotated table contains metadata. For example, in the BIDS `participants.tsv` each row represents a participant, and the columns provide characteristics or other information about the participant identified in that row.
 
@@ -818,7 +818,7 @@ If the HED schema used for processing contains a schema node that has the `uniqu
 1. Create an empty result list.
 2. Create an assembly list of columns that contain HED annotations
 and whose names do not appear in the curly braces of other HED annotations.
-3. For each the column in the assembly list look up the annotation in the sidecar, replacing all curly braces and place holder values appropriately.
+3. For each column in the assembly list look up the annotation in the sidecar, replacing all curly braces and placeholder values appropriately.
 Append to the result list.
 4. If a `HED` column annotation exists for that row and `HED` did not appear
 in curly braces in the sidecar, concatenate the annotation to the result list.
@@ -849,7 +849,7 @@ class: tip
 ```
 ````
 
-The specific annotation `(Image, Face, Pathname/h234.bmp)` has been substituted for `{stim_file}` and the annotation for in the `HED` column of the `events.tsv` file has been included. The entries with `n/a` have been ignored.
+The specific annotation `(Image, Face, Pathname/h234.bmp)` has been substituted for `{stim_file}` and the annotation in the `HED` column of the `events.tsv` file has been included. The entries with `n/a` have been ignored.
 
 For more examples of event assembly, see [How HED works in BIDS](https://www.hedtags.org/hed-resources/BidsAnnotationQuickstart.html#how-hed-works-in-bids) tutorial.
 
@@ -923,7 +923,7 @@ The following rules govern how tags should be grouped:
 
    - Tags: `Definition`, `Def`, `Def-expand`, `Onset`, `Inset`, `Offset`, `Delay`, `Duration`, `Event-context`
    - See: [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for details of the specification.
-   - See: [5. Advanced Annotation](./05_Advanced_annotation.md) for example usage.
+   - See: [5. Advanced annotation](./05_Advanced_annotation.md) for example usage.
 
 #### 3.3.2.2. Event structure
 

@@ -61,7 +61,7 @@ class: warning
 ---
 Whether a schema library file has been stored in merged or unmerged form can ONLY be determined by the schema header:
 
-If the `unmerged="true"` attribute is present in the schema header, it is unmerged. If absent, it is merged.
+If the `unmerged="true"` attribute is present in the schema header, it is unmerged. If the attribute is absent or false, it is merged.
 ```
 
 ### 7.3.3. Merged vs unmerged
@@ -135,9 +135,7 @@ In the following example, all the library schemas are partnered with standard sc
 ```
 ````
 
-The full set of rules governing merge groups and partnered combination is given in the rule table of [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table.
-
-An incompatible list of schemas cannot be loaded.
+The full set of rules governing merge groups and partnered combination is given in the rule table of [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. An incompatible list of schemas cannot be loaded.
 
 ```{admonition} Avoid new auxiliary section entries in library schemas.
 ---
@@ -262,32 +260,32 @@ class: tip
 1. **Follow naming conventions**:<br/>
 A library schema must be given a name containing only lowercase alphabetic characters.
 This name must appear in the schema header line in the required format.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 2. **Use semantic versioning**:<br/>
 A library schema must use semantic versioning and follow the versioning update rules used by
 the HED standard schema as specified in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 3. **Tag uniqueness**:<br/>
 Every term must be unique within the library schema and must
 conform to the rules for HED schema terms.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 4. **Have a meaningful prologue**:<br/>
 The schema should include a prologue section giving an overview, purpose and scope
 of the library schema.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 5. **Have a meaningful epilogue**:<br/>
 The schema should include an epilogue section containing reference, citation, and license information.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 6. **Be understandable**:<br/>
 Schema terms should be readily understood by most users. The terms should not be ambiguous and
 should be meaningful in themselves without reference to their position in the schema hierarchy.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 7. **Be well-organized**:<br/>
 If possible, no schema sub-tree should have more than 7 direct subordinate sub-trees.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 8. **Maintain subtree orthogonality**:<br/>
 Terms that are used independently of one another should be in different sub-trees (orthogonality).
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 9. **Enforce is-a relationship between child nodes and their parents**:<br/>
 Every node in a HED hierarchy must be a subclass of its parent node.
 This is required for HED search generalizability.
@@ -300,7 +298,7 @@ In general, library schema developers should avoid adding schema terms that dupl
 
 All HED schemas, including library schemas, must use [semantic versions](https://semver.org/) and adhere to the rules specified in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
 
-If your application requires schema classes that are not available in the standard HED schema and would like these classes to be supported, please make a request using the [issues](https://github.com/hed-standard/hed-schemas/issues) forum of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+If your application requires schema classes that are not available in the standard HED schema and you would like these classes to be supported, please make a request using the [issues](https://github.com/hed-standard/hed-schemas/issues) forum of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 ### 7.4.2. Unpartnered design rules
 
@@ -317,14 +315,14 @@ class: tip
 1. **Check for overlap**:<br/>
 The terms in the partnered library schema must not duplicate terms present in its partnered
 standard schema, and no term may be rooted under a reserved tag such as `Onset`.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 2. **Use the latest released version of the standard schema**:<br/>
 A partnered library schema MUST be partnered with the latest released standard schema when it is released; see [7.3. Partnered library schemas](#73-partnered-library-schemas).
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 3. **The auxiliary sections of the unmerged partnered library schema are usually empty**:<br/>
 The auxiliary sections of an unmerged partnered library schema should be empty
 unless a new item is added to a section, in which case only that item should appear.
-<br>&nbsp;</br>
+<br/>&nbsp;<br/>
 4. **Seek reviews early in the process**:<br/>
 Any additions to the auxiliary sections must be reviewed by the HED Working Group to
 determine what requirements the additions would impose on downstream tools.

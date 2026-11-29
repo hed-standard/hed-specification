@@ -6,7 +6,7 @@ A code marked with a star (`*`) is a warning. A warning reports something that a
 
 An annotation or a schema that breaks more than one rule may fit more than one reason or more than one code. Which one a validator reports depends on the order of its checks, which this specification does not fix: a validator MAY report any reason or code that fits. The notes under some codes name such pairs; a pair that no note names is allowed too.
 
-HED-compliant tools may assume that it if a HED annotation has been properly validated, it will comply with the rules of the HED specification. Annotators and analysts are mainly concerned with HED validation errors relating to incorrectly annotated events. See [B.1: HED validation errors](#b1-hed-validation-errors) for a listing of errors keyed to the HED specification.
+HED-compliant tools may assume that if a HED annotation has been properly validated, it will comply with the rules of the HED specification. Annotators and analysts are mainly concerned with HED validation errors relating to incorrectly annotated events. See [B.1: HED validation errors](#b1-hed-validation-errors) for a listing of errors keyed to the HED specification.
 
 HED-compliant tools assume that the HED schemas available on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository are error-free, and that schema errors can only occur due to failure to locate or read a HED schema.
 
@@ -113,7 +113,7 @@ See [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-pro
 **a.** A HED string does not have the same number of open and closed parentheses.\
 **b.** The open and closed parentheses are not correctly nested in the HED string.
 
-See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parenthesis-and-order) for the rules for parentheses in HED.
+See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-order) for the rules for parentheses in HED.
 
 ### PLACEHOLDER_INVALID
 
@@ -327,7 +327,7 @@ See [3.2.4 Tags that take values](./03_HED_formats.md#324-tags-that-take-values)
 **c.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
 **d.** A value in a table column annotated by a sidecar value entry is invalid, in any row whose value is not `n/a` or blank, including rows whose assembled annotation does not use the column. Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
 
-See [3.2.4 Tags that take values](./03_HED_formats.md) for more information.
+See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for more information.
 
 (b-2-schema-validation-errors)=
 
@@ -354,7 +354,7 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 **a.** An attribute is used in the schema, but is not defined in the schema attribute section.\
 **b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag).\
-**c.** A schema attribute is used in an invalid way\
+**c.** A schema attribute is used in an invalid way.\
 **d.** The pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.\
 **e.** A schema property is used in the schema, but is not defined in the schema properties section.
 
@@ -484,7 +484,7 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 **a.** Delimiters used in the wiki are invalid.\
 **b.** Schema line content after node name is not enclosed with `<nowiki></nowiki>` delimiters.\
 **c.** A line has unmatched or multiple `<nowiki></nowiki>`, `[ ]`, or `{ }` delimiters.\
-**d.** Attributes section of a node is malformed(e.g., hanging `=` character).\
+**d.** Attributes section of a node is malformed (e.g., hanging `=` character).\
 **e.** A comma-separated piece of a row of the Sources, Prefixes, or External annotations section that comes before the `description` pair is not a `name=value` pair. A comma in a value other than `description` has this effect.
 
 See [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) for how a row of these sections is split.
@@ -495,14 +495,14 @@ See [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) for how a row
 
 #### WIKI_SEPARATOR_INVALID
 
-**a.** A malformed section separator is present\
+**a.** A malformed section separator is present.\
 **b.** A duplicate section separator is present.
 
 ### B.2.3. XML format errors
 
 #### XML_SYNTAX_INVALID
 
-**a.** XML syntax or does not comply with specified XSD.
+**a.** The XML is not well formed or does not comply with the specified XSD.
 
 ### B.2.4. Schema loading errors
 
