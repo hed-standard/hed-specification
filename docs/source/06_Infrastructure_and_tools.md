@@ -1,8 +1,8 @@
 # 6. Infrastructure and tools
 
-The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This section describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
+The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This chapter describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
 
-In general, tools should either explicitly call HED validation to assure that the input tag strings are valid or should make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
+In general, tools SHOULD either explicitly call HED validation to assure that the input tag strings are valid or SHOULD make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
 
 See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for more detailed specifications of HED formats.
 
@@ -10,23 +10,23 @@ See [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation]
 
 ## 6.1. Basic tag handling
 
-HED-compliant tools should be able to a handle HED string in its equivalent forms and using various valid syntax as described in this section.
+HED-compliant tools SHOULD be able to handle a HED string in its equivalent forms and using various valid syntax as described in this section.
 
 ### 6.1.1. Tag forms
 
 ```{warning}
-HED-compliant tools should be able to handle tags in **long-form**,
+HED-compliant tools SHOULD be able to handle tags in **long-form**,
 **short-form** or any valid **intermediate-form**.
 
 ```
 
 Tools may assume that validated HED tags do not have leading, trailing, or consecutive forward slashes in their names.
 
-In addition to being property formed, validated HED strings will correspond to terms in the schemas under which they were validated.
+In addition to being properly formed, validated HED strings will correspond to terms in the schemas under which they were validated.
 
-Tools should not distinguish between variations in case for the same tag term. Only units must have their cases preserved.
+Tools MUST NOT distinguish between variations in case for the same tag term. Units and the values that replace a `#` placeholder keep their case.
 
-Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes
+Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes.
 
 **Note**: At this time it is not required that terms with specified unit classes always have associated units. However, it is implicitly assumed that if the units are omitted in this case, the value has the default units.
 
@@ -36,10 +36,10 @@ See [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms) for more information o
 
 Tools may assume that validated HED strings have no duplicates, empty tags, empty groups (parentheses enclosing only whitespace), or mismatched parentheses.
 
-Grouping with parentheses in HED indicates that the tags are associated. Where possible, parentheses should be preserved.
+Grouping with parentheses in HED indicates that the tags are associated. Where possible, parentheses SHOULD be preserved.
 
 ```{warning}
-HED-compliant tools should be able to handle arbitrary correctly **nested parentheses**
+HED-compliant tools SHOULD be able to handle arbitrary correctly **nested parentheses**
 and correctly distinguish differences in grouping.
 
 ```
@@ -53,26 +53,26 @@ Any ordering of HED tags and HED tag groups at the same level within a HED tag g
 Any ordering of top-level HED tags and HED tag groups in a HED string is equivalent.
 
 ```{warning}
-HED-compliant tools should not rely on the order that HED tags appear within a string or group during processing.
+HED-compliant tools SHOULD NOT rely on the order that HED tags appear within a string or group during processing.
 ```
 
 ### 6.1.4. Definitions
 
 ```{warning}
-HED-compliant tools should be able to expand, shrink, or remove definitions.
+HED-compliant tools SHOULD be able to expand, shrink, or remove definitions.
 ```
 
-HED definitions should only appear in sidecars in dummy entries or in an accompanying definition list. Actual `Definition` groups should not appear in the `HED` column of tables.
+HED definitions MUST only appear in sidecars in dummy entries or in an accompanying definition list. Actual `Definition` groups MUST NOT appear in the `HED` column of tables.
 
 ## 6.2. Table-level handling
 
 Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) allow users to provide HED tags in multiple places. For example, the timeline tables in BIDS `events.tsv` files often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
 
-The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators must now also check consistency across all events in the data-recording.
+The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST now also check consistency across all events in the data-recording.
 
-Tools should make explicit whether they support temporal scope. Tools that support temporal scope should be able to add scoped event information to the `Event-context` tag group of the intermediate events upon request.
+Tools SHOULD make explicit whether they support temporal scope. Tools that support temporal scope SHOULD be able to add scoped event information to the `Event-context` tag group of the intermediate events upon request.
 
-Tools should make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify timeline tables as a preamble to processing if the tool does not support these tags.
+Tools SHOULD make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify timeline tables as a preamble to processing if the tool does not support these tags.
 
 ## 6.3. HED support of BIDS
 
@@ -92,7 +92,7 @@ The most common types of BIDS tabular files are shown in the following table.
 | `participants.tsv`  | No    | Metadata about one dataset subject.               |
 | `scans.tsv`         | No    | Metadata about one dataset recording.             |
 | `beh.tsv`           | No    | A measurement not associated with an `onset`.     |
-| `samples.tsv `      | No    | Properties of a particular sample (e.g., tissue). |
+| `samples.tsv`       | No    | Properties of a particular sample (e.g., tissue). |
 | `phenotype/xxx.tsv` | No    | A measurement from a particular participant.      |
 
 HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables allow `Onset`, `Inset`, `Offset`, and `Delay` tags in their annotations and receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that these tags are properly matched.
@@ -177,7 +177,7 @@ A namespace prefix (such as `sc:` for the `score` library in the previous exampl
 For this specification tags from the standard schema must be prefixed by `st:`, while tags from the `score` library are unprefixed. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
 
 ```{warning}
-HED-compliant tools must be able to handle multiple schemas and prefixed
+HED-compliant tools MUST be able to handle multiple schemas and prefixed
 tags.
 ```
 
@@ -185,7 +185,7 @@ tags.
 
 HED provides a JavaScript validator in the [hed-javascript](https://github.com/hed-standard/hed-javascript) repository, which is available as an installable package via [npm](https://www.npmjs.com/). The [BIDS validator](https://github.com/bids-standard/bids-validator) incorporates calls to this package to validate HED tags in BIDS datasets.
 
-### 6.3.7. HED python tools
+### 6.3.7. HED Python tools
 
 The [hedtools](https://pypi.org/project/hedtools/) package includes input functions that use [Pandas](https://pandas.pydata.org/) data frames to construct internal representations of HED-annotated tables.
 

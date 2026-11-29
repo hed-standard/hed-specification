@@ -4,7 +4,7 @@
 
 The `Definition` tag allows researchers to create a name to represent a group of tags and then use the name in place of these tags when annotating data. These short-cuts make tagging easier and reduce the chance of errors. Often laboratories have a standard setup and event codes with particular meanings. Researchers can define names and reuse them for multiple experiments.
 
-Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [Chapter 5.3: Temporal Scope](05_Advanced_annotation.md#53-temporal-scope).
+Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 
 A **HED definition** is a tag group that includes one `Definition` tag whose required child value is the definition's name. The definition tag group may also include an internal tag-group specifying the definition's content; a definition without a placeholder may omit it. The following summarizes the syntax of HED definitions.
 
@@ -35,7 +35,7 @@ anchoring `Onset` groups with varying content.
 
 The following example defines the *PlayMovie* term.
 
-```{admonition} **Example:** *PlayMovie* defines the playing a movie on a computer screen.
+```{admonition} **Example:** *PlayMovie* defines the playing of a movie on a computer screen.
 
 **Short form:** <br/>
 > *(Definition/PlayMovie, (Visual-presentation, Movie, Computer-screen))*
@@ -64,7 +64,7 @@ The next example gives a definition that uses a placeholder representing a prese
 
 ```
 
-Definitions may only appear in dummy entries of JSON sidecars and as external dictionaries. Definitions cannot be nested. Further, definitions must appear as top-level tag groups.
+Definitions may only appear in dummy entries of JSON sidecars and as external dictionaries. Definitions cannot be nested. Further, definitions MUST appear as top-level tag groups.
 
 The validation checks made by the HED validator when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents. Additional checks for temporal scope are discussed in [Chapter 5.2: Using definitions](05_Advanced_annotation.md#52-using-definitions) and [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 
@@ -110,27 +110,27 @@ The following example shows how `Def` is used in annotation.
 
 ### 5.2.2. The *Def-expand* tag
 
-The `Def-expand` tag provides an alternative to `Def` tag in annotations. Unlike the `Def` tag, a `Def-expand` tag must be in a tag group that includes an inner tag group with the definition's contents, when the definition has contents (see [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags)). If the definition includes a placeholder, the placeholder in these contents must be replaced by the appropriate value.
+The `Def-expand` tag provides an alternative to `Def` tag in annotations. Unlike the `Def` tag, a `Def-expand` tag MUST be in a tag group that includes an inner tag group with the definition's contents, when the definition has contents (see [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags)). If the definition includes a placeholder, the placeholder in these contents MUST be replaced by the appropriate value.
 
 The following summarizes `Def-expand` tag syntax rules.
 
 `````{admonition} Syntax summary for the <code>Def-expand</code> tag:
 **Short forms:**
  ~ *(Def-expand/xxx)*
- ~ *(Def-expand/xxx, (definition-contents))*
- ~ *(Def-expand/xxx/yyy, (definition-contents))*
+ ~ *(Def-expand/xxx, (definition-content))*
+ ~ *(Def-expand/xxx/yyy, (definition-content))*
 
 **Long forms:**
  ~ *(Property/Organizational-property/<strong>Def-expand/xxx</strong>)*
- ~ *(Property/Organizational-property/<strong>Def-expand/xxx</strong>, (definition-contents))*
- ~ *(Property/Organizational-property/<strong>Def-expand/xxx/yyy</strong>, (definition-contents))*
+ ~ *(Property/Organizational-property/<strong>Def-expand/xxx</strong>, (definition-content))*
+ ~ *(Property/Organizational-property/<strong>Def-expand/xxx/yyy</strong>, (definition-content))*
 
 ````{admonition} Notes:
 :class: tip
 1. *xxx* is the name of the definition.
 2. *yyy* is the replacement value for the `#` placeholder.
-3. If the *xxx/yyy* form is used in the definition, then the replacement value (*yyy* above)
-must replace placeholders both in the definition's name and its contents.
+3. If the *xxx/yyy* form is used in the `Def-expand`, then the replacement value (*yyy* above)
+MUST replace placeholders both in the definition's name and its contents.
 4. The forms without an inner group are used only for a definition that has no contents.
 ````
 `````
@@ -170,7 +170,7 @@ The mechanisms are summarized in the following table and discussed in more detai
 | `Delay`         | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
 | `Event-context` | Context of ongoing events.               | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group.                                                                                                              |
 
-All of these tags must appear in a `topLevelTagGroup`, which implies that they can't be nested.
+All of these tags MUST appear in a `topLevelTagGroup`, which implies that they can't be nested.
 
 ### 5.3.1. Using `Onset` and `Offset`
 
@@ -196,9 +196,9 @@ The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expa
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
  ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*
+ ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*
+ ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
 
 ````{admonition} Notes:
@@ -209,7 +209,7 @@ The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expa
 This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect for that particular scoped event
  and not for all events anchored by *Def/xxx*.
-5. If the *Def/xxx/#* form is used, the `#` must be replaced by an actual value.
+5. If the *Def/xxx/#* form is used, the `#` MUST be replaced by an actual value.
 6. The entire definition identifier *Def/xxx/#*, including the value substituted for the `#`,
 is used as the anchor for temporal scope.
 ````
@@ -259,7 +259,7 @@ If you want to have interleaved movies playing, use definitions with placeholder
 
 >         .... [The Star Wars movie clip is playing] ....
 
-> [event n1]
+> [event n1]\
 > *Sensory-event, (Def/MyPlayMovie/ForrestGump, Onset, (Media-clip, ID/5291))*
 
 >         .... [Both Star Wars and Forrest Gump are playing] ....
@@ -273,7 +273,7 @@ If you want to have interleaved movies playing, use definitions with placeholder
 > *Sensory-event, (Def/MyPlayMovie/ForrestGump, Offset)*
 ```
 
-Because tools need to have the definitions in hand when fully expanding during validation and analysis, tools must gather applicable definitions before final processing. Library functions in Python, Matlab, and JavaScript are available to support gathering of definitions and the expansion. These definitions may be given in JSON sidecars or provided externally.
+Because tools need to have the definitions in hand when fully expanding during validation and analysis, tools MUST gather applicable definitions before final processing. Library functions in Python, Matlab, and JavaScript are available to support gathering of definitions and the expansion. These definitions may be given in JSON sidecars or provided externally.
 
 ### 5.3.2. Using `Inset`
 
@@ -300,7 +300,7 @@ The following table summarizes `Inset` usage. **Note**: A `Def-expand/xxx` tag g
 2. *yyy* is the value substituted for a definition's placeholder if it has one.
 3. The *(tag-group)*, which is optional, contains information specific to that intermediate point in the ongoing event. This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect at that particular point.
-5. If the *Def/xxx/#* form is used, the `#` must be replaced by an actual value that is
+5. If the *Def/xxx/#* form is used, the `#` MUST be replaced by an actual value that is
 the same as the value used for its `Onset`.
 ````
 `````
@@ -309,7 +309,7 @@ the same as the value used for its `Onset`.
 
 The `Duration` tag is an alternative method for specifying an event with temporal scope. The start of the temporal scope is the event in which the `Duration` tag appears. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the onset of the event marker associated with that `Duration` tag. As with all HED tags and groups, order does not matter.
 
-The following table summaries the syntax for `Duration`.
+The following table summarizes the syntax for `Duration`.
 
 `````{admonition} **Syntax summary for <code>Duration</code>.**
 **Short forms:**
@@ -319,7 +319,7 @@ The following table summaries the syntax for `Duration`.
 **Long forms:**
  ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/xxx</strong>,*\
    *(tag-group))*
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/xxx</strong>,*
+ ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/xxx</strong>,*\
  *Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/yyy</strong>,*\
    *(tag-group))*
 
@@ -332,9 +332,9 @@ The following table summaries the syntax for `Duration`.
 ````
 `````
 
-`Duration` tags do not use a definition anchor. `Duration` should be grouped with tags representing additional information associated with the temporal scope of that event.
+`Duration` tags do not use a definition anchor. `Duration` MUST be grouped with tags representing additional information associated with the temporal scope of that event.
 
-The `Duration` tag must appear in a top level tag group that may include an additional `Delay` tag. If the `Duration` appears with `Delay`, the end of the temporal event is the onset of the current event plus the delay value plus the duration value.
+The `Duration` tag MUST appear in a top level tag group that may include an additional `Delay` tag. If the `Duration` appears with `Delay`, the end of the temporal event is the onset of the current event plus the delay value plus the duration value.
 
 Several events with temporal-scopes defined by `Duration` tag groups may appear in the annotations associated with the same event marker.
 
@@ -352,7 +352,7 @@ Several events with temporal-scopes defined by `Duration` tag groups may appear 
 
 ```
 
-The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5. Event contexts](./05_Advanced_annotation.md#55-event-contexts)
+The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5. Event contexts](./05_Advanced_annotation.md#55-event-contexts).
 
 In a timeline table such as the one contained in a BIDS `events.tsv`, the `Duration` value is added to the time in the row's `onset` column, so its unit, given or default (`s`), MUST have a `conversionFactor` (`s`, `ms`, `minute`, `hour`, `day`); `month` and `year` have none and are errors there. In a descriptor table such as the one contained in `participants.tsv`, where nothing is placed on a timeline, `Duration/3 years` is valid.
 
@@ -374,7 +374,7 @@ The following table summarizes the syntax for `Delay`.
 **Long forms:**
  ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/xxx</strong>,*\
    *(tag-group))*
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/xxx</strong>,*
+ ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/xxx</strong>,*\
  *Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/yyy</strong>,*\
    *(tag-group))*
 
@@ -442,9 +442,9 @@ Using a tag to identify an event stream makes it easier for downstream tools to 
 
 ## 5.5. Event contexts
 
-Event annotations generally focus on describing what happened at the instant an event was initiated. However, the details of the setting in which the event occurs also influence neural responses. For the `PlayMovie` example of the previous section, events that occur between the `Onset` and `Offset` pairs for `PlayMovie` should inherit the information that a particular movie is playing without requiring the user to explicitly enter those tags for every intervening event.
+Event annotations generally focus on describing what happened at the instant an event was initiated. However, the details of the setting in which the event occurs also influence neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), events that occur between the `Onset` and `Offset` pairs for `PlayMovie` should inherit the information that a particular movie is playing without requiring the user to explicitly enter those tags for every intervening event.
 
-The process of event context mapping should be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
+The process of event context mapping SHOULD be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
 
 In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by enduring or scoped events. However, annotators may use the tag when an event has explicit context information that must be accounted for. Tools are available to insert the appropriate `Event-context` at analysis time. The `Event-context` has the `unique` attribute, implying that only one `Event-context` tag group may appear in the assembled HED annotation corresponding to each time-marker value.
 
@@ -471,7 +471,7 @@ The following example shows the `Event-context` groups that a tool generates for
 :class: tip
 1. The `Event-context` may only appear in a top-level tag group of an assembled HED string.
 2. An event can have at most one `Event-context` tag group in its assembled HED annotation.
-3. HED-compliant analysis tools should insert the annotations describing each temporally
+3. HED-compliant analysis tools SHOULD insert the annotations describing each temporally
 scoped event into the `Event-context` tag group of the event markers later than
 its start and earlier than its end (see [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag))
 during final assembly before analysis of the event.
@@ -519,7 +519,7 @@ In analysis, the researcher would typically combine the "slow presentation" tria
 
 ```
 
-`Organizational-property` tags such as `Condition-variable` are often used in the tag-groups of temporally scoped events. The `Onset` of such an event represents the start of the`Condition-variable`. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
+`Organizational-property` tags such as `Condition-variable` are often used in the tag-groups of temporally scoped events. The `Onset` of such an event represents the start of the `Condition-variable`. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
 
 ```{admonition} **Example:** Annotation using *SlowPresentation* condition.
 
