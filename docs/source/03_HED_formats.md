@@ -4,7 +4,7 @@ A **HED schema** is a formal specification of a standardized HED vocabulary incl
 
 Each HED schema vocabulary is organized hierarchically so that similar concepts and terms appear close to one another in the hierarchy.
 
-The individual vocabulary terms (the HED schema nodes) MUST satisfy an "is-a" relationship with their parent nodes in the schema. That is, if node *A* is an ancestor of node *B* in the schema, then *B* is a type of *A*. This relationship is fundamental to HED and permits search generality. Searches for *A* are able to also return instances of *B*. All of the nodes of a HED schema MUST be unique.
+The individual vocabulary terms (the HED schema nodes) MUST satisfy an "is-a" relationship with their parent nodes in the schema. That is, if node *A* is an ancestor of node *B* in the schema, then *B* is a type of *A*. This relationship is fundamental to HED and permits search generality. Searches for *A* are able to also return instances of *B*.
 
 A **HED annotation** is a string consisting of comma-separated (and possibly parenthesized) terms from a HED schema. HED annotations provide a standardized language for describing virtually anything. HED's primary application is to describe what happens during an experiment (the experimental events). HED annotations MUST be associated with one or more specific HED schema versions.
 
@@ -20,7 +20,7 @@ Additional rules for HED annotations can be found in [4. Basic annotation](./04_
 
 ### 3.1.1. Schema versions
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.4.0` specifies standard schema version `8.4.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the `lang` HED library schema). A standard schema version earlier than `8.0.0` is not supported: a version specification that names one fails to load (specification `4.0.0`).
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.4.0` specifies standard schema version `8.4.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the `lang` HED library schema). A standard schema version earlier than `8.0.0` is not supported: a version specification that names one fails to load.
 
 A schema version specification may be preceded by a **namespace prefix**: a namespace name followed by a colon (`:`). An example of a schema version specification using a namespace prefix is `"ts:8.4.0"` or `"mystuff:lang_1.2.0"`. A namespace name consists of one or more ASCII letters (`A`-`Z`, `a`-`z`) and nothing else, so `v2` and `my_lib` are not namespace names; a version specification with any other namespace name fails to load. Namespace names are case-insensitive: `ts`, `TS`, and `Ts` are the same namespace, both among the entries of a version specification and between a version specification and the tags of an annotation, so `['ts:8.5.0', 'TS:lang_1.2.0']` lists two schemas in one namespace and `ts:Red` and `TS:Red` are the same tag. If the schema version specification has a namespace prefix, then all tags drawn from that schema MUST appear in any corresponding annotation with that namespace prefix prepended (e.g., `"ts:Sensory-event"` for the `"Sensory-event"` tag in schema `"ts:8.4.0"`). Namespaces allow annotators to use tags from incompatible HED schemas to annotate a dataset.
 
@@ -50,7 +50,7 @@ A partnered library schema may also contribute rows of its own to the three extr
 
 #### 3.1.2.3. Merge groups
 
-HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. The rules for combining compatible partnered library schemas were introduced in HED specification version `4.0.0`. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **merge group**.
+HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **merge group**.
 
 Merge groups are defined in the schema version specification, not in the schema itself: each namespace has one merge group. The schemas listed in the default namespace (no prefix) form one merge group, and each unique prefix in the version specification designates a distinct merge group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
 
@@ -152,11 +152,11 @@ The sections of a HED schema are listed below in the order in which they MUST ap
 
 The names and markers that delimit the sections in each format are given in [A.2.1. Overall file layout](./Appendix_A.md#a21-overall-file-layout) (MediaWiki), [A.3.1. XML file layout](./Appendix_A.md#a31-xml-file-layout), [A.4.1. JSON file layout](./Appendix_A.md#a41-json-file-layout), and [A.5.1. TSV file organization](./Appendix_A.md#a51-tsv-file-organization).
 
-The HED tags are defined in the schema section, where the entry for a tag is called a node; the remaining sections specify additional information and behavior. These additional sections are required, but are allowed to be empty.
+The HED tags are defined in the schema section, where the entry for a tag is called a node; the remaining sections specify additional information and behavior.
 
 The name of every schema element other than the `#` placeholder, of every schema attribute, and of every schema property MUST consist of `name` characters (see [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)). The name of a unit or unit modifier MAY also contain the characters that the unit or unit modifier itself declares with the `allowedCharacter` attribute: the unit `m^2` declares `allowedCharacter=caret`. Any other character in such a name is an error. The one exception is the deprecated unit `degree Celsius`, whose name contains a blank (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
 
-If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. The omission of one of the three extra sections does not prevent a schema from loading (see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)).
+If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
 
@@ -176,7 +176,7 @@ See [A.2.2. MediaWiki header](./Appendix_A.md#a22-mediawiki-header) and [A.3.2. 
 
 The prologue SHOULD contain a concise introduction to the schema and its purpose. Together with [the epilogue](#3149-the-epilogue) section, the contents are used by tools to provide information about the schema to the users.
 
-The prologue may contain `text` characters, the comma, or `newline`. Any other character is invalid. The comma is allowed from specification `4.0.0`.
+The prologue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
 #### 3.1.4.3. The schema section
 
@@ -186,13 +186,13 @@ The node of a tag specifies a name, schema attributes, and an informative descri
 
 This also applies to tag extensions. Substitutions for the `#` placeholder that have value classes are governed by the rules of that value class.
 
-Each schema node element MUST be unique.
+The name of each node MUST be unique in the schema, without regard to case: two names that differ only in capitalization are the same name (see [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity)).
 
 #### 3.1.4.4. Unit classes and units
 
-A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class (specification `4.0.0`); a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is an error, and `anyUnits` with units or `defaultUnits` is an error. The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
+A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class; a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is an error, and `anyUnits` with units or `defaultUnits` is an error. The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
 
-Only the singular version of each unit name is explicitly specified, but the corresponding plurals are also allowed. No plural is derived by a rule: the plural of a unit name is the one that the unit plurals file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) lists for it (`seconds` for `second`, `feet` for `foot`, `inches` for `inch`, `degrees-Celsius` for `degree-Celsius`; `hertz` is its own plural). The plurals are shown as a table in [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units), and the file is described in [A.8. Unit plurals file](./Appendix_A.md#a8-unit-plurals-file). A unit name that the file does not list has no plural, and no other plural is valid (`foots` and `inchs` are invalid). Only unit names may be pluralized; unit symbols never are (`mss` and `Hzs` are invalid). A unit name that takes an SI unit modifier takes it in the plural too, as the modifier followed by the listed plural (`milliseconds`, `kilohertz`). The plurals are listed from specification `4.0.0`; earlier versions referred to a pluralize function without giving the plurals.
+Only the singular version of each unit name is explicitly specified, but the corresponding plurals are also allowed. No plural is derived by a rule: the plural of a unit name is the one that the unit plurals file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) lists for it (`seconds` for `second`, `feet` for `foot`, `inches` for `inch`, `degrees-Celsius` for `degree-Celsius`; `hertz` is its own plural). The plurals are shown as a table in [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units), and the file is described in [A.8. Unit plurals file](./Appendix_A.md#a8-unit-plurals-file). A unit name that the file does not list has no plural, and no other plural is valid (`foots` and `inchs` are invalid). Only unit names may be pluralized; unit symbols never are (`mss` and `Hzs` are invalid). A unit name that takes an SI unit modifier takes it in the plural too, as the modifier followed by the listed plural (`milliseconds`, `kilohertz`).
 
 Units may be in one of four forms as designated by their unit type attributes:
 
@@ -207,7 +207,7 @@ Units appear after the value in annotations. A unit with the `unitPrefix` attrib
 
 If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section other than the unit class definition section of the schema, an error occurs. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for additional details and a listing.
 
-**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. Only unit names may be pluralized (`feet`, `milliseconds`); unit symbols never may. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: it cannot be written in an annotation, because a blank separates the value from its unit. Before specification version `4.0.0`, unit names were case-insensitive. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
+**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: it cannot be written in an annotation, because a blank separates the value from its unit. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
 
 A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
@@ -224,7 +224,7 @@ unit      := component ("-per-" component)*
 component := [modifier] base ["^" digits]
 ```
 
-Here `base` is a component of the listed unit and `modifier` is an `SIUnitSymbolModifier`. Thus `cm-per-us`, `mm-per-s^2`, and `mm^3` are valid forms of `m-per-s`, `m-per-s^2`, and `m^3`, while `kmm-per-s` (two modifiers on one component), `m-per-sec` (not a symbol), and `m-per-S` (wrong case) are not. An exponent applies to the prefixed component, so `mm^3` is a cubic millimeter. The conversion factor of a compound form is the listed `conversionFactor` multiplied, for each component, by the modifier's `conversionFactor` raised to that component's exponent, negative for components after `-per-`: `cm-per-us` = 1.0 x 0.01 x (1e-6)^-1 = 10000 `m-per-s`, and `mm^3` = (0.001)^3 = 1e-9 `m^3`. A compound form that breaks these rules is an error. Before specification version `4.0.0`, tools applied the modifier to the whole compound unit string.
+Here `base` is a component of the listed unit and `modifier` is an `SIUnitSymbolModifier`. Thus `cm-per-us`, `mm-per-s^2`, and `mm^3` are valid forms of `m-per-s`, `m-per-s^2`, and `m^3`, while `kmm-per-s` (two modifiers on one component), `m-per-sec` (not a symbol), and `m-per-S` (wrong case) are not. An exponent applies to the prefixed component, so `mm^3` is a cubic millimeter. The conversion factor of a compound form is the listed `conversionFactor` multiplied, for each component, by the modifier's `conversionFactor` raised to that component's exponent, negative for components after `-per-`: `cm-per-us` = 1.0 x 0.01 x (1e-6)^-1 = 10000 `m-per-s`, and `mm^3` = (0.001)^3 = 1e-9 `m^3`. A compound form that breaks these rules is an error.
 
 If a `SIUnitModifier` or `SIUnitSymbolModifier` attribute appears in a section other than unit modifier section of the schema, an error occurs.
 
@@ -264,15 +264,15 @@ See [A.1.4 Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5.
 
 The epilogue SHOULD give license information, acknowledgments, and references.
 
-The epilogue may contain `text` characters, the comma, or `newline`. Any other character is invalid. The comma is allowed from specification `4.0.0`.
+The epilogue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
 #### 3.1.4.10. Sources, prefixes, and external annotations
 
-The rules in this section were codified in HED specification `4.0.0`; they apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document can be loaded but do not pass schema compliance.
+The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document can be loaded but do not pass schema compliance.
 
 The purpose of these sections is to provide a mechanism for HED to link to external sources including other ontologies. The sources section defines external sources with links, the prefixes section defines the prefixes of the external ontologies and vocabularies, and the external annotations provide the ID links to actual UUIDs within the resources specified in the sources.
 
-A tool that writes a schema file, in any format, includes all three extra sections, whether the schema is a standard schema or a library schema and whether a library schema is in merged or unmerged form. A section for which the schema has no entries is written empty. See [A.2.5. MediaWiki sections after the schema section](./Appendix_A.md#a25-mediawiki-sections-after-the-schema-section), [A.3.5. XML sections after the schema section](./Appendix_A.md#a35-xml-sections-after-the-schema-section), [A.4.5. JSON sections after the schema section](./Appendix_A.md#a45-json-sections-after-the-schema-section), and [A.5.11. TSV sources, prefixes, and annotations](./Appendix_A.md#a511-tsv-sources-prefixes-and-annotations) for specific format details.
+These sections are written like every other section (see [3.1.4. Schema layout overview](#314-schema-layout-overview)). See [A.2.5. MediaWiki sections after the schema section](./Appendix_A.md#a25-mediawiki-sections-after-the-schema-section), [A.3.5. XML sections after the schema section](./Appendix_A.md#a35-xml-sections-after-the-schema-section), [A.4.5. JSON sections after the schema section](./Appendix_A.md#a45-json-sections-after-the-schema-section), and [A.5.11. TSV sources, prefixes, and annotations](./Appendix_A.md#a511-tsv-sources-prefixes-and-annotations) for specific format details.
 
 ### 3.1.5. Naming conventions
 
@@ -296,7 +296,7 @@ class: tip
 
 #### 3.1.5.2. Epilogue and prologue
 
-The epilogue and prologue section text may contain `text` characters and the comma. The section text may have new lines, which are preserved.
+The characters allowed in the epilogue and prologue are given in [3.1.4.2. The prologue](#3142-the-prologue) and [3.1.4.9. The epilogue](#3149-the-epilogue); new lines are preserved.
 
 #### 3.1.5.3. Naming in other blocks
 
@@ -304,7 +304,7 @@ The names of schema attributes, schema properties, unit classes, and value class
 
 Units and unit modifiers follow the naming conventions of the units they represent.
 
-Case is preserved for unit modifiers, as uppercase and lowercase versions often have distinct meanings. The case for unit symbols is also maintained.
+The case of units and unit modifiers is stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
 
 ## 3.2. Annotation rules
 
@@ -340,7 +340,7 @@ A **HED tag** is a term in the HED vocabulary identified by a path consisting of
 
 Valid HED tags do not have leading or trailing forward slashes (`/`). A HED tag path may also not have consecutive forward slashes. A blank MUST NOT appear directly before or after a forward slash of the tag path, including the slashes of a tag extension and the slash that begins a value (for `Definition`, `Def` and `Def-expand`, also the slash before the second part of the value): `Event/ Sensory-event`, `Label/ abc` and, in a sidecar, `Label/ #` are invalid. A slash inside a value is part of the value, and the blanks next to it are judged by the rules for the value's class: `Description/left / right` is valid.
 
-An important requirement is that the node names in the HED schema MUST be unique. As a consequence, the user may specify as much of the path to the root as desired when using the tag in annotation.
+Because node names are unique in the schema (see [3.1.4.3. The schema section](#3143-the-schema-section)), the user may specify as much of the path to the root as desired when using the tag in annotation.
 
 The full path version is referred to as **long form**, and the version with only the final tag element (excluding placeholder) is called **short form**.
 
@@ -353,6 +353,8 @@ Any **intermediate form** of the tag path is also allowed as illustrated by this
 | *Weight/3 lbs* | *Data-property/Data-value/Physical-value/Weight/3 lbs*<br/> *Data-value/Physical-value/Weight/3 lbs*<br/> *Physical-value/Weight/3 lbs* | *Property/Data-property/Data-value/Physical-value/Weight/3 lbs* |
 ```
 
+The long, intermediate, and short forms of a tag are the same tag; validators and other tools MUST treat them as equivalent.
+
 HED tools are available to map between shortened and long forms as needed. The tag MUST be associated with a schema and MUST correspond to a path in the schema (excluding any extension or value).
 
 See [the invalid-tag errors in Appendix B](./Appendix_B.md#tag_invalid) for errors involving forward slashes (`/`), extra white-space, and other types of tag syntax errors.
@@ -361,9 +363,9 @@ See [the invalid-tag errors in Appendix B](./Appendix_B.md#tag_invalid) for erro
 
 Although by convention tag terms start with a capital letter with the remainder being lower case, tag processing is case-insensitive. This convention makes annotation strings more readable and is recommended for tag extensions. Validators and other tools MUST treat schema node names that differ only in capitalization as equivalent, in every tag form. A tag extension and the name of a definition (the part that follows `Definition`, `Def`, or `Def-expand`) are treated like node names: `Red/Blech` and `Red/blech` are the same tag expression, and so are `Def/MyDef` and `Def/mydef`.
 
-The value that replaces a `#` placeholder is not part of this rule: a value is compared exactly as written. `Label/abc` and `label/abc` are the same tag expression, whereas `Label/abc` and `Label/ABC` are different. The value that follows a definition name, as in `Def/MyDef/abc`, is such a value. This is stated from specification `4.0.0`; earlier versions did not say whether the value was included.
+The value that replaces a `#` placeholder is not part of this rule: a value is compared exactly as written. `Label/abc` and `label/abc` are the same tag expression, whereas `Label/abc` and `Label/ABC` are different. The value that follows a definition name, as in `Def/MyDef/abc`, is such a value.
 
-Units (unit names as well as unit symbols) and unit modifiers MUST likewise be matched with their case preserved, both during schema processing and during annotation processing. SI distinguishes symbols and unit modifiers that differ in case (`m` and `M`), and a unit name, with or without a modifier, MUST have the case listed in the schema, optionally pluralized. See [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+Units and unit modifiers are matched with their case preserved, as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
 
 ### 3.2.4. Tags that take values
 
@@ -373,7 +375,7 @@ These tags may appear with or without a value. When used with a value, the tag t
 
 A placeholder or its direct parent tag may not be extended in any other way. Thus, tags that have placeholder children cannot be extended even if they inherit an `extensionAllowed` attribute from an ancestor. The parsers treat any child of these tags as a value substituted for the placeholder rather than as a tag extension.
 
-If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)), so a unit string is checked against exactly one unit class, unless that class is `anyUnits`, in which case it is checked against every unit class of the schema and a listed unit wins over a derived form.
+If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
 
 The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. If units are given, they may place additional restrictions on the allowed values.
 
@@ -407,9 +409,7 @@ It is needed so that term search works correctly.
 
 ```
 
-Rule 6 is stated from specification `4.0.0`.
-
-A reserved tag (see [3.2.8. Reserved tags](#328-reserved-tags)) MUST NOT be extended, although it inherits `extensionAllowed` from `Property`: `Onset/Blah` and `Event-context/Blah` are errors. A `#` after a reserved tag that takes no value (`Onset/#`) is also an error in every context. These rules are stated from specification `4.0.0`.
+A reserved tag (see [3.2.8. Reserved tags](#328-reserved-tags)) MUST NOT be extended, although it inherits `extensionAllowed` from `Property`: `Onset/Blah` and `Event-context/Blah` are errors. A `#` after a reserved tag that takes no value (`Onset/#`) is also an error in every context.
 
 **Examples:** `Item` and `Property` have `extensionAllowed`; `Age` has a `#` child.
 
@@ -475,14 +475,14 @@ A **reserved tag** is one of the nineteen tags that standard schemas mark with t
 
 The other reserved tags (`Collection`, `Condition-variable`, `Task`, `Control-variable`, `Indicator-variable`, `Experimental-trial`, `Experimental-intertrial`, `Time-block`, `Recording` and `Event-stream`) carry no rules beyond their schema attributes. However, these tags are expected to be used by downstream analysis tools in specific ways. [5.6. Experimental design](./05_Advanced_annotation.md#56-experimental-design) describes the intended use of `Condition-variable`; how tools interpret it, like the behavior of the other tags in this list, is not yet specified. The `reserved` attribute indicates that these tags have an assigned meaning and are not to be used or modified for other purposes.
 
-A library schema MUST NOT carry the `reserved` attribute on its own elements or define a tag with a reserved name; a merged partnered library schema keeps its partner's reserved tags unchanged. An annotation drawn only from unpartnered library schemas therefore contains no reserved tags. A reserved tag has no child node other than `#`, and a standard schema MUST define, with the attributes these rules rely on, every tag that `reserved_tags.json` names.
+A library schema MUST NOT carry the `reserved` attribute on its own elements, define a tag with a reserved name, or place a node under a reserved tag with the `rooted` attribute; a merged partnered library schema keeps its partner's reserved tags unchanged. An annotation drawn only from unpartnered library schemas therefore contains no reserved tags. A reserved tag has no child node other than `#`. A standard schema MUST define every tag that `reserved_tags.json` names, each row of its `tags` with the `reserved` and `topLevelTagGroup` attributes and `Def` and `Def-expand` with `reserved`, and MUST mark the ten other reserved tags with `reserved`.
 
 **Why the rules are given as a table.** The rules for the structural reserved tags are given as one table, generated from a file, rather than as prose and schema attributes, for two reasons:
 
 - Schema attributes cannot express most of these rules. No attribute says that a group needs a definition as its anchor, how many inner groups it may hold, or which other tags may share it.
 - The table is generated from the file [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json), which HED validators load unchanged, so this section and the validators cannot disagree.
 
-Each column of the table is a parameter of that file. This section states what each column requires of an annotation; [Appendix A.6](./Appendix_A.md#a6-reserved-tags-file) defines the file and its parameters. The rules are stated from specification `4.0.0`.
+Each column of the table is a parameter of that file. This section states what each column requires of an annotation; [Appendix A.6](./Appendix_A.md#a6-reserved-tags-file) defines the file and its parameters.
 
 **The parts of a group.** Each row of the table gives the rules for the top-level tag group that contains its tag. `Def` and `Def-expand` are not rows of the table: they appear in these groups as the anchor. The parts of such a group are named using the example `(Onset, Def/MyDef, Delay/2 s, (Red, Circle))`:
 
@@ -532,7 +532,7 @@ The subsections below describe each structural reserved tag.
 
 A definition gives a name to a group of tags, so that annotations can refer to the whole group with a `Def` tag. Definitions are useful for lab-specific concepts and are the anchors of `Onset`, `Offset`, and `Inset` groups. Each definition is independent and stands alone.
 
-A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. Definitions appear only where definitions are allowed, such as the definition entries of a sidecar or definitions supplied separately to a tool, and MUST NOT appear in the annotations of a table.
+A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
 
 `Definition`, `Def`, and `Def-expand` are the only tags that permit values with two parts, `name` or `name/value`, an exception to the rule that the value of a `nameClass` tag contains no `/`. The name MUST be a `nameClass` value. After a `Definition` name only `#` MAY follow, and when it does, the contents MUST contain exactly one tag with a `#` placeholder: `Definition/MyDef/3` is an error.
 
@@ -581,8 +581,6 @@ A tool generates the group for an event marker from the event processes of the t
 - The generated group has the form `(Event-context, (entry, entry, ...))`: a single inner group that holds the entries of all the ongoing processes. An event marker with no ongoing process gets no `Event-context` group.
 - A row whose `onset` value is `n/a` has no time (see [3.2.10.4. Table-level processing](#32104-table-level-processing)): it gets no `Event-context` group, and a `Duration` group in it is in the context of no event marker.
 
-These rules are stated from specification `4.0.0`.
-
 See [5.5. Event contexts](./05_Advanced_annotation.md#55-event-contexts) for examples.
 
 ### 3.2.9. Sidecars
@@ -593,7 +591,7 @@ The JSON sidecars that are relevant to HED are associated with tables. For examp
 
 In addition to sidecars, HED annotations can also be given in the `HED` column of a table. At validation or analysis time the HED information from both the `HED` column of a table and its associated sidecar are assembled to provide the annotation.
 
-HED validators assume that the annotation dictionary is saved in JSON format and that it complies with the [BIDS sidecar](https://bids-specification.readthedocs.io/en/stable/appendices/hed.html) format. A sidecar that is stored in a file is encoded in UTF-8, as BIDS requires of a JSON file. This statement is made from specification `4.0.0`; earlier versions said nothing about the encoding.
+HED validators assume that the annotation dictionary is saved in JSON format and that it complies with the [BIDS sidecar](https://bids-specification.readthedocs.io/en/stable/appendices/hed.html) format. A sidecar that is stored in a file is encoded in UTF-8, as BIDS requires of a JSON file.
 
 #### 3.2.9.1. Sidecar entries
 
@@ -614,7 +612,7 @@ A BIDS sidecar is a JSON dictionary with several types of entries, three of whic
 - The top-level JSON key corresponds to a column name in the table.
 - The value associated with the HED key is a HED string.
 - The entry's annotation is applicable to all values in its associated table column.
-- The HED annotation MUST contain a single `#` placeholder.
+- The HED annotation contains a `#` placeholder (see [3.2.9.2. Sidecar validation](#3292-sidecar-validation)).
 - Each row's column value is substituted for the `#` in the annotation
 when the row annotation is assembled.
 
@@ -628,7 +626,7 @@ when the row annotation is assembled.
 
 The other types of sidecar entries include categorical and value entries with no `"HED"` key, as well as arbitrary entries whose keys do not correspond to column names in an associated table.
 
-A top-level sidecar key corresponds to a column name only when the two strings are identical: no trimming, change of case, or other normalization is applied. A key or column name with leading or trailing whitespace is itself an error ([3.2.9.2. Sidecar validation](#3292-sidecar-validation), [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures)). In the same way, a categorical value matches a key of its entry's annotation dictionary only when the two strings are identical, and a value is substituted for the `#` exactly as written. This is stated from specification `4.0.0`.
+A top-level sidecar key corresponds to a column name only when the two strings are identical: no trimming, change of case, or other normalization is applied. A key or column name with leading or trailing whitespace is itself an error ([3.2.9.2. Sidecar validation](#3292-sidecar-validation), [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures)). In the same way, a categorical value matches a key of its entry's annotation dictionary only when the two strings are identical, and a value is substituted for the `#` exactly as written.
 
 When annotations are assembled, sidecar entries with no `"HED"` key are ignored as are entries in the corresponding table that have `n/a` or blank values.
 
@@ -638,13 +636,13 @@ See [3.2.9.4. A sidecar example](./03_HED_formats.md#3294-a-sidecar-example) for
 
 All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second-level dictionary. `"HED"` cannot appear as a sidecar key that is not at the second level. Further, a sidecar is not permitted to provide a HED annotation for `n/a`.
 
-A top-level sidecar key MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). The rule applies to every top-level key, whether or not its entry has a `"HED"` key, and is stated from specification `4.0.0`.
+A top-level sidecar key MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). The rule applies to every top-level key, whether or not its entry has a `"HED"` key.
 
-In a categorical entry, a column value listed as a key under `"HED"` (such as `go` in `{"trial": {"HED": {"go": "Sensory-event"}}}`) MUST NOT begin or end with whitespace either. Only these keys are checked; the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not. Since values are matched exactly, such a key could only match a column value that begins or ends with whitespace, which is itself an error (see [3.2.10.2. Table annotations](#32102-table-annotations)), so it could never annotate a row. This rule is stated from specification `4.0.0`.
+In a categorical entry, a column value listed as a key under `"HED"` (such as `go` in `{"trial": {"HED": {"go": "Sensory-event"}}}`) MUST NOT begin or end with whitespace either. Only these keys are checked; the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not. Since values are matched exactly, such a key could only match a column value that begins or ends with whitespace, which is itself an error (see [3.2.10.2. Table annotations](#32102-table-annotations)), so it could never annotate a row.
 
-An annotation in a categorical entry MUST NOT be empty or consist only of blanks. A column value that has no HED annotation is given the annotation `n/a` (as in `{"trial": {"HED": {"go": "Sensory-event", "rest": "n/a"}}}`), which contributes nothing when the annotation of a row is assembled; the column value then has an entry, so no warning is reported for it. The annotation of a value entry MUST contain a `#`, so it is never `n/a`: a value column that has no annotation has no `"HED"` key. This is stated from specification `4.0.0`.
+An annotation in a categorical entry MUST NOT be empty or consist only of blanks. A column value that has no HED annotation is given the annotation `n/a` (as in `{"trial": {"HED": {"go": "Sensory-event", "rest": "n/a"}}}`), which contributes nothing when the annotation of a row is assembled; the column value then has an entry, so no warning is reported for it. The annotation of a value entry MUST contain a `#`, so it is never `n/a`: a value column that has no annotation has no `"HED"` key.
 
-HED definitions are required to be separated into dummy sidecar column entries and cannot appear in sidecar entries containing tags other than definitions. A HED definition appearing in a categorical or value sidecar entry is an error.
+Where definitions may appear in a sidecar is stated in [3.2.8.1. The `Definition` tag](#3281-the-definition-tag).
 
 The sidecar does not have to provide a HED-relevant entry for every table column. Columns with no corresponding sidecar entry are skipped during assembly of the HED annotation for a table row. Two conditions are reported as warnings, not errors: a value in a column that the sidecar annotates as a categorical column has no HED annotation in the sidecar, and a column referenced in curly braces in the sidecar is not a column of the associated table.
 
@@ -654,13 +652,11 @@ If the placeholder is followed by a unit designator, the validator checks that t
 
 #### 3.2.9.3. Sidecar curly braces
 
-The curly brace notation is new with HED specification version `3.2.0`. The notation was introduced to facilitate proper nesting of HED tags associated with different table columns when the complete HED annotation for an event marker is assembled.
+The notation was introduced to facilitate proper nesting of HED tags associated with different table columns when the complete HED annotation for an event marker is assembled.
 
 When a column name appears in curly braces within a HED annotation in a JSON sidecar, the corresponding HED annotation for that row is substituted for the curly braces and their contents when the HED annotation is assembled.
 
-The notation is defined here for BIDS sidecars, but from specification `4.0.0` it applies to any tabular container whose per-row annotation is assembled from named columns in the same way: a column-level annotation (a value template or a categorical mapping) may reference another HED-annotated column of the same table, or `HED` for the table's per-row HED column. The same rules apply.
-
-If a column is used in curly braces in a HED annotation, then that column MUST have a HED annotation.
+The notation is defined here for BIDS sidecars, but it applies to any tabular container whose per-row annotation is assembled from named columns in the same way: a column-level annotation (a value template or a categorical mapping) may reference another HED-annotated column of the same table, or `HED` for the table's per-row HED column. The same rules apply.
 
 ```{admonition} Rules for curly braces notation in sidecars.
 ---
@@ -671,12 +667,12 @@ the name of another HED-annotated column within the sidecar.
 2. The HED annotation for the column in curly braces directly replaces the curly braces and their contents in the target annotation.
 3. During assembly of a HED annotation for an event, if an `n/a` or blank value appears in a curly brace column,
 the curly brace expression including the curly braces as well as any extra parentheses or commas are removed.
-A value other than `n/a` or blank in a curly brace column is validated in every row, whether or not the row's template substitutes it.
-4. A sidecar column name cannot both appear in curly braces and have
+Values in a curly brace column are validated as stated in [3.2.10.2. Table annotations](#32102-table-annotations).
+4. A sidecar column name MUST NOT both appear in curly braces and have
 an annotation that uses curly braces (to prevent circular references).
-5. The curly braces cannot be used within a `Definition` or an `Event-context` group.
-6. Curly braces cannot appear in the HED column of a table.
-7. Curly braces cannot be nested.
+5. Curly braces MUST NOT appear in a `Definition` or an `Event-context` group.
+6. Curly braces MUST NOT appear in the `HED` column of a table.
+7. Curly braces MUST NOT be nested.
 8. A pair of curly braces MUST appear syntactically as a tag and not as the substitution for a placeholder.
 9. The group rules of a structural reserved tag (its anchor, the number of inner groups, and the tags allowed beside it, see [3.2.8](#328-reserved-tags)) are checked on the assembled annotation. A sidecar entry such as `(Duration/#, {stim_desc})` is valid when each annotation of `stim_desc` supplies the required inner group.
 10. A sidecar annotation with curly braces is valid only if it is valid when the annotations of each referenced column are substituted, one referenced column at a time, whether or not a table uses the substituted values.
@@ -697,9 +693,7 @@ Examples:
 - `(Label/#, {b})`, where the value column `b` is annotated `Label/#`, is valid: the substitution `(Label/#, Label/#)` has two placeholders and two equal tags, but a row with `left` and `right` gives `(Label/left, Label/right)`. A row whose two values are equal fails when it is assembled.
 - `(Duration/#, {stim_desc})` is valid if every annotation of `stim_desc` supplies the inner group. A row whose `stim_desc` is `n/a` fails when it is assembled because `Duration` requires an inner group.
 
-Errors that this check does not find are reported when a row is assembled: those that need two or more referenced columns filled (the repeat in `({color}, {shade})` when both give `Red`), those that depend on a row's values, and those that need the whole row, such as required tags or reserved tags. A validator MAY also check combinations of referenced columns in the sidecar. Rule 10 is stated from specification `4.0.0`.
-
-Curly braces MUST NOT appear in the HED column of a table, in a `Definition`, or in an `Event-context` group.
+Errors that this check does not find are reported when a row is assembled: those that need two or more referenced columns filled (the repeat in `({color}, {shade})` when both give `Red`), those that depend on a row's values, and those that need the whole row, such as required tags or reserved tags. A validator MAY also check combinations of referenced columns in the sidecar.
 
 #### 3.2.9.4. A sidecar example
 
@@ -773,11 +767,11 @@ In the example, `Definition/Cue1` is a definition that does not use a placeholde
 
 ### 3.2.10. Tabular files and structures
 
-A tabular (`.tsv`) file is a text file in which each line represents a row in a table. A tabular file is encoded in UTF-8. A byte-order mark at the start of the file is not part of the first column name. These two statements are made from specification `4.0.0`; earlier versions said nothing about the encoding. The column entries in a given row are separated by tabs. The first line of the file MUST contain a tab-separated list of column names. A column name MUST NOT appear more than once in the first line; this rule is stated from specification `4.0.0`, where earlier versions said the names should be unique. A column name MUST NOT begin or end with whitespace, where whitespace means the blank (ASCII code 32), tab (9), line feed (10), and carriage return (13) characters and no others; the line terminator of the first line (LF or CRLF) is not part of the last column name. This rule is stated from specification `4.0.0`; earlier versions said nothing about whitespace in column names. A column name MUST NOT be blank, that is, the empty string, as BIDS also requires; a first line that ends with a tab, for example, has a blank last column name. A name made only of whitespace is not blank but begins with whitespace, and is reported under the whitespace rule. This rule is stated from specification `4.0.0`. Column names are compared exactly as written when looking for a repeated name: two names that differ only in leading or trailing whitespace, such as `trial` and `trial ` (with a trailing blank), are not a repeated name, and the name with the whitespace is reported under the whitespace rule. A line other than the first MUST NOT be empty, that is, have no characters before its line terminator, as BIDS also requires; a single line ending at the end of the file is allowed and does not make an empty last line, but two line endings at the end of the file do. An empty first line is a single blank column name and is reported under the blank-name rule, not as an empty line. Every line other than the first MUST have as many tab-separated cells as the first line, as BIDS also requires. An empty line is reported as an empty line only, not also under the cell-count rule. A line made only of tabs that has as many cells as the first line is a row of missing values and is allowed. A line made only of blanks has one cell, so it breaks the cell-count rule unless the table has one column; in a table with one column it is a value made only of whitespace, which is an error if the column has categorical or value HED annotations (see [3.2.10.2. Table annotations](#32102-table-annotations)). These two rules are stated from specification `4.0.0`; earlier versions said nothing about empty lines or the number of cells in a row. When a file breaks either rule, every offending line is reported and the rows of the file are not validated. This description of tabular files conforms to that used by [BIDS](https://bids.neuroimaging.io/).
+A tabular (`.tsv`) file is a text file in which each line represents a row in a table. A tabular file is encoded in UTF-8. A byte-order mark at the start of the file is not part of the first column name. The column entries in a given row are separated by tabs. The first line of the file MUST contain a tab-separated list of column names. A column name MUST NOT appear more than once in the first line. A column name MUST NOT begin or end with whitespace, where whitespace means the blank (ASCII code 32), tab (9), line feed (10), and carriage return (13) characters and no others; the line terminator of the first line (LF or CRLF) is not part of the last column name. A column name MUST NOT be blank, that is, the empty string, as BIDS also requires; a first line that ends with a tab, for example, has a blank last column name. A name made only of whitespace is not blank but begins with whitespace, and is reported under the whitespace rule. Column names are compared exactly as written when looking for a repeated name: two names that differ only in leading or trailing whitespace, such as `trial` and `trial ` (with a trailing blank), are not a repeated name, and the name with the whitespace is reported under the whitespace rule. A line other than the first MUST NOT be empty, that is, have no characters before its line terminator, as BIDS also requires; a single line ending at the end of the file is allowed and does not make an empty last line, but two line endings at the end of the file do. An empty first line is a single blank column name and is reported under the blank-name rule, not as an empty line. Every line other than the first MUST have as many tab-separated cells as the first line, as BIDS also requires. A line made only of tabs that has as many cells as the first line is a row of missing values and is allowed. A line made only of blanks has one cell, so it breaks the cell-count rule unless the table has one column; in a table with one column it is a value made only of whitespace, which is an error if the column has categorical or value HED annotations (see [3.2.10.2. Table annotations](#32102-table-annotations)). When a file breaks either rule, every offending line is reported and the rows of the file are not validated. This description of tabular files conforms to that used by [BIDS](https://bids.neuroimaging.io/).
 
-A validator MUST apply the rules of this section to every table that carries HED annotations, whether the table is stored in a file or held in a data structure in memory: a table with a column named `HED`, or a table whose associated sidecar contains HED annotations. The sidecar, too, is a JSON structure that may be stored in a file or held in memory. So that a malformed first line does not hide such a table, a text tabular file also counts as having a `HED` column when a cell of its first non-empty line is `HED` after leading and trailing whitespace is removed; the file is then validated, and its empty first line or its name with whitespace is reported under the rules above. A validator is not required to check a table that carries no HED annotations, and MAY skip it whatever its structure. This scope is stated from specification `4.0.0`.
+A validator MUST apply the rules of this section to every table that carries HED annotations, whether the table is stored in a file or held in a data structure in memory: a table with a column named `HED`, or a table whose associated sidecar contains HED annotations. The sidecar, too, is a JSON structure that may be stored in a file or held in memory. So that a malformed first line does not hide such a table, a text tabular file also counts as having a `HED` column when a cell of its first non-empty line is `HED` after leading and trailing whitespace is removed; the file is then validated, and its empty first line or its name with whitespace is reported under the rules above. A validator is not required to check a table that carries no HED annotations, and MAY skip it whatever its structure.
 
-From specification `4.0.0` these column-name rules apply to every HED-annotated table whose columns have names, however the table stores them, not only to `.tsv` files: the header row of a HED-annotated spreadsheet (such as an Excel worksheet) and the column names that a tabular container such as an NWB table stores with its columns are held to them too, whether a tool refers to the columns by name or by column number. A table without column names, such as a spreadsheet with no header row, is not subject to them. They apply to the names under which the columns are assembled.
+These column-name rules apply to every HED-annotated table whose columns have names, however the table stores them, not only to `.tsv` files: the header row of a HED-annotated spreadsheet (such as an Excel worksheet) and the column names that a tabular container such as an NWB table stores with its columns are held to them too, whether a tool refers to the columns by name or by column number. A table without column names, such as a spreadsheet with no header row, is not subject to them. They apply to the names under which the columns are assembled.
 
 An NWB `DynamicTable` requires its column names to be unique, but it accepts names that differ only in leading or trailing whitespace, such as `onset` and ` onset` (with a leading blank); HED treats the name with the whitespace as an error. NWB also accepts an empty column name, which HED treats as a blank name. A column may also be assembled under a name other than its own: the `TimestampVectorData` column named `timestamp` is the equivalent of an `onset` column (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)). An NWB table that has that column and also a separate column named `onset` therefore has two columns assembled as `onset`, which HED treats as a repeated name. The rules on empty lines and on the number of cells in a line are rules about the lines of a text tabular file and apply only to such files: they do not apply to spreadsheets or to NWB tables.
 
@@ -801,11 +795,11 @@ BIDS HED annotations for a table can occur both in a column called `HED` within 
 
 The values in a table column that a sidecar value entry annotates MUST also be valid: for every row whose value is not `n/a` or blank, the string obtained by substituting the value for the `#` in the column's annotation MUST be a valid HED string. This check is made column by column before row assembly and does not depend on whether the row's assembled annotation uses the column, in particular when the column appears in curly braces only in templates the row does not select.
 
-A value in a column with categorical or value HED annotations (in BIDS, a column whose sidecar entry has a `"HED"` key) MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). Values are used exactly as written (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), so such a value would otherwise match no annotation key or be substituted with its whitespace. The rule covers a value made only of whitespace as well as an `n/a` with whitespace before or after it (such as `n/a `); both are reported. An empty value and `n/a` itself are missing values and are not checked. Only the four characters listed in 3.2.10 count as whitespace; a no-break space or other Unicode space does not. The check is made column by column before the value checks of the preceding paragraph and before row assembly. The `HED` column, whose HED strings may have blanks around their tags, and columns without HED annotations are not subject to the rule. This rule is stated from specification `4.0.0`.
+A value in a column with categorical or value HED annotations (in BIDS, a column whose sidecar entry has a `"HED"` key) MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). Values are used exactly as written (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), so such a value would otherwise match no annotation key or be substituted with its whitespace. The rule covers a value made only of whitespace as well as an `n/a` with whitespace before or after it (such as `n/a `); both are reported. An empty value and `n/a` itself are missing values and are not checked. Only the four characters listed in 3.2.10 count as whitespace; a no-break space or other Unicode space does not. The check is made column by column before the value checks of the preceding paragraph and before row assembly. The `HED` column, whose HED strings may have blanks around their tags, and columns without HED annotations are not subject to the rule.
 
-The HED strings that appear in a `HED` column MUST be valid HED strings. If the table has no `onset` column (or equivalent, see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)), the assembled annotation for the table cannot contain any of the tags `Onset`, `Offset`, `Inset`, or `Delay` (the Timeline only column of [3.2.8. Reserved tags](#328-reserved-tags)).
+The HED strings that appear in a `HED` column MUST be valid HED strings. The tags that a table without an `onset` column may not contain are given by the Timeline only column of [3.2.8. Reserved tags](#328-reserved-tags).
 
-Definitions may not appear in the `HED` column of a table or in any entry of a JSON sidecar that contains items other than definitions.
+Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](#3281-the-definition-tag).
 
 #### 3.2.10.3. Event-level processing
 
@@ -863,8 +857,6 @@ In a timeline table, a validator MUST check the rules of [3.2.8.3. `Onset`, `Off
 - The rows of a table need not be in time order. `Onset`, `Offset`, and `Inset` groups are matched by their times, whatever the order of the rows. A table in which the time of a row is earlier than the time of a row above it is valid, but a validator reports a warning for it, once for the table.
 - Rows whose times are equal as numbers (`1.0` and `1.00` are equal) form one event marker. Their assembled annotations are joined, in row order, with a comma, and the joined annotation is checked as one assembled annotation: the repeated-expression rule ([3.2.7.4. Repeated expressions](#3274-repeated-expressions)) and the `unique` rule ([3.2.10.3. Event-level processing](#32103-event-level-processing)) apply to it, so `Red` in two rows at time `1.0` is a repeated expression. A row whose `onset` value is `n/a` is never joined with another row.
 - A row whose `onset` value is `n/a` has no time and takes no part in the order of the rows. Its annotation MUST NOT contain `Onset`, `Offset`, `Inset`, or `Delay`; it MAY contain `Duration`. The rest of its annotation is validated as in any other row.
-
-These rules are stated from specification `4.0.0`.
 
 ## 3.3. Annotation semantics
 
@@ -953,15 +945,7 @@ When columns are NOT referenced in curly braces, their annotations are concatena
 
 When curly braces `{column_name}` appear in a sidecar annotation, the referenced column's annotation REPLACES the curly braces, allowing explicit control over grouping structure.
 
-Rules for curly brace usage:
-
-1. The item within curly braces MUST be either `HED` or a HED-annotated column name.
-2. The substituted annotation directly replaces the curly braces and their contents.
-3. If an `n/a` or blank value appears in a curly brace column, the entire curly brace expression is removed.
-4. A column name MUST NOT both appear in curly braces and use curly braces in its own annotation.
-5. Curly braces MUST NOT appear in a `Definition` or `Event-context` group or in the `HED` column of a table.
-
-These rules summarize [3.2.9.3. Sidecar curly braces](#3293-sidecar-curly-braces), which is normative.
+The rules for curly braces are stated in [3.2.9.3. Sidecar curly braces](#3293-sidecar-curly-braces).
 
 ### 3.3.4. Timeline versus descriptor tables
 
@@ -970,4 +954,4 @@ A table with an `onset` (or equivalent) column is a **timeline table**: each row
 A table without an `onset` or equivalent column is a **descriptor table**: each row describes the properties of an entity, such as a participant, session, or sample. An example of a descriptor table in BIDS is the table contained in the `participants.tsv` file.
 
 - In a timeline table, each assembled annotation SHOULD include at least one `Event` tag. The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
-- In a descriptor table, annotations describe characteristics of the entity. `Onset`, `Offset`, `Inset`, and `Delay` MUST NOT be used (the Timeline only column of [3.2.8](#328-reserved-tags)); `Duration` MAY be used with any unit of its unit class ([3.2.8.4](#3284-duration-and-delay)).
+- In a descriptor table, annotations describe characteristics of the entity; the tags it may not use are given by the Timeline only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).

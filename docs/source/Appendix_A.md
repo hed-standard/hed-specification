@@ -10,9 +10,7 @@ This section describes the auxiliary sections of the HED schema, which specify t
 
 ### A.1.1. Unit classes and units
 
-Unit classes allow annotators to express the units of values in a consistent way. The plurals of the unit names are not listed in a schema; the plurals that are allowed are those of the table of unit plurals at the end of this section. A `#` placeholder has at most one unit class. The pseudo unit class `anyUnits` lists no units; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, and the value converts to the default units of that unit's class when the unit has a `conversionFactor` (see [A.1.4.3. conversionFactor](#a143-conversionfactor)); a value without a unit is valid and has no default unit. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) for these rules and for the rule on plurals.
-
-Units corresponding to unit symbols (i.e., have a `unitSymbol` attribute) represent abbreviated versions of units and cannot be pluralized (`mss` and `Hzs` are invalid).
+Unit classes allow annotators to express the units of values in a consistent way. The rules for unit classes, for the pseudo unit class `anyUnits`, and for plurals are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units); the plurals are listed in the table at the end of this section.
 
 Elements with the `SIUnit` modifier may be prefixed with a multiple or a sub-multiple modifier. If the SI unit does not also have the `unitSymbol` attribute, then multiples and sub-multiples with the `SIUnitModifier` attribute are used for the expansion.
 
@@ -107,7 +105,7 @@ header-rows: 1
 
 The deprecated `degree Celsius` (`deprecatedFrom=8.2.0`) contains a blank and so predates the rule that unit names contain none; it cannot be written in an annotation. Use `degree-Celsius` or `oC`.
 
-The table below gives the plural of each unit name that has one. It is generated from the unit plurals file described in [A.8. Unit plurals file](#a8-unit-plurals-file); a unit name that is not in the table has no plural. The table covers the unit names of every released schema, so it has a row for `Volt`, which is a unit name of standard schemas `8.1.0` and `8.2.0` only. It has no row for `uV`, which standard schemas `8.3.0` and `8.4.0` list as a unit name, and none for the deprecated `degree Celsius`.
+The table below gives the plural of each unit name that has one. It is generated from the unit plurals file described in [A.8. Unit plurals file](#a8-unit-plurals-file). The table covers the unit names of every released schema, so it has a row for `Volt`, which is a unit name of standard schemas `8.1.0` and `8.2.0` only. It has no row for `uV`, which standard schemas `8.3.0` and `8.4.0` list as a unit name, and none for the deprecated `degree Celsius`.
 
 <!-- unit-plurals:begin -->
 
@@ -260,7 +258,7 @@ The regular expression, also the `value_class_words.dateTimeClass` entry of [`ch
 ```text
 ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:2[0-3]|[01][0-9]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,6})?(?:Z|[+-](?:2[0-3]|[01][0-9]):[0-5][0-9])?$
 ```
-3. The date MUST also exist in the Gregorian calendar (HED specification `4.0.0`): `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
+3. The date MUST also exist in the Gregorian calendar: `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
 The BIDS specification requires validators to reject such dates; HED validators check the calendar after the expression, for every schema version.
 Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `t` or `z`, `+hhmm`, basic format, week dates) are not valid.
 NWB's `isodatetime` type accepts every value of this format.
@@ -403,7 +401,7 @@ For example, the `numericClass` value class includes `allowedCharacter` entries 
 
 #### A.1.4.2. annotation
 
-The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value` (HED specification `4.0.0`): `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value SHOULD name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property SHOULD be in prefix notation, and the prefix of the term (`ncit:`) SHOULD be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
+The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value`: `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value SHOULD name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property SHOULD be in prefix notation, and the prefix of the term (`ncit:`) SHOULD be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
 
 #### A.1.4.3. conversionFactor
 
@@ -435,7 +433,7 @@ A `hedId` value is the prefix `HED_` followed by a 7 digit integer. The standard
 
 #### A.1.4.8. inLibrary
 
-The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. In unmerged library schemas, nodes cannot have the `inLibrary` attribute. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Because `inLibrary` is bookkeeping, it is excluded from the element compatibility comparisons of [3.1.2.4](./03_HED_formats.md#3124-partnered-combinations): an element contributed by more than one library schema of a merge group carries a different `inLibrary` value in each library's merged schema, and the merged result retains one `inLibrary` value for each contributing library. The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
+The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Its treatment when the schemas of a merge group are combined is stated in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
 
 #### A.1.4.9. isPartOf
 
@@ -451,11 +449,11 @@ The `requireChild` attribute indicates that a tag MUST have at least one child t
 
 #### A.1.4.12. reserved
 
-The `reserved` attribute indicates that a tag has a specified meaning in the HED ecosystem and cannot be redefined by individual HED schemas. The nine structural reserved tags (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, and `Event-context`) determine the structure of an annotation; their validation rules are given in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and in the machine-readable file `reserved_tags.json` that validators load. The other reserved tags carry no validation rule beyond their schema attributes and are defined for specific uses by downstream tools (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)). See the [Reserved tag](./02_Terminology.md#reserved-tag) entry in Chapter 2. The attribute can only appear in standard schemas: a library schema MUST NOT carry it on its own elements (those with `inLibrary` in a merged partnered library schema), MUST NOT define a tag with a reserved name, and MUST NOT root a node under a reserved tag. A reserved tag has no child node other than `#`, and a standard schema MUST define the tags that `reserved_tags.json` names.
+The `reserved` attribute indicates that a tag has a specified meaning in the HED ecosystem and cannot be redefined by individual HED schemas. The nine structural reserved tags (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, and `Event-context`) determine the structure of an annotation; their validation rules are given in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and in the machine-readable file `reserved_tags.json` that validators load. The other reserved tags carry no validation rule beyond their schema attributes and are defined for specific uses by downstream tools (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)). See the [Reserved tag](./02_Terminology.md#reserved-tag) entry in Chapter 2. Where the attribute may appear and which tags a standard schema must define are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 #### A.1.4.13. rooted
 
-The `rooted` attribute specifies where a library schema node is placed in the standard schema hierarchy during the merging process. The attribute value (e.g., `rooted=Statistical-value`) MUST be a valid node name in the partnered standard schema. In an unmerged library schema, nodes with the `rooted` attribute MUST be top-level tags. During merging, these nodes are relocated to appear directly under the specified standard schema node, allowing library-specific terms to be integrated into the appropriate standard schema hierarchy. This mechanism enables library schemas to extend standard schema branches logically while maintaining separate development and versioning.
+The `rooted` attribute specifies where a library schema node is placed in the standard schema hierarchy during the merging process. Its rules are stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged). During merging, these nodes are relocated to appear directly under the specified standard schema node, allowing library-specific terms to be integrated into the appropriate standard schema hierarchy. This mechanism enables library schemas to extend standard schema branches logically while maintaining separate development and versioning.
 
 #### A.1.4.14. SIUnit
 
@@ -463,11 +461,11 @@ The `SIUnit` attribute indicates that a unit is an International System of Units
 
 #### A.1.4.15. SIUnitModifier
 
-The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. These modifiers can be pluralized following standard English rules, so both `kiloseconds` and `kilosecond` are valid. SI unit modifiers MUST only appear in the unit modifier section of the schema.
+The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. A unit name with such a modifier takes its plural as stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units): `kiloseconds` and `kilosecond` are both valid.
 
 #### A.1.4.16. SIUnitSymbolModifier
 
-The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Like all unit modifiers, symbol modifiers are case-sensitive (`M` for mega vs. `m` for milli). A unit symbol with a modifier cannot be pluralized. Unit symbol modifiers MUST only appear in the unit modifier section of the schema.
+The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Their case and the plurals of the units they modify follow [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers) and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### A.1.4.17. suggestedTag
 
@@ -475,7 +473,7 @@ The `suggestedTag` attribute specifies one or more HED tags that tagging tools m
 
 #### A.1.4.18. tagGroup
 
-The `tagGroup` attribute indicates that a tag MUST appear within a tag group (enclosed in parentheses) and cannot be used as a standalone tag. This attribute enforces structural requirements for tags that only make sense in association with other tags. For example, temporal offset tags or relational tags might require grouping to establish their context. If a tag with the `tagGroup` attribute appears outside parentheses, an error is generated. This attribute ensures proper semantic grouping and prevents tags from being used in isolation when their meaning depends on association.
+The `tagGroup` attribute marks a tag that appears only within a tag group, as stated in [3.2.7.2. Tag group attributes](./03_HED_formats.md#3272-tag-group-attributes). This attribute enforces structural requirements for tags that only make sense in association with other tags. For example, temporal offset tags or relational tags might require grouping to establish their context. If a tag with the `tagGroup` attribute appears outside parentheses, an error is generated. This attribute ensures proper semantic grouping and prevents tags from being used in isolation when their meaning depends on association.
 
 #### A.1.4.19. takesValue
 
@@ -483,23 +481,23 @@ The `takesValue` attribute indicates that a node represents a placeholder (`#`) 
 
 #### A.1.4.20. topLevelTagGroup
 
-The `topLevelTagGroup` attribute indicates that a tag MUST appear in a top-level tag group (not nested within other groups) in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that `Delay` may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)). This attribute is typically associated with tags that have special structural meaning, such as `Definition`, `Onset`, `Offset`, `Inset`, and `Event-context`. The restriction to top-level groups ensures these structural elements are properly positioned for tool processing and prevents nested definitions or temporal event structures.
+The `topLevelTagGroup` attribute marks a tag that appears only in a top-level tag group, as stated in [3.2.7.2. Tag group attributes](./03_HED_formats.md#3272-tag-group-attributes). This attribute is typically associated with tags that have special structural meaning, such as `Definition`, `Onset`, `Offset`, `Inset`, and `Event-context`. The restriction to top-level groups ensures these structural elements are properly positioned for tool processing and prevents nested definitions or temporal event structures.
 
 #### A.1.4.21. unique
 
-The `unique` attribute indicates that a tag or its descendants can appear only once in a HED string. This constraint is checked after all definitions are expanded and column-based annotations are assembled into a complete event annotation. If a tag with the `unique` attribute appears multiple times, an error is generated. `Event-context` is the only tag that has the `unique` attribute.
+The `unique` attribute marks a tag that appears at most once in an assembled annotation, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing).
 
 #### A.1.4.22. unitClass
 
-The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value MUST be exactly one valid unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`); a placeholder MUST NOT have more than one unit class, and a placeholder with a unit class MUST have `valueClass=numericClass` (specification `4.0.0`). The value MAY be the pseudo unit class `anyUnits`, which makes the placeholder accept a unit from any unit class of the schema. When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. If the replacement value has no units and the unit class has `defaultUnits` defined, tools may assume those default units. The `unitClass` attribute can only be applied to `#` placeholder nodes.
+The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value MUST be a unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.23. unitPrefix
 
-The `unitPrefix` attribute indicates that a unit appears before its corresponding value rather than after it in annotations. Most units in HED appear after their values (e.g., `3 s`, `5 meters`), but certain units like currency symbols conventionally precede values (e.g., `$ 50`). Units with the `unitPrefix` attribute follow this reversed ordering convention. HED parsers recognize these prefix units and handle them appropriately during validation and processing. Even though prefix units appear before values, they are still separated from the value by a single space. The `unitPrefix` attribute and the only unit that carries it, `$`, are deprecated and MUST NOT be used in new schemas; currency is written with the unit name, as in `5 dollars`. Prefix units will be removed in a future major version.
+The `unitPrefix` attribute indicates that a unit appears before its corresponding value rather than after it in annotations. Most units in HED appear after their values (e.g., `3 s`, `5 meters`), but certain units like currency symbols conventionally precede values (e.g., `$ 50`). Units with the `unitPrefix` attribute follow this reversed ordering convention. HED parsers recognize these prefix units and handle them appropriately during validation and processing. Even though prefix units appear before values, they are still separated from the value by a single space. The `unitPrefix` attribute and the only unit that carries it, `$`, are deprecated (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)).
 
 #### A.1.4.24. unitSymbol
 
-The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Unit symbols are case-sensitive and cannot be pluralized. When a unit has both the `SIUnit` and `unitSymbol` attributes, it can only be modified with `SIUnitSymbolModifier` modifiers (not `SIUnitModifier` modifiers). Unit symbols without the `SIUnit` attribute remain unmodifiable by SI prefixes.
+The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Their case and plurals follow [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a unit has both the `SIUnit` and `unitSymbol` attributes, it can only be modified with `SIUnitSymbolModifier` modifiers (not `SIUnitModifier` modifiers). Unit symbols without the `SIUnit` attribute remain unmodifiable by SI prefixes.
 
 #### A.1.4.25. valueClass
 
@@ -657,7 +655,7 @@ External annotations serve multiple purposes:
 3. **Cross-references**: The SKOS mapping properties `skos:exactMatch` and `skos:closeMatch` link a schema element to a term in an external ontology, and properties like `obogo:has_dbxref` enable systematic cross-referencing with external databases
 4. **Licensing**: Properties like `terms:license` formally declare usage rights
 
-The external annotations section works in conjunction with the schema prefixes section. Each annotation SHOULD use a prefix that is defined in the schema prefixes section. Tools can use external annotations to generate rich metadata, export schemas to RDF/OWL formats, and integrate HED with broader ontology frameworks.
+The external annotations section works in conjunction with the schema prefixes section. Tools can use external annotations to generate rich metadata, export schemas to RDF/OWL formats, and integrate HED with broader ontology frameworks.
 
 The section is required in every schema (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)).
 
@@ -689,7 +687,7 @@ external-annotations
 ```
 ````
 
-Every section in this layout is present in every file. A section with no entries consists of its section header alone. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
+Every section is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries consists of its section header alone. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
 
 ````{admonition} Empty extra sections at the end of a MEDIAWIKI schema file.
 
@@ -772,7 +770,7 @@ The first line of the `.mediawiki` file MUST be a _header_ that starts with the 
      - optional
      - |
        | Name of library used in XML filenames.
-       | The value MUST only have lowercase alphabetic characters.
+       | See 7.4.1. General design rules for the allowed characters.
    * - version
      - required
      - A valid semantic version number of the schema.
@@ -822,11 +820,11 @@ The treatment of an unrecognized header attribute is given in [3.1.4.1. The head
 
 ### A.2.3. MediaWiki prologue and epilogue
 
-The prologue is a paragraph of text appearing after the *header*; the section is always present and may be empty. The prologue is used by tools for help and display purposes.
+The prologue is a paragraph of text appearing after the *header*. The prologue is used by tools for help and display purposes.
 
 The epilogue is described in [Section A.2.5.6](#a256-epilogue), with the sections that follow the schema section.
 
-Both the prologue and epilogue may contain new lines and commas in addition to the characters of the `text` character set ([2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)).
+The characters allowed are given in [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue).
 
 ### A.2.4. MediaWiki schema section
 
@@ -862,7 +860,7 @@ The number of asterisks indicates the level of the node in the subtree. The attr
 
 A schema attribute that has the `boolRange` property appears as its name alone; its presence indicates that it is true. Any other schema attribute is written as a `name=value` pair. An attribute that has several values is written as several `name=value` pairs. The entries within the curly braces are separated by commas.
 
-The characters allowed in a node name are given in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section). Node names cannot contain blanks and MUST be unique.
+The characters allowed in a node name and the uniqueness of node names are given in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section).
 
 For top nodes and normal nodes, everything after the node name MUST be contained within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes.
 
@@ -917,7 +915,7 @@ The single `*` in front of `Manus` indicates that this element is directly below
 
 ### A.2.5. MediaWiki sections after the schema section
 
-After the line marking the end of the schema (`!# end schema`), the `.mediawiki` file contains the unit class definitions, unit modifier definitions, value class definitions, schema attribute definitions, property definitions, epilogue, schema sources, schema prefixes, and external annotations sections, in that order. Every section is present; a section with no entries consists of its header alone.
+After the line marking the end of the schema (`!# end schema`), the `.mediawiki` file contains the unit class definitions, unit modifier definitions, value class definitions, schema attribute definitions, property definitions, epilogue, schema sources, schema prefixes, and external annotations sections, in that order.
 
 #### A.2.5.1. Unit classes and units
 
@@ -952,7 +950,7 @@ A unit MUST have the `SIUnit` attribute in order to be used with modifiers. If t
 
 For example the unit `second` is an `SIUnit` but not a symbol, so `second`, `seconds`, `decasecond` and `decaseconds` are all valid units.
 
-The unit `s` is both a `SIUnit` and a `unitSymbol`, so `s` and `das` are valid units. Note that rules about pluralization do not apply to unit symbols.
+The unit `s` is both a `SIUnit` and a `unitSymbol`, so `s` and `das` are valid units.
 
 #### A.2.5.3. Value classes
 
@@ -997,7 +995,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 #### A.2.5.6. Epilogue
 
-The epilogue section is marked by `'''Epilogue'''` and contains a text block with information about the schema license, attribution, and other metadata. The epilogue text appears on lines following the header without any special formatting markers. The epilogue may contain new lines, commas, and the characters of the `text` character set, which includes non-ASCII characters.
+The epilogue section is marked by `'''Epilogue'''` and contains a text block with information about the schema license, attribution, and other metadata. The epilogue text appears on lines following the header without any special formatting markers.
 
 ````{admonition} **Example:** HED schema epilogue in .mediawiki format.
 
@@ -1009,7 +1007,7 @@ This schema is released under the Creative Commons Attribution 4.0 International
 
 #### A.2.5.7. Schema sources
 
-The schema sources section is marked by `'''Sources'''` and lists external resources used during schema development. Each source is specified on a single line at level 1 (one asterisk) with comma-separated name-value pairs in `<nowiki>` tags. The section is present in every MediaWiki file; when the schema has no sources, it consists of the `'''Sources'''` header alone.
+The schema sources section is marked by `'''Sources'''` and lists external resources used during schema development. Each source is specified on a single line at level 1 (one asterisk) with comma-separated name-value pairs in `<nowiki>` tags.
 
 ````{admonition} **Example:** HED schema source in .mediawiki format.
 
@@ -1019,13 +1017,9 @@ The schema sources section is marked by `'''Sources'''` and lists external resou
 ```
 ````
 
-Each source entry has three required components:
+Each row has the `source`, `link`, and `description` pairs of [A.1.6. Schema sources](#a16-schema-sources).
 
-- `source`: A short name for the source
-- `link`: A URL pointing to the source
-- `description`: A brief explanation of the source's relevance
-
-The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma. This rule is stated from specification `4.0.0`.
+The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma.
 
 In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The rows of the standard schema partner have no attribute block.
 
@@ -1038,7 +1032,7 @@ In a merged library schema, a row contributed by the library begins with the att
 
 #### A.2.5.8. Schema prefixes
 
-The schema prefixes section is marked by `'''Prefixes'''` and defines prefixes for ontology integration. Each prefix is specified on a single line at level 1 with comma-separated name-value pairs in `<nowiki>` tags. The section is present in every MediaWiki file; when the schema has no prefixes, it consists of the `'''Prefixes'''` header alone.
+The schema prefixes section is marked by `'''Prefixes'''` and defines prefixes for ontology integration. Each prefix is specified on a single line at level 1 with comma-separated name-value pairs in `<nowiki>` tags.
 
 ````{admonition} **Example:** HED schema prefixes in .mediawiki format.
 
@@ -1049,17 +1043,13 @@ The schema prefixes section is marked by `'''Prefixes'''` and defines prefixes f
 ```
 ````
 
-Each prefix entry has three required components:
-
-- `prefix`: The prefix string including the colon (e.g., `dc:`)
-- `namespace`: The full IRI for the ontology namespace
-- `description`: A description of the ontology or vocabulary
+Each row has the `prefix`, `namespace`, and `description` pairs of [A.1.7. Schema prefixes](#a17-schema-prefixes).
 
 The pairs of a row are ordered and split at commas, and a row contributed by a library is marked in a merged schema, as in [A.2.5.7. Schema sources](#a257-schema-sources).
 
 #### A.2.5.9. External annotations
 
-The external annotations section is marked by `'''External annotations'''` and defines annotation properties from external ontologies. Each annotation is specified on a single line at level 1 with comma-separated name-value pairs in `<nowiki>` tags. The section is present in every MediaWiki file; when the schema has no external annotations, it consists of the `'''External annotations'''` header alone.
+The external annotations section is marked by `'''External annotations'''` and defines annotation properties from external ontologies. Each annotation is specified on a single line at level 1 with comma-separated name-value pairs in `<nowiki>` tags.
 
 ````{admonition} **Example:** HED external annotations in .mediawiki format.
 
@@ -1070,12 +1060,7 @@ The external annotations section is marked by `'''External annotations'''` and d
 ```
 ````
 
-Each external annotation entry has four required components:
-
-- `prefix`: The ontology designator prefix (MUST be defined in the prefixes section)
-- `id`: The local identifier for the property
-- `iri`: The full IRI for the property
-- `description`: An explanation of the property's meaning
+Each row has the `prefix`, `id`, `iri`, and `description` pairs of [A.1.8. External annotations](#a18-external-annotations).
 
 The pairs of a row are ordered and split at commas, and a row contributed by a library is marked in a merged schema, as in [A.2.5.7. Schema sources](#a257-schema-sources).
 
@@ -1147,7 +1132,7 @@ The XML schema file format has a header, prologue, main schema, definitions, and
 ```
 ````
 
-Every element in this layout is present in every file. A section with no entries is an element with no children, written either as a self-closing element or as an empty start-end pair; the two forms are equivalent in XML and tools accept both. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
+Every element is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries is an element with no children, written either as a self-closing element or as an empty start-end pair; the two forms are equivalent in XML and tools accept both. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
 
 ````{admonition} Empty extra sections at the end of an XML schema file.
 ```xml
@@ -1506,7 +1491,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 #### A.3.5.6. Epilogue
 
-The `<epilogue>` element contains text providing information about the schema license, attribution, and other metadata. It appears as a single child element of the root `<HED>` element. The element is always present and may be empty.
+The `<epilogue>` element contains text providing information about the schema license, attribution, and other metadata. It appears as a single child element of the root `<HED>` element.
 
 ````{admonition} **Example:** XML layout of the epilogue section.
 ```xml
@@ -1516,7 +1501,7 @@ The `<epilogue>` element contains text providing information about the schema li
 
 #### A.3.5.7. Schema sources
 
-The `<schemaSources>` element contains zero or more `<schemaSource>` child elements, each documenting an external resource used during schema development. The element is present in every XML file and has no children when the schema has no sources.
+The `<schemaSources>` element contains zero or more `<schemaSource>` child elements, each documenting an external resource used during schema development.
 
 ````{admonition} **Example:** XML layout of the schema sources section.
 ```xml
@@ -1530,11 +1515,7 @@ The `<schemaSources>` element contains zero or more `<schemaSource>` child eleme
 ```
 ````
 
-Each `<schemaSource>` element has three required child elements:
-
-- `<name>`: A short identifier for the source (the `source` column of the MediaWiki and TSV formats)
-- `<link>`: A URL pointing to the source resource
-- `<description>`: A brief explanation of the source's relevance
+Each `<schemaSource>` element has the child elements `<name>`, `<link>`, and `<description>`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
 In a merged library schema, a `<schemaSource>` element contributed by the library has one more child, an `<attribute>` element for `inLibrary` in the form used for the attributes of a `<node>` (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The elements of the standard schema partner do not have it.
 
@@ -1554,7 +1535,7 @@ In a merged library schema, a `<schemaSource>` element contributed by the librar
 
 #### A.3.5.8. Schema prefixes
 
-The `<schemaPrefixes>` element contains zero or more `<schemaPrefix>` child elements, each defining a namespace prefix for ontology integration. The element is present in every XML file and has no children when the schema has no prefixes.
+The `<schemaPrefixes>` element contains zero or more `<schemaPrefix>` child elements, each defining a namespace prefix for ontology integration.
 
 ````{admonition} **Example:** XML layout of the schema prefixes section.
 ```xml
@@ -1573,17 +1554,13 @@ The `<schemaPrefixes>` element contains zero or more `<schemaPrefix>` child elem
 ```
 ````
 
-Each `<schemaPrefix>` element has three required child elements:
-
-- `<name>`: The prefix string including the colon (e.g., `dc:`) (the `prefix` column of the MediaWiki and TSV formats)
-- `<namespace>`: The full IRI for the ontology namespace
-- `<description>`: A description of the ontology or vocabulary
+Each `<schemaPrefix>` element has the child elements `<name>`, `<namespace>`, and `<description>`, which hold the `prefix`, `namespace`, and `description` columns of [A.1.7. Schema prefixes](#a17-schema-prefixes).
 
 A row contributed by a library is marked in a merged schema as in [A.3.5.7. Schema sources](#a357-schema-sources).
 
 #### A.3.5.9. External annotations
 
-The `<externalAnnotations>` element contains zero or more `<externalAnnotation>` child elements, each defining an annotation property from an external ontology. The element is present in every XML file and has no children when the schema has no external annotations.
+The `<externalAnnotations>` element contains zero or more `<externalAnnotation>` child elements, each defining an annotation property from an external ontology.
 
 ````{admonition} **Example:** XML layout of the external annotations section.
 ```xml
@@ -1604,12 +1581,7 @@ The `<externalAnnotations>` element contains zero or more `<externalAnnotation>`
 ```
 ````
 
-Each `<externalAnnotation>` element has four required child elements:
-
-- `<name>`: The ontology designator prefix (MUST be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
-- `<id>`: The local identifier for the property
-- `<iri>`: The full IRI for the property
-- `<description>`: An explanation of the property's meaning
+Each `<externalAnnotation>` element has the child elements `<name>`, `<id>`, `<iri>`, and `<description>`, which hold the `prefix`, `id`, `iri`, and `description` columns of [A.1.8. External annotations](#a18-external-annotations).
 
 A row contributed by a library is marked in a merged schema as in [A.3.5.7. Schema sources](#a357-schema-sources).
 
@@ -1654,7 +1626,7 @@ The JSON schema file format is a nested structure representing the schema in Jav
 ```
 ````
 
-Every key in this layout is present in every file. A section with no entries is an empty object (`{}`) for `units`, `unit_classes`, `unit_modifiers`, `value_classes`, `schema_attributes`, and `properties`, and an empty array (`[]`) for `sources`, `prefixes`, and `external_annotations`. For example, an unmerged library schema that adds no sources, prefixes, or external annotations of its own ends with:
+Every key is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries is an empty object (`{}`) for `units`, `unit_classes`, `unit_modifiers`, `value_classes`, `schema_attributes`, and `properties`, and an empty array (`[]`) for `sources`, `prefixes`, and `external_annotations`. For example, an unmerged library schema that adds no sources, prefixes, or external annotations of its own ends with:
 
 ````{admonition} Empty extra sections at the end of a JSON schema file.
 ```json
@@ -1704,7 +1676,7 @@ Partnered library schemas also include `withStandard` and optionally `unmerged` 
 
 ### A.4.3. JSON prologue and epilogue
 
-The `prologue` and `epilogue` fields are always present and contain text, possibly empty, that provides documentation about the schema but is not processed during validation.
+The `prologue` and `epilogue` fields contain text, possibly empty, that provides documentation about the schema but is not processed during validation.
 
 ### A.4.4. JSON tags section
 
@@ -1874,7 +1846,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 #### A.4.5.6. Schema sources
 
-The `sources` section defines external resources used during schema development as an array of objects. The array is present in every JSON file and is empty when the schema has no sources:
+The `sources` section defines external resources used during schema development as an array of objects:
 
 ````{admonition} Example JSON layout of schema sources.
 ```json
@@ -1888,11 +1860,7 @@ The `sources` section defines external resources used during schema development 
 ```
 ````
 
-Each source object has three required properties:
-
-- `name`: A short identifier for the source (the `source` column of the MediaWiki and TSV formats)
-- `link`: A URL pointing to the source resource
-- `description`: A brief explanation of the source's relevance
+Each source object has the properties `name`, `link`, and `description`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
 In a merged library schema, a source object contributed by the library has one more property, `inLibrary`, whose value is the library name (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The objects of the standard schema partner do not have it.
 
@@ -1909,7 +1877,7 @@ In a merged library schema, a source object contributed by the library has one m
 
 #### A.4.5.7. Schema prefixes
 
-The `prefixes` section defines prefixes for ontology integration as an array of objects. The array is present in every JSON file and is empty when the schema has no prefixes:
+The `prefixes` section defines prefixes for ontology integration as an array of objects:
 
 ````{admonition} Example JSON layout of schema prefixes.
 ```json
@@ -1928,17 +1896,13 @@ The `prefixes` section defines prefixes for ontology integration as an array of 
 ```
 ````
 
-Each prefix object has three required properties:
-
-- `name`: The prefix string including the colon (e.g., `dc:`) (the `prefix` column of the MediaWiki and TSV formats)
-- `namespace`: The full IRI for the ontology namespace
-- `description`: A description of the ontology or vocabulary
+Each prefix object has the properties `name`, `namespace`, and `description`, which hold the `prefix`, `namespace`, and `description` columns of [A.1.7. Schema prefixes](#a17-schema-prefixes).
 
 A row contributed by a library is marked in a merged schema as in [A.4.5.6. Schema sources](#a456-schema-sources).
 
 #### A.4.5.8. External annotations
 
-The `external_annotations` section defines annotation properties from external ontologies as an array of objects. The array is present in every JSON file and is empty when the schema has no external annotations:
+The `external_annotations` section defines annotation properties from external ontologies as an array of objects:
 
 ````{admonition} Example JSON layout of external annotations.
 ```json
@@ -1959,12 +1923,7 @@ The `external_annotations` section defines annotation properties from external o
 ```
 ````
 
-Each external annotation object has four required properties:
-
-- `name`: The ontology designator prefix (MUST be defined in the prefixes section) (the `prefix` column of the MediaWiki and TSV formats)
-- `id`: The local identifier for the property
-- `iri`: The full IRI for the property
-- `description`: An explanation of the property's meaning
+Each external annotation object has the properties `name`, `id`, `iri`, and `description`, which hold the `prefix`, `id`, `iri`, and `description` columns of [A.1.8. External annotations](#a18-external-annotations).
 
 A row contributed by a library is marked in a merged schema as in [A.4.5.6. Schema sources](#a456-schema-sources).
 
@@ -2012,7 +1971,7 @@ The twelve sections of a schema (see [3.1.4. Schema layout overview](./03_HED_fo
 | Prefixes             | `Prefixes`                                             |
 | External annotations | `AnnotationPropertyExternal`                           |
 
-Every file in this layout is written for every schema. The file for a section with no entries contains only its header row. For example, the Sources file of an unmerged library schema that adds no sources of its own is the single line `source	link	Attributes	description`.
+Every file is written (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); the file for a section with no entries contains only its header row. For example, the Sources file of an unmerged library schema that adds no sources of its own is the single line `source	link	Attributes	description`.
 
 ### A.5.2. TSV header formats
 
@@ -2036,7 +1995,7 @@ Each TSV file begins with a header row of column names. The header row of each f
 
 Columns are identified by name. `rdfs:label` is the name of the element, `omn:SubClassOf` its parent, `dc:description` its description, and `Level` the depth of a tag in the hierarchy. An `Attributes` cell is a comma-separated list of attribute assignments. A `Properties` cell is a comma-separated list of the schema properties of a schema attribute, together with any schema attribute other than `hedId` that is assigned to it: the cell for `unitPrefix` in HED `8.5.0` is `deprecatedFrom=8.4.0, unitDomain, boolRange` (see [A.5.12. TSV format conventions](#a512-tsv-format-conventions)). The `AttributeProperty` file has neither column: a schema property is assigned no schema attribute other than `hedId`, which has its own column (see [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties)).
 
-A tool that writes a schema in TSV format MUST write these columns, in this order, whatever the version of the schema. A file MAY also have columns that are not in this table, holding annotation properties for the HED ontology such as `dc:comment` (see [8.1.4.3. TSV format](./08_HED_ontology.md#8143-tsv-format)); such columns are not part of the schema. A tool that reads a schema in TSV format MUST also accept the header rows that earlier schema versions were written with, which are listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This is stated from specification `4.0.0`.
+A tool that writes a schema in TSV format MUST write these columns, in this order, whatever the version of the schema. A file MAY also have columns that are not in this table, holding annotation properties for the HED ontology such as `dc:comment` (see [8.1.4.3. TSV format](./08_HED_ontology.md#8143-tsv-format)); such columns are not part of the schema. A tool that reads a schema in TSV format MUST also accept the header rows that earlier schema versions were written with, which are listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
 ### A.5.3. TSV structure file
 
@@ -2175,7 +2134,7 @@ The TSV format includes separate files for schema sources, schema prefixes, and 
 
 #### A.5.11.1. Sources file
 
-Defines external resources used during schema development. The file is present in every TSV schema directory and contains only the header row when the schema has no sources:
+Defines external resources used during schema development:
 
 ````{admonition} Example TSV Sources file layout.
 ```text
@@ -2184,17 +2143,13 @@ Wikipedia	https://en.wikipedia.org		General definitions of concepts.
 ```
 ````
 
-Each row has three required columns:
-
-- `source`: A short name for the source
-- `link`: A URL pointing to the source
-- `description`: A brief explanation of the source's relevance
+The file has the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
 The file also has an `Attributes` column, between `link` and `description`. Its cell is empty except in a merged library schema, where a row contributed by the library has `inLibrary=xxx`, with `xxx` the library name (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). In the merged `lang` library schema `1.2.0`, for example, the `GOLD` row of the Sources file has `inLibrary=lang` and the two rows of the standard schema have an empty cell.
 
 #### A.5.11.2. Prefixes file
 
-Defines the prefixes used for external ontology references. The file is present in every TSV schema directory and contains only the header row when the schema has no prefixes:
+Defines the prefixes used for external ontology references:
 
 ````{admonition} Example TSV Prefixes file layout.
 ```text
@@ -2204,17 +2159,13 @@ ncit:	http://purl.obolibrary.org/obo/ncit.owl		NCI Thesaurus OBO Edition
 ```
 ````
 
-Each row has three required columns:
-
-- `prefix`: The prefix string including the colon (e.g., `dc:`)
-- `namespace`: The full IRI or URL for the ontology namespace
-- `description`: A description of the ontology or vocabulary
+The file has the `prefix`, `namespace`, and `description` columns of [A.1.7. Schema prefixes](#a17-schema-prefixes).
 
 The file also has an `Attributes` column, between `namespace` and `description`, used as in the [Sources file](#a5111-sources-file).
 
 #### A.5.11.3. External annotations file
 
-Defines external annotation properties that can be used. The file is present in every TSV schema directory and contains only the header row when the schema has no external annotations:
+Defines external annotation properties that can be used:
 
 ````{admonition} Example TSV AnnotationPropertyExternal file layout.
 ```text
@@ -2224,12 +2175,7 @@ dc:	contributor	http://purl.org/dc/elements/1.1/contributor		An entity responsib
 ```
 ````
 
-Each row has four required columns:
-
-- `prefix`: The ontology designator prefix (MUST be defined in the Prefixes file)
-- `id`: The local identifier for the property
-- `iri`: The full IRI for the property
-- `description`: An explanation of the property's meaning
+The file has the `prefix`, `id`, `iri`, and `description` columns of [A.1.8. External annotations](#a18-external-annotations).
 
 The file also has an `Attributes` column, between `iri` and `description`, used as in the [Sources file](#a5111-sources-file).
 
@@ -2246,7 +2192,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 ## A.6. Reserved tags file
 
-The validation rules of the structural reserved tags are published as the JSON file [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) (`docs/source/_static/reserved_tags.json` in the specification repository). HED validators load this file unchanged rather than transcribing its rules. The tables of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) are generated from it, and that section states what each column requires of an annotation. The file is introduced in specification `4.0.0`. A standard schema is checked against the file: every row of `tags` MUST exist as a tag, with the `topLevelTagGroup` attribute and `reserved`; `Def` and `Def-expand` MUST exist and carry `reserved`.
+The validation rules of the structural reserved tags are published as the JSON file [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) (`docs/source/_static/reserved_tags.json` in the specification repository). HED validators load this file unchanged rather than transcribing its rules. The tables of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) are generated from it, and that section states what each column requires of an annotation. How a standard schema is checked against the file is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 ### A.6.1. File layout
 
@@ -2262,7 +2208,7 @@ The two version fields have the same meaning in this file, in the character sets
 - The specification version (`specificationVersion` here, `specification_version` in the other two files) is a string `X.Y.Z`, the version of this specification that the file belongs to. It equals the specification version and changes with every specification release, even when nothing else in the file changes.
 - The file version (`fileVersion` here, `file_version` in the other two files) is a string `X.Y.Z`, the version of the file's layout, independent of the specification version. The major number changes when a validator must be updated to apply the file: a key is removed or renamed, the meaning of a key changes, or a key is added that carries a validation rule. The minor number changes when a key is added that carries no validation rule, such as descriptive text or tests. The patch number changes when only values change, other than the specification version.
 
-A validator MUST NOT apply a file whose file version major number it does not support, and it accepts any minor and patch number under a major number it supports. Both fields are introduced in specification `4.0.0`, in which the file version of each file is `1.0.0`.
+A validator MUST NOT apply a file whose file version major number it does not support, and it accepts any minor and patch number under a major number it supports.
 
 ### A.6.2. Tag fields
 
@@ -2271,17 +2217,17 @@ Each entry of `tags` has the fields below. The **Column** is the heading of the 
 | Field                    | Type               | Column        | Meaning                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------ | ------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`                   | string             | Tag           | The tag name; equal to the entry's key.                                                                                                                                                                                                                                                                                                                                                                           |
-| `noExtension`            | boolean            | -             | The tag MUST NOT be extended, although it inherits `extensionAllowed` ([3.2.5](./03_HED_formats.md#325-tag-extensions)).                                                                                                                                                                                                                                                                                          |
-| `requireValue`           | boolean            | Value         | The tag MUST have a value.                                                                                                                                                                                                                                                                                                                                                                                        |
-| `tagGroup`               | boolean            | -             | The same as the schema attribute of that name: the tag MUST be in a tag group.                                                                                                                                                                                                                                                                                                                                    |
-| `topLevelTagGroup`       | boolean            | -             | The same as the schema attribute of that name: the tag MUST be in a top-level tag group.                                                                                                                                                                                                                                                                                                                          |
-| `requiresDef`            | boolean            | Anchor        | `true`: the group MUST contain exactly one anchor, a `Def` tag or `Def-expand` group. `false`: no anchor at the top level of the group.                                                                                                                                                                                                                                                                           |
-| `otherAllowedNonDefTags` | array of tag names | Other tags    | The only tags, besides the tag itself and its anchor, allowed at the top level of the group.                                                                                                                                                                                                                                                                                                                      |
-| `minNonDefSubgroups`     | integer            | Min groups    | The minimum number of inner groups in the group, not counting a `Def-expand` anchor group.                                                                                                                                                                                                                                                                                                                        |
-| `maxNonDefSubgroups`     | integer or `null`  | Max groups    | The maximum number of inner groups, not counting a `Def-expand` anchor group; `null` means no limit.                                                                                                                                                                                                                                                                                                              |
+| `noExtension`            | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
+| `requireValue`           | boolean            | Value         | The Value column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                               |
+| `tagGroup`               | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
+| `topLevelTagGroup`       | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
+| `requiresDef`            | boolean            | Anchor        | The Anchor column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                              |
+| `otherAllowedNonDefTags` | array of tag names | Other tags    | The Other tags column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                          |
+| `minNonDefSubgroups`     | integer            | Min groups    | The Min groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted.                                                                                                                                                                                                                                                                                              |
+| `maxNonDefSubgroups`     | integer or `null`  | Max groups    | The Max groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted, and `null` means no limit.                                                                                                                                                                                                                                                                   |
 | `secondaryWith`          | array of tag names | -             | Optional. In a group that also holds one of these tags, that tag's entry gives the group rules (`requiresDef`, `otherAllowedNonDefTags`, `minNonDefSubgroups`, `maxNonDefSubgroups`, `allowSpliceInGroup`), and this entry's group rules apply only when its tag is the only one of `tags` in the group; its other fields apply wherever the tag appears (see the paragraph on `Delay` after the table of 3.2.8). |
-| `requiresTimeline`       | boolean            | Timeline only | The tag MUST NOT appear in a table without an `onset` or equivalent column, such as the NWB `TimestampVectorData` column named `timestamp`.                                                                                                                                                                                                                                                                       |
-| `allowSpliceInGroup`     | boolean            | { } allowed   | `true`: a sidecar column reference (`{column}`) MAY appear in the group, and the rules are checked after substitution. `false`: it MUST NOT.                                                                                                                                                                                                                                                                      |
+| `requiresTimeline`       | boolean            | Timeline only | The Timeline only column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                       |
+| `allowSpliceInGroup`     | boolean            | { } allowed   | The { } allowed column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                         |
 | `ERROR_CODE`             | string             | -             | The error code reported by default when a rule of the entry is violated; a heading of [Appendix B](./Appendix_B.md), which gives the violations reported under another code.                                                                                                                                                                                                                                      |
 
 ### A.6.3. Value forms
@@ -2295,7 +2241,7 @@ The second table of 3.2.8 is generated from these entries. See [3.2.8.1](./03_HE
 
 ## A.7. Character sets file
 
-The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](https://www.hedtags.org/hed-specification/_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. The file is introduced in specification `4.0.0`. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
+The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](https://www.hedtags.org/hed-specification/_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
 
 ### A.7.1. File layout
 
@@ -2374,7 +2320,7 @@ A name in an `allowedCharacter` declaration resolves to a key of `sets`, an alia
 
 ## A.8. Unit plurals file
 
-The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) gives the rule on plurals. The file is introduced in specification `4.0.0`.
+The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) gives the rule on plurals.
 
 ### A.8.1. File layout
 

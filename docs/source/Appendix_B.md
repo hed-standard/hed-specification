@@ -72,19 +72,19 @@ See [3.2.8.2. The Def and Def-expand tags](./03_HED_formats.md#3282-def-and-def-
 
 ### DEFINITION_INVALID
 
-A **definition** is a tag group containing a `Definition` tag and at most one inner tag group, which holds the definition's contents. A definition without a placeholder may omit the inner group, for example when it serves only as an anchor.
+The form of a definition is stated in [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag).
 
 **a.** A `Definition` tag does not appear in a tag group at the top level in an annotation.\
-**b.** No longer used: an empty inner group in a definition is [TAG_EMPTY](#tag_empty) (c) from specification `4.0.0`.\
+**b.** No longer used: an empty inner group in a definition is [TAG_EMPTY](#tag_empty) (c).\
 **c.** A definition's enclosing tag group contains more than a `Definition` tag and an inner group.\
-**d.** A definition's contents contain, at any level, a structural reserved tag (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, `Event-context`), in every schema version.\
+**d.** A definition's contents contain, at any level, a structural reserved tag (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, `Event-context`).\
 **e.** A definition uses curly braces.\
 **f.** A definition that includes a placeholder (`#`) does not have exactly two `#` characters.\
 **g.** A definition has placeholders (`#`) in incorrect positions.\
 **h.** Definitions of the same name appear with and without a `#`.\
 **i.** Two definitions with the same name have different contents. Identical definitions of one name (the same placeholder form and the same contents in any order, under the case rule of [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity)) are allowed and treated as one definition.\
 **j.** A tag with the `unique` attribute appears in a definition.\
-**k.** A definition appears in an unexpected place such as a table or a sidecar dictionary that contains non-definition entries.\
+**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, or a dummy entry whose dictionary also holds annotations that are not definitions.\
 **l.** The value of a `Definition` tag has a part after the name other than a single `#` (`Definition/MyDef/3`, `Definition/MyDef/#/#`).
 
 See [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag) for an explanation of the rules for definitions. See also [5.1. Creating definitions](./05_Advanced_annotation.md#51-creating-definitions) and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples of definition syntax.
@@ -124,7 +124,7 @@ See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-or
 **e.** Multiple placeholders (`#`) appear in a HED string (e.g., `"Label/#, Parameter-value/#"`).\
 **f.** A placeholder (`#`) is not the whole value of its tag, or of the second part of a `Definition`, `Def` or `Def-expand` value (e.g., `"Label/x#"`, `"Label/#x"`, `"Def/MyDef/x#"`).
 
-**Notes:** A `#` directly after a reserved tag that takes no value (`Onset/#`) is an error in every context, which a validator may report either as PLACEHOLDER_INVALID (reason **a** or **d**) or as [TAG_EXTENSION_INVALID](#tag_extension_invalid) (reason **c**), depending on which check finds it first. Units after the placeholder (`"Frequency/# Hz"`) are not part of its value. A validator may report a `#` with other characters in the value (reason **f**) as [VALUE_INVALID](#value_invalid) or [CHARACTER_INVALID](#character_invalid) instead, depending on which check finds it first. Reason **f** is stated in this form from specification `4.0.0`.
+**Notes:** `Onset/#` (see [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions)) fits PLACEHOLDER_INVALID (reason **a** or **d**) and [TAG_EXTENSION_INVALID](#tag_extension_invalid) (reason **c**). Units after the placeholder (`"Frequency/# Hz"`) are not part of its value. A validator may report a `#` with other characters in the value (reason **f**) as [VALUE_INVALID](#value_invalid) or [CHARACTER_INVALID](#character_invalid) instead, depending on which check finds it first.
 
 See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) and [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries) for information on the use of placeholders in HED.
 
@@ -164,12 +164,10 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the r
 
 **a.** The `"HED"` key is not a second-level dictionary key.\
 **b.** An annotation entry is provided for `n/a`.\
-**c.** No longer used: a sidecar that refers in curly braces to a column with no HED is [SIDECAR_BRACES_INVALID](#sidecar_braces_invalid) (a) from specification `4.0.0`.\
+**c.** No longer used: a sidecar that refers in curly braces to a column with no HED is [SIDECAR_BRACES_INVALID](#sidecar_braces_invalid) (a).\
 **d.** A top-level sidecar key begins or ends with whitespace (blank, tab, line feed, or carriage return), whether or not its entry has a `"HED"` key.\
 **e.** In a categorical entry, a column value listed as a key under `"HED"` begins or ends with whitespace (blank, tab, line feed, or carriage return), such as `"go "` in `{"trial": {"HED": {"go ": "Sensory-event"}}}`.\
 **f.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.
-
-For (e) only the keys under `"HED"` in a categorical entry are checked: the column values that the entry annotates. The top-level key (`trial`, the column name) is (d), and the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not checked. A column value is matched to these keys exactly, so a key with whitespace could only match a column value with whitespace, which is itself TABULAR_INVALID (d), and could never annotate a row. Both (d) and (e) are stated from specification `4.0.0`.
 
 See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanation of sidecar requirements.
 
@@ -193,13 +191,11 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanatio
 **e.** A line other than the first of a tabular file is empty (has no characters before its line terminator).\
 **f.** A line other than the first of a tabular file has a different number of tab-separated cells than the first line.
 
-For (a) the error names each repeated column, and the repeated columns are not renamed, merged, or dropped: assembling the row annotations of such a file would combine the annotations of the repeated columns into one row and report the result as TAG_EXPRESSION_REPEATED, or lose one of them. For (a) names are compared exactly as written, so two names that differ only in leading or trailing whitespace (`trial` and `trial `) are not a repeat; the name with the whitespace is (b). For (b) the error is reported once for each column name with leading or trailing whitespace; a name that is both padded and repeated (`trial ` twice) is reported under (b) only. For (c) the error is reported once for each blank name, by its column position; several blank names are reported under (c) only, not as a repeat under (a), and a name made only of whitespace is (b), not (c). Reasons (a), (b), (c), (e), and (f) are reported before any row annotation is assembled. When (e) or (f) is found, the rows of the file are then not validated: no row is checked for (d) or for any other error.
+For (a) the error names each repeated column, and the repeated columns are not renamed, merged, or dropped: assembling the row annotations of such a file would combine the annotations of the repeated columns into one row and report the result as TAG_EXPRESSION_REPEATED, or lose one of them. For (b) the error is reported once for each column name with leading or trailing whitespace. For (c) the error is reported once for each blank name, by its column position.
 
-For (d) the error is reported once for each distinct value with leading or trailing whitespace in each such column, at the first row that holds it, column by column before the values are checked against their annotations (VALUE_INVALID, UNITS_INVALID, SIDECAR_KEY_MISSING) and before any row annotation is assembled. A value made only of whitespace, and `n/a` with whitespace before or after it, are (d); an empty value and `n/a` are missing values. Values are compared and substituted exactly as written, so (d) is the error for `go ` in a column whose annotation has the key `go`, not SIDECAR_KEY_MISSING. The `HED` column and columns without HED annotations are not checked. Reason (d) is stated from specification `4.0.0`.
+For (d) the error is reported once for each distinct value with leading or trailing whitespace in each such column, at the first row that holds it. A value such as `go ` in a column whose annotation has the key `go` also fits [SIDECAR_KEY_MISSING](#sidecar_key_missing) (a).
 
-For (e) and (f) every offending line is reported, by its line number in the file, counting from 1 with the column-name line as line 1. For (f) the error also gives the number of tab-separated cells in the line and the number expected (the number of cells in the first line). An empty line is reported under (e) only, not also under (f). A single line ending at the end of the file is not an empty line; two line endings at the end of the file make an empty last line, which is (e). An empty first line is a blank column name, which is (c), not (e). A line made only of tabs that has as many cells as the first line is a row of missing values and is not an error. A line made only of blanks is (f) unless the table has one column; in a table with one column it is a value made only of whitespace, which is (d) if the column has categorical or value HED annotations. Reasons (e) and (f) are stated from specification `4.0.0`, as BIDS also requires (BIDS TSV_EMPTY_LINE and TSV_EQUAL_ROWS).
-
-Reasons (a), (b), and (c) apply to the column names of every HED-annotated table whose columns have names, however the table stores them (the header row of a `.tsv` file or spreadsheet, or the column names an NWB table stores with its columns), as 3.2.10 states, including a spreadsheet whose columns a tool refers to by number, and they apply to the names under which the columns are assembled: in NWB the `TimestampVectorData` column named `timestamp` counts as `onset`, so a table that also has a column named `onset` is (a). Other `TimestampVectorData` columns keep their own names. Reasons (e) and (f) apply only to text tabular files (`.tsv`), not to spreadsheets or NWB tables.
+For (e) and (f) every offending line is reported, by its line number in the file, counting from 1 with the column-name line as line 1. For (f) the error also gives the number of tab-separated cells in the line and the number expected (the number of cells in the first line). BIDS also requires reasons (e) and (f) (BIDS TSV_EMPTY_LINE and TSV_EQUAL_ROWS).
 
 See [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures) for the requirements on tabular files.
 
@@ -247,7 +243,7 @@ See [3.2.5 Tag extensions](./03_HED_formats.md#325-tag-extensions) for additiona
 
 **a.** A tag has `tagGroup` or `topLevelTagGroup` attribute, but is not enclosed in parentheses.\
 **b.** A tag with the `topLevelTagGroup` does not appear at a HED tag group at the top level in an assembled HED annotation.\
-**c.** Multiple tags with the `topLevelTagGroup` attribute appear in the same top-level tag group. Note: a single `Delay` may be in the same group as a single `Duration`, `Onset`, `Offset`, or `Inset`.\
+**c.** Multiple tags with the `topLevelTagGroup` attribute appear in the same top-level tag group.\
 **d.** An `Event-context` group contains a tag other than `Event-context` that is not inside a tag group.\
 **e.** An `Event-context` group contains a curly brace column reference (`{column}`).
 
@@ -288,8 +284,6 @@ See [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for an explanat
 
 ### TEMPORAL_TAG_ERROR
 
-Note: For the purpose of `Onset`/`Offset` matching, `Def` or `Def-expand` tags with different placeholder substitutions are considered to be different.
-
 **a.** An `Offset`, `Onset`, `Inset`, `Duration`, or `Delay` tag does not appear in a tag group.\
 **b.** An `Offset`, `Onset`, `Inset`, `Duration`, or `Delay` tag appears in a nested tag group (not a top-level tag group).\
 **c.** An `Onset`, `Offset` or `Inset` tag is not grouped with exactly one `Def` tag or `Def-expand` group.\
@@ -303,7 +297,7 @@ Note: For the purpose of `Onset`/`Offset` matching, `Def` or `Def-expand` tags w
 **k.** An `Onset`, `Inset`, `Offset`, or `Delay` tag appears in an annotation for a table without an `onset` or equivalent column.\
 **l.** A `Duration` or `Delay` tag group contains extra tags or groups, or is missing the required group. A `Delay` group that does not contain `Onset`, `Offset`, or `Inset` MUST have exactly one inner group, so `(Delay/2 s)` alone is an error.\
 **m.** More than one of the tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` appears in the same group (`(Def/X, Onset, Offset)`, `(Duration/3 s, Onset, (Red))`), except that one `Delay` MAY be paired with one `Duration`, `Onset`, `Offset`, or `Inset`.\
-**n.** In a timeline table (a table with an `onset` or equivalent column), a `Duration` or `Delay` tag has a value that cannot be converted to the default units of its unit class (non-numeric value, invalid units, or units with no `conversionFactor`, such as `month` or `year`), so the delayed onset (`Delay`) or the end time (`Duration`) cannot be placed on the table's timeline. A `Duration` tag in a descriptor table MAY use any valid unit of its unit class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
+**n.** In a timeline table (a table with an `onset` or equivalent column), a `Duration` or `Delay` tag has a value that cannot be converted to the default units of its unit class (non-numeric value, invalid units, or units with no `conversionFactor`, such as `month` or `year`), so the delayed onset (`Delay`) or the end time (`Duration`) cannot be placed on the table's timeline. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is `n/a`. A `Duration` tag MAY appear in such a row.
 
 **See also:** [TAG_GROUP_ERROR](#tag_group_error).
@@ -325,7 +319,7 @@ See [3.2.4 Tags that take values](./03_HED_formats.md#324-tags-that-take-values)
 **a.** A tag value is incompatible with the specified value class.\
 **b.** A tag value with no value class is assumed to be textClass and contains invalid characters.\
 **c.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
-**d.** A value in a table column annotated by a sidecar value entry is invalid, in any row whose value is not `n/a` or blank, including rows whose assembled annotation does not use the column. Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
+**d.** A value in a table column annotated by a sidecar value entry is invalid (see [3.2.10.2. Table annotations](./03_HED_formats.md#32102-table-annotations)). Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
 
 See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for more information.
 
@@ -344,7 +338,8 @@ This section is organized by the type of schema format that results in the error
 **a.** The property of an `annotation` value (the `prefix:id` before the blank) has a prefix that is not a row of the Prefixes section.\
 **b.** The `prefix:id` of an `annotation` value is not a row of the External annotations section. A bare external term such as `glotto:afro1255` falls here; write `skos:exactMatch glotto:afro1255`.\
 **c.** A `dc:source` value names no row of the Sources section: it neither begins with a row's `source` name nor contains a URL under a row's `link`.\
-**d.** The value of a SKOS mapping property (`skos:exactMatch`, `skos:closeMatch`) is not in prefix notation (`skos:exactMatch C25499`, `skos:exactMatch https://example.org/C25499`), or its prefix is not a row of the Prefixes section.
+**d.** The value of a SKOS mapping property (`skos:exactMatch`, `skos:closeMatch`) is not in prefix notation (`skos:exactMatch C25499`, `skos:exactMatch https://example.org/C25499`), or its prefix is not a row of the Prefixes section.\
+**e.** A row of the External annotations section has a `prefix` that is not a row of the Prefixes section.
 
 The Prefixes, External annotations, and Sources rows of a partnered library's standard schema count as the library's own. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 
@@ -415,7 +410,7 @@ Note: tag extensions may contain `nonascii` characters.
 **b.** A deprecated tag is used as a `suggestedTag` or a `relatedTag` in a non-deprecated tag.\
 **c.** A child tag of a deprecated tag does not have the `deprecatedFrom` attribute.\
 **d.** A deprecated attribute is used on a non-deprecated element.\
-**e.** No longer used: a schema property cannot be deprecated (specification `4.0.0`).\
+**e.** No longer used: a schema property cannot be deprecated.\
 **f.** A deprecated unit class has non-deprecated units.\
 **g.** A tag has deprecated unit or value classes.\
 **h.** A unit class has a deprecated default unit.
@@ -424,7 +419,7 @@ Note: tag extensions may contain `nonascii` characters.
 
 **a.** A schema node name appears in the schema more than once.\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
-**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. A string listed in one class and derived in another is not an error: the listed unit wins. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -442,11 +437,11 @@ Library schema errors are specific to library schema. Library schema may also ra
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
 **h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
-**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner. Naming an existing unit class solely to add new units under it is not a duplication.\
+**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
-**m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema; the partner's reserved tags carried into a merged file are not affected. For an unmerged partnered library schema this is also reason i.\
+**m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.
 
 #### SCHEMA_MISSING_EXTRA\*
@@ -469,7 +464,7 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 **a.** A required schema section is missing.\
 **b.** The schema sections (corresponding to the prologue, schema, unit classes, unit modifiers, value classes, schema attributes, properties, epilogue, sources, prefixes, and external annotations) are not in the correct order and hence not detected.
 
-**Note:** The sources, prefixes, and external annotations sections are required in every schema; a schema without them can still be loaded (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)).
+**Note:** Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations).
 
 #### SCHEMA_VERSION_INVALID
 
@@ -537,3 +532,54 @@ This paragraph covers the released unpartnered library schema, SCORE `1.0.0`; a 
 **Schema file formats**
 
 - Standard schemas < `8.5.0` and library schemas partnered with them: the TSV files of these schemas were written with other header rows than those of [A.5.2. TSV header formats](./Appendix_A.md#a52-tsv-header-formats). A tool that reads the TSV format accepts them, and no tool writes them. For standard schema `8.4.0` and its partnered libraries, the `DataProperty`, `ObjectProperty`, and `AnnotationProperty` files have the columns `omn:Domain` and `omn:Range` after `Type`, and the `Sources`, `Prefixes`, and `AnnotationPropertyExternal` files have no `Attributes` column. For standard schema `8.3.0` and its partnered libraries, in addition, the `Tag` file has `rdfs:label` before `Level` and ends with an `omn:EquivalentTo` column (followed by an `Annotations` column in `lang_1.0.0`); the `Unit` file has `hasUnitClass` after `omn:SubClassOf` and ends with `omn:EquivalentTo`; the `UnitClass`, `UnitModifier`, and `ValueClass` files end with `omn:EquivalentTo`; and there are no `Sources`, `Prefixes`, or `AnnotationPropertyExternal` files. Standard schemas < `8.3.0` have no TSV files. No error code applies.
+
+## B.4. Specification-version notes
+
+This section collects the sentences, removed from the chapters and appendices, that named the specification version in which a rule was introduced or first stated. It is a temporary list for review and is not normative.
+
+- Chapter 3, 3.1.1. Schema versions: "A standard schema version earlier than `8.0.0` is not supported: a version specification that names one fails to load (specification `4.0.0`)."
+- Chapter 3, 3.1.2.3. Merge groups: "The rules for combining compatible partnered library schemas were introduced in HED specification version `4.0.0`."
+- Chapter 3, 3.1.4.2. The prologue: "The comma is allowed from specification `4.0.0`."
+- Chapter 3, 3.1.4.4. Unit classes and units: "A placeholder MUST NOT have more than one unit class (specification `4.0.0`); a `unitClass` attribute listing several unit classes is an error."
+- Chapter 3, 3.1.4.4. Unit classes and units: "The plurals are listed from specification `4.0.0`; earlier versions referred to a pluralize function without giving the plurals."
+- Chapter 3, 3.1.4.4. Unit classes and units: "Before specification version `4.0.0`, unit names were case-insensitive."
+- Chapter 3, 3.1.4.5. Unit modifiers: "Before specification version `4.0.0`, tools applied the modifier to the whole compound unit string."
+- Chapter 3, 3.1.4.9. The epilogue: "The comma is allowed from specification `4.0.0`."
+- Chapter 3, 3.1.4.10. Sources, prefixes, and external annotations: "The rules in this section were codified in HED specification `4.0.0`; they apply to every schema: standard schemas and partnered and unpartnered library schemas."
+- Chapter 3, 3.2.3. Tag case-sensitivity, after "The value that follows a definition name, as in `Def/MyDef/abc`, ...": "This is stated from specification `4.0.0`; earlier versions did not say whether the value was included."
+- Chapter 3, 3.2.5. Tag extensions: "Rule 6 is stated from specification `4.0.0`."
+- Chapter 3, 3.2.5. Tag extensions, after "A `#` after a reserved tag that takes no value ...": "These rules are stated from specification `4.0.0`."
+- Chapter 3, 3.2.8. Reserved tags, after "This section states what each column requires of an annotation; ...": "The rules are stated from specification `4.0.0`."
+- Chapter 3, 3.2.8.5. The `Event-context` tag: "These rules are stated from specification `4.0.0`."
+- Chapter 3, 3.2.9. Sidecars, after "A sidecar that is stored in a file is encoded ...": "This statement is made from specification `4.0.0`; earlier versions said nothing about the encoding."
+- Chapter 3, 3.2.9.1. Sidecar entries, after "In the same way, a categorical value matches a key ...": "This is stated from specification `4.0.0`."
+- Chapter 3, 3.2.9.2. Sidecar validation: "The rule applies to every top-level key, whether or not its entry has a `"HED"` key, and is stated from specification `4.0.0`."
+- Chapter 3, 3.2.9.2. Sidecar validation, after "In a categorical entry, a column value listed as a key under ...": "This rule is stated from specification `4.0.0`."
+- Chapter 3, 3.2.9.2. Sidecar validation, after "The annotation of a value entry MUST contain a `#`, ...": "This is stated from specification `4.0.0`."
+- Chapter 3, 3.2.9.3. Sidecar curly braces: "The curly brace notation is new with HED specification version `3.2.0`."
+- Chapter 3, 3.2.9.3. Sidecar curly braces: "The notation is defined here for BIDS sidecars, but from specification `4.0.0` it applies to any tabular container whose per-row annotation is assembled from named columns in the same way: a column-level annotation (a value template or a categorical mapping) may reference another HED-annotated column of the same table, or `HED` for the table's per-row HED column."
+- Chapter 3, 3.2.9.3. Sidecar curly braces: "Rule 10 is stated from specification `4.0.0`."
+- Chapter 3, 3.2.10. Tabular files and structures, after "A byte-order mark at the start of the file is ...": "These two statements are made from specification `4.0.0`; earlier versions said nothing about the encoding."
+- Chapter 3, 3.2.10. Tabular files and structures: "A column name MUST NOT appear more than once in the first line; this rule is stated from specification `4.0.0`, where earlier versions said the names should be unique."
+- Chapter 3, 3.2.10. Tabular files and structures, after "A column name MUST NOT begin or end with whitespace, ...": "This rule is stated from specification `4.0.0`; earlier versions said nothing about whitespace in column names."
+- Chapter 3, 3.2.10. Tabular files and structures, after "A name made only of whitespace is not blank but ...": "This rule is stated from specification `4.0.0`."
+- Chapter 3, 3.2.10. Tabular files and structures, after "Every line other than the first MUST have as many ...": "These two rules are stated from specification `4.0.0`; earlier versions said nothing about empty lines or the number of cells in a row."
+- Chapter 3, 3.2.10. Tabular files and structures, after "A validator is not required to check a table that ...": "This scope is stated from specification `4.0.0`."
+- Chapter 3, 3.2.10. Tabular files and structures: "From specification `4.0.0` these column-name rules apply to every HED-annotated table whose columns have names, however the table stores them, not only to `.tsv` files: the header row of a HED-annotated spreadsheet (such as an Excel worksheet) and the column names that a tabular container such as an NWB table stores with its columns are held to them too, whether a tool refers to the columns by name or by column number."
+- Chapter 3, 3.2.10.2. Table annotations, after "The `HED` column, whose HED strings may have blanks around ...": "This rule is stated from specification `4.0.0`."
+- Chapter 3, 3.2.10.4. Table-level processing: "These rules are stated from specification `4.0.0`."
+- Chapter 7, 7.3.6. Lazy partnering: "The rules for lazy partnering were codified in HED specification `4.0.0`."
+- Appendix A, A.1.3. Value classes: "The date MUST also exist in the Gregorian calendar (HED specification `4.0.0`): `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid."
+- Appendix A, A.1.4.2. annotation: "The value has the form `prefix:id value` (HED specification `4.0.0`): `prefix:id` names a row of the External annotations section ..."
+- Appendix A, A.2.5.7. Schema sources, after "The value of any other pair MUST NOT contain a ...": "This rule is stated from specification `4.0.0`."
+- Appendix A, A.5.2. TSV header formats, after "A tool that reads a schema in TSV format MUST also accept the header rows ...": "This is stated from specification `4.0.0`."
+- Appendix A, A.6. Reserved tags file: "The file is introduced in specification `4.0.0`."
+- Appendix A, A.6.1. File layout: "Both fields are introduced in specification `4.0.0`, in which the file version of each file is `1.0.0`."
+- Appendix A, A.7. Character sets file: "The file is introduced in specification `4.0.0`."
+- Appendix A, A.8. Unit plurals file: "The file is introduced in specification `4.0.0`."
+- Appendix B, DEFINITION_INVALID: "**b.** No longer used: an empty inner group in a definition is [TAG_EMPTY](#tag_empty) (c) from specification `4.0.0`."
+- Appendix B, PLACEHOLDER_INVALID: "Reason **f** is stated in this form from specification `4.0.0`."
+- Appendix B, SIDECAR_INVALID: "**c.** No longer used: a sidecar that refers in curly braces to a column with no HED is [SIDECAR_BRACES_INVALID](#sidecar_braces_invalid) (a) from specification `4.0.0`."
+- Appendix B, TABULAR_INVALID: "Reason (d) is stated from specification `4.0.0`."
+- Appendix B, TABULAR_INVALID: "Reasons (e) and (f) are stated from specification `4.0.0`, as BIDS also requires (BIDS TSV_EMPTY_LINE and TSV_EQUAL_ROWS)."
+- Appendix B, SCHEMA_DEPRECATION_ERROR: "**e.** No longer used: a schema property cannot be deprecated (specification `4.0.0`)."

@@ -24,11 +24,11 @@ Tools may assume that validated HED tags do not have leading, trailing, or conse
 
 In addition to being properly formed, validated HED strings will correspond to terms in the schemas under which they were validated.
 
-Tools MUST NOT distinguish between variations in case for the same tag term. Units and the values that replace a `#` placeholder keep their case.
+Tools treat case as stated in [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity).
 
 Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes.
 
-**Note**: At this time it is not required that terms with specified unit classes always have associated units. However, it is implicitly assumed that if the units are omitted in this case, the value has the default units.
+**Note**: Units are optional; what a value without units means is stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values).
 
 See [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms) for more information on tag forms.
 
@@ -62,7 +62,7 @@ HED-compliant tools SHOULD NOT rely on the order that HED tags appear within a s
 HED-compliant tools SHOULD be able to expand, shrink, or remove definitions.
 ```
 
-HED definitions MUST only appear in sidecars in dummy entries or in an accompanying definition list. Actual `Definition` groups MUST NOT appear in the `HED` column of tables.
+Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
 ## 6.2. Table-level handling
 
@@ -80,7 +80,7 @@ Tools SHOULD make explicit whether they support insertion of actual events for `
 
 ### 6.3.1. BIDS tabular files
 
-A BIDS tabular file is a tab-separated value file with extension `.tsv`. The file contains a single table with a one-line header containing the column names. The remaining lines in the file represent rows in the table. HED requires that no line after the header be empty and that every line have as many tab-separated cells as the header (see [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures)). HED has been incorporated into the BIDS standard as the mechanism for annotating BIDS tabular files. A BIDS tabular file can be optionally accompanied by one or more similarly named `.json` files (i.e., sidecars) containing metadata for the file.
+A BIDS tabular file is a tab-separated value file with extension `.tsv`. The file contains a single table with a one-line header containing the column names. The remaining lines in the file represent rows in the table. HED's rules for such a file are stated in [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures). HED has been incorporated into the BIDS standard as the mechanism for annotating BIDS tabular files. A BIDS tabular file can be optionally accompanied by one or more similarly named `.json` files (i.e., sidecars) containing metadata for the file.
 
 The most common types of BIDS tabular files are shown in the following table.
 
@@ -97,7 +97,7 @@ The most common types of BIDS tabular files are shown in the following table.
 
 HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables allow `Onset`, `Inset`, `Offset`, and `Delay` tags in their annotations and receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that these tags are properly matched.
 
-**Tables that are not timeline tables are not permitted to use `Onset`, `Inset`, `Offset`, or `Delay` tags in their annotations.**
+The tags allowed only in timeline tables are given by the Timeline only column of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 The following shows an excerpt from a BIDS `events.tsv` file:
 

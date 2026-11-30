@@ -76,7 +76,7 @@ A comma-separated list of HED tags and/or tag-groups.
 
 ### HED tag
 
-A valid path along one branch of a HED vocabulary hierarchy. A valid long-form HED tag is a slash-separated path following the schema tree hierarchy from its root to a term along some branch. The short form of a tag is the last schema node of its path alone; a path that starts at a node between the root and the last node is an intermediate form. A value or an extension that follows the last schema node is kept in every form: `Weight/3 lbs` is a short form. No white space is allowed within terms themselves. For example, the long form of the HED tag specifying an experiment participant is: `Property/Agent-property/Agent-task-role/Experiment-participant`. The short form is `Experiment-participant`; the intermediate forms are `Agent-task-role/Experiment-participant` and `Agent-property/Agent-task-role/Experiment-participant`. HED tools MUST treat the long, intermediate, and short forms of a tag interchangeably.
+A valid path along one branch of a HED vocabulary hierarchy. A valid long-form HED tag is a slash-separated path following the schema tree hierarchy from its root to a term along some branch. The short form of a tag is the last schema node of its path alone; a path that starts at a node between the root and the last node is an intermediate form. A value or an extension that follows the last schema node is kept in every form: `Weight/3 lbs` is a short form. No white space is allowed within terms themselves. For example, the long form of the HED tag specifying an experiment participant is: `Property/Agent-property/Agent-task-role/Experiment-participant`. The short form is `Experiment-participant`; the intermediate forms are `Agent-task-role/Experiment-participant` and `Agent-property/Agent-task-role/Experiment-participant`.
 
 ### hedId
 
@@ -96,7 +96,7 @@ The set of schemas that a version specification lists in the same namespace. The
 
 ### Namespace
 
-A named partition of the vocabulary used when several schemas are combined. The schemas listed in a version specification with the same namespace name form one merge group; those listed with no namespace name form the merge group of the default namespace. Every unpartnered library schema MUST be alone in its own namespace.
+A named partition of the vocabulary used when several schemas are combined. The schemas listed in a version specification with the same namespace name form one merge group; those listed with no namespace name form the merge group of the default namespace.
 
 ### Namespace prefix
 
@@ -124,7 +124,7 @@ A continuous recording of data from an instrument in a single session without re
 
 ### Reserved tag
 
-A tag with a specified meaning in the HED ecosystem that individual HED schemas cannot redefine. Standard schemas mark these tags with the `reserved` attribute. Some reserved tags determine the structure of an annotation. These tags and their validation rules are defined in the file [`docs/source/_static/reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) of the specification repository, and all HED validators SHOULD use this file to handle them. Other reserved tags are defined for specific uses by downstream tools.
+A tag with a specified meaning in the HED ecosystem that individual HED schemas cannot redefine. Standard schemas mark these tags with the `reserved` attribute. Some reserved tags determine the structure of an annotation. These tags and their validation rules are defined in the file [`docs/source/_static/reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) of the specification repository. Other reserved tags are defined for specific uses by downstream tools.
 
 ### Schema attribute
 
