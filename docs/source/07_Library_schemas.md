@@ -28,7 +28,7 @@ Annotations using this version specification must prefix every tag from the stan
 
 ## 7.3. Partnered library schemas
 
-A **partnered library schema** is tied to a specific version of the HED standard schema and designed to be used with its partner as a unified vocabulary in a single namespace. A given library schema version is either **partnered** or **unpartnered** depending on whether its header has the `withStandard="x.y.z"` attribute, where `x.y.z` is the version of its standard schema partner. **A new version of a partnered library schema MUST be partnered with the latest released standard schema at the time the library version is released.** While it is in development it may be partnered with a prerelease of the standard schema. The partner can never be earlier than `8.2.0` (see [3.1.2.1. Partnered vs unpartnered](./03_HED_formats.md#3121-partnered-vs-unpartnered)). Unpartnered library schemas do not have a `withStandard` attribute. The filenames for library schemas are the same regardless of partnership.
+A **partnered library schema** is tied to a specific version of the HED standard schema and designed to be used with its partner as a unified vocabulary in a single namespace. A given library schema version is either **partnered** or **unpartnered** depending on whether its header has the `withStandard="x.y.z"` attribute, where `x.y.z` is the version of its standard schema partner. **A new version of a partnered library schema MUST be partnered with the latest released standard schema at the time the library version is released.** While it is in development it may be partnered with a prerelease of the standard schema. The versions a partner may have are stated in [3.1.2.1. Partnered vs unpartnered](./03_HED_formats.md#3121-partnered-vs-unpartnered). Unpartnered library schemas do not have a `withStandard` attribute. The filenames for library schemas are the same regardless of partnership.
 
 ### 7.3.1. Partnered file formats
 
@@ -72,11 +72,11 @@ There are several significant differences between merged and unmerged partnered 
 
 - An unmerged schema SHOULD have a non-empty prologue and epilogue that explain the purpose of the library schema (the sections themselves are always present, see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). The contents of these prologue and epilogue sections become the prologue and epilogue, respectively, in the merged schema. The prologue and epilogue of the standard schema are omitted in the merged schema.
 
-- With the exception of the prologue and epilogue sections, the merged form of library schema `xxx` has the `inLibrary=xxx` attribute on every schema element and schema attribute that is in the library and on every row that the library contributes to the extra sections (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). Here `xxx` is the name of the library. The unmerged form has no `inLibrary` attributes. The `inLibrary` attribute is added or removed automatically when a schema file is written depending on whether the output is being written in merged or unmerged format.
+- With the exception of the prologue and epilogue sections, the merged form of library schema `xxx` has the `inLibrary=xxx` attribute on every schema element and schema attribute that is in the library and on every row that the library contributes to the extra sections (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). Here `xxx` is the name of the library. The unmerged form has none (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
 
 - The schema properties section of an unmerged library schema MUST always be empty except for its section header. The schema properties section of a merged schema will have only the standard schema properties.
 
-- An unmerged schema MUST only include content in the auxiliary sections and the extra sections (Sources, Prefixes, and External annotations) that it explicitly extends. Otherwise, the section is present and empty except for its section header in that format. A tool writing the schema includes every section (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)). The merged version will have all of the section values from both the library schema and its partner.
+- An unmerged schema MUST only include content in the auxiliary sections and the extra sections (Sources, Prefixes, and External annotations) that it explicitly extends. Every other section is written empty (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). The merged version will have all of the section values from both the library schema and its partner.
 
 - In an unmerged schema, nodes with the `rooted=XXX` schema attribute MUST be top-level tags, and `XXX` MUST correspond to a node in the standard schema. In the merged schema, nodes with the `rooted=XXX` schema attribute are placed directly under the standard schema node `XXX`.
 
@@ -86,13 +86,13 @@ There are several significant differences between merged and unmerged partnered 
 
 To support partnered library schema the following items were introduced:
 
-| Name           | Type              | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| -------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `withStandard` | Header attribute  | <ul><li>Indicates that this is a partnered library schema.</li><li>Its value is the version of its standard schema partner.</li></ul>                                                                                                                                                                                                                                                                                                                                                                           |
-| `unmerged`     | Header attribute  | <ul><li>A value of "true" indicates that this schema contains only library information.</li><li>Its value is either "true" or "false" (case-insensitive).</li><li>If "false", the attribute SHOULD be omitted.</li></ul>                                                                                                                                                                                                                                                                                        |
-| `inLibrary`    | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>The attribute appears only in merged schemas.</li><li>An element contributed by more than one library in a merge group carries one `inLibrary` value per contributing library, and the attribute is excluded from element compatibility comparisons.</li></ul>                                                                                      |
-| `rooted=XXX`   | Node attribute    | <ul><li>Indicates that this library schema node is to appear directly under<br/> standard schema node `XXX` in the merged schema.</li><li>A node with the `rooted` attribute MUST be<br/>a top-level node in the unmerged schema.</li></ul>                                                                                                                                                                                                                                                                     |
-| `reserved`     | Node attribute    | <ul><li>Indicates that this node has a specified meaning in the HED ecosystem; see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li><li>**Can only appear in standard schemas.**</li><li>Its use on an element of any library schema is an error; in a merged partnered library schema it appears only on the partner's elements, those without the `inLibrary` attribute.</li><li>A library schema MUST NOT define a tag with a reserved name or root a node under a reserved tag.</li></ul> |
+| Name           | Type              | Role                                                                                                                                                                                                                                                                                                         |
+| -------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `withStandard` | Header attribute  | <ul><li>Indicates that this is a partnered library schema.</li><li>Its value is the version of its standard schema partner.</li></ul>                                                                                                                                                                        |
+| `unmerged`     | Header attribute  | <ul><li>A value of "true" indicates that this schema contains only library information.</li><li>Its value is either "true" or "false" (case-insensitive).</li><li>If "false", the attribute SHOULD be omitted.</li></ul>                                                                                     |
+| `inLibrary`    | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>Its treatment when schemas are merged is stated in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations).</li></ul> |
+| `rooted=XXX`   | Node attribute    | <ul><li>Indicates that this library schema node is to appear directly under<br/> standard schema node `XXX` in the merged schema.</li><li>Its rules are stated in [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged).</li></ul>                                                                            |
+| `reserved`     | Node attribute    | <ul><li>Indicates that this node has a specified meaning in the HED ecosystem; see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li><li>Where it may appear is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li></ul>                                          |
 
 ### 7.3.5. Motivation for partners
 
@@ -146,7 +146,7 @@ schema validation and analysis tools.
 
 With the possible (and rare) exception of new `unitClasses` and `units`, partnered library schemas
 usually have empty auxiliary sections. The empty sections
-are still written in every format; they are not removed from the file.
+are still written (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)).
 
 While new value class and schema attribute definitions are allowed in library schemas, this is strongly discouraged. If a new entry is needed, contact the HED Working Group (hed.maintainers@gmail.com) to see if the
 entry might be added to the standard schema instead.
@@ -245,7 +245,7 @@ The element compatibility rules apply to the auxiliary elements (unit classes, u
 
 Most library schema developers work with unmerged MediaWiki or unmerged TSV format. Developers SHOULD always validate the schema before converting to XML. Only validated versions of the schema SHOULD be uploaded to the GitHub [hed-schemas](https://github.com/hed-standard/hed-schemas) repository. The [online HEDtools](https://hedtools.org/hed/schemas) provide easy access to tools for schema validation, conversion, and comparison. More information about the development process is contained in the HED [Schema developers guide](https://www.hedtags.org/hed-schemas/developer_guide.html).
 
-Because a new version of a partnered library schema MUST be partnered with the latest standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)), developers release new versions whenever HED updates its standard schema. This ensures that the partnered library schema benefits from the latest updates to HED features and tools.
+Because of the partnering rule of [7.3. Partnered library schemas](#73-partnered-library-schemas), developers release new versions whenever HED updates its standard schema. This ensures that the partnered library schema benefits from the latest updates to HED features and tools.
 
 If the update can be done without conflict, this update may be initiated as part of the release mechanism by the maintainers of the HED repositories.
 
@@ -266,8 +266,7 @@ A library schema MUST use semantic versioning and follow the versioning update r
 the HED standard schema as specified in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
 <br/>&nbsp;<br/>
 3. **Tag uniqueness**:<br/>
-Every term MUST be unique within the library schema and MUST
-conform to the rules for HED schema terms.
+The terms of a library schema follow the rules for nodes in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section), uniqueness included.
 <br/>&nbsp;<br/>
 4. **Have a meaningful prologue**:<br/>
 The schema SHOULD include a prologue section giving an overview, purpose and scope
@@ -294,15 +293,13 @@ This is required for HED search generalizability.
 
 Validators enforce rules 1 and 3 and the version format of rule 2. The version update rules of rule 2, the content of the prologue and epilogue (rules 4 and 5), and rules 6 through 9 are the responsibility of the schema designers and review committees.
 
-In general, library schema developers SHOULD avoid adding schema terms that duplicate those found in the latest HED standard schema at the time of release. For partnered library schemas this is a strict requirement: the unmerged library schema cannot contain a tag that appears in its standard schema partner; the merged form necessarily contains all of its partner's tags. Library schema developers SHOULD also try to avoid overlap of terms found in other schema libraries.
-
-All HED schemas, including library schemas, MUST use [semantic versions](https://semver.org/) and adhere to the rules specified in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
+In general, library schema developers SHOULD avoid adding schema terms that duplicate those found in the latest HED standard schema at the time of release. For partnered library schemas this is a strict requirement: an unmerged partnered library schema MUST NOT have a schema element or schema attribute with the same name as one of its standard schema partner, except a unit class that it names only to add new units under it; the merged form necessarily contains all of its partner's tags. Library schema developers SHOULD also try to avoid overlap of terms found in other schema libraries.
 
 If your application requires schema classes that are not available in the standard HED schema and you would like these classes to be supported, please make a request using the [issues](https://github.com/hed-standard/hed-schemas/issues) forum of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 ### 7.4.2. Unpartnered design rules
 
-A new library schema is partnered with the latest released standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)). A new unpartnered library schema is not supported until rules for one are specified: [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. An unpartnered schema MUST NOT carry the `reserved` attribute and MUST NOT define a tag whose name is a reserved tag of the standard schema; definitions and temporal scope come from a standard schema, either partnered with the library or listed separately in the version specification (see [7.5. Library schemas in BIDS](#75-library-schemas-in-bids)).
+A new library schema is partnered with the latest released standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)). A new unpartnered library schema is not supported until rules for one are specified: [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. The rules of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for library schemas apply to it; definitions and temporal scope come from a standard schema, either partnered with the library or listed separately in the version specification (see [7.5. Library schemas in BIDS](#75-library-schemas-in-bids)).
 
 ### 7.4.3. Partnered design rules
 
@@ -313,15 +310,13 @@ Partnered library schemas are now the recommended format for the reasons listed 
 class: tip
 ---
 1. **Check for overlap**:<br/>
-The terms in the partnered library schema MUST NOT duplicate terms present in its partnered
-standard schema, and no term may be rooted under a reserved tag such as `Onset`.
+The terms of a partnered library schema follow [7.4.1. General design rules](#741-general-design-rules) on duplicates, and no term may be rooted under a reserved tag (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)).
 <br/>&nbsp;<br/>
 2. **Use the latest released version of the standard schema**:<br/>
-A partnered library schema MUST be partnered with the latest released standard schema when it is released; see [7.3. Partnered library schemas](#73-partnered-library-schemas).
+A partnered library schema follows the partnering rule of [7.3. Partnered library schemas](#73-partnered-library-schemas).
 <br/>&nbsp;<br/>
 3. **The auxiliary sections of the unmerged partnered library schema are usually empty**:<br/>
-The auxiliary sections of an unmerged partnered library schema MUST be empty
-unless a new item is added to a section, in which case only that item MUST appear.
+The auxiliary sections of an unmerged partnered library schema hold only the items it adds (see [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged)).
 <br/>&nbsp;<br/>
 4. **Seek reviews early in the process**:<br/>
 Any additions to the auxiliary sections MUST be reviewed by the HED Working Group to

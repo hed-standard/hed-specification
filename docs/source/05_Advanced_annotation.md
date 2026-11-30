@@ -6,7 +6,7 @@ The `Definition` tag allows researchers to create a name to represent a group of
 
 Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 
-A **HED definition** is a tag group that includes one `Definition` tag whose required child value is the definition's name. The definition tag group may also include an internal tag-group specifying the definition's content; a definition without a placeholder may omit it. The following summarizes the syntax of HED definitions.
+A **HED definition** is a tag group that includes one `Definition` tag whose required child value is the definition's name. Its form is stated in [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag). The following summarizes the syntax of HED definitions.
 
 `````{admonition} Syntax summary for HED definitions.
 
@@ -24,8 +24,7 @@ A **HED definition** is a tag group that includes one `Definition` tag whose req
 :class: tip
 1. *xxx* is the name of the definition, and *(definition-content)* is a tag group
 containing the tags representing the definition's contents.
-2. If the *xxx/#* form is used, then the *(definition-content)* MUST contain a single `#`
-representing a value to be substituted for when the definition is used.
+2. The *xxx/#* form is used for a definition whose *(definition-content)* holds a `#` (see [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag)).
 3. A definition without a *(definition-content)* is sometimes used as a general purpose definition for
 anchoring `Onset` groups with varying content.
 
@@ -64,7 +63,7 @@ The next example gives a definition that uses a placeholder representing a prese
 
 ```
 
-Definitions may only appear in dummy entries of JSON sidecars and as external dictionaries. Definitions cannot be nested. Further, definitions MUST appear as top-level tag groups.
+Where definitions may appear and how they are placed in an annotation are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
 The validation checks made by the HED validator when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents. Additional checks for temporal scope are discussed in [Chapter 5.2: Using definitions](05_Advanced_annotation.md#52-using-definitions) and [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 
@@ -91,8 +90,7 @@ The following summarizes `Def` tag syntax rules.
 :class: tip
 1. *xxx* is the name of the definition.
 2. *yyy* is the value that is substituted for the definition's placeholder if it has one.
-3. If the *xxx/yyy* form is used, then the corresponding definition's tag-group MUST contain a single `#`
-representing a value to be substituted for when the definition is used.
+3. The *xxx/yyy* form is used for a definition that has a placeholder (see [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags)).
 ````
 `````
 
@@ -110,7 +108,7 @@ The following example shows how `Def` is used in annotation.
 
 ### 5.2.2. The *Def-expand* tag
 
-The `Def-expand` tag provides an alternative to `Def` tag in annotations. Unlike the `Def` tag, a `Def-expand` tag MUST be in a tag group that includes an inner tag group with the definition's contents, when the definition has contents (see [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags)). If the definition includes a placeholder, the placeholder in these contents MUST be replaced by the appropriate value.
+The `Def-expand` tag provides an alternative to `Def` tag in annotations. Unlike the `Def` tag, a `Def-expand` tag is written in a group with the definition's contents; the rules are stated in [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags).
 
 The following summarizes `Def-expand` tag syntax rules.
 
@@ -129,8 +127,7 @@ The following summarizes `Def-expand` tag syntax rules.
 :class: tip
 1. *xxx* is the name of the definition.
 2. *yyy* is the replacement value for the `#` placeholder.
-3. If the *xxx/yyy* form is used in the `Def-expand`, then the replacement value (*yyy* above)
-MUST replace placeholders both in the definition's name and its contents.
+3. In the *xxx/yyy* form, *yyy* replaces the placeholder in the definition's name and contents.
 4. The forms without an inner group are used only for a definition that has no contents.
 ````
 `````
@@ -164,13 +161,13 @@ The mechanisms are summarized in the following table and discussed in more detai
 | Tag             | Meaning                                  | Usage                                                                                                                                                                                                                     |
 | --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Onset`         | Marks start of event.                    | Used with a `Def` tag or `Def-expand` group anchor. <br/>The corresponding end is marked using<br/> `Onset` or `Offset` with same anchor.                                                                                 |
-| `Offset`        | Marks end of event.                      | Used with a `Def` tag or `Def-expand` group anchor. <br/> Must be preceded by an `Onset` <br/> anchored by the same definition.                                                                                           |
-| `Inset`         | Marks event intermediate pt              | Used with a `Def` tag or `Def-expand` group anchor.<br/> Must be within an `Onset` and `Offset`<br/>for an `Onset` marker with the same anchor.                                                                           |
+| `Offset`        | Marks end of event.                      | Used with a `Def` tag or `Def-expand` group anchor. <br/> Marks the end of the process started by<br/> an `Onset` with the same anchor.                                                                                   |
+| `Inset`         | Marks event intermediate pt              | Used with a `Def` tag or `Def-expand` group anchor.<br/> Marks a point of the process started by<br/> an `Onset` with the same anchor.                                                                                    |
 | `Duration`      | Marks end of an event.                   | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration.                                      |
 | `Delay`         | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
 | `Event-context` | Context of ongoing events.               | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group.                                                                                                              |
 
-All of these tags MUST appear in a `topLevelTagGroup`, which implies that they can't be nested.
+The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 ### 5.3.1. Using `Onset` and `Offset`
 
@@ -209,7 +206,7 @@ The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expa
 This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect for that particular scoped event
  and not for all events anchored by *Def/xxx*.
-5. If the *Def/xxx/#* form is used, the `#` MUST be replaced by an actual value.
+5. In the *Def/xxx/#* form, the `#` is replaced by an actual value.
 6. The entire definition identifier *Def/xxx/#*, including the value substituted for the `#`,
 is used as the anchor for temporal scope.
 ````
@@ -300,8 +297,7 @@ The following table summarizes `Inset` usage. **Note**: A `Def-expand/xxx` tag g
 2. *yyy* is the value substituted for a definition's placeholder if it has one.
 3. The *(tag-group)*, which is optional, contains information specific to that intermediate point in the ongoing event. This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect at that particular point.
-5. If the *Def/xxx/#* form is used, the `#` MUST be replaced by an actual value that is
-the same as the value used for its `Onset`.
+5. If the *Def/xxx/#* form is used, the `#` is replaced by the value used for its `Onset`.
 ````
 `````
 
@@ -332,9 +328,9 @@ The following table summarizes the syntax for `Duration`.
 ````
 `````
 
-`Duration` tags do not use a definition anchor. `Duration` MUST be grouped with tags representing additional information associated with the temporal scope of that event.
+`Duration` tags do not use a definition anchor. The rules for `Duration` groups are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
-The `Duration` tag MUST appear in a top level tag group that may include an additional `Delay` tag. If the `Duration` appears with `Delay`, the end of the temporal event is the onset of the current event plus the delay value plus the duration value.
+If the `Duration` appears with `Delay`, the end of the temporal event is the onset of the current event plus the delay value plus the duration value.
 
 Several events with temporal-scopes defined by `Duration` tag groups may appear in the annotations associated with the same event marker.
 
@@ -354,7 +350,7 @@ Several events with temporal-scopes defined by `Duration` tag groups may appear 
 
 The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5. Event contexts](./05_Advanced_annotation.md#55-event-contexts).
 
-In a timeline table such as the one contained in a BIDS `events.tsv`, the `Duration` value is added to the time in the row's `onset` column, so its unit, given or default (`s`), MUST have a `conversionFactor` (`s`, `ms`, `minute`, `hour`, `day`); `month` and `year` have none and are errors there. In a descriptor table such as the one contained in `participants.tsv`, where nothing is placed on a timeline, `Duration/3 years` is valid.
+The units that a `Duration` value may use in a timeline table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
 The `Duration` tag is convenient because its use does not require a definition. However, the ending time point of events whose temporal scope is defined with `Duration` is not marked by an explicit event in the data recording. This has distinct disadvantages for analysis if the offset is expected to elicit a neural response, which is the case for many events involving visual or auditory presentations.
 
@@ -387,7 +383,7 @@ The following table summarizes the syntax for `Delay`.
 ````
 `````
 
-`Delay` is only meaningful on a timeline, so it MUST appear only in timeline tables such as the one appearing in a BIDS `events.tsv` file. The `Delay` value MUST use a time unit that converts to the default time unit (`s`): the unit has a `conversionFactor`, multiplied by the factor of its SI modifier if it has one (`ms` converts as 0.001 x 1.0), as described in [A.1.4.3. conversionFactor](./Appendix_A.md#a143-conversionfactor). Since `month` and `year` units do not have a `conversionFactor` to the default units, they cannot be unambiguously mapped onto the experimental timeline and cannot be used with `Delay`. A value with no unit is in the default unit.
+`Delay` is only meaningful on a timeline; the tables in which it may appear and the units its value may use are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
 A typical use case for `Delay` is when a secondary stimulus appears offset from the first. A typical use case for `Delay` combined with `Duration` is the encoding of a participant response, where the reaction time is measured relative to a secondary stimulus (such as a 'go').
 
@@ -446,7 +442,7 @@ Event annotations generally focus on describing what happened at the instant an 
 
 The process of event context mapping SHOULD be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
 
-In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by enduring or scoped events. However, annotators may use the tag when an event has explicit context information that must be accounted for. Tools are available to insert the appropriate `Event-context` at analysis time. The `Event-context` has the `unique` attribute, implying that only one `Event-context` tag group may appear in the assembled HED annotation corresponding to each time-marker value.
+In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by enduring or scoped events. However, annotators may use the tag when an event has explicit context information that must be accounted for. Tools are available to insert the appropriate `Event-context` at analysis time. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
 
 The following example shows the `Event-context` groups that a tool generates for a table in which a movie plays from 1.0 s to 5.0 s and a sound lasts from 2.5 s to 4.5 s. The rules are given in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 
@@ -469,13 +465,11 @@ The following example shows the `Event-context` groups that a tool generates for
 
 ````{admonition} Notes:
 :class: tip
-1. The `Event-context` may only appear in a top-level tag group of an assembled HED string.
-2. An event can have at most one `Event-context` tag group in its assembled HED annotation.
-3. HED-compliant analysis tools SHOULD insert the annotations describing each temporally
+1. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
+2. HED-compliant analysis tools SHOULD insert the annotations describing each temporally
 scoped event into the `Event-context` tag group of the event markers later than
 its start and earlier than its end (see [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag))
 during final assembly before analysis of the event.
-4. Each of these internal annotations MUST be in its own group, representing a distinct event process; the `Event-context` group contains no tags other than `Event-context` outside these groups.
 ````
 `````
 
