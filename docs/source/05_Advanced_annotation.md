@@ -274,7 +274,7 @@ Because tools need to have the definitions in hand when fully expanding during v
 
 ### 5.3.2. Using `Inset`
 
-The `Inset` tag group marks an intermediate point in an event of temporal extent defined by `Onset` and `Offset`. Like the `Offset`, the `Inset` tag is anchored by a `Def` tag or `Def-expand` tag group that is the anchor of its enclosing `Onset`.
+The `Inset` tag group marks an intermediate point of an ongoing event process started by an `Onset` (see [3.2.8.3. `Onset`, `Offset`, and `Inset`](./03_HED_formats.md#3283-onset-offset-and-inset)). Like the `Offset`, the `Inset` tag is anchored by a `Def` tag or `Def-expand` tag group that is the anchor of its enclosing `Onset`.
 
 The `Inset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event. As with all HED tags and groups, order does not matter.
 
