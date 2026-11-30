@@ -258,7 +258,7 @@ The regular expression, also the `value_class_words.dateTimeClass` entry of [`ch
 ```text
 ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:2[0-3]|[01][0-9]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,6})?(?:Z|[+-](?:2[0-3]|[01][0-9]):[0-5][0-9])?$
 ```
-3. The date MUST also exist in the Gregorian calendar (HED specification `4.0.0`): `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
+3. The date MUST also exist in the Gregorian calendar: `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
 The BIDS specification requires validators to reject such dates; HED validators check the calendar after the expression, for every schema version.
 Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `t` or `z`, `+hhmm`, basic format, week dates) are not valid.
 NWB's `isodatetime` type accepts every value of this format.
@@ -401,7 +401,7 @@ For example, the `numericClass` value class includes `allowedCharacter` entries 
 
 #### A.1.4.2. annotation
 
-The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value` (HED specification `4.0.0`): `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value SHOULD name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property SHOULD be in prefix notation, and the prefix of the term (`ncit:`) SHOULD be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
+The `annotation` attribute attaches a property from an external ontology or vocabulary to a HED schema element. The value has the form `prefix:id value`: `prefix:id` names a row of the External annotations section ([A.1.8. External annotations](#a18-external-annotations)), whose `prefix` is a row of the Prefixes section ([A.1.7. Schema prefixes](#a17-schema-prefixes)), and `value` is that property's value. For example, `rdfs:comment Should have this tag in every event process.` attaches a comment, and `dc:source Wikipedia` cites a source ([A.1.6. Schema sources](#a16-schema-sources) says what a `dc:source` value SHOULD name). A link from a schema element to a term in an external ontology uses a SKOS mapping property whose value is the external term in prefix notation: `skos:exactMatch ncit:C25499` states a high degree of confidence that the element and NCI Thesaurus term C25499 can be used interchangeably across a wide range of information retrieval applications, and `skos:closeMatch` that they are similar enough to be used interchangeably in some information retrieval applications. The value of a mapping property SHOULD be in prefix notation, and the prefix of the term (`ncit:`) SHOULD be a row of the Prefixes section; the term itself is not checked. An element may carry several `annotation` attributes. A value that breaks these rules is reported as a warning.
 
 #### A.1.4.3. conversionFactor
 
@@ -1019,7 +1019,7 @@ The schema sources section is marked by `'''Sources'''` and lists external resou
 
 Each row has the `source`, `link`, and `description` pairs of [A.1.6. Schema sources](#a16-schema-sources).
 
-The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma. This rule is stated from specification `4.0.0`.
+The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma.
 
 In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The rows of the standard schema partner have no attribute block.
 
@@ -1995,7 +1995,7 @@ Each TSV file begins with a header row of column names. The header row of each f
 
 Columns are identified by name. `rdfs:label` is the name of the element, `omn:SubClassOf` its parent, `dc:description` its description, and `Level` the depth of a tag in the hierarchy. An `Attributes` cell is a comma-separated list of attribute assignments. A `Properties` cell is a comma-separated list of the schema properties of a schema attribute, together with any schema attribute other than `hedId` that is assigned to it: the cell for `unitPrefix` in HED `8.5.0` is `deprecatedFrom=8.4.0, unitDomain, boolRange` (see [A.5.12. TSV format conventions](#a512-tsv-format-conventions)). The `AttributeProperty` file has neither column: a schema property is assigned no schema attribute other than `hedId`, which has its own column (see [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties)).
 
-A tool that writes a schema in TSV format MUST write these columns, in this order, whatever the version of the schema. A file MAY also have columns that are not in this table, holding annotation properties for the HED ontology such as `dc:comment` (see [8.1.4.3. TSV format](./08_HED_ontology.md#8143-tsv-format)); such columns are not part of the schema. A tool that reads a schema in TSV format MUST also accept the header rows that earlier schema versions were written with, which are listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This is stated from specification `4.0.0`.
+A tool that writes a schema in TSV format MUST write these columns, in this order, whatever the version of the schema. A file MAY also have columns that are not in this table, holding annotation properties for the HED ontology such as `dc:comment` (see [8.1.4.3. TSV format](./08_HED_ontology.md#8143-tsv-format)); such columns are not part of the schema. A tool that reads a schema in TSV format MUST also accept the header rows that earlier schema versions were written with, which are listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
 ### A.5.3. TSV structure file
 
@@ -2192,7 +2192,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 ## A.6. Reserved tags file
 
-The validation rules of the structural reserved tags are published as the JSON file [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) (`docs/source/_static/reserved_tags.json` in the specification repository). HED validators load this file unchanged rather than transcribing its rules. The tables of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) are generated from it, and that section states what each column requires of an annotation. The file is introduced in specification `4.0.0`. How a standard schema is checked against the file is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
+The validation rules of the structural reserved tags are published as the JSON file [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) (`docs/source/_static/reserved_tags.json` in the specification repository). HED validators load this file unchanged rather than transcribing its rules. The tables of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) are generated from it, and that section states what each column requires of an annotation. How a standard schema is checked against the file is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 ### A.6.1. File layout
 
@@ -2208,7 +2208,7 @@ The two version fields have the same meaning in this file, in the character sets
 - The specification version (`specificationVersion` here, `specification_version` in the other two files) is a string `X.Y.Z`, the version of this specification that the file belongs to. It equals the specification version and changes with every specification release, even when nothing else in the file changes.
 - The file version (`fileVersion` here, `file_version` in the other two files) is a string `X.Y.Z`, the version of the file's layout, independent of the specification version. The major number changes when a validator must be updated to apply the file: a key is removed or renamed, the meaning of a key changes, or a key is added that carries a validation rule. The minor number changes when a key is added that carries no validation rule, such as descriptive text or tests. The patch number changes when only values change, other than the specification version.
 
-A validator MUST NOT apply a file whose file version major number it does not support, and it accepts any minor and patch number under a major number it supports. Both fields are introduced in specification `4.0.0`, in which the file version of each file is `1.0.0`.
+A validator MUST NOT apply a file whose file version major number it does not support, and it accepts any minor and patch number under a major number it supports.
 
 ### A.6.2. Tag fields
 
@@ -2241,7 +2241,7 @@ The second table of 3.2.8 is generated from these entries. See [3.2.8.1](./03_HE
 
 ## A.7. Character sets file
 
-The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](https://www.hedtags.org/hed-specification/_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. The file is introduced in specification `4.0.0`. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
+The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](https://www.hedtags.org/hed-specification/_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
 
 ### A.7.1. File layout
 
@@ -2320,7 +2320,7 @@ A name in an `allowedCharacter` declaration resolves to a key of `sets`, an alia
 
 ## A.8. Unit plurals file
 
-The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) gives the rule on plurals. The file is introduced in specification `4.0.0`.
+The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) gives the rule on plurals.
 
 ### A.8.1. File layout
 
