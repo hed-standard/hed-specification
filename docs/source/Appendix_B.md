@@ -417,7 +417,7 @@ Note: tag extensions may contain `nonascii` characters.
 
 #### SCHEMA_DUPLICATE_NODE
 
-**a.** A schema node name appears in the schema more than once.\
+**a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
