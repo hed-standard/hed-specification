@@ -467,6 +467,12 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 
 **Note:** Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations).
 
+#### SCHEMA_UNIT_AMBIGUOUS\*
+
+(WARNING)
+
+**a.** Two unit classes list the same unit name, or unit names that differ only in case. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+
 #### SCHEMA_VERSION_INVALID
 
 **a.** The schema version in the HED line or element is invalid.\
