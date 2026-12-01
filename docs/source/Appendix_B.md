@@ -375,18 +375,18 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 **a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.
 
-| Attribute          | Invalid Attribute Value                                                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `allowedCharacter` | Not a character set name or alias of [2.2](./02_Terminology.md#22-character-sets-and-restrictions), and not a single character.                                                            |
-| `conversionFactor` | Not a positive numeric value, or not the same as the `conversionFactor` of a unit of the same name in another unit class (see [3.1.4.4](./03_HED_formats.md#3144-unit-classes-and-units)). |
-| `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                                                                               |
-| `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                                                                                  |
-| `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                                                                              |
-| `relatedTag`       | Not an existing tag.                                                                                                                                                                       |
-| `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                                                                                      |
-| `suggestedTag`     | Not an existing tag.                                                                                                                                                                       |
-| `unitClass`        | Not an existing unit class, more than one, or `valueClass` not `numericClass`.                                                                                                             |
-| `valueClass`       | Not an existing value class.                                                                                                                                                               |
+| Attribute          | Invalid Attribute Value                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `allowedCharacter` | Not a character set name or alias of [2.2](./02_Terminology.md#22-character-sets-and-restrictions), and not a single character. |
+| `conversionFactor` | Not a positive numeric value.                                                                                                   |
+| `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                    |
+| `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                       |
+| `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                   |
+| `relatedTag`       | Not an existing tag.                                                                                                            |
+| `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                           |
+| `suggestedTag`     | Not an existing tag.                                                                                                            |
+| `unitClass`        | Not an existing unit class, more than one, or `valueClass` not `numericClass`.                                                  |
+| `valueClass`       | Not an existing value class.                                                                                                    |
 
 For earlier schema versions, where the `valueClass` condition in the `unitClass` row is not checked, see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 
@@ -420,7 +420,8 @@ Note: tag extensions may contain `nonascii` characters.
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**d.** A unit class lists the same unit name more than once, compared exactly as written (`volt` twice; `volt` beside `Volt` is allowed). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**d.** A unit class lists the same unit name more than once, compared exactly as written (`volt` twice; `volt` beside `Volt` is allowed). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
+**e.** Two unit classes list the same unit name, compared exactly as written (`volt` in both; `volt` in one and `Volt` in the other is [SCHEMA_UNIT_AMBIGUOUS](#schema_unit_ambiguous)). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -471,7 +472,7 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 
 (WARNING)
 
-**a.** Two unit classes list the same unit name, or unit names that differ only in case. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**a.** Two unit classes list unit names that differ only in case (`volt` in one, `Volt` in the other). Two classes that list the same name are [SCHEMA_DUPLICATE_NODE](#schema_duplicate_node) (e). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_VERSION_INVALID
 
