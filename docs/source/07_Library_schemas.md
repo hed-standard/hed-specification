@@ -16,7 +16,7 @@ Third generation HED addressed the problem of vocabulary bloat by introducing **
 
 HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions) and [3.1.2 Version combinations](./03_HED_formats.md#312-version-combinations) for more detailed explanations of namespaces and merge groups.
 
-Using tags from schemas in different namespaces for annotation proved to be inconvenient. Tags from schemas in different namespaces MUST have different prefixes when used in annotation. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
+Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
 
 ````{admonition} A version specification of the score library version 1.0.0 with standard schema version 8.4.0.
 ```text
@@ -24,7 +24,7 @@ Using tags from schemas in different namespaces for annotation proved to be inco
 ```
 ````
 
-Annotations using this version specification must prefix every tag from the standard schema with `ts:` (e.g., `ts:Sensory-event`). Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
+Annotations using this version specification prefix every tag from the standard schema with `ts:` (e.g., `ts:Sensory-event`). Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
 
 ## 7.3. Partnered library schemas
 
@@ -286,8 +286,8 @@ If possible, no schema sub-tree SHOULD have more than 7 direct subordinate sub-t
 Terms that are used independently of one another SHOULD be in different sub-trees (orthogonality).
 <br/>&nbsp;<br/>
 9. **Enforce is-a relationship between child nodes and their parents**:<br/>
-Every node in a HED hierarchy MUST be a subclass of its parent node.
-This is required for HED search generalizability.
+Every node in a HED hierarchy is a subclass of its parent node, as [3.1. Schema rules](./03_HED_formats.md#31-schema-rules) requires.
+This is what makes HED search generalizable.
 
 ```
 
@@ -324,7 +324,7 @@ determine what requirements the additions would impose on downstream tools.
 
 ```
 
-It is recognized that HED standard and library schemas will both evolve and that additions or tag reorganizations may cause conflicts. These conflicts MUST be resolved as they occur. In general the standard schema takes precedence over any library schema in resolving these conflicts.
+It is recognized that HED standard and library schemas will both evolve and that additions or tag reorganizations may cause conflicts. These conflicts are resolved as they occur. In general the standard schema takes precedence over any library schema in resolving these conflicts.
 
 ## 7.5. Library schemas in BIDS
 

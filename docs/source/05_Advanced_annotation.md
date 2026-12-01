@@ -270,7 +270,7 @@ If you want to have interleaved movies playing, use definitions with placeholder
 > *Sensory-event, (Def/MyPlayMovie/ForrestGump, Offset)*
 ```
 
-Because tools need to have the definitions in hand when fully expanding during validation and analysis, tools MUST gather applicable definitions before final processing. Library functions in Python, Matlab, and JavaScript are available to support gathering of definitions and the expansion. These definitions may be given in JSON sidecars or provided externally.
+Tools gather the definitions before the rows are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
 
 ### 5.3.2. Using `Inset`
 

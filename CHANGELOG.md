@@ -35,6 +35,7 @@ These changes alter what is valid or how validators must report it.
 
 ### Reserved tags and temporal annotation
 
+- The definitions from every source MUST be gathered before the rows of a table are assembled (3.2.10.3), so every `Def` and `Def-expand` is checked against all of them.
 - 3.2.8 Reserved tags (formerly Special tags) names 19 reserved tags, 9 of them structural, by tag name in every schema version, and gives one table of group rules (value, anchor, other tags, minimum and maximum inner groups, timeline only, curly braces), with each column explained before the table, a paragraph on `Delay` sharing a group, and a table of the two-part values of `Definition`, `Def` and `Def-expand`. The section says why the rules are a table generated from `reserved_tags.json`; Appendix A.6 defines the file's parameters.
 - No `Def` or `Def-expand` is allowed at the top level of a group whose reserved tag takes no anchor (for example `Duration` or `Delay`).
 - `Definition` and `Event-context` groups may not contain a `{column}` reference; group rules are checked after the row is assembled.
@@ -47,6 +48,7 @@ These changes alter what is valid or how validators must report it.
 
 ### Schemas: loading, partnering and merge groups
 
+- The version guarantee of 3.1.3 is stated precisely: short-form tags valid under *X.Y.Z* stay valid under any later version with major version *X*, while values and units may become invalid in a minor or patch change.
 - New 3.1.1 and 3.1.2 define version strings, namespaces and namespace prefixes (the prefix includes the colon, is chosen per dataset and is not part of a schema), partnered and unpartnered libraries, merged and unmerged files (the `unmerged` value is case-insensitive), and merge groups.
 - Rules for combining schemas in a merge group (3.1.2.4, SCHEMA_LOAD_FAILED): schemas may be listed in any order; no two schemas with the same name, whatever their versions, may be in one group (SCHEMA_LOAD_FAILED c); all libraries in a group must have the same standard partner, and a standard schema listed in the group must be that partner; an unpartnered library must be alone in its namespace; a schema that cannot be found is SCHEMA_LOAD_FAILED (d).
 - Identical elements shared by libraries in one merge group are compatible and kept once, carrying one `inLibrary` value per contributing library; 3.3.0 failed the load for any shared tag. Differences in prologue and epilogue are not conflicts. Chapter 7 (7.3.6) illustrates every rule with the test schemas used by hed-tests (testconflict, testclash, testminimal, testaux).
@@ -56,6 +58,7 @@ These changes alter what is valid or how validators must report it.
 
 ### Schema formats and attributes (Appendix A)
 
+- 3.1.4.7 lists the rule for the value of each schema attribute (`allowedCharacter`, `conversionFactor`, `defaultUnits`, `isPartOf`, `relatedTag`, `suggestedTag`, `deprecatedFrom`, `hedId`) with its error code; the A.1.4 entries point to it. `isPartOf` that is not an existing tag is SCHEMA_ATTRIBUTE_VALUE_INVALID.
 - Four schema formats: MediaWiki, XML, and the new JSON (A.4) and TSV (A.5) formats.
 - New schema sections Sources, Prefixes and External annotations (A.1.6-A.1.8, with subsections in each format). An empty required cell is the SCHEMA_MISSING_EXTRA warning.
 - In a merged library schema, the rows that the library contributes to Sources, Prefixes and External annotations carry `inLibrary`, as its schema elements and schema attributes do (3.1.2.2; the form in each format is in A.2.5.7, A.3.5.7, A.4.5.6 and A.5.11.1). A row is identified by its key (`source`; `prefix`; `prefix` and `id`). An unmerged library schema must not have a row with the key of a row of its standard schema partner (SCHEMA_LIBRARY_INVALID h); in a merge group, rows of two libraries that are identical apart from `inLibrary` are kept once, with one `inLibrary` value per contributing library, and rows with the same key and different contents fail the load (SCHEMA_LOAD_FAILED e).

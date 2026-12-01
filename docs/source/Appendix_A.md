@@ -12,9 +12,7 @@ This section describes the auxiliary sections of the HED schema, which specify t
 
 Unit classes allow annotators to express the units of values in a consistent way. The rules for unit classes, for the pseudo unit class `anyUnits`, and for plurals are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units); the plurals are listed in the table at the end of this section.
 
-Elements with the `SIUnit` modifier may be prefixed with a multiple or a sub-multiple modifier. If the SI unit does not also have the `unitSymbol` attribute, then multiples and sub-multiples with the `SIUnitModifier` attribute are used for the expansion.
-
-On the other hand, units with both `SIUnit` and `unitSymbol` attributes are expanded using multiples and sub-multiples having the `SIUnitSymbolModifier` attribute.
+Which units take SI unit modifiers, and which modifiers each takes, is stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers).
 
 Note that some units such as byte are designated as SI units, although they are not part of the SI standard. However, they follow the same rules for unit modifiers as do SI units.
 
@@ -255,14 +253,12 @@ The regular expression, also the `value_class_words.dateTimeClass` entry of [`ch
 ```text
 ^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:2[0-3]|[01][0-9]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\.[0-9]{1,6})?(?:Z|[+-](?:2[0-3]|[01][0-9]):[0-5][0-9])?$
 ```
-3. The date MUST also exist in the Gregorian calendar: `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid.
-The BIDS specification requires validators to reject such dates; HED validators check the calendar after the expression, for every schema version.
+3. The date must also exist in the Gregorian calendar, as stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values); validators check the calendar after the expression, as BIDS requires.
 Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `t` or `z`, `+hhmm`, basic format, week dates) are not valid.
-NWB's `isodatetime` type accepts every value of this format.
 4. The `nameClass` is for schema nodes.
 5. Values of `numericClass` MUST be equivalent to a valid floating point value.
 6. Scientific notation is supported with the `numericClass`.
-7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde may not appear in a value; they are structural characters of HED strings.
+7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde MUST NOT appear in a value; they are structural characters of HED strings.
 8. No placeholder of a standard schema through `8.5.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
 The characters of `posixPath` do not include the period, the hyphen, or the underscore.
 
@@ -392,7 +388,7 @@ The `allowedCharacter` attribute specifies individual characters or character gr
 - `digits` indicates the digits 0-9 may be used in the value.
 - `alphanumeric` indicates both `letters` and `digits`.
 
-A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. Any other name is a schema error. The names a value class declares define the characters its values may contain.
+A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The names a value class declares define the characters its values may contain.
 
 For example, the `numericClass` value class includes `allowedCharacter` entries for `digits`, `E`, `e`, `+`, `-`, and `.` to support scientific notation and signed decimal numbers. The union of all `allowedCharacter` values for a value class defines the complete set of permissible characters.
 
@@ -402,11 +398,11 @@ The `annotation` attribute attaches a property from an external ontology or voca
 
 #### A.1.4.3. conversionFactor
 
-The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The attribute value MUST be a positive numeric value. For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
+The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
 
 #### A.1.4.4. defaultUnits
 
-The `defaultUnits` attribute specifies which unit SHOULD be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. A value that is neither a listed unit nor a derived form of one is an error. The rule for a deprecated default unit is in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
+The `defaultUnits` attribute specifies which unit SHOULD be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. The rules for its value are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
 
 #### A.1.4.5. deprecatedFrom
 
@@ -416,7 +412,7 @@ A validator issues a warning when an annotation uses a deprecated element (see [
 
 #### A.1.4.6. extensionAllowed
 
-The `extensionAllowed` attribute indicates that annotators may add unlimited levels of child nodes (extensions) under this tag without validation errors. This attribute enables domain-specific customization and extension of the HED vocabulary beyond the terms explicitly defined in the schema. When a tag has `extensionAllowed`, validators will accept any child path extensions provided they follow HED naming conventions. The attribute is typically propagated to child nodes in the schema, allowing extensions at any level of the subtree. However, nodes that have a placeholder (`#`) child cannot be extended, regardless of the `extensionAllowed` attribute, since the `#` placeholder indicates the node takes a user-supplied value rather than extended taxonomy terms. For example, if `Property` has `extensionAllowed`, then `Property/My-custom-property` is valid even though `My-custom-property` is not in the schema. An extension may have several levels: `Item/Blech/Blech1/Blech2` extends `Item` by three terms, each subject to the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions).
+The `extensionAllowed` attribute indicates that annotators may add unlimited levels of child nodes (extensions) under this tag without validation errors. This attribute enables domain-specific customization and extension of the HED vocabulary beyond the terms explicitly defined in the schema. When a tag has `extensionAllowed`, validators will accept any child path extensions provided they satisfy the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions). The attribute is typically propagated to child nodes in the schema, allowing extensions at any level of the subtree. However, nodes that have a placeholder (`#`) child cannot be extended, regardless of the `extensionAllowed` attribute, since the `#` placeholder indicates the node takes a user-supplied value rather than extended taxonomy terms. For example, if `Property` has `extensionAllowed`, then `Property/My-custom-property` is valid even though `My-custom-property` is not in the schema. An extension may have several levels: `Item/Blech/Blech1/Blech2` extends `Item` by three terms, each subject to the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions).
 
 #### A.1.4.7. hedId
 
@@ -430,11 +426,11 @@ The `inLibrary` attribute indicates that a schema element or schema attribute or
 
 #### A.1.4.9. isPartOf
 
-The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The value of `isPartOf` MUST be a valid node in the schema. This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
+The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
 
 #### A.1.4.10. relatedTag
 
-The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The value MUST be an existing valid tag in the schema. This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. A tag cannot have `relatedTag` values that reference deprecated tags. The relationship is informational and does not impose validation constraints on annotations.
+The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The rules for its value are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Version updates](./03_HED_formats.md#313-version-updates). This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. The relationship is informational and does not impose validation constraints on annotations.
 
 #### A.1.4.11. requireChild
 
@@ -450,7 +446,7 @@ The `rooted` attribute specifies where a library schema node is placed in the st
 
 #### A.1.4.14. SIUnit
 
-The `SIUnit` attribute indicates that a unit is an International System of Units (SI) unit and can be modified with SI unit prefixes (multiples and sub-multiples). Units with this attribute can be combined with modifiers like `kilo`, `mega`, `milli`, `micro`, etc. If a unit has the `SIUnit` attribute but not the `unitSymbol` attribute, it is modified using `SIUnitModifier` modifiers (e.g., `second` can become `kilosecond`, `millisecond`). If a unit has both `SIUnit` and `unitSymbol` attributes, it is modified using `SIUnitSymbolModifier` modifiers instead (e.g., `s` becomes `ks`, `ms`). A compound unit such as `m-per-s^2` with `SIUnit` takes one modifier on each component; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). The attribute enables consistent expression of scaled measurements.
+The `SIUnit` attribute indicates that a unit is an International System of Units (SI) unit and can be modified with SI unit prefixes (multiples and sub-multiples). Units with this attribute can be combined with modifiers like `kilo`, `mega`, `milli`, `micro`, etc. Which modifiers it takes is stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers) (`second` becomes `kilosecond`, `s` becomes `ks`). A compound unit such as `m-per-s^2` with `SIUnit` takes one modifier on each component; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). The attribute enables consistent expression of scaled measurements.
 
 #### A.1.4.15. SIUnitModifier
 
@@ -462,7 +458,7 @@ The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be appl
 
 #### A.1.4.17. suggestedTag
 
-The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The attribute values MUST be valid existing tags in the schema (or in the merged schema for partnered library schemas). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements. A tag cannot use deprecated tags as `suggestedTag` values.
+The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The rules for its values are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Version updates](./03_HED_formats.md#313-version-updates). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements.
 
 #### A.1.4.18. tagGroup
 
@@ -490,7 +486,7 @@ The `unitPrefix` attribute indicates that a unit appears before its correspondin
 
 #### A.1.4.24. unitSymbol
 
-The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Their case and plurals follow [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a unit has both the `SIUnit` and `unitSymbol` attributes, it can only be modified with `SIUnitSymbolModifier` modifiers (not `SIUnitModifier` modifiers). Unit symbols without the `SIUnit` attribute remain unmodifiable by SI prefixes.
+The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Their case and plurals follow [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). The modifiers a unit symbol takes are stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers).
 
 #### A.1.4.25. valueClass
 
@@ -519,17 +515,17 @@ header-rows: 1
   - Indicates the relationship of the node to its parent.
 * - `recommended`
   - node
-  - Event-level HED strings SHOULD include this tag.
+  - Event-level HED strings were to include this tag.
 * - `required`
   - node
-  - Event-level HED string MUST include this tag.
+  - Event-level HED strings had to include this tag.
 ```
 
 The `default` attribute was not implemented in existing tools. Only the `defaultUnits` for the unit class will be implemented going forward.
 
 The `position` attribute was used to assist annotation tools, which sought to display required and recommended tags before others. The position attribute value is an integer and the order can start at 0 or 1. Required or recommended tags without this attribute or with negative position were to be shown after the others in canonical ordering. The tagging strategy of HED using decomposition and definitions does not permit this type of ordering. The `position` attribute is not used.
 
-The `predicateType` attribute was introduced in HED-2G to facilitate mapping to OWL or RDF. It was needed because the HED-2G schema had a mixture of children that were properties and subclasses. The possible values of `predicateType` were `propertyOf`, `subclassOf`, or `passThrough` to indicate which role each child node had with respect to its parent. The parent-child relationship MUST be `subclassOf` to allow search generality. The attribute is ignored by tools.
+The `predicateType` attribute was introduced in HED-2G to facilitate mapping to OWL or RDF. It was needed because the HED-2G schema had a mixture of children that were properties and subclasses. The possible values of `predicateType` were `propertyOf`, `subclassOf`, or `passThrough` to indicate which role each child node had with respect to its parent. In HED-3G the parent-child relationship is always `subclassOf`, the is-a relationship of [3.1. Schema rules](./03_HED_formats.md#31-schema-rules). The attribute is ignored by tools.
 
 ### A.1.5. Schema properties
 

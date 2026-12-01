@@ -36,7 +36,7 @@ The following example illustrates a very basic annotation of a stimulus event, i
 
 ```
 
-The example HED string above illustrates the most basic form of point event annotation. In general, the annotation for each event should include at least one tag from the `Event` tree. If there are multiple sensory presentations in the same event, a single `Sensory-event` tag covers the general category for all presentations in the event. The individual presentations (which may include different modalities) are grouped with their descriptive tags, while the `Sensory-event` tag applies overall. In this case there is only one, so the grouping is not necessary.
+The example HED string above illustrates the most basic form of point event annotation. As [3.3.2.2. Event structure](./03_HED_formats.md#3322-event-structure) recommends, the annotation for each event includes a tag from the `Event` tree. If there are multiple sensory presentations in the same event, a single `Sensory-event` tag covers the general category for all presentations in the event. The individual presentations (which may include different modalities) are grouped with their descriptive tags, while the `Sensory-event` tag applies overall. In this case there is only one, so the grouping is not necessary.
 
 The `Experimental-stimulus` is a `Task-property` tag. Whether a particular sensory event is an experiment stimulus depends on the particular task, hence `Experimental-stimulus` is a `Task-property`. Sensory events that are extraneous to the task can also occur, so it is important to distinguish those that are related to the intent of the task.
 

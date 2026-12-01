@@ -68,7 +68,7 @@ Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](./03_H
 
 Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) allow users to provide HED tags in multiple places. For example, the timeline tables in BIDS `events.tsv` files often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
 
-The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST now also check consistency across all events in the data-recording.
+The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST also check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
 
 Tools SHOULD make explicit whether they support temporal scope. Tools that support temporal scope SHOULD be able to add scoped event information to the `Event-context` tag group of the intermediate events upon request.
 
@@ -158,9 +158,9 @@ It is possible to include library schema in the HED version specification of the
 ```
 ````
 
-The version specification indicates that tags from the `score` library must be prefixed with `sc:` in dataset HED annotations, placing them in the `sc` namespace.
+The version specification indicates that tags from the `score` library are prefixed with `sc:` in dataset HED annotations, placing them in the `sc` namespace.
 
-A namespace prefix (such as `sc:` for the `score` library in the previous example) is required on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one merge group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
+As stated in [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one merge group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
 
 ````{admonition} **Example:** Prefixed standard schema in BIDS dataset description version specification.
 
@@ -174,7 +174,7 @@ A namespace prefix (such as `sc:` for the `score` library in the previous exampl
 ```
 ````
 
-For this specification tags from the standard schema must be prefixed by `st:`, while tags from the `score` library are unprefixed. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
+For this specification tags from the standard schema are prefixed by `st:`, while tags from the `score` library are unprefixed. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
 
 ```{warning}
 HED-compliant tools MUST be able to handle multiple schemas and prefixed
