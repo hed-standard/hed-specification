@@ -84,7 +84,7 @@ The form of a definition is stated in [3.2.8.1. The Definition tag](./03_HED_for
 **h.** Definitions of the same name appear with and without a `#`.\
 **i.** Two definitions with the same name have different contents. Identical definitions of one name (the same placeholder form and the same contents in any order, under the case rule of [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity)) are allowed and treated as one definition.\
 **j.** A tag with the `unique` attribute appears in a definition.\
-**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, or a dummy entry whose dictionary also holds annotations that are not definitions.\
+**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, a dummy entry whose dictionary also holds annotations that are not definitions, or an annotation that holds anything other than definition groups (`Red, (Definition/MyDef)`). A `Definition` tag that is not in a top-level group (`((Definition/MyDef))`) is reason a, not k.\
 **l.** The value of a `Definition` tag has a part after the name other than a single `#` (`Definition/MyDef/3`, `Definition/MyDef/#/#`).
 
 See [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag) for an explanation of the rules for definitions. See also [5.1. Creating definitions](./05_Advanced_annotation.md#51-creating-definitions) and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples of definition syntax.
@@ -375,18 +375,18 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 **a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.
 
-| Attribute          | Invalid Attribute Value                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `allowedCharacter` | Not a character set name or alias of [2.2](./02_Terminology.md#22-character-sets-and-restrictions), and not a single character. |
-| `conversionFactor` | Not a positive numeric value.                                                                                                   |
-| `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                    |
-| `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                       |
-| `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                   |
-| `relatedTag`       | Not an existing tag.                                                                                                            |
-| `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                           |
-| `suggestedTag`     | Not an existing tag.                                                                                                            |
-| `unitClass`        | Not an existing unit class, more than one, or `valueClass` not `numericClass`.                                                  |
-| `valueClass`       | Not an existing value class.                                                                                                    |
+| Attribute          | Invalid Attribute Value                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `allowedCharacter` | Not a character set name or alias of [2.2](./02_Terminology.md#22-character-sets-and-restrictions), and not a single character.                                                            |
+| `conversionFactor` | Not a positive numeric value, or not the same as the `conversionFactor` of a unit of the same name in another unit class (see [3.1.4.4](./03_HED_formats.md#3144-unit-classes-and-units)). |
+| `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                                                                               |
+| `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                                                                                  |
+| `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                                                                              |
+| `relatedTag`       | Not an existing tag.                                                                                                                                                                       |
+| `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                                                                                      |
+| `suggestedTag`     | Not an existing tag.                                                                                                                                                                       |
+| `unitClass`        | Not an existing unit class, more than one, or `valueClass` not `numericClass`.                                                                                                             |
+| `valueClass`       | Not an existing value class.                                                                                                                                                               |
 
 For earlier schema versions, where the `valueClass` condition in the `unitClass` row is not checked, see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 
@@ -417,9 +417,10 @@ Note: tag extensions may contain `nonascii` characters.
 
 #### SCHEMA_DUPLICATE_NODE
 
-**a.** A schema node name appears in the schema more than once.\
+**a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
-**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
+**d.** A unit class lists the same unit name more than once, compared exactly as written (`volt` twice; `volt` beside `Volt` is allowed). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -465,6 +466,12 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 **b.** The schema sections (corresponding to the prologue, schema, unit classes, unit modifiers, value classes, schema attributes, properties, epilogue, sources, prefixes, and external annotations) are not in the correct order and hence not detected.
 
 **Note:** Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations).
+
+#### SCHEMA_UNIT_AMBIGUOUS\*
+
+(WARNING)
+
+**a.** Two unit classes list the same unit name, or unit names that differ only in case. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_VERSION_INVALID
 

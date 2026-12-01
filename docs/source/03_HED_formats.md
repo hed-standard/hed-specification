@@ -209,7 +209,7 @@ If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section ot
 
 **Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: it cannot be written in an annotation, because a blank separates the value from its unit. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
 
-A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
+A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit class MUST NOT list the same unit name more than once, compared exactly as written. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`). Two unit classes SHOULD NOT list the same unit name or unit names that differ only in case; a schema that does is valid, but a validator reports a warning. When two unit classes list the same unit name, the unit MUST have the same `conversionFactor` in each of them, or no `conversionFactor` in any of them; a violation is an error. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
 #### 3.1.4.5. Unit modifiers
 
@@ -532,7 +532,7 @@ The subsections below describe each structural reserved tag.
 
 A definition gives a name to a group of tags, so that annotations can refer to the whole group with a `Def` tag. Definitions are useful for lab-specific concepts and are the anchors of `Onset`, `Offset`, and `Inset` groups. Each definition is independent and stands alone.
 
-A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
+A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions: each of its annotations is made only of definition groups, so `Red, (Definition/MyDef)` is invalid (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
 
 `Definition`, `Def`, and `Def-expand` are the only tags that permit values with two parts, `name` or `name/value`, an exception to the rule that the value of a `nameClass` tag contains no `/`. The name MUST be a `nameClass` value. After a `Definition` name only `#` MAY follow, and when it does, the contents MUST contain exactly one tag with a `#` placeholder: `Definition/MyDef/3` is an error.
 
@@ -620,7 +620,7 @@ when the row annotation is assembled.
 - The top-level JSON key MUST NOT correspond to a column name in the table.
 - The value associated with the HED key is a dictionary of HED annotations.
 - The keys are dummy entries.
-- Used to gather HED definitions.
+- Used to gather HED definitions; each annotation holds only definition groups.
 
 ```
 
