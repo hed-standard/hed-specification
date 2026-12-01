@@ -125,7 +125,7 @@ Here is a summary of the types of changes that correspond to different levels of
 | Correction of suggestedTag or relatedTag                            | Patch          |
 | Correction of wiki syntax such as closing tags                      | Patch          |
 
-**Note:** It is an official policy that once in a schema, a node will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
+**Note:** It is an official policy that once in a schema, a schema element will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
 
 ### 3.1.4. Schema layout overview
 
@@ -209,7 +209,7 @@ If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section ot
 
 **Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: it cannot be written in an annotation, because a blank separates the value from its unit. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
 
-A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit class MUST NOT list the same unit name more than once, compared exactly as written. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`). Two unit classes MUST NOT list the same unit name, compared exactly as written; a violation is an error. Two unit classes SHOULD NOT list unit names that differ only in case; a schema that does is valid, but a validator reports a warning. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
+A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit name MUST appear at most once in a schema, compared exactly as written, whether in one unit class or in two; a violation is an error. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`), in one unit class or in two. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
 #### 3.1.4.5. Unit modifiers
 
@@ -458,7 +458,7 @@ Specific rules of association will be encoded in a future version of the HED spe
 
 A HED tag corresponding to a schema node with the `tagGroup` attribute MUST appear inside parentheses (i.e., MUST be in a HED tag group).
 
-A HED tag corresponding to a schema node with the `topLevelTagGroup` attribute MUST appear in an unnested HED group in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that a `Delay` tag may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
+The `topLevelTagGroup` attribute is inherited: a tag has it when its schema node or any ancestor of that node has it. A HED tag that has the `topLevelTagGroup` attribute MUST appear in an unnested HED group in an assembled HED annotation. Only one tag that has the `topLevelTagGroup` attribute may appear in the same top-level group, counting a tag and its descendants as separate tags (if `A` has the attribute, `(A, A/B)` is an error), except that a `Delay` tag may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
 
 #### 3.2.7.3. Empty tags and groups
 
@@ -673,7 +673,7 @@ an annotation that uses curly braces (to prevent circular references).
 5. Curly braces MUST NOT appear in a `Definition` or an `Event-context` group.
 6. Curly braces MUST NOT appear in the `HED` column of a table.
 7. Curly braces MUST NOT be nested.
-8. A pair of curly braces MUST appear syntactically as a tag and not as the substitution for a placeholder.
+8. A pair of curly braces MUST appear syntactically as a tag. Curly braces MUST NOT appear as part of another tag, such as the value that replaces the placeholder of a tag (`Label/{b}`).
 9. The group rules of a structural reserved tag (its anchor, the number of inner groups, and the tags allowed beside it, see [3.2.8](#328-reserved-tags)) are checked on the assembled annotation. A sidecar entry such as `(Duration/#, {stim_desc})` is valid when each annotation of `stim_desc` supplies the required inner group.
 10. A sidecar annotation with curly braces is valid only if it is valid when the annotations of each referenced column are substituted, one referenced column at a time, whether or not a table uses the substituted values.
 
@@ -805,7 +805,7 @@ Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](#3281-
 
 After individual HED tags and HED strings in the `HED` column of tables and in the associated sidecars are validated or otherwise processed, the HED strings associated with each row of the table MUST be assembled to provide an overall annotation for the row. We refer to this as *event-level* or *row* processing.
 
-If the HED schema used for processing contains a schema node that has the `unique` attribute, then the assembled HED annotation of each row, or in a timeline table of each event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)), MUST contain no more than one occurrence of that tag. Currently, only `Event-context` has the `unique` attribute.
+If the HED schema used for processing contains a schema node that has the `unique` attribute, then the assembled HED annotation of each row, or in a timeline table of each event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)), MUST contain no more than one occurrence of that tag or any of its descendants, taken together: if `A` has the `unique` attribute, `A, A` and `A, A/B` are errors. The `unique` attribute is inherited, so a descendant of `A` is itself unique. Currently, only `Event-context` has the `unique` attribute.
 
 ```{Admonition} General procedure for event-level (row) assembly.
 

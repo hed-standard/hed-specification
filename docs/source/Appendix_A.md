@@ -360,7 +360,7 @@ header-rows: 1
 * - [`topLevelTagGroup`](#a1420-topleveltaggroup)
   - node
   - boolean
-  - Tag (or its descendants) can be in a top-level tag group.
+  - Tag (or its descendants) MUST be in a top-level tag group.
 * - [`unique`](#a1421-unique)
   - node
   - boolean

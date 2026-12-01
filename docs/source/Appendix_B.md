@@ -26,6 +26,8 @@ HED schema developers are mainly concerned with errors and inconsistencies in th
 
 **b.** Curly braces (`{`, `}`) appear in a HED string that is not a sidecar annotation, such as a cell in the `HED` column of a table. Curly braces indicate a column reference in a sidecar and are not HED.
 
+**c.** Curly braces (`{`, `}`) in a sidecar annotation appear as part of another tag, such as the value that replaces its placeholder (`Label/{b}`); see also [SIDECAR_BRACES_INVALID](#sidecar_braces_invalid) (d).
+
 **Notes:**
 
 1. Different parts of a HED string have different rules for acceptable characters. For example tag names MUST satisfy the rules for the HED name class. The values used after tag names depend on the value classes of the tag and the unit classes of the tag.
@@ -156,7 +158,7 @@ See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combina
 **a.** A name appearing in curly braces in a sidecar HED annotation is not the word `HED` or the name of a HED-annotated column in the sidecar.\
 **b.** A column name entry in a sidecar has a HED annotation with curly braces, but this name also appears in curly braces in another HED annotation.\
 **c.** The curly braces in a sidecar are nested or unmatched.\
-**d.** The curly braces appear as the substitution for a placeholder in another tag.
+**d.** Curly braces appear as part of another tag, such as the value that replaces its placeholder (`Label/{b}`); see also [CHARACTER_INVALID](#character_invalid) (c).
 
 See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the requirements for using sidecars.
 
@@ -243,7 +245,7 @@ See [3.2.5 Tag extensions](./03_HED_formats.md#325-tag-extensions) for additiona
 
 **a.** A tag has `tagGroup` or `topLevelTagGroup` attribute, but is not enclosed in parentheses.\
 **b.** A tag with the `topLevelTagGroup` does not appear at a HED tag group at the top level in an assembled HED annotation.\
-**c.** Multiple tags with the `topLevelTagGroup` attribute appear in the same top-level tag group.\
+**c.** Multiple tags with the `topLevelTagGroup` attribute, including inherited, appear in the same top-level tag group (`(A, A/B)` where `A` has the attribute).\
 **d.** An `Event-context` group contains a tag other than `Event-context` that is not inside a tag group.\
 **e.** An `Event-context` group contains a curly brace column reference (`{column}`).
 
@@ -271,7 +273,7 @@ See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefix
 
 ### TAG_NOT_UNIQUE
 
-**a.** A tag with `unique` attribute appears more than once in an event-level HED string.
+**a.** A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (`A, A` or `A, A/B` where `A` has the attribute).
 
 See [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing) for additional information on the `unique` tag.
 
@@ -420,8 +422,7 @@ Note: tag extensions may contain `nonascii` characters.
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**d.** A unit class lists the same unit name more than once, compared exactly as written (`volt` twice; `volt` beside `Volt` is allowed). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**e.** Two unit classes list the same unit name, compared exactly as written (`volt` in both; `volt` in one and `Volt` in the other is [SCHEMA_UNIT_AMBIGUOUS](#schema_unit_ambiguous)). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -467,12 +468,6 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 **b.** The schema sections (corresponding to the prologue, schema, unit classes, unit modifiers, value classes, schema attributes, properties, epilogue, sources, prefixes, and external annotations) are not in the correct order and hence not detected.
 
 **Note:** Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations).
-
-#### SCHEMA_UNIT_AMBIGUOUS\*
-
-(WARNING)
-
-**a.** Two unit classes list unit names that differ only in case (`volt` in one, `Volt` in the other). Two classes that list the same name are [SCHEMA_DUPLICATE_NODE](#schema_duplicate_node) (e). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
 
 #### SCHEMA_VERSION_INVALID
 
