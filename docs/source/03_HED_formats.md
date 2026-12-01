@@ -532,7 +532,7 @@ The subsections below describe each structural reserved tag.
 
 A definition gives a name to a group of tags, so that annotations can refer to the whole group with a `Def` tag. Definitions are useful for lab-specific concepts and are the anchors of `Onset`, `Offset`, and `Inset` groups. Each definition is independent and stands alone.
 
-A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
+A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions: each of its annotations is made only of definition groups, so `Red, (Definition/MyDef)` is invalid (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
 
 `Definition`, `Def`, and `Def-expand` are the only tags that permit values with two parts, `name` or `name/value`, an exception to the rule that the value of a `nameClass` tag contains no `/`. The name MUST be a `nameClass` value. After a `Definition` name only `#` MAY follow, and when it does, the contents MUST contain exactly one tag with a `#` placeholder: `Definition/MyDef/3` is an error.
 
@@ -620,7 +620,7 @@ when the row annotation is assembled.
 - The top-level JSON key MUST NOT correspond to a column name in the table.
 - The value associated with the HED key is a dictionary of HED annotations.
 - The keys are dummy entries.
-- Used to gather HED definitions.
+- Used to gather HED definitions; each annotation holds only definition groups.
 
 ```
 

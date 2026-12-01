@@ -84,7 +84,7 @@ The form of a definition is stated in [3.2.8.1. The Definition tag](./03_HED_for
 **h.** Definitions of the same name appear with and without a `#`.\
 **i.** Two definitions with the same name have different contents. Identical definitions of one name (the same placeholder form and the same contents in any order, under the case rule of [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity)) are allowed and treated as one definition.\
 **j.** A tag with the `unique` attribute appears in a definition.\
-**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, or a dummy entry whose dictionary also holds annotations that are not definitions.\
+**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, a dummy entry whose dictionary also holds annotations that are not definitions, or an annotation that holds anything other than definition groups (`Red, (Definition/MyDef)`). A `Definition` tag that is not in a top-level group (`((Definition/MyDef))`) is reason a, not k.\
 **l.** The value of a `Definition` tag has a part after the name other than a single `#` (`Definition/MyDef/3`, `Definition/MyDef/#/#`).
 
 See [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag) for an explanation of the rules for definitions. See also [5.1. Creating definitions](./05_Advanced_annotation.md#51-creating-definitions) and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples of definition syntax.
