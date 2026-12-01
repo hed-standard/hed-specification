@@ -245,8 +245,8 @@ class: tip
 ---
 1. Commas are not allowed in any values with the exception of
 term descriptions, the descriptions of the rows of the sources, prefixes, and external annotations sections,
-the prologue, and the epilogue in the HED schema and tsv column values
-declared to be of type "list". The latter MUST be handled specially by tools.
+the prologue, and the epilogue in the HED schema.
+In the TSV format, an `Attributes` or `Properties` cell is a comma-separated list that is split at its commas, so a value in such a cell cannot contain a comma.
 2. A `dateTimeClass` value has the BIDS `Datetime` format, RFC 3339 with an optional offset:
 "YYYY-MM-DDThh:mm:ss[.ffffff][Z|+hh:mm|-hh:mm]", with one to six fractional digits, hour 00-23, and seconds 00-60.
 The regular expression, also the `value_class_words.dateTimeClass` entry of [`character_sets.json`](_static/character_sets.json), is:
@@ -381,12 +381,7 @@ header-rows: 1
 
 #### A.1.4.1. allowedCharacter
 
-The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character MUST have a separate `allowedCharacter` attribute entry in the schema. The following group designations are allowed as shorthand values:
-
-- `letters` designates upper and lower case alphabetic characters (A-Z, a-z).
-- `blank` indicates a space character is allowed.
-- `digits` indicates the digits 0-9 may be used in the value.
-- `alphanumeric` indicates both `letters` and `digits`.
+The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character MUST have a separate `allowedCharacter` attribute entry in the schema.
 
 A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The names a value class declares define the characters its values may contain.
 
@@ -650,7 +645,7 @@ The section is required in every schema (see [3.1.4.10. Sources, prefixes, and e
 
 ## A.2. MediaWiki file format
 
-[MediaWiki](https://www.mediawiki.org/wiki/Cheatsheet) is a markdown-like format that was selected as the HED schema editing format because of its flexibility and ability to represent nested or hierarchical relationships. The rules for creating a valid `.mediawiki` specification of a HED schema are given below. The format is line-oriented, meaning that all information about an individual entity MUST be on a single line. Empty lines and lines containing only blanks are ignored.
+[MediaWiki](https://www.mediawiki.org/wiki/Cheatsheet) is a markdown-like format that was selected as the HED schema editing format because of its flexibility and ability to represent nested or hierarchical relationships. The rules for creating a valid `.mediawiki` specification of a HED schema are given below. The format is line-oriented, meaning that all information about an individual entity MUST be on a single line. Empty lines and lines containing only blanks are ignored, except in the prologue and the epilogue, where they are kept as part of the text.
 
 ### A.2.1. Overall file layout
 
@@ -727,7 +722,7 @@ This prologue introduces the schema.
 * boolRange <nowiki>[Indicates that a schema attribute's value can be true or false.]</nowiki>
                         . . .
 '''Epilogue'''
-This epilogue is a place for notes and is ignored in HED processing.
+This epilogue is a place for notes about the schema.
 
 '''Sources'''
 '''Prefixes'''
@@ -1207,7 +1202,7 @@ The following is the example schema of [A.2.1. Overall file layout](#a21-overall
              <description>Indicates that a schema attribute's value can be true or false.</description>
         </propertyDefinition>
     </propertyDefinitions>
-    <epilogue>This epilogue is a place for notes and is ignored in HED processing.</epilogue>
+    <epilogue>This epilogue is a place for notes about the schema.</epilogue>
     <schemaSources/>
     <schemaPrefixes/>
     <externalAnnotations/>
@@ -1250,7 +1245,7 @@ Library schemas may also be partnered as is `HED_mouse_1.0.0.xml`.
 
 ### A.3.3. XML prologue and epilogue
 
-The `<prologue>...</prologue>` and `<epilogue>...</epilogue>` elements are meant to be treated as opaque as far as schema processing goes.
+The content of the `<prologue>...</prologue>` and `<epilogue>...</epilogue>` elements is not interpreted, but its characters are checked (see [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue)).
 
 ### A.3.4. XML schema section
 
@@ -1663,7 +1658,7 @@ Partnered library schemas also include `withStandard` and optionally `unmerged` 
 
 ### A.4.3. JSON prologue and epilogue
 
-The `prologue` and `epilogue` fields contain text, possibly empty, that provides documentation about the schema but is not processed during validation.
+The `prologue` and `epilogue` fields contain text, possibly empty, that provides documentation about the schema; the text is not interpreted, but its characters are checked (see [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue)).
 
 ### A.4.4. JSON tags section
 
