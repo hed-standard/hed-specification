@@ -127,6 +127,16 @@ Here is a summary of the types of changes that correspond to different levels of
 
 **Note:** It is an official policy that once in a schema, a schema element will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
 
+A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A deprecated element stays in the schema, and a schema with deprecated elements MUST satisfy these rules; a violation is [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error):
+
+1. The value of `deprecatedFrom` MUST be a released schema version earlier than the version of the schema.
+2. A child tag of a deprecated tag MUST be deprecated, unless it is moved to a non-deprecated parent.
+3. Every unit of a deprecated unit class MUST be deprecated. A deprecated unit MAY stay in a unit class that is not deprecated (`$` in `currencyUnits`, `degree Celsius` in `temperatureUnits` in HED `8.5.0`).
+4. A non-deprecated tag MUST NOT name a deprecated tag in its `suggestedTag` or `relatedTag` attribute.
+5. A deprecated schema attribute MUST NOT be used on a non-deprecated schema element.
+6. A non-deprecated tag MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
+7. A deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
+
 ### 3.1.4. Schema layout overview
 
 Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML, or JSON. This section gives the rules that hold in every format; appendix [A. Schema format details](./Appendix_A.md) describes each of the four formats. The HED schema [online tools](https://hedtools.org/hed/schemas) provide an easy way for users to validate schema and convert between formats.
@@ -312,7 +322,7 @@ The case of units and unit modifiers is stated in [3.1.4.4. Unit classes and uni
 
 Users MUST provide the version of the HED schema they are using when creating an annotation.
 
-A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
+Deprecated schema elements are defined in [3.1.3. Version updates](#313-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
 
 ### 3.2.1. Vocabulary organization
 

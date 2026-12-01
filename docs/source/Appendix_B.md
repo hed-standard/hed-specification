@@ -383,7 +383,9 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 | `conversionFactor` | Not a positive numeric value.                                                                                                   |
 | `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                    |
 | `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                       |
+| `hedId`            | See [SCHEMA_HED_ID_INVALID](#schema_hed_id_invalid)                                                                             |
 | `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                   |
+| `isPartOf`         | Not an existing tag.                                                                                                            |
 | `relatedTag`       | Not an existing tag.                                                                                                            |
 | `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                           |
 | `suggestedTag`     | Not an existing tag.                                                                                                            |
@@ -414,8 +416,10 @@ Note: tag extensions may contain `nonascii` characters.
 **d.** A deprecated attribute is used on a non-deprecated element.\
 **e.** No longer used: a schema property cannot be deprecated.\
 **f.** A deprecated unit class has non-deprecated units.\
-**g.** A tag has deprecated unit or value classes.\
-**h.** A unit class has a deprecated default unit.
+**g.** A non-deprecated tag names a deprecated unit class or value class.\
+**h.** A non-deprecated unit class has a deprecated default unit.
+
+See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
 
 #### SCHEMA_DUPLICATE_NODE
 
@@ -428,6 +432,15 @@ Note: tag extensions may contain `nonascii` characters.
 
 **a.** The schema header has invalid characters or format.\
 **b.** The schema header has unrecognized attributes.
+
+#### SCHEMA_HED_ID_INVALID
+
+**a.** A `hedId` value is not `HED_` followed by a 7-digit integer.\
+**b.** A `hedId` value is outside the identifier range of the schema that the HED entity belongs to.\
+**c.** Two HED entities of a schema have the same `hedId` value.\
+**d.** A HED entity has a `hedId` value different from the one it has in the previous released version of the schema.
+
+See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 
 #### SCHEMA_LIBRARY_INVALID
 
