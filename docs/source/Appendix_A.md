@@ -212,10 +212,7 @@ header-rows: 1
 HED has very strict rules about what characters are allowed in various elements of the HED schema, HED tags, and the substitutions made for `#` placeholders. These rules are encoded in the schema using value classes. When a node name extension or placeholder substitution is given a particular value class, that name or substituted value can only contain the characters allowed for by that value class.
 
 ```{Warning}
-**Note**: A placeholder `#` specification without a unit class may include multiple value class attributes.
-
-Tools check the value in question against the union of an element's `valueClass` allowed
-characters and any additional characters allowed by a particular unit type.
+**Note**: A placeholder `#` specification without a unit class may include multiple value class attributes. How a value with units is checked is stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values).
 
 ```
 

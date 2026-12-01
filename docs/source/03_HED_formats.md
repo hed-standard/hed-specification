@@ -377,7 +377,7 @@ A placeholder or its direct parent tag may not be extended in any other way. Thu
 
 If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
 
-The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. If units are given, they may place additional restrictions on the allowed values.
+The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. When units are given, the value before the blank is checked against its value classes and the unit after the blank against its unit class. A unit's `allowedCharacter` attribute applies to the unit only, never to the value: `Area/3 m^2` is valid, while `Area/3^2 m^2` is VALUE_INVALID.
 
 Units appear after the value. Units with the deprecated `unitPrefix` attribute (`$`) appear before the value. **HED parsers assume that units are separated from values by a single blank regardless of the position of the units.** A value with units is the number, one blank, and the unit: `Duration/3 ms` is valid, while `Duration/3ms` (no blank), `Duration/3  ms` (two blanks), and `Duration/ms` (no value) are errors.
 
