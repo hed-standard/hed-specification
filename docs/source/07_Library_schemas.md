@@ -1,6 +1,6 @@
 # 7. Library schemas
 
-A HED library schema contains the vocabulary terms needed for annotation in a specialized area. An example of such a library is the [HED SCORE schema](https://github.com/hed-standard/hed-schemas/blob/main/library_schemas/score/README.md) for annotation of EEG by clinical neurologists. All officially released HED schemas, whether standard or library, are hosted on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository and can be viewed using the [hed-schema-browser](https://www.hedtags.org/hed-schema-browser). Library schemas have been part of the HED specification since version `3.0.0`; partnered library schemas were introduced in version `3.2.0`.
+A HED library schema contains the vocabulary terms needed for annotation in a specialized area. An example of such a library is the [HED SCORE schema](https://github.com/hed-standard/hed-schemas/blob/main/library_schemas/score/README.md) for annotation of EEG by clinical neurologists. All officially released HED schemas, whether standard or library, are hosted on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository and can be viewed using the [hed-schema-browser](https://www.hedtags.org/hed-schema-browser).
 
 ## 7.1. Why library schemas?
 
@@ -16,7 +16,7 @@ Third generation HED addressed the problem of vocabulary bloat by introducing **
 
 HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions) and [3.1.2 Version combinations](./03_HED_formats.md#312-version-combinations) for more detailed explanations of namespaces and merge groups.
 
-Using tags from schemas in different namespaces for annotation proved to be inconvenient. Tags from schemas in different namespaces MUST have different prefixes when used in annotation. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
+Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
 
 ````{admonition} A version specification of the score library version 1.0.0 with standard schema version 8.4.0.
 ```text
@@ -24,7 +24,7 @@ Using tags from schemas in different namespaces for annotation proved to be inco
 ```
 ````
 
-Annotations using this version specification must prefix every tag from the standard schema with `ts:` (e.g., `ts:Sensory-event`). Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
+Annotations using this version specification prefix every tag from the standard schema with `ts:` (e.g., `ts:Sensory-event`). Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
 
 ## 7.3. Partnered library schemas
 
@@ -76,7 +76,7 @@ There are several significant differences between merged and unmerged partnered 
 
 - The schema properties section of an unmerged library schema MUST always be empty except for its section header. The schema properties section of a merged schema will have only the standard schema properties.
 
-- An unmerged schema MUST only include content in the auxiliary sections and the extra sections (Sources, Prefixes, and External annotations) that it explicitly extends. An auxiliary or extra section that it does not extend is written empty (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). The merged version will have all of the section values from both the library schema and its partner.
+- An unmerged schema MUST only include content in the auxiliary sections other than the schema properties section, and in the extra sections (Sources, Prefixes, and External annotations), that it explicitly extends. An auxiliary or extra section that it does not extend is written empty (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). The merged version will have all of the section values from both the library schema and its partner.
 
 - In an unmerged schema, nodes with the `rooted=XXX` schema attribute MUST be top-level tags, and `XXX` MUST correspond to a node in the standard schema. In the merged schema, nodes with the `rooted=XXX` schema attribute are placed directly under the standard schema node `XXX`.
 
@@ -286,8 +286,8 @@ If possible, no schema sub-tree SHOULD have more than 7 direct subordinate sub-t
 Terms that are used independently of one another SHOULD be in different sub-trees (orthogonality).
 <br/>&nbsp;<br/>
 9. **Enforce is-a relationship between child nodes and their parents**:<br/>
-Every node in a HED hierarchy MUST be a subclass of its parent node.
-This is required for HED search generalizability.
+Every node in a HED hierarchy is a subclass of its parent node, as [3.1. Schema rules](./03_HED_formats.md#31-schema-rules) requires.
+This is what makes HED search generalizable.
 
 ```
 
@@ -324,7 +324,7 @@ determine what requirements the additions would impose on downstream tools.
 
 ```
 
-It is recognized that HED standard and library schemas will both evolve and that additions or tag reorganizations may cause conflicts. These conflicts MUST be resolved as they occur. In general the standard schema takes precedence over any library schema in resolving these conflicts.
+It is recognized that HED standard and library schemas will both evolve and that additions or tag reorganizations may cause conflicts. These conflicts are resolved as they occur. In general the standard schema takes precedence over any library schema in resolving these conflicts.
 
 ## 7.5. Library schemas in BIDS
 

@@ -239,7 +239,7 @@ The types of characters referred to in this specification are:
 
 <!-- character-sets:end -->
 
-`text` together with the comma is the character set of the prologue, the epilogue, and the element descriptions of a schema. `value-text` is the textClass character set: the characters a value may contain without changing the structure of the HED string it is substituted into.
+`text` together with the comma is the character set of the element descriptions of a schema; the prologue and the epilogue also allow `newline`. `value-text` is the textClass character set: the characters a value may contain without changing the structure of the HED string it is substituted into.
 
 A schema names these sets in its `allowedCharacter` attributes (see [A.1.4.1. allowedCharacter](./Appendix_A.md#a141-allowedcharacter)). An `allowedCharacter` name is a name from this table, an alias listed in it, or a single character, which names itself: `allowedCharacter=T` allows `T`. The characters that no HED string may contain (listed in [Appendix B](./Appendix_B.md#character_invalid)) are excluded from every value whatever its value class allows.
 

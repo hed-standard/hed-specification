@@ -49,7 +49,7 @@ class: tip
 
 ```
 
-Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter 2: Terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
+Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter 2: HED terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
 
 A major improvement in vocabulary design was the adoption of the requirement that individual nodes or terms in the HED vocabulary must be unique. This allows users to use individual node names (short form) rather than the full paths to the schema root during annotation, resulting in substantially simpler, more readable annotations.
 
@@ -101,7 +101,7 @@ Similarly, making validation and analysis code independent of the HED schema (4)
 
 ## 1.5. Specification organization
 
-This specification is meant to provide guidelines for tool-builders as well as HED annotators. [Chapter 2: Terminology](02_Terminology.md) reviews the basic terminology used in HED, and [Chapter 3: HED formats](03_HED_formats.md) specifies the formats for HED vocabularies and annotations. Basic and advanced event models and their annotations are explained in [Chapter 4: Basic annotation](04_Basic_annotation.md) and [Chapter 5: Advanced annotation](05_Advanced_annotation.md). [Chapter 6: Infrastructure and tools](06_Infrastructure_and_tools.md) discusses how tags should be handled by HED-compliant tools. [Chapter 7: Library schemas](07_Library_schemas.md) discusses the basic rules for library schema creation. [Chapter 8: HED ontology](08_HED_ontology.md) describes how HED schemas map to the HED ontology and how `hedId` identifiers are assigned.
+This specification is meant to provide guidelines for tool-builders as well as HED annotators. [Chapter 2: HED terminology](02_Terminology.md) reviews the basic terminology used in HED, and [Chapter 3: HED formats](03_HED_formats.md) specifies the formats for HED vocabularies and annotations. Basic and advanced event models and their annotations are explained in [Chapter 4: Basic annotation](04_Basic_annotation.md) and [Chapter 5: Advanced annotation](05_Advanced_annotation.md). [Chapter 6: Infrastructure and tools](06_Infrastructure_and_tools.md) discusses how tags should be handled by HED-compliant tools. [Chapter 7: Library schemas](07_Library_schemas.md) discusses the basic rules for library schema creation. [Chapter 8: The HED ontology](08_HED_ontology.md) describes how HED schemas map to the HED ontology and how `hedId` identifiers are assigned.
 
 [Appendix A: Schema format](Appendix_A.md) provides a reference manual for the HED schema format rules, and [Appendix B: HED errors](Appendix_B.md) gives a complete listing of HED error codes and their meanings. A common set of test cases for these errors is available in the [hed-tests](https://github.com/hed-standard/hed-tests) GitHub repository.
 

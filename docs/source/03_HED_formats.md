@@ -91,7 +91,7 @@ See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a 
 
 ### 3.1.3. Version updates
 
-HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](https://www.hedtags.org/hed-specification/02_Terminology.html#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged using schema version *X.Y.Z* will also validate for *X.Y+.Z+*. In addition, validation errors might occur for patch-level or minor-version changes for changes or corrections in tag values or units.
+HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](./02_Terminology.md#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
 
 Here is a summary of the types of changes that correspond to different levels of changes in the semantic version:
 
@@ -125,7 +125,17 @@ Here is a summary of the types of changes that correspond to different levels of
 | Correction of suggestedTag or relatedTag                            | Patch          |
 | Correction of wiki syntax such as closing tags                      | Patch          |
 
-**Note:** It is an official policy that once in a schema, a node will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
+**Note:** It is an official policy that once in a schema, a schema element will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
+
+A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A deprecated element stays in the schema, and a schema with deprecated elements MUST satisfy these rules; a violation is [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error):
+
+1. The value of `deprecatedFrom` MUST be a released schema version earlier than the version of the schema.
+2. A child tag of a deprecated tag MUST be deprecated, unless it is moved to a non-deprecated parent.
+3. Every unit of a deprecated unit class MUST be deprecated. A deprecated unit MAY stay in a unit class that is not deprecated (`$` in `currencyUnits`, `degree Celsius` in `temperatureUnits` in HED `8.5.0`).
+4. A non-deprecated tag MUST NOT name a deprecated tag in its `suggestedTag` or `relatedTag` attribute.
+5. A deprecated schema attribute MUST NOT be used on a non-deprecated schema element.
+6. A non-deprecated tag MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
+7. A deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
 
 ### 3.1.4. Schema layout overview
 
@@ -190,7 +200,7 @@ The name of each node MUST be unique in the schema, without regard to case: two 
 
 #### 3.1.4.4. Unit classes and units
 
-A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class; a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is an error, and `anyUnits` with units or `defaultUnits` is an error. The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
+A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class; a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is a schema error ([SCHEMA_DUPLICATE_NODE](./Appendix_B.md#schema_duplicate_node) c), and `anyUnits` with units or `defaultUnits` is a schema error ([SCHEMA_ATTRIBUTE_INVALID](./Appendix_B.md#schema_attribute_invalid) d). The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
 
 Only the singular version of each unit name is explicitly specified, but the corresponding plurals are also allowed. No plural is derived by a rule: the plural of a unit name is the one that the unit plurals file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) lists for it (`seconds` for `second`, `feet` for `foot`, `inches` for `inch`, `degrees-Celsius` for `degree-Celsius`; `hertz` is its own plural). The plurals are shown as a table in [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units), and the file is described in [A.8. Unit plurals file](./Appendix_A.md#a8-unit-plurals-file). A unit name that the file does not list has no plural, and no other plural is valid (`foots` and `inchs` are invalid). Only unit names may be pluralized; unit symbols never are (`mss` and `Hzs` are invalid). A unit name that takes an SI unit modifier takes it in the plural too, as the modifier followed by the listed plural (`milliseconds`, `kilohertz`).
 
@@ -209,7 +219,7 @@ If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section ot
 
 **Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: it cannot be written in an annotation, because a blank separates the value from its unit. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
 
-A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit class MUST NOT list the same unit name more than once, compared exactly as written. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`). Two unit classes SHOULD NOT list the same unit name or unit names that differ only in case; a schema that does is valid, but a validator reports a warning. When two unit classes list the same unit name, the unit MUST have the same `conversionFactor` in each of them, or no `conversionFactor` in any of them; a violation is an error. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
+A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit name MUST appear at most once in a schema, compared exactly as written, whether in one unit class or in two; a violation is an error. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`), in one unit class or in two. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
 #### 3.1.4.5. Unit modifiers
 
@@ -246,6 +256,15 @@ The schema attributes section defines the schema attributes that may be assigned
 
 The specification of which type of schema elements a particular schema attribute may apply to is specified by its schema properties. If a schema attribute appears in a section contradicted by its properties, an error occurs. A schema attribute that is used in the schema MUST be defined in the schema attribute definition section; otherwise an error occurs. An undefined attribute on a schema element does not prevent the schema from loading: it is an error in schema validation, and a tool that writes the schema writes the attribute and its value unchanged.
 
+The value of a schema attribute MUST satisfy the rule for that attribute; a violation is [SCHEMA_ATTRIBUTE_VALUE_INVALID](./Appendix_B.md#schema_attribute_value_invalid) unless another code is named:
+
+1. `allowedCharacter`: a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there, or a single character.
+2. `conversionFactor`: a positive number.
+3. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
+4. `isPartOf`, `relatedTag`, and `suggestedTag`: an existing tag of the schema, or of the merged schema for a partnered library schema.
+5. `deprecatedFrom`: as stated in [3.1.3. Version updates](#313-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
+6. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
+
 See appendices [A.1.4. Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for additional details and a listing for the standard schema.
 
 #### 3.1.4.8. Schema properties
@@ -280,7 +299,7 @@ The different parts of the HED schema have different rules for the characters an
 
 #### 3.1.5.1. Node elements
 
-Schema designers and users that extend HED schema or develop library schema will be mainly concerned with nodes (tag terms) found in the schema section. The names of these elements MUST conform to the rules for [`nameClass`](./Appendix_A.md#a13-value-classes).
+Schema designers and users that extend HED schema or develop library schema will be mainly concerned with nodes (tag terms) found in the schema section. The names of these elements MUST consist of `name` characters (see [3.1.4.3. The schema section](#3143-the-schema-section)).
 
 Other conventions and requirements for the contents of schema node elements are as follows:
 
@@ -312,7 +331,7 @@ The case of units and unit modifiers is stated in [3.1.4.4. Unit classes and uni
 
 Users MUST provide the version of the HED schema they are using when creating an annotation.
 
-A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
+Deprecated schema elements are defined in [3.1.3. Version updates](#313-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
 
 ### 3.2.1. Vocabulary organization
 
@@ -322,7 +341,7 @@ The `Event` subtree tags indicate the general event category, such as whether it
 
 The HED annotations describing each event may be assembled from a number of sources during processing and the annotations associated with a single event marker may represent multiple events.
 
-Many analysis tools use the `Event` tags as a primary means of segregating, epoching, and processing the data. Ideally, tags from the `Event` subtree SHOULD appear at the top level of the HED annotation describing an event to facilitate analysis.
+Many analysis tools use the `Event` tags as a primary means of segregating, epoching, and processing the data. The recommendation for `Event` tags in event annotations is stated in [3.3.2.2. Event structure](#3322-event-structure).
 
 The `Agent` subtree tags indicate the types of agents (e.g., persons, animals, avatars) that take an active role or produce a specified effect. An `Agent` tag SHOULD be grouped with property tags that provide information about the agent, such as whether the agent is an experiment participant.
 
@@ -338,7 +357,7 @@ Binary relations are in the `Relation` subtree. Like items from the `Action` sub
 
 A **HED tag** is a term in the HED vocabulary identified by a path consisting of the individual node names from some branch of the HED schema hierarchy separated by forward slashes (`/`).
 
-Valid HED tags do not have leading or trailing forward slashes (`/`). A HED tag path may also not have consecutive forward slashes. A blank MUST NOT appear directly before or after a forward slash of the tag path, including the slashes of a tag extension and the slash that begins a value (for `Definition`, `Def` and `Def-expand`, also the slash before the second part of the value): `Event/ Sensory-event`, `Label/ abc` and, in a sidecar, `Label/ #` are invalid. A slash inside a value is part of the value, and the blanks next to it are judged by the rules for the value's class: `Description/left / right` is valid.
+Valid HED tags do not have leading or trailing forward slashes (`/`). A HED tag path MUST NOT have consecutive forward slashes. A blank MUST NOT appear directly before or after a forward slash of the tag path, including the slashes of a tag extension and the slash that begins a value (for `Definition`, `Def` and `Def-expand`, also the slash before the second part of the value): `Event/ Sensory-event`, `Label/ abc` and, in a sidecar, `Label/ #` are invalid. A slash inside a value is part of the value, and the blanks next to it are judged by the rules for the value's class: `Description/left / right` is valid.
 
 Because node names are unique in the schema (see [3.1.4.3. The schema section](#3143-the-schema-section)), the user may specify as much of the path to the root as desired when using the tag in annotation.
 
@@ -373,17 +392,17 @@ A HED tag that takes a value corresponds to a schema node whose unique child is 
 
 These tags may appear with or without a value. When used with a value, the tag term is followed by a slash, followed by a value.
 
-A placeholder or its direct parent tag may not be extended in any other way. Thus, tags that have placeholder children cannot be extended even if they inherit an `extensionAllowed` attribute from an ancestor. The parsers treat any child of these tags as a value substituted for the placeholder rather than as a tag extension.
+A placeholder or its direct parent tag MUST NOT be extended in any other way. Thus, tags that have placeholder children cannot be extended even if they inherit an `extensionAllowed` attribute from an ancestor. The parsers treat any child of these tags as a value substituted for the placeholder rather than as a tag extension.
 
 If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
 
-The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. If units are given, they may place additional restrictions on the allowed values.
+The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. When units are given, the number and the unit, on either side of the blank, are checked separately: the number against its value classes and the unit against its unit class (a unit with the `unitPrefix` attribute comes before the number, as described below). A unit's `allowedCharacter` attribute applies to the unit only, never to the value: `Area/3 m^2` is valid, while `Area/3^2 m^2` is VALUE_INVALID.
 
 Units appear after the value. Units with the deprecated `unitPrefix` attribute (`$`) appear before the value. **HED parsers assume that units are separated from values by a single blank regardless of the position of the units.** A value with units is the number, one blank, and the unit: `Duration/3 ms` is valid, while `Duration/3ms` (no blank), `Duration/3  ms` (two blanks), and `Duration/ms` (no value) are errors.
 
 Units are always optional. Some unit classes have the `defaultUnits` attribute specifying the units that downstream analysis tools SHOULD assume if units are omitted.
 
-Additional checks are made on the substituted values depending on the `valueClass`: `numericClass` values MUST be valid floating point numbers and `dateTimeClass` values MUST have the [BIDS Datetime format](https://bids-specification.readthedocs.io/en/stable/glossary.html#datetime-formats), RFC 3339 with an optional offset. The whole-value rules are the `value_class_words` entries of [`character_sets.json`](_static/character_sets.json); see [A.1.3. Value classes](./Appendix_A.md#a13-value-classes).
+Additional checks are made on the substituted values depending on the `valueClass`: `numericClass` values MUST be valid floating point numbers and `dateTimeClass` values MUST have the [BIDS Datetime format](https://bids-specification.readthedocs.io/en/stable/glossary.html#datetime-formats), RFC 3339 with an optional offset, and MUST name a date that exists in the Gregorian calendar, in every schema version: `2026-02-31` and `2027-02-29` are invalid, `2028-02-29` is valid. The whole-value rules are the `value_class_words` entries of [`character_sets.json`](_static/character_sets.json); see [A.1.3. Value classes](./Appendix_A.md#a13-value-classes).
 
 The values of HED tag placeholders cannot stand alone, but MUST include the parent when used in a HED string. For example, the `Label` node in the HED schema has the `#` child. Thus, the value `myLabel` meant to substitute for the `#` child of the `Label` node MUST include `Label` term when used in a HED tag (e.g., `Label/myLabel` not `myLabel`).
 
@@ -430,7 +449,7 @@ Users SHOULD NOT use tag extension unless necessary for their application, as th
 
 Users may select tags from multiple schemas, but additional schemas MUST be included in the HED version specification.
 
-Users are free to choose any namespace name made of ASCII letters (see [3.1.1. Schema versions](#311-schema-versions)) and associate it with a specific schema in the HED version specification. The namespace prefix is that name followed by a colon (e.g., `sc:`), and tags from the associated schema MUST carry this prefix when used in annotation. The prefix on a tag is matched to the namespace names of the version specification without regard to case (see [3.1.1. Schema versions](#311-schema-versions)). The namespace name and its prefix are chosen per dataset and are not part of any schema; they are an import mechanism, like `import pandas as pd` in Python, and the same schema may be given a different prefix in another dataset.
+Users are free to choose any namespace name made of ASCII letters (see [3.1.1. Schema versions](#311-schema-versions)) and associate it with a specific schema in the HED version specification. The namespace prefix is that name followed by a colon (e.g., `sc:`); the rules for writing it on the tags of the associated schema are stated in [3.1.1. Schema versions](#311-schema-versions). The namespace name and its prefix are chosen per dataset and are not part of any schema; they are an import mechanism, like `import pandas as pd` in Python, and the same schema may be given a different prefix in another dataset.
 
 Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.2.3. Merge groups](#3123-merge-groups)).
 
@@ -458,7 +477,7 @@ Specific rules of association will be encoded in a future version of the HED spe
 
 A HED tag corresponding to a schema node with the `tagGroup` attribute MUST appear inside parentheses (i.e., MUST be in a HED tag group).
 
-A HED tag corresponding to a schema node with the `topLevelTagGroup` attribute MUST appear in an unnested HED group in an assembled HED annotation. Only one tag with the `topLevelTagGroup` attribute may appear in the same top-level group, except that a `Delay` tag may share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
+The `topLevelTagGroup` attribute is inherited: a tag has it when its schema node or any ancestor of that node has it. A HED tag that has the `topLevelTagGroup` attribute MUST appear in an unnested HED group in an assembled HED annotation. A top-level group MUST NOT contain more than one tag that has the `topLevelTagGroup` attribute, counting a tag and its descendants as separate tags (if `A` has the attribute, `(A, A/B)` is an error), except that a `Delay` tag MAY share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
 
 #### 3.2.7.3. Empty tags and groups
 
@@ -495,7 +514,7 @@ Each column of the table is a parameter of that file. This section states what e
 
 - **Value**: "yes" means the tag MUST have a value, as in `Duration/3 s`. "no" means the tag is written without a value.
 - **Anchor**: "yes" means the group MUST contain exactly one anchor. "no" means the group MUST NOT have a `Def` tag or `Def-expand` group at its top level: `(Duration/3 s, Def/MyDef)` is invalid. Except in a definition (see [3.2.8.1](#3281-the-definition-tag)), a `Def` tag or `Def-expand` group MAY appear inside an inner group: `(Duration/3 s, (Def/MyDef))` is valid.
-- **Other tags**: the only tags, besides the reserved tag and its anchor, that MAY appear at the top level of the group. "none" means that no other tag may: `(Onset, Def/MyDef, Red)` is invalid.
+- **Other tags**: the only tags, besides the reserved tag and its anchor, that MAY appear at the top level of the group. "none" means that the group MUST NOT contain any other tag at its top level: `(Onset, Def/MyDef, Red)` is invalid.
 - **Min groups** and **Max groups**: the smallest and the largest number of inner groups that the group MUST have. A `Def-expand` group that is the anchor is not counted. `(Onset, Def/MyDef)` and `(Onset, Def/MyDef, (Red))` are valid; `(Offset, Def/MyDef, (Red))` is invalid.
 - **Timeline only**: "yes" means the tag MUST NOT appear in a table without an `onset` column (or equivalent, such as the `TimestampVectorData` column named `timestamp` in NWB; see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)).
 - **{ } allowed**: "yes" means a sidecar column reference (`{column}`) MAY appear in the group; the rules of the row are then checked on the assembled annotation (see [3.2.9.3](#3293-sidecar-curly-braces), rule 9). "no" means the group MUST NOT contain a column reference.
@@ -634,7 +653,7 @@ See [3.2.9.4. A sidecar example](./03_HED_formats.md#3294-a-sidecar-example) for
 
 #### 3.2.9.2. Sidecar validation
 
-All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second-level dictionary. `"HED"` cannot appear as a sidecar key that is not at the second level. Further, a sidecar is not permitted to provide a HED annotation for `n/a`.
+All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second-level dictionary. `"HED"` MUST NOT appear as a sidecar key at any other level. A categorical entry MUST NOT have `n/a` as a key.
 
 A top-level sidecar key MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). The rule applies to every top-level key, whether or not its entry has a `"HED"` key.
 
@@ -673,7 +692,7 @@ an annotation that uses curly braces (to prevent circular references).
 5. Curly braces MUST NOT appear in a `Definition` or an `Event-context` group.
 6. Curly braces MUST NOT appear in the `HED` column of a table.
 7. Curly braces MUST NOT be nested.
-8. A pair of curly braces MUST appear syntactically as a tag and not as the substitution for a placeholder.
+8. A pair of curly braces MUST appear syntactically as a tag. Curly braces MUST NOT appear as part of another tag, such as the value that replaces the placeholder of a tag (`Label/{b}`).
 9. The group rules of a structural reserved tag (its anchor, the number of inner groups, and the tags allowed beside it, see [3.2.8](#328-reserved-tags)) are checked on the assembled annotation. A sidecar entry such as `(Duration/#, {stim_desc})` is valid when each annotation of `stim_desc` supplies the required inner group.
 10. A sidecar annotation with curly braces is valid only if it is valid when the annotations of each referenced column are substituted, one referenced column at a time, whether or not a table uses the substituted values.
 
@@ -805,7 +824,9 @@ Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](#3281-
 
 After individual HED tags and HED strings in the `HED` column of tables and in the associated sidecars are validated or otherwise processed, the HED strings associated with each row of the table MUST be assembled to provide an overall annotation for the row. We refer to this as *event-level* or *row* processing.
 
-If the HED schema used for processing contains a schema node that has the `unique` attribute, then the assembled HED annotation of each row, or in a timeline table of each event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)), MUST contain no more than one occurrence of that tag. Currently, only `Event-context` has the `unique` attribute.
+The definitions from every source allowed by [3.2.8.1. The `Definition` tag](#3281-the-definition-tag) MUST be gathered before the rows of a table are assembled, so that every `Def` tag and `Def-expand` group is checked against all of them.
+
+If the HED schema used for processing contains a schema node that has the `unique` attribute, then the assembled HED annotation of each row, or in a timeline table of each event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)), MUST contain no more than one occurrence of that tag or any of its descendants, taken together: if `A` has the `unique` attribute, `A, A` and `A, A/B` are errors. The `unique` attribute is inherited, so a descendant of `A` is itself unique. Currently, only `Event-context` has the `unique` attribute.
 
 ```{Admonition} General procedure for event-level (row) assembly.
 
@@ -827,7 +848,7 @@ To illustrate the assembly process, consider the following excerpt from a timeli
 
 | onset | duration | event_type | stim_file | key | symmetry | HED |
 | ----- | -------- | ---------- | --------- | --- | -------- | --- |
-| 3.42  | n/a   | show  |   h234.bmp  |  n/a |  n/a | "(Recording, Label/Setup)" |
+| 3.42  | n/a   | show  |   h234.bmp  |  n/a |  n/a | (Recording, Label/Setup) |
 | 3.86  | n/a    | press  |  n/a  |  left-arrow  |  asymmetric | n/a |
 | 7.42  | n/a    | show  |   h734.bmp  |  n/a |   n/a | n/a |
 ```
@@ -838,8 +859,8 @@ Using the [example sidecar](example-sidecar-anchor) results in the following ass
 ---
 class: tip
 ---
-```shell
-"Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)"
+```text
+Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)
 ```
 ````
 
@@ -896,19 +917,19 @@ The following rules govern how tags should be grouped:
 
    - Example: `(Red, Circle)` indicates a single red circular object.
 
-2. **Agent-action-object** - Agent-action-object triples require nested grouping.
+2. **Agent-action-object** - Agent-action-object triples SHOULD be grouped as the action with its object, inside a group with the agent (see [3.2.1. Vocabulary organization](#321-vocabulary-organization)).
 
-   - Pattern: `((Agent-tags), (Action-tag, (Object-tags)))`
-   - Example: `((Experiment-participant), (Press, Mouse-button))`
+   - Pattern: `(Agent-tags, (Action-tag, Object-tags))`
+   - Example: `(Experiment-participant, (Press, Mouse-button))`
 
-3. **Directional relationships** - Tags from the `Relation/` subtree require specific nesting.
+3. **Directional relationships** - Tags from the `Relation/` subtree SHOULD be nested as follows.
 
    - Pattern: `(A, (Relation-tag, C))` means "A has the relationship to C"
    - Example: `((Red, Circle), (To-left-of, (Green, Square)))`
 
 4. **Independent facts** - Tags describing independent separate events SHOULD be grouped separately.
 
-   - Pattern: `(Event-type1, Task-event-role1, and Sensory-modality1, (...)), (Event-type2, Task-event-role2, and Sensory-modality2, (...))`.
+   - Pattern: `(Event-type1, Task-event-role1, Sensory-presentation1, (...)), (Event-type2, Task-event-role2, Sensory-presentation2, (...))`.
    - Example: `(Experimental-stimulus, Sensory-event, Visual-presentation, (Red, Circle)), (Sensory-event)` not `(Experimental-stimulus, Sensory-event, Red, Circle)`
 
 5. **Structural reserved tags** - Structural reserved tags have special rules for grouping and location in an annotation.
@@ -919,7 +940,7 @@ The following rules govern how tags should be grouped:
 
 #### 3.3.2.2. Event structure
 
-Every event annotation SHOULD include both an `Event` tag and a `Task-event-role` tag:
+In a timeline table, each assembled annotation SHOULD include an `Event` tag and a `Task-event-role` tag, at the top level or in a top-level group, so that analysis tools can segregate and epoch the data by event type:
 
 - **Event tags** (from `Event/`) classify the nature of what happened:
 
@@ -929,9 +950,7 @@ Every event annotation SHOULD include both an `Event` tag and a `Task-event-role
 
   - `Experimental-stimulus`, `Cue`, `Participant-response`, `Feedback`, `Instructional`, etc.
 
-These tags typically appear at the top level or grouped together in a top-level group.
-
-For `Sensory-event` types, a `Sensory-modality` tag (e.g., `Visual-presentation`, `Auditory-presentation`) SHOULD appear with the `Sensory-event` tag.
+For `Sensory-event` types, a `Sensory-presentation` tag (e.g., `Visual-presentation`, `Auditory-presentation`) SHOULD appear with the `Sensory-event` tag.
 
 ### 3.3.3. Assembly semantics
 
@@ -953,5 +972,5 @@ A table with an `onset` (or equivalent) column is a **timeline table**: each row
 
 A table without an `onset` or equivalent column is a **descriptor table**: each row describes the properties of an entity, such as a participant, session, or sample. An example of a descriptor table in BIDS is the table contained in the `participants.tsv` file.
 
-- In a timeline table, each assembled annotation SHOULD include at least one `Event` tag. The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
-- In a descriptor table, annotations describe characteristics of the entity; the tags it may not use are given by the Timeline only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).
+- In a timeline table, each assembled annotation includes an `Event` tag, as [3.3.2.2. Event structure](#3322-event-structure) recommends. The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
+- In a descriptor table, annotations describe characteristics of the entity; the tags it MUST NOT use are given by the Timeline only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).
