@@ -76,6 +76,7 @@ These changes alter what is valid or how validators must report it.
 - A `#` placeholder has at most one unit class and, when it has one, `valueClass=numericClass` as its only value class; several value classes are allowed only without a unit class (SCHEMA_ATTRIBUTE_VALUE_INVALID; checked for `8.5.0`, libraries partnered with it, and unpartnered libraries).
 - No unit of a class may be derivable from another unit of the class by an SI modifier (SCHEMA_DUPLICATE_NODE b, `8.5.0`, libraries partnered with it, and unpartnered libraries); `defaultUnits` may be such a derived form (`mA`, `uV`).
 - `conversionFactor` (A.1.4.3) is the factor by which a value in the unit is multiplied to obtain default units; a unit without one has no defined conversion.
+- A unit name listed by two unit classes MUST have the same `conversionFactor` in each, or none in any (3.1.4.4, SCHEMA_ATTRIBUTE_VALUE_INVALID a).
 - The `unitPrefix` attribute and `$` are deprecated as of `8.5.0`. The A.1.1 unit table reflects `8.5.0` (25 unit classes).
 - The A.1.1 table of unit plurals is generated from `docs/source/_static/unit_plurals.json`, which lists the plural of every unit name of the released schemas that has one (38 entries); validators load the file instead of deriving plurals. The plural of a unit name with an SI unit modifier is the modifier followed by the listed plural (`milliseconds`). Appendix A.8 defines the file.
 
