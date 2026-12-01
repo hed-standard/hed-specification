@@ -439,7 +439,7 @@ See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the ru
 **b.** A `hedId` value is outside the identifier range of the schema that the HED entity belongs to.\
 **c.** Two HED entities of a schema have the same `hedId` value.\
 **d.** A HED entity has a `hedId` value different from the one it has in the previous released version of the schema.\
-**e.** A HED entity has a retired `hedId`, one listed under `retired_ids` in `library_data.json`.
+**e.** A HED entity has a retired `hedId`: one listed under `retired_ids` in `library_data.json` with a `removed_in` version that is not later than the version of the schema.
 
 See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 
