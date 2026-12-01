@@ -58,6 +58,7 @@ These changes alter what is valid or how validators must report it.
 
 ### Schema formats and attributes (Appendix A)
 
+- B.3 lists the extra TSV files of the libraries partnered with `8.3.0` (`lang_1.0.0`, `score_2.0.0`): a `Prefixes` file (`prefix`, `namespace IRI`, `definition`), an `AnnotationPropertyExternal` file (`Prefix`, `ID`), and a `Structure` file ending with `omn:EquivalentTo`; a TSV reader accepts them.
 - 3.1.4.7 lists the rule for the value of each schema attribute (`allowedCharacter`, `conversionFactor`, `defaultUnits`, `isPartOf`, `relatedTag`, `suggestedTag`, `deprecatedFrom`, `hedId`) with its error code; the A.1.4 entries point to it. `isPartOf` that is not an existing tag is SCHEMA_ATTRIBUTE_VALUE_INVALID.
 - Four schema formats: MediaWiki, XML, and the new JSON (A.4) and TSV (A.5) formats.
 - New schema sections Sources, Prefixes and External annotations (A.1.6-A.1.8, with subsections in each format). An empty required cell is the SCHEMA_MISSING_EXTRA warning.

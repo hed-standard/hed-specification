@@ -163,7 +163,7 @@ The mechanisms are summarized in the following table and discussed in more detai
 | `Onset`         | Marks start of event.                    | Used with a `Def` tag or `Def-expand` group anchor. <br/>The corresponding end is marked using<br/> `Onset` or `Offset` with same anchor.                                                                                 |
 | `Offset`        | Marks end of event.                      | Used with a `Def` tag or `Def-expand` group anchor. <br/> Marks the end of the process started by<br/> an `Onset` with the same anchor.                                                                                   |
 | `Inset`         | Marks event intermediate pt              | Used with a `Def` tag or `Def-expand` group anchor.<br/> Marks a point of the process started by<br/> an `Onset` with the same anchor.                                                                                    |
-| `Duration`      | Marks end of an event.                   | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration.                                      |
+| `Duration`      | Gives the duration of an event.          | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration.                                      |
 | `Delay`         | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
 | `Event-context` | Context of ongoing events.               | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group.                                                                                                              |
 
@@ -191,11 +191,11 @@ The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expa
 **Long forms:**
  ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*\
+ ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
  ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*\
+ ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
 
 ````{admonition} Notes:
@@ -206,8 +206,8 @@ The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expa
 This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect for that particular scoped event
  and not for all events anchored by *Def/xxx*.
-5. In the *Def/xxx/#* form, the `#` is replaced by an actual value.
-6. The entire definition identifier *Def/xxx/#*, including the value substituted for the `#`,
+5. In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
+6. The entire definition identifier *Def/xxx/yyy*, including the value *yyy*,
 is used as the anchor for temporal scope.
 ````
 `````
@@ -246,7 +246,7 @@ The `PlayMovie` scoped event type can be reused to annotate the playing of other
 
 In the previous example, the `Def/PlayMovie` "anchors" the temporal scope, and the appearance of another `Def/PlayMovie` indicates the previous movie has ceased. The `Label` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
 
-If you want to have interleaved movies playing, use definitions with placeholder values as shown in the next example. The example assumes a definition `Definition/MyPlayMovie/#` exists.
+If you want to have interleaved movies playing, use definitions with placeholder values as shown in the next example. The example uses the definition `(Definition/MyPlayMovie/#, (Visual-presentation, Movie, Label/#))`.
 
 ```{admonition} **Example:** The interleaved playing of Star Wars and Forrest Gump.
 
@@ -274,7 +274,7 @@ Tools gather the definitions before the rows are assembled, as stated in [3.2.10
 
 ### 5.3.2. Using `Inset`
 
-The `Inset` tag group marks an intermediate point of an ongoing event process started by an `Onset` (see [3.2.8.3. `Onset`, `Offset`, and `Inset`](./03_HED_formats.md#3283-onset-offset-and-inset)). Like the `Offset`, the `Inset` tag is anchored by a `Def` tag or `Def-expand` tag group that is the anchor of its enclosing `Onset`.
+The `Inset` tag group marks an intermediate point of an ongoing event process started by an `Onset` (see [3.2.8.3. `Onset`, `Offset`, and `Inset`](./03_HED_formats.md#3283-onset-offset-and-inset)). Like the `Offset`, the `Inset` tag is anchored by a `Def` tag or `Def-expand` tag group that is the anchor of an ongoing `Onset`.
 
 The `Inset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event. As with all HED tags and groups, order does not matter.
 
@@ -288,7 +288,7 @@ The following table summarizes `Inset` usage. **Note**: A `Def-expand/xxx` tag g
 **Long forms:**
  ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Inset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/#</strong>,*\
+ ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
    *Property/Data-property/Data-marker/Temporal-marker/<strong>Inset</strong>, <strong>(tag-group)</strong>)*
 
 ````{admonition} Notes:
@@ -297,7 +297,7 @@ The following table summarizes `Inset` usage. **Note**: A `Def-expand/xxx` tag g
 2. *yyy* is the value substituted for a definition's placeholder if it has one.
 3. The *(tag-group)*, which is optional, contains information specific to that intermediate point in the ongoing event. This tag group is not the tag group specifying the contents of the definition.
 4. The additional <em>tag-group</em> is only in effect at that particular point.
-5. If the *Def/xxx/#* form is used, the `#` is replaced by the value used for its `Onset`.
+5. In the *Def/xxx/yyy* form, *yyy* is the value used for its `Onset`.
 ````
 `````
 
@@ -393,14 +393,14 @@ In the following example, a trial consists of the presentation of a cross in the
 
 **Short form:**
 > *(Sensory-event, (Experimental-stimulus, Visual-presentation, Cross)),*\
-> *(Delay/2.83 ms, (Agent-action, Participant-response, (Press, Mouse-button)))*
+> *(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))*
 
 **Long form:**
 > *(Event/<strong>Sensory-event</strong>,*\
 > *(Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
 > *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
 > *Item/Object/Geometric-object/2D-shape/<strong>Cross</strong>)),*\
-> *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/2.83 ms</strong>,*\
+> *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/2.83 s</strong>,*\
 > *(Event/<strong>Agent-action</strong>,*\
 > *Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
 > *(Action/Move/Move-body-part/Move-upper-extremity/<strong>Press</strong>,*\
@@ -408,7 +408,7 @@ In the following example, a trial consists of the presentation of a cross in the
 
 ```
 
-Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag-group. This allows tools to identify this tag group as a distinct event. For BIDS datasets, such response delays would be recorded in a column of the `events.tsv` files. The HED annotation for the JSON sidecar corresponding to these files would contain a `#`. At HED expansion time, tools replace the `#` with the column value (2.83) corresponding to each event.
+Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag-group. This allows tools to identify this tag group as a distinct event. For BIDS datasets, such response delays would be recorded in a column of the `events.tsv` files. The HED annotation for the JSON sidecar corresponding to these files would contain a `#`. At HED expansion time, tools replace the `#` with the column value (2.83, in seconds) corresponding to each event.
 
 The `Delay` tag can also be used in the same top level tag group as the `Duration` tag to define an event with temporal extent.
 

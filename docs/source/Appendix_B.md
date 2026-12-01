@@ -62,7 +62,7 @@ See also [TAG_EMPTY](./Appendix_B.md#tag_empty).
 **e.** A `Def-expand` tag group of a definition that has contents is missing its inner tag group.\
 **f.** A `Def-expand` tag group has extra tags or groups.
 
-See [3.2.8.2. The Def and Def-expand tags](./03_HED_formats.md#3282-def-and-def-expand-tags) for an explanation of the rules for `Def-expand` and [5.2. Using definition](./05_Advanced_annotation.md#52-using-definitions) for more details and examples.
+See [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags) for an explanation of the rules for `Def-expand` and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples.
 
 ### DEF_INVALID
 
@@ -70,7 +70,7 @@ See [3.2.8.2. The Def and Def-expand tags](./03_HED_formats.md#3282-def-and-def-
 **b.** A `Def` tag is missing an expected placeholder value or has an unexpected placeholder value.\
 **c.** A `Def` has a placeholder value of incorrect format or units for definition.
 
-See [3.2.8.2. The Def and Def-expand tags](./03_HED_formats.md#3282-def-and-def-expand-tags) for an explanation of the rules for `Def` and [5.2. Using definition](./05_Advanced_annotation.md#52-using-definitions) for more details and examples.
+See [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags) for an explanation of the rules for `Def` and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples.
 
 ### DEFINITION_INVALID
 
@@ -548,7 +548,7 @@ This paragraph covers the released unpartnered library schema, SCORE `1.0.0`; a 
 
 **Schema file formats**
 
-- Standard schemas < `8.5.0` and library schemas partnered with them: the TSV files of these schemas were written with other header rows than those of [A.5.2. TSV header formats](./Appendix_A.md#a52-tsv-header-formats). A tool that reads the TSV format accepts them, and no tool writes them. For standard schema `8.4.0` and its partnered libraries, the `DataProperty`, `ObjectProperty`, and `AnnotationProperty` files have the columns `omn:Domain` and `omn:Range` after `Type`, and the `Sources`, `Prefixes`, and `AnnotationPropertyExternal` files have no `Attributes` column. For standard schema `8.3.0` and its partnered libraries, in addition, the `Tag` file has `rdfs:label` before `Level` and ends with an `omn:EquivalentTo` column (followed by an `Annotations` column in `lang_1.0.0`); the `Unit` file has `hasUnitClass` after `omn:SubClassOf` and ends with `omn:EquivalentTo`; the `UnitClass`, `UnitModifier`, and `ValueClass` files end with `omn:EquivalentTo`; and there are no `Sources`, `Prefixes`, or `AnnotationPropertyExternal` files. Standard schemas < `8.3.0` have no TSV files. No error code applies.
+- Standard schemas < `8.5.0` and library schemas partnered with them: the TSV files of these schemas were written with other header rows than those of [A.5.2. TSV header formats](./Appendix_A.md#a52-tsv-header-formats). A tool that reads the TSV format accepts them, and no tool writes them. For standard schema `8.4.0` and its partnered libraries, the `DataProperty`, `ObjectProperty`, and `AnnotationProperty` files have the columns `omn:Domain` and `omn:Range` after `Type`, and the `Sources`, `Prefixes`, and `AnnotationPropertyExternal` files have no `Attributes` column. For standard schema `8.3.0` and its partnered libraries, in addition, the `Tag` file has `rdfs:label` before `Level` and ends with an `omn:EquivalentTo` column (followed by an `Annotations` column in `lang_1.0.0`); the `Unit` file has `hasUnitClass` after `omn:SubClassOf` and ends with `omn:EquivalentTo`; the `UnitClass`, `UnitModifier`, and `ValueClass` files end with `omn:EquivalentTo`; and the standard schema has no `Sources`, `Prefixes`, or `AnnotationPropertyExternal` files. Its partnered libraries `lang_1.0.0` and `score_2.0.0` have no `Sources` file either, but they have a `Prefixes` file with the columns `prefix`, `namespace IRI`, and `definition`, an `AnnotationPropertyExternal` file with the columns `Prefix` and `ID`, and a `Structure` file that ends with `omn:EquivalentTo`. Standard schemas < `8.3.0` have no TSV files. No error code applies.
 
 ## B.4. Specification-version notes
 

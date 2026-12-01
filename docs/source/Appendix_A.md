@@ -390,7 +390,7 @@ The `allowedCharacter` attribute specifies individual characters or character gr
 
 A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The names a value class declares define the characters its values may contain.
 
-For example, the `numericClass` value class includes `allowedCharacter` entries for `digits`, `E`, `e`, `+`, `-`, and `.` to support scientific notation and signed decimal numbers. The union of all `allowedCharacter` values for a value class defines the complete set of permissible characters.
+For example, the `numericClass` value class includes `allowedCharacter` entries for `digits`, `E`, `e`, `plus`, `hyphen`, and `period` to support scientific notation and signed decimal numbers. The union of all `allowedCharacter` values for a value class defines the complete set of permissible characters.
 
 #### A.1.4.2. annotation
 
@@ -864,13 +864,13 @@ For top nodes and normal nodes, everything after the node name MUST be contained
 **Normal node:**
 
 ```moin
-***** Duration <nowiki>{requireChild} [Time extent of something.]</nowiki>
+***** Duration <nowiki>{topLevelTagGroup, reserved, requireChild, relatedTag=Delay, hedId=HED_0012691} [The period of time during which an event occurs. . . .]</nowiki>
 ```
 
 **Placeholder node:**
 
 ```moin
-****** <nowiki># {takesValue, valueClass=numericClass, unitClass=timeUnits}</nowiki>
+****** <nowiki># {takesValue, valueClass=numericClass, unitClass=timeUnits, hedId=HED_0012692}</nowiki>
 ```
 ````
 
@@ -962,7 +962,7 @@ The schema attributes specify other characteristics about how particular tags ma
 ```moin
 '''Schema attributes'''
 * allowedCharacter <nowiki>{unitDomain, unitModifierDomain, valueClassDomain, stringRange} [A special character that is allowed in expressing the value of a placeholder of a specified value class.]</nowiki>
-* extensionAllowed <nowiki>{tagDomain, boolRange}[This tag may be extended by user-defined terms.]</nowiki>
+* extensionAllowed <nowiki>{tagDomain, boolRange, hedId=HED_0010307} [Users can add unlimited levels of child nodes under this tag. This tag is propagated to child nodes except for hashtag placeholders.]</nowiki>
 ```
 ````
 
@@ -1338,14 +1338,12 @@ The `<unitClassDefinition>` elements have a required `<name>`, an optional `<des
     </attribute>
     <unit>
        <name>second</name>
-       <description>SI unit second.</description>
        <attribute>
           <name>SIUnit</name>
        </attribute>
     </unit>
     <unit>
        <name>s</name>
-       <description>SI unit second in abbreviated form.</description>
        <attribute>
           <name>SIUnit</name>
        </attribute>
@@ -2006,8 +2004,8 @@ The Tag file contains all HED tags with their hierarchy and attributes:
 ````{admonition} Example TSV Tag file layout.
 ```text
 hedId	Level	rdfs:label	omn:SubClassOf	Attributes	dc:description
-HED_0012001	0	Event	HedTag	suggestedTag=Task-property, annotation=skos:exactMatch ncit:C25499	Something that happens...
-HED_0012002	1	Sensory-event	Event	suggestedTag=Task-event-role	Something perceivable...
+HED_0012001	0	Event	HedTag	suggestedTag=Task-property	Something that happens...
+HED_0012002	1	Sensory-event	Event	suggestedTag=Task-event-role, suggestedTag=Sensory-presentation	Something perceivable...
 ```
 ````
 
@@ -2230,7 +2228,7 @@ The second table of 3.2.8 is generated from these entries. See [3.2.8.1](./03_HE
 
 ## A.7. Character sets file
 
-The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](https://www.hedtags.org/hed-specification/_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
+The character sets of [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as the JSON file [`character_sets.json`](_static/character_sets.json) (`docs/source/_static/character_sets.json` in the specification repository). HED validators load this file unchanged rather than transcribing its sets. The table of 2.2 is generated from it. Every regular expression in the file uses only syntax that Python `re` and JavaScript `RegExp` share, with ASCII digit classes (`[0-9]`, never a Unicode-aware shorthand).
 
 ### A.7.1. File layout
 

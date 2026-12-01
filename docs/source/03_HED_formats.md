@@ -91,7 +91,7 @@ See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a 
 
 ### 3.1.3. Version updates
 
-HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](https://www.hedtags.org/hed-specification/02_Terminology.html#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
+HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](./02_Terminology.md#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
 
 Here is a summary of the types of changes that correspond to different levels of changes in the semantic version:
 
@@ -848,7 +848,7 @@ To illustrate the assembly process, consider the following excerpt from a timeli
 
 | onset | duration | event_type | stim_file | key | symmetry | HED |
 | ----- | -------- | ---------- | --------- | --- | -------- | --- |
-| 3.42  | n/a   | show  |   h234.bmp  |  n/a |  n/a | "(Recording, Label/Setup)" |
+| 3.42  | n/a   | show  |   h234.bmp  |  n/a |  n/a | (Recording, Label/Setup) |
 | 3.86  | n/a    | press  |  n/a  |  left-arrow  |  asymmetric | n/a |
 | 7.42  | n/a    | show  |   h734.bmp  |  n/a |   n/a | n/a |
 ```
@@ -859,8 +859,8 @@ Using the [example sidecar](example-sidecar-anchor) results in the following ass
 ---
 class: tip
 ---
-```shell
-"Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)"
+```text
+Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)
 ```
 ````
 
@@ -917,19 +917,19 @@ The following rules govern how tags should be grouped:
 
    - Example: `(Red, Circle)` indicates a single red circular object.
 
-2. **Agent-action-object** - Agent-action-object triples require nested grouping.
+2. **Agent-action-object** - Agent-action-object triples SHOULD be grouped as the action with its object, inside a group with the agent (see [3.2.1. Vocabulary organization](#321-vocabulary-organization)).
 
-   - Pattern: `((Agent-tags), (Action-tag, (Object-tags)))`
-   - Example: `((Experiment-participant), (Press, Mouse-button))`
+   - Pattern: `(Agent-tags, (Action-tag, Object-tags))`
+   - Example: `(Experiment-participant, (Press, Mouse-button))`
 
-3. **Directional relationships** - Tags from the `Relation/` subtree require specific nesting.
+3. **Directional relationships** - Tags from the `Relation/` subtree SHOULD be nested as follows.
 
    - Pattern: `(A, (Relation-tag, C))` means "A has the relationship to C"
    - Example: `((Red, Circle), (To-left-of, (Green, Square)))`
 
 4. **Independent facts** - Tags describing independent separate events SHOULD be grouped separately.
 
-   - Pattern: `(Event-type1, Task-event-role1, and Sensory-modality1, (...)), (Event-type2, Task-event-role2, and Sensory-modality2, (...))`.
+   - Pattern: `(Event-type1, Task-event-role1, Sensory-presentation1, (...)), (Event-type2, Task-event-role2, Sensory-presentation2, (...))`.
    - Example: `(Experimental-stimulus, Sensory-event, Visual-presentation, (Red, Circle)), (Sensory-event)` not `(Experimental-stimulus, Sensory-event, Red, Circle)`
 
 5. **Structural reserved tags** - Structural reserved tags have special rules for grouping and location in an annotation.
@@ -950,7 +950,7 @@ In a timeline table, each assembled annotation SHOULD include an `Event` tag and
 
   - `Experimental-stimulus`, `Cue`, `Participant-response`, `Feedback`, `Instructional`, etc.
 
-For `Sensory-event` types, a `Sensory-modality` tag (e.g., `Visual-presentation`, `Auditory-presentation`) SHOULD appear with the `Sensory-event` tag.
+For `Sensory-event` types, a `Sensory-presentation` tag (e.g., `Visual-presentation`, `Auditory-presentation`) SHOULD appear with the `Sensory-event` tag.
 
 ### 3.3.3. Assembly semantics
 

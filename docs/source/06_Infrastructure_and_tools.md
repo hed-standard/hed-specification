@@ -132,28 +132,28 @@ HED tools assemble the annotation for each row of a table from its `HED` column 
 
 The HED version is included as the value of the `"HEDVersion"` key in the `dataset_description.json` metadata file located at the top level in a BIDS dataset. HEDTools retrieve the appropriate HED schema directly from GitHub or from locally cached versions when needed.
 
-The following example `dataset_description.json` specifies that HED version `8.0.0` is used for a dataset called "A wonderful experiment".
+The following example `dataset_description.json` specifies that HED version `8.5.0` is used for a dataset called "A wonderful experiment".
 
-````{admonition} **Example:** BIDS dataset description using HED version 8.0.0.
+````{admonition} **Example:** BIDS dataset description using HED version 8.5.0.
 
 ```json
 {
    "Name": "A wonderful experiment",
-   "BIDSVersion": "1.4.0",
-   "HEDVersion": "8.0.0"
+   "BIDSVersion": "1.10.0",
+   "HEDVersion": "8.5.0"
 }
 ```
 ````
 
 It is possible to include library schema in the HED version specification of the `dataset_description.json` file as shown by the following example:
 
-````{admonition} **Example:** BIDS dataset description using HED version 8.1.0 and score library 1.0.0.
+````{admonition} **Example:** BIDS dataset description using HED version 8.5.0 and score library 2.2.0.
 ```json
 
 {
   "Name": "A great experiment",
-  "BIDSVersion": "1.7.0",
-  "HEDVersion": ["8.1.0", "sc:score_1.0.0"]
+  "BIDSVersion": "1.10.0",
+  "HEDVersion": ["8.5.0", "sc:score_2.2.0"]
 }
 ```
 ````
@@ -168,13 +168,13 @@ As stated in [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions), 
 
 {
   "Name": "A great experiment",
-  "BIDSVersion": "1.7.0",
-  "HEDVersion": ["st:8.1.0", "score_1.0.0"]
+  "BIDSVersion": "1.10.0",
+  "HEDVersion": ["st:8.5.0", "sc:score_2.2.0"]
 }
 ```
 ````
 
-For this specification tags from the standard schema are prefixed by `st:`, while tags from the `score` library are unprefixed. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
+For this specification tags from the standard schema are prefixed by `st:` and tags from the `score` library by `sc:`; no schema is listed without a prefix, so every tag carries one. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
 
 ```{warning}
 HED-compliant tools MUST be able to handle multiple schemas and prefixed
