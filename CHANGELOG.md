@@ -103,11 +103,12 @@ These changes alter what is valid or how validators must report it.
 
 ## Error codes (Appendix B)
 
-Error codes are given only in Appendix B. The chapters and Appendix A state what is required or invalid and no longer name the code a tool reports; no code was added, renamed or removed by this change.
+Error codes are defined only in Appendix B. The chapters and Appendix A state what is required or invalid and name the code a tool reports in only a few places: for some rules about schemas in 3.1 and 7.3.6, and once in 3.2.4 for the characters of a value; no code was added, renamed or removed by this change.
 
 ### Added
 
 - ONSETS_UNORDERED (warning): the rows of a timeline table are not in time order.
+- SCHEMA_ATTRIBUTE_INVALID (d): the pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.
 - SCHEMA_ATTRIBUTE_INVALID (e): a schema property is used but is not defined in the properties section.
 - TABULAR_INVALID (a-f): repeated, padded or blank column name; padded value in an annotated column; empty line (e); line with a different number of cells than the column-name line (f).
 - SCHEMA_ANNOTATION_INVALID (warning, a-d).
@@ -127,7 +128,7 @@ Error codes are given only in Appendix B. The chapters and Appendix A state what
 
 ### New or changed reasons
 
-- CHARACTER_INVALID a; DEF_EXPAND_INVALID e (only a definition with contents); DEFINITION_INVALID b (no longer used), d, i, k (a definition outside a dummy sidecar entry or a separate definitions list), l; PLACEHOLDER_INVALID d, e (several `#`), f (`#` not directly after a slash); SCHEMA_ANNOTATION_INVALID e (an External annotations row whose `prefix` is not in Prefixes); SCHEMA_CHARACTER_INVALID b, c, d, e; SCHEMA_DEPRECATION_ERROR e (no longer used), f (its rule is now stated), g (a non-deprecated tag that names a deprecated unit class or value class), h; SCHEMA_DUPLICATE_NODE b, c, d (a unit name listed twice in a schema, in one unit class or in two); SCHEMA_LIBRARY_INVALID c, i-n; SCHEMA_LOAD_FAILED c, d, e, g, h; SCHEMA_SECTION_MISSING b; SIDECAR_INVALID d, e, f; SIDECAR_KEY_MISSING b; TAG_EXTENSION_INVALID b, c; TAG_GROUP_ERROR c, d, e; TAG_INVALID b, c, d; TAG_NAMESPACE_PREFIX_INVALID a; TAG_REQUIRES_CHILD b; TEMPORAL_TAG_ERROR d, e, h, k, l, m, n, o; UNITS_INVALID c; VALUE_INVALID a, b, c, d (renumbered: the old a is gone); WIKI_DELIMITERS_INVALID e (a piece of a Sources, Prefixes or External annotations row that is not a `name=value` pair).
+- CHARACTER_INVALID a, c (curly braces as part of another tag in a sidecar annotation); DEF_EXPAND_INVALID e (only a definition with contents); DEFINITION_INVALID b (no longer used), d, i, k (a definition outside a dummy sidecar entry or a separate definitions list), l; PLACEHOLDER_INVALID d, e (several `#`), f (`#` not directly after a slash); SCHEMA_ANNOTATION_INVALID e (an External annotations row whose `prefix` is not in Prefixes); SCHEMA_CHARACTER_INVALID b, c, d, e; SCHEMA_DEPRECATION_ERROR e (no longer used), f (its rule is now stated), g (a non-deprecated tag that names a deprecated unit class or value class), h; SCHEMA_DUPLICATE_NODE b, c, d (a unit name listed twice in a schema, in one unit class or in two); SCHEMA_LIBRARY_INVALID c, i-n; SCHEMA_LOAD_FAILED c, d, e, g, h; SCHEMA_SECTION_MISSING b; SIDECAR_INVALID d, e, f; SIDECAR_KEY_MISSING b; TAG_EXTENSION_INVALID b, c; TAG_GROUP_ERROR c, d, e; TAG_INVALID b, c, d; TAG_NAMESPACE_PREFIX_INVALID a; TAG_REQUIRES_CHILD b; TEMPORAL_TAG_ERROR d, e, h, k, l, m, n, o; UNITS_INVALID c; VALUE_INVALID a, b, c, d (renumbered: the old a is gone); WIKI_DELIMITERS_INVALID e (a piece of a Sources, Prefixes or External annotations row that is not a `name=value` pair).
 
 ## Clarifications
 
