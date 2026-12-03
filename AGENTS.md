@@ -63,7 +63,7 @@ CI runs the same checks on every push and PR to `main` (`.github/workflows/`): d
 
 - `.status/README.md` - the index. Read this first; it lists what is active.
 - `.status/decisions.md` - why things are the way they are. Read before proposing structural changes. Append entries; never rewrite one.
-- `.status/plans/*.md` - active plans. Check the `Status:` header and the `[ ]` / `[x]` markers before starting work.
+- `.status/plans/*.md` - active plans, named `YYYY-MM-DD_<slug>.md` with the day the plan was written (date first); prompts in `.status/prompts/` are named the same way. Check the `Status:` header and the `[ ]` / `[x]` markers before starting work.
 - `.status/local-environment.md` - this machine's paths, interpreter, and quirks. Tool-agnostic. Never copy its contents into a committed file.
 - IMPORTANT: do not read `.status/archive/` unless a file is named for you. Nothing new is created at the `.status/` root.
 

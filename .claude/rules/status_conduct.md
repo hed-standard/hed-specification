@@ -19,5 +19,5 @@ paths:
   file type and is deleted unread; everywhere else is markdown only.
 - Do not read `archive/` unless a file is named for you.
 - Filenames: lowercase ASCII, `_` as separator. Notes are
-  `YYYY-MM-DD_slug.md` (date first); plans and prompts are `slug.md` - no
-  date, no status word in the name.
+  `YYYY-MM-DD_slug.md` (date first); plans and prompts are named the same
+  way, with the day they were written, and no status word in the name.
