@@ -232,7 +232,7 @@ header-rows: 1
 * - numericClass
   - `digits`, `E`, `e`, `plus`, `hyphen`, `period`
 * - posixPath
-  - `digits`, `letters`, `slash`, `colon`
+  - `letters`, `digits`, `slash`, `period`, `underscore`, `hyphen`
 * - textClass
   - `value-text`. See [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions).
 ```
@@ -259,8 +259,7 @@ Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `
 5. Values of `numericClass` MUST be equivalent to a valid floating point value.
 6. Scientific notation is supported with the `numericClass`.
 7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde MUST NOT appear in a value; they are structural characters of HED strings.
-8. No placeholder of a standard schema through `8.5.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
-The characters of `posixPath` do not include the period, the hyphen, or the underscore.
+8. The characters of `posixPath` are the POSIX portable filename character set (`letters`, `digits`, `period`, `underscore`, `hyphen`) and the `slash` that separates filenames in a pathname. A value is checked only for its characters, not for the structure of a pathname: `a//b` is a valid value. No placeholder of a standard schema through `8.6.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
 
 ````
 
