@@ -247,7 +247,9 @@ See [3.2.5 Tag extensions](./03_HED_formats.md#325-tag-extensions) for additiona
 **b.** A tag with the `topLevelTagGroup` does not appear at a HED tag group at the top level in an assembled HED annotation.\
 **c.** Multiple tags with the `topLevelTagGroup` attribute, including inherited, appear in the same top-level tag group (`(A, A/B)` where `A` has the attribute).\
 **d.** An `Event-context` group contains a tag other than `Event-context` that is not inside a tag group.\
-**e.** An `Event-context` group contains a curly brace column reference (`{column}`).
+**e.** An `Event-context` group contains a curly brace column reference (`{column}`).\
+**f.** An `Event-context` group contains a `Def-expand` group at any level.\
+**g.** An `Event-context` tag appears in an annotation for a table without an `onset` or equivalent column.
 
 **Note:** For the structural reserved tags of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags), a violation of a group rule is reported with the tag's own code ([DEFINITION_INVALID](#definition_invalid), [TEMPORAL_TAG_ERROR](#temporal_tag_error)). A tag that is not in a group (a), not in a top-level group (b), or in a group with a tag not allowed beside it (c) MAY instead be reported as TAG_GROUP_ERROR. For example, `(Onset, Def/MyDef, Red)` MAY be reported as TAG_GROUP_ERROR.
 

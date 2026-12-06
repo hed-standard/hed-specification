@@ -442,18 +442,22 @@ Event annotations generally focus on describing what happened at the instant an 
 
 The process of event context mapping SHOULD be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
 
-In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by enduring or scoped events. However, annotators may use the tag when an event has explicit context information that must be accounted for. Tools are available to insert the appropriate `Event-context` at analysis time. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
+In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by events of temporal extent, and replace any `Event-context` group already present. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
 
 The following example shows the `Event-context` groups that a tool generates for a table in which a movie plays from 1.0 s to 5.0 s and a sound lasts from 2.5 s to 4.5 s. The rules are given in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 
-| onset | Annotation of the row                    | `Event-context` group generated for the row                    |
-| ----- | ---------------------------------------- | -------------------------------------------------------------- |
-| 1.0   | `(Def/PlayMovie, (Label/Clip1), Onset)`  | none: the movie is not in the context of its own start         |
-| 2.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1))))`            |
-| 2.5   | `Sensory-event, (Duration/2 s, (Sound))` | `(Event-context, ((Def/PlayMovie, (Label/Clip1))))`            |
-| 3.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1)), ((Sound))))` |
-| 5.0   | `(Def/PlayMovie, Offset)`                | none: the movie has ended, and the sound ended at 4.5 s        |
-| 6.0   | `Agent-action, Blink`                    | none                                                           |
+| onset | Annotation of the row                    | `Event-context` group generated for the row                                                                                                          |
+| ----- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0   | `(Def/PlayMovie, (Label/Clip1), Onset)`  | none: the movie is not in the context of its own start                                                                                               |
+| 2.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s))))`                                                       |
+| 2.5   | `Sensory-event, (Duration/2 s, (Sound))` | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s))))`                                                       |
+| 3.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s)), ((Sound), (Label/Initiation-time, Time-value/2.5 s))))` |
+| 5.0   | `(Def/PlayMovie, Offset)`                | none: the movie has ended, and the sound ended at 4.5 s                                                                                              |
+| 6.0   | `Agent-action, Blink`                    | none                                                                                                                                                 |
+
+Each entry records the start of its process in a `(Label/Initiation-time, Time-value/x)` group.
+
+**Note:** standard schema `8.6.0` adds the tag `Initiation-time/#`. With a schema that has it, the start of the movie MAY be written `Initiation-time/1.0 s` in place of `(Label/Initiation-time, Time-value/1.0 s)`.
 
 `````{admonition} **Syntax summary for *Event-context*.**
 
