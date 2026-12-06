@@ -348,7 +348,7 @@ Several events with temporal-scopes defined by `Duration` tag groups may appear 
 
 ```
 
-The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5. Event contexts](./05_Advanced_annotation.md#55-event-contexts).
+The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5.1. Event contexts](./05_Advanced_annotation.md#551-event-contexts).
 
 The units that a `Duration` value may use in a timeline table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
@@ -436,28 +436,15 @@ An event having the tag `Event-stream/xxx` indicates that event or marker is par
 
 Using a tag to identify an event stream makes it easier for downstream tools to compute relationships among subsets of events.
 
-## 5.5. Event contexts
+## 5.5. Specialized annotation
+
+### 5.5.1. Event contexts
 
 Event annotations generally focus on describing what happened at the instant an event was initiated. However, the details of the setting in which the event occurs also influence neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), events that occur between the `Onset` and `Offset` pairs for `PlayMovie` should inherit the information that a particular movie is playing without requiring the user to explicitly enter those tags for every intervening event.
 
 The process of event context mapping SHOULD be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
 
-In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by events of temporal extent, and replace any `Event-context` group already present. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
-
-The following example shows the `Event-context` groups that a tool generates for a table in which a movie plays from 1.0 s to 5.0 s and a sound lasts from 2.5 s to 4.5 s. The rules are given in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
-
-| onset | Annotation of the row                    | `Event-context` group generated for the row                                                                                                          |
-| ----- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0   | `(Def/PlayMovie, (Label/Clip1), Onset)`  | none: the movie is not in the context of its own start                                                                                               |
-| 2.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s))))`                                                       |
-| 2.5   | `Sensory-event, (Duration/2 s, (Sound))` | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s))))`                                                       |
-| 3.0   | `Agent-action, Blink`                    | `(Event-context, ((Def/PlayMovie, (Label/Clip1), (Label/Initiation-time, Time-value/1.0 s)), ((Sound), (Label/Initiation-time, Time-value/2.5 s))))` |
-| 5.0   | `(Def/PlayMovie, Offset)`                | none: the movie has ended, and the sound ended at 4.5 s                                                                                              |
-| 6.0   | `Agent-action, Blink`                    | none                                                                                                                                                 |
-
-Each entry records the start of its process in a `(Label/Initiation-time, Time-value/x)` group.
-
-**Note:** standard schema `8.6.0` adds the tag `Initiation-time/#`. With a schema that has it, the start of the movie MAY be written `Initiation-time/1.0 s` in place of `(Label/Initiation-time, Time-value/1.0 s)`.
+In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by events of temporal extent. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
 
 `````{admonition} **Syntax summary for *Event-context*.**
 
@@ -472,12 +459,12 @@ Each entry records the start of its process in a `(Label/Initiation-time, Time-v
 1. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 2. HED-compliant analysis tools SHOULD insert the annotations describing each temporally
 scoped event into the `Event-context` tag group of the event markers later than
-its start and earlier than its end (see [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag))
-during final assembly before analysis of the event.
+its start and earlier than its end during final assembly before analysis of the event.
+This specification does not state how a tool generates the group.
 ````
 `````
 
-## 5.6. Experimental design
+### 5.5.2. Experimental design
 
 Most experiments are conducted by varying certain aspects of the experiment and measuring the resulting responses while carefully controlling other aspects. The intention of the experiment is annotated using the HED `Condition-variable`, `Control-variable`, and `Indicator-variable` tags.
 
@@ -553,9 +540,7 @@ Properly annotated condition variables and response variables can allow research
 
 A typical experiment usually consists of a sequence of subject task-related activities interspersed with rest periods and/or off-line activities such as filling in a survey. The `Time-block` tag is used to mark a contiguous portion of the data recording during which some aspect of the experiment conditions is fixed. `Time-block` tags can be used to represent temporal organization in a manner similar to the way `Condition-variable` tags are used to represent factors in an experiment design.
 
-## 5.7. Specialized annotation
-
-### 5.7.1. Parameter tags
+### 5.5.3. Parameter tags
 
 The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are general-purpose tags designed to fill the missing term gap. They can be used to tag important specific concepts in a way that can be used for automated tools without triggering problems of accretion. For example, consider the problem of how to annotate repetition lag between successive presentations of a particular face image. There are several ways to annotate, but annotating with `Parameter` is a good compromise between clarity and machine-actionability.
 
