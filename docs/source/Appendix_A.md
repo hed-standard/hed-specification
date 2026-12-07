@@ -521,6 +521,8 @@ The `position` attribute was used to assist annotation tools, which sought to di
 
 The `predicateType` attribute was introduced in HED-2G to facilitate mapping to OWL or RDF. It was needed because the HED-2G schema had a mixture of children that were properties and subclasses. The possible values of `predicateType` were `propertyOf`, `subclassOf`, or `passThrough` to indicate which role each child node had with respect to its parent. In HED-3G the parent-child relationship is always `subclassOf`, the is-a relationship of [3.1. Schema rules](./03_HED_formats.md#31-schema-rules). The attribute is ignored by tools.
 
+The `required` and `recommended` attributes are defined in standard schemas < `8.3.0` and in the unpartnered library schema SCORE `1.0.0`, but no released schema puts either on a tag. They have no effect, and no error is reported for them.
+
 ### A.1.5. Schema properties
 
 **The schema properties are qualifiers on the domains and ranges of schema attributes.** A property's presence implies the attribute has this property, while its absence implies it does not. Processing of `property` elements is hard-coded into the schema processors. The following is a list of the schema properties.

@@ -557,7 +557,7 @@ The subsections below describe each structural reserved tag.
 
 A definition gives a name to a group of tags, so that annotations can refer to the whole group with a `Def` tag. Definitions are useful for lab-specific concepts and are the anchors of `Onset`, `Offset`, and `Inset` groups. Each definition is independent and stands alone.
 
-A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose dictionary under `"HED"` holds only definitions: each of its annotations is made only of definition groups, so `Red, (Definition/MyDef)` is invalid (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar.
+A definition is a tag group `(Definition/name)`, `(Definition/name, (contents))`, or `(Definition/name/#, (contents))`: a definition without a placeholder MAY omit the inner group, for example when it serves only as an anchor, and a definition with a placeholder MUST have it. A definition MUST appear only in a dummy entry of a sidecar, whose top-level key is not a column name and whose value under `"HED"`, a dictionary of annotations or a single HED string, holds only definitions: each of its annotations is made only of definition groups, so `Red, (Definition/MyDef)` is invalid (see [3.2.9.1. Sidecar entries](#3291-sidecar-entries)), or in definitions supplied to a tool apart from any sidecar or table, such as the `definitions` attribute of an NWB `HedLabMetaData`. It MUST NOT appear in the `HED` column of a table or in a categorical or value entry of a sidecar. An entry whose top-level key is a column name of the table is a categorical or value entry, so a definition in it is an error whether or not a row of the table uses its annotation. Which keys are column names is known only when a sidecar is validated with a table; a sidecar validated without a table is not checked for this.
 
 `Definition`, `Def`, and `Def-expand` are the only tags that permit values with two parts, `name` or `name/value`, an exception to the rule that the value of a `nameClass` tag contains no `/`. The name MUST be a `nameClass` value. After a `Definition` name only `#` MAY follow, and when it does, the contents MUST contain exactly one tag with a `#` placeholder: `Definition/MyDef/3` is an error.
 
@@ -638,9 +638,10 @@ when the row annotation is assembled.
 
 **Dummy entries**:
 - The top-level JSON key MUST NOT correspond to a column name in the table.
-- The value associated with the HED key is a dictionary of HED annotations.
-- The keys are dummy entries.
+- The value associated with the HED key is a dictionary of HED annotations or a single HED string.
+- The keys of the annotation dictionary are arbitrary labels, not column values.
 - Used to gather HED definitions; each annotation holds only definition groups.
+- A dummy entry that is a single HED string is not a value entry: the placeholder requirement of value entries does not apply to it.
 
 ```
 
@@ -713,7 +714,7 @@ Examples:
 - `(Label/#, {b})`, where the value column `b` is annotated `Label/#`, is valid: the substitution `(Label/#, Label/#)` has two placeholders and two equal tags, but a row with `left` and `right` gives `(Label/left, Label/right)`. A row whose two values are equal fails when it is assembled.
 - `(Duration/#, {stim_desc})` is valid if every annotation of `stim_desc` supplies the inner group. A row whose `stim_desc` is `n/a` fails when it is assembled because `Duration` requires an inner group.
 
-Errors that this check does not find are reported when a row is assembled: those that need two or more referenced columns filled (the repeat in `({color}, {shade})` when both give `Red`), those that depend on a row's values, and those that need the whole row, such as required tags or reserved tags. A validator MAY also check combinations of referenced columns in the sidecar.
+Errors that this check does not find are reported when a row is assembled: those that need two or more referenced columns filled (the repeat in `({color}, {shade})` when both give `Red`), those that depend on a row's values, and those that need the whole row, such as `unique` tags or reserved tags. A validator MAY also check combinations of referenced columns in the sidecar.
 
 #### 3.2.9.4. A sidecar example
 
@@ -781,7 +782,7 @@ Notice use of curly braces in the notation. Here `"stim_file"` must correspond t
 
 Since `"stim_file"` and `"key"` appear within curly braces in annotations for `"event_type"`, their HED annotations cannot use curly braces.
 
-The `"dummy_defs"` is an example of a **dummy annotation**. The value of this entry is a dictionary with a `"HED"` key pointing to a dictionary. A dummy annotation is similar in form to a **categorical annotation**, but its keys do not correspond to any table column values. Rather it is used as a container to organize HED definitions.
+The `"dummy_defs"` is an example of a **dummy annotation**. The value of this entry is a dictionary with a `"HED"` key pointing to a dictionary. A dummy annotation is similar in form to a **categorical annotation**, but its keys do not correspond to any table column values. The `"HED"` key of a dummy entry may also point to a single HED string that holds only definitions. Rather it is used as a container to organize HED definitions.
 
 In the example, `Definition/Cue1` is a definition that does not use a placeholder (`#`) modifier in its name, while `Definition/Image/#` is a definition whose name `Image` is modified by a placeholder value. Notice that `Image` is both a definition name and an actual tag in the schema in this example. This is permitted.
 
