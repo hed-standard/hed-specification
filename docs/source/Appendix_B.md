@@ -129,10 +129,6 @@ See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-or
 
 See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) and [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries) for information on the use of placeholders in HED.
 
-### REQUIRED_TAG_MISSING
-
-**a.** An event-level annotation does not have a tag corresponding to a node with the `required` schema attribute. Only standard schemas < `8.3.0` and the unpartnered library schema SCORE `1.0.0` define this attribute; see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
-
 ### SCHEMA_LOAD_FAILED
 
 **a.** Different standard schema partner versions in a merge group.\
@@ -539,7 +535,6 @@ The released unpartnered library schema SCORE `1.0.0` has no standard schema ver
 - Standard schemas < `8.6.0` and library schemas partnered with them: the characters of `posixPath` are `digits`, `letters`, `slash`, and `colon`; the period, the underscore, and the hyphen are not allowed.
 - Standard schemas < `8.3.0`: `Delay` and `Duration` do not carry the `requireChild` schema attribute (before `8.3.0`) or the `topLevelTagGroup` schema attribute (before `8.2.0`). The `requireValue`, `tagGroup`, and `topLevelTagGroup` fields of [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) supply what these schemas lack, so the rules of 3.2.8 apply to every standard schema version >= `8.0.0`. A `Delay` or `Duration` tag with no value is TAG_REQUIRES_CHILD (b). See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6.2. Tag fields](./Appendix_A.md#a62-tag-fields).
 - Standard schema `8.0.0`, whose `timeUnits` units carry no `conversionFactor`: in a timeline table, a `Duration` or `Delay` value with no unit, or in the default unit written as its symbol `s` or as its name `second` or `seconds`, is taken as is; a value in a modified form (`ms`) or in any other unit is an error, TEMPORAL_TAG_ERROR (n). See [3.2.8.4. Duration and Delay](./03_HED_formats.md#3284-duration-and-delay).
-- Standard schemas < `8.3.0`: these schemas define the `required` schema attribute. The assembled annotation of each row MUST include every tag whose schema node has it (REQUIRED_TAG_MISSING), and such a tag MUST NOT appear in the contents of a definition (DEFINITION_INVALID i). No released schema puts the attribute on a tag.
 
 **Schema validation**
 
