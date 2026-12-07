@@ -77,17 +77,16 @@ See [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-
 The form of a definition is stated in [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag).
 
 **a.** A `Definition` tag does not appear in a tag group at the top level in an annotation.\
-**b.** No longer used: an empty inner group in a definition is [TAG_EMPTY](#tag_empty) (c).\
-**c.** A definition's enclosing tag group contains more than a `Definition` tag and an inner group.\
-**d.** A definition's contents contain, at any level, a structural reserved tag (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, `Event-context`).\
-**e.** A definition uses curly braces.\
-**f.** A definition that includes a placeholder (`#`) does not have exactly two `#` characters.\
-**g.** A definition has placeholders (`#`) in incorrect positions.\
-**h.** Definitions of the same name appear with and without a `#`.\
-**i.** Two definitions with the same name have different contents. Identical definitions of one name (the same placeholder form and the same contents in any order, under the case rule of [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity)) are allowed and treated as one definition.\
-**j.** A tag with the `unique` attribute appears in a definition.\
-**k.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, a dummy entry whose dictionary also holds annotations that are not definitions, or an annotation that holds anything other than definition groups (`Red, (Definition/MyDef)`). A `Definition` tag that is not in a top-level group (`((Definition/MyDef))`) is reason a, not k.\
-**l.** The value of a `Definition` tag has a part after the name other than a single `#` (`Definition/MyDef/3`, `Definition/MyDef/#/#`).
+**b.** A definition's enclosing tag group contains more than a `Definition` tag and an inner group.\
+**c.** A definition's contents contain, at any level, a structural reserved tag (`Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, `Event-context`).\
+**d.** A definition uses curly braces.\
+**e.** A definition that includes a placeholder (`#`) does not have exactly two `#` characters.\
+**f.** A definition has placeholders (`#`) in incorrect positions.\
+**g.** Definitions of the same name appear with and without a `#`.\
+**h.** Two definitions with the same name have different contents. Identical definitions of one name (the same placeholder form and the same contents in any order, under the case rule of [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity)) are allowed and treated as one definition.\
+**i.** A tag with the `unique` attribute appears in a definition.\
+**j.** A definition appears in an unexpected place, such as the `HED` column of a table, a categorical or value entry of a sidecar, a dummy entry whose dictionary also holds annotations that are not definitions, or an annotation that holds anything other than definition groups (`Red, (Definition/MyDef)`). A `Definition` tag that is not in a top-level group (`((Definition/MyDef))`) is reason a, not j.\
+**k.** The value of a `Definition` tag has a part after the name other than a single `#` (`Definition/MyDef/3`, `Definition/MyDef/#/#`).
 
 See [3.2.8.1. The Definition tag](./03_HED_formats.md#3281-the-definition-tag) for an explanation of the rules for definitions. See also [5.1. Creating definitions](./05_Advanced_annotation.md#51-creating-definitions) and [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) for more details and examples of definition syntax.
 
@@ -166,10 +165,9 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the r
 
 **a.** The `"HED"` key is not a second-level dictionary key.\
 **b.** An annotation entry is provided for `n/a`.\
-**c.** No longer used: a sidecar that refers in curly braces to a column with no HED is [SIDECAR_BRACES_INVALID](#sidecar_braces_invalid) (a).\
-**d.** A top-level sidecar key begins or ends with whitespace (blank, tab, line feed, or carriage return), whether or not its entry has a `"HED"` key.\
-**e.** In a categorical entry, a column value listed as a key under `"HED"` begins or ends with whitespace (blank, tab, line feed, or carriage return), such as `"go "` in `{"trial": {"HED": {"go ": "Sensory-event"}}}`.\
-**f.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.
+**c.** A top-level sidecar key begins or ends with whitespace (blank, tab, line feed, or carriage return), whether or not its entry has a `"HED"` key.\
+**d.** In a categorical entry, a column value listed as a key under `"HED"` begins or ends with whitespace (blank, tab, line feed, or carriage return), such as `"go "` in `{"trial": {"HED": {"go ": "Sensory-event"}}}`.\
+**e.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.
 
 See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanation of sidecar requirements.
 
@@ -416,10 +414,9 @@ Note: tag extensions may contain `nonascii` characters.
 **b.** A deprecated tag is used as a `suggestedTag` or a `relatedTag` in a non-deprecated tag.\
 **c.** A child tag of a deprecated tag does not have the `deprecatedFrom` attribute.\
 **d.** A deprecated attribute is used on a non-deprecated element.\
-**e.** No longer used: a schema property cannot be deprecated.\
-**f.** A deprecated unit class has non-deprecated units.\
-**g.** A non-deprecated tag names a deprecated unit class or value class.\
-**h.** A non-deprecated unit class has a deprecated default unit.
+**e.** A deprecated unit class has non-deprecated units.\
+**f.** A non-deprecated tag names a deprecated unit class or value class.\
+**g.** A non-deprecated unit class has a deprecated default unit.
 
 See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
 
@@ -539,7 +536,7 @@ This paragraph covers the released unpartnered library schema, SCORE `1.0.0`; a 
 - Standard schemas < `8.6.0` and library schemas partnered with them: the characters of `posixPath` are `digits`, `letters`, `slash`, and `colon`; the period, the underscore, and the hyphen are not allowed.
 - Standard schemas < `8.3.0`: `Delay` and `Duration` do not carry the `requireChild` schema attribute (before `8.3.0`) or the `topLevelTagGroup` schema attribute (before `8.2.0`). The `requireValue`, `tagGroup`, and `topLevelTagGroup` fields of [`reserved_tags.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/reserved_tags.json) supply what these schemas lack, so the rules of 3.2.8 apply to every standard schema version >= `8.0.0`. A `Delay` or `Duration` tag with no value is TAG_REQUIRES_CHILD (b). See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6.2. Tag fields](./Appendix_A.md#a62-tag-fields).
 - Standard schema `8.0.0`, whose `timeUnits` units carry no `conversionFactor`: in a timeline table, a `Duration` or `Delay` value with no unit, or in the default unit written as its symbol `s` or as its name `second` or `seconds`, is taken as is; a value in a modified form (`ms`) or in any other unit is an error, TEMPORAL_TAG_ERROR (n). See [3.2.8.4. Duration and Delay](./03_HED_formats.md#3284-duration-and-delay).
-- Standard schemas < `8.3.0`: these schemas define the `required` schema attribute. The assembled annotation of each row MUST include every tag whose schema node has it (REQUIRED_TAG_MISSING), and such a tag MUST NOT appear in the contents of a definition (DEFINITION_INVALID j). No released schema puts the attribute on a tag.
+- Standard schemas < `8.3.0`: these schemas define the `required` schema attribute. The assembled annotation of each row MUST include every tag whose schema node has it (REQUIRED_TAG_MISSING), and such a tag MUST NOT appear in the contents of a definition (DEFINITION_INVALID i). No released schema puts the attribute on a tag.
 
 **Schema validation**
 
