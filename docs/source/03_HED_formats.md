@@ -219,7 +219,7 @@ Units may be in one of four forms as designated by their unit type attributes:
 | unit that is not an SI unit   | no unit type attribute         |
 | unit symbol is not an SI unit | only `unitSymbol`              |
 
-Units appear after the value in annotations. A unit with the `unitPrefix` attribute appears before its value instead; the only such unit, `$`, and the `unitPrefix` attribute itself are deprecated and will be removed in a future major version. Currency values are written with the unit name, as in `5 dollars`.
+Units appear after the value in annotations. The `unitPrefix` attribute once marked a unit that was written before its value. The attribute and the only unit that carries it, `$`, are deprecated and will be removed in a future major version, and the attribute has no effect on validation: a unit with `unitPrefix` is written after its value like any other unit. Currency values are written with the unit name, as in `5 dollars`.
 
 If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section other than the unit class definition section of the schema, an error occurs. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for additional details and a listing.
 
@@ -402,9 +402,9 @@ A placeholder or its direct parent tag MUST NOT be extended in any other way. Th
 
 If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
 
-The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. When units are given, the number and the unit, on either side of the blank, are checked separately: the number against its value classes and the unit against its unit class (a unit with the `unitPrefix` attribute comes before the number, as described below). A unit's `allowedCharacter` attribute applies to the unit only, never to the value: `Area/3 m^2` is valid, while `Area/3^2 m^2` is VALUE_INVALID.
+The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. When units are given, the number and the unit, on either side of the blank, are checked separately: the number against its value classes and the unit against its unit class. A unit's `allowedCharacter` attribute applies to the unit only, never to the value: `Area/3 m^2` is valid, while `Area/3^2 m^2` is VALUE_INVALID.
 
-Units appear after the value. Units with the deprecated `unitPrefix` attribute (`$`) appear before the value. **HED parsers assume that units are separated from values by a single blank regardless of the position of the units.** A value with units is the number, one blank, and the unit: `Duration/3 ms` is valid, while `Duration/3ms` (no blank), `Duration/3  ms` (two blanks), and `Duration/ms` (no value) are errors.
+Units appear after the value. **HED parsers assume that units are separated from values by a single blank.** A value with units is the number, one blank, and the unit: `Duration/3 ms` is valid, while `Duration/3ms` (no blank), `Duration/3  ms` (two blanks), `Duration/ms` (no value), and `Quantity/$ 50` (unit before the value) are errors.
 
 Units are always optional. Some unit classes have the `defaultUnits` attribute specifying the units that downstream analysis tools SHOULD assume if units are omitted.
 

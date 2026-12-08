@@ -476,7 +476,7 @@ The `unitClass` attribute specifies which unit class the value of a placeholder 
 
 #### A.1.4.23. unitPrefix
 
-The `unitPrefix` attribute indicates that a unit appears before its corresponding value rather than after it in annotations. Most units in HED appear after their values (e.g., `3 s`, `5 meters`), but certain units like currency symbols conventionally precede values (e.g., `$ 50`). Units with the `unitPrefix` attribute follow this reversed ordering convention. HED parsers recognize these prefix units and handle them appropriately during validation and processing. Even though prefix units appear before values, they are still separated from the value by a single space. The `unitPrefix` attribute and the only unit that carries it, `$`, are deprecated (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)).
+The `unitPrefix` attribute marked a unit that was written before its value rather than after it, as in `$ 50`. The attribute and the only unit that carries it, `$`, are deprecated, and the attribute has no effect on validation: every unit is written after its value (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)).
 
 #### A.1.4.24. unitSymbol
 
