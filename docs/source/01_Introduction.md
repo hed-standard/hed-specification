@@ -44,7 +44,7 @@ Most experiments have a limited number of distinct event types, which are often 
 
 ## 1.3. HED design principles
 
-More than a decade of effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
+The Hierarchical Event Descriptor ecosystem is based on the following principles:
 
 ```{admonition} **The PASS principles for HED design.**
 ---
