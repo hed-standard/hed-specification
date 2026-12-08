@@ -101,7 +101,7 @@ header-rows: 1
   - g*, gram, pound, lb
 ```
 
-The deprecated `degree Celsius` (`deprecatedFrom=8.2.0`) contains a blank and so predates the rule that unit names contain none; it cannot be written in an annotation. Use `degree-Celsius` or `oC`.
+The deprecated `degree Celsius` (`deprecatedFrom=8.2.0`) contains a blank and so predates the rule that unit names contain none. An annotation that uses it is valid with a deprecation warning (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)); use `degree-Celsius` or `oC` instead.
 
 The table below gives the plural of each unit name that has one. It is generated from the unit plurals file described in [A.8. Unit plurals file](#a8-unit-plurals-file). The table covers the unit names of every released schema, so it has a row for `Volt`, which is a unit name of standard schemas `8.1.0` and `8.2.0` only. It has no row for `uV`, which standard schemas `8.3.0` and `8.4.0` list as a unit name, and none for the deprecated `degree Celsius`.
 
