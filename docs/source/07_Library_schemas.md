@@ -10,7 +10,7 @@ In addition, experiments in any given subfield can create pressures to add overl
 
 Clinical fields using neuroimaging also have their own specific vocabularies for describing data features of clinical interest (e.g., seizure, sleep stage IV). Including these discipline-specific terms quickly makes the standard HED schema unwieldy and less usable by the broader user community.
 
-Third generation HED addressed the problem of vocabulary bloat by introducing **HED library schemas** to organize discipline-specific terminology. To use a programming analogy, when programmers write a Python module, the resulting code does not become part of the Python language or core libraries. Instead, the module becomes part of a library used in conjunction with core modules of the programming language.
+HED addresses the problem of vocabulary bloat with **HED library schemas**, which organize discipline-specific terminology. To use a programming analogy, when programmers write a Python module, the resulting code does not become part of the Python language or core libraries. Instead, the module becomes part of a library used in conjunction with core modules of the programming language.
 
 ## 7.2. Unpartnered library schemas
 

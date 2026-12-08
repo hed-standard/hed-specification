@@ -486,43 +486,6 @@ The `unitSymbol` attribute indicates that a unit represents an abbreviated symbo
 
 The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value MUST be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
-#### A.1.4.26. Deprecated attributes
-
-In addition to the attributes listed above, some schema attributes have been deprecated and are no longer supported in HED. The following table lists these.
-
-```{list-table} Schema attributes deprecated.
----
-widths: 20 15 45
-header-rows: 1
----
-* - Schema attribute
-  - Target
-  - Description
-* - `default`
-  - node
-  - A default value used if no value is provided.
-* - `position`
-  - node
-  - Indicates where this tag should appear during display.
-* - `predicateType`
-  - node
-  - Indicates the relationship of the node to its parent.
-* - `recommended`
-  - node
-  - Event-level HED strings were to include this tag.
-* - `required`
-  - node
-  - Event-level HED strings had to include this tag.
-```
-
-The `default` attribute was not implemented in existing tools. Only the `defaultUnits` for the unit class will be implemented going forward.
-
-The `position` attribute was used to assist annotation tools, which sought to display required and recommended tags before others. The position attribute value is an integer and the order can start at 0 or 1. Required or recommended tags without this attribute or with negative position were to be shown after the others in canonical ordering. The tagging strategy of HED using decomposition and definitions does not permit this type of ordering. The `position` attribute is not used.
-
-The `predicateType` attribute was introduced in HED-2G to facilitate mapping to OWL or RDF. It was needed because the HED-2G schema had a mixture of children that were properties and subclasses. The possible values of `predicateType` were `propertyOf`, `subclassOf`, or `passThrough` to indicate which role each child node had with respect to its parent. In HED-3G the parent-child relationship is always `subclassOf`, the is-a relationship of [3.1. Schema rules](./03_HED_formats.md#31-schema-rules). The attribute is ignored by tools.
-
-The `required` and `recommended` attributes are defined in standard schemas < `8.3.0` and in the unpartnered library schema SCORE `1.0.0`, but no released schema puts either on a tag. They have no effect, and no error is reported for them.
-
 ### A.1.5. Schema properties
 
 **The schema properties are qualifiers on the domains and ranges of schema attributes.** A property's presence implies the attribute has this property, while its absence implies it does not. Processing of `property` elements is hard-coded into the schema processors. The following is a list of the schema properties.

@@ -1,6 +1,6 @@
 # 1. Introduction to HED
 
-This document contains the specification for third generation HED or HED-3G. It is meant for the implementers and users of HED tools. Other tutorials and tagging guides are available to researchers using HED to annotate their data. This specification applies to HED standard schema versions `8.5.0` and above and the library schemas partnered with them. The rules are stated for the latest released standard schema; a tool that also accepts an earlier schema version >= `8.0.0` applies the differences listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
+This document contains the specification of HED (Hierarchical Event Descriptors), a standardized system for annotating what happens during experiments. This specification is meant for the implementers and users of HED tools. Other tutorials and tagging guides are available to researchers using HED to annotate their data. This specification applies to HED standard schema versions `8.5.0` and above and the library schemas partnered with them. The rules are stated for the latest released standard schema; a tool that also accepts an earlier schema version >= `8.0.0` applies the differences listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
 The aspects of HED that are described in this document are supported or will soon be supported by validators and other tools and are available for immediate use by annotators. The schema vocabulary can be viewed using an expandable [schema viewer](https://www.hedtags.org/hed-schema-browser).
 
@@ -10,7 +10,7 @@ The HED Working Group invites those interested in HED to contribute to the devel
 
 For requests for additional features and vocabulary enhancements of the HED schema use the [issues](https://github.com/hed-standard/hed-schemas/issues) forum on the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-Several other aspects of HED annotation are being planned, but their specification has not been fully determined. These aspects are not contained in this specification document, but rather are contained in ancillary working documents which are open for discussion. These ancillary specifications include the HED working document on [spatial annotation](https://docs.google.com/document/u/0/d/1jpSASpWQwOKtan15iQeiYHVewvEeefcBUn1xipNH5-8/edit) and the HED working document on [task annotation](https://docs.google.com/document/u/0/d/1eGRI_gkYutmwmAl524ezwkX7VwikrLTQa9t8PocQMlU/edit).
+Several other aspects of HED annotation are being planned, but their specification has not been fully determined. These aspects are not contained in this specification document, but rather are contained in ancillary working documents that are open for discussion. These ancillary specifications include the HED working document on [spatial annotation](https://docs.google.com/document/u/0/d/1jpSASpWQwOKtan15iQeiYHVewvEeefcBUn1xipNH5-8/edit) and the HED working documents on [HED task modeling](https://www.hedtags.org/hed-task).
 
 ## 1.1. Scope of HED
 
@@ -18,46 +18,9 @@ HED (an acronym for Hierarchical Event Descriptors) is an evolving framework tha
 
 As the name HED implies, much of the HED framework focuses on associating metadata with the experimental timeline to make datasets analysis-ready and machine-actionable. However, HED annotations and framework can be used to incorporate other types of metadata into analysis by providing a common API (Application Programming Interface) for building interoperable tools.
 
-This specification describes the third generation of HED (HED-3G), which began with HED schema version `8.0.0`. Third generation HED represents a significant advance in documenting the content and intent of experiments in a format that enables large-scale cross-study analysis of time-series behavioral and neuroimaging data, including but not limited to EEG, MEG, iEEG, fMRI, eye-tracking, motion-capture, EKG, and audiovisual recording.
-
 HED annotations may be included in BIDS (Brain Imaging Data Structure) datasets [https://bids.neuroimaging.io](https://bids.neuroimaging.io) and in NWB (Neurodata Without Borders) files [https://www.nwb.org](https://www.nwb.org/), as described in [Chapter 6: Infrastructure and tools](06_Infrastructure_and_tools.md).
 
-## 1.2. Brief history of HED
-
-HED was originally proposed by Nima Bigdely-Shamlo in 2010 to support annotation in HeadIT, an early public repository for EEG data hosted by the Swartz Center for Computational Neuroscience, UCSD (Bigdely-Shamlo et al., 2013). HED-1G was partially based on CogPO (Turner and Laird, 2012).
-
-Event annotation in HED-1G was organized around a single hierarchy whose root was the `Time-Locked Event`. Users could extend the HED-1G hierarchy at its deepest (leaf) nodes. First generation HED (HED-1G, versions < `4.0.0`) attempted to describe events using a strictly hierarchical vocabulary.
-
-HED-1G was oriented toward annotating stimuli and responses, but its lack of orthogonality in vocabulary design presented major difficulties. If `Red/Triangle` and `Green/Triangle` are terms in a hierarchy, one is also likely to need `Red/Square` and `Green/Square` as well as other color and shape combinations.
-
-HED-2G (versions `4.0.0` - `7.x.x`) introduced a more orthogonal vocabulary, meaning that independent terms were in different subtrees of the vocabulary tree. Separating independent concepts, such as shapes and colors into separate hierarchies, eliminates an exponential vocabulary growth due to term duplication in different branches of the hierarchy. The HED-2G represents a **sub-tag** system.
-
-Parentheses were introduced so that terms could be grouped. Tools for validation and epoching based on HED tags were built, and large-scale cross-study "mega-analyses" were performed. However, as more complicated and varied datasets were annotated using HED-2G, the vocabulary started to become less manageable as HED tried to adapt to more complex annotation demands.
-
-In 2019, work began on a rethinking of the HED vocabulary design, resulting in the release of the third generation of HED (HED-3G) in August 2021. HED-3G represents a dramatic increase in annotation capacity, but also a significant simplification of the user experience.
-
-```{admonition} **New in HED (versions 8.0.0+).**
----
-class: tip
----
-1. Improved vocabulary structure
-2. Short-form annotation
-3. Library schema
-4. Definitions
-5. Temporal scope
-6. Encoding of experimental design
-
-```
-
-Following basic design principles, the HED Working Group redesigned the HED vocabulary tree to be organized in a balanced hierarchy with a limited number of subcategories at each node. Use the expandable [schema browser](https://www.hedtags.org/hed-schema-browser) to browse the vocabulary and explore the overall organization. [Chapter 2: HED terminology](02_Terminology.md#2-hed-terminology) defines some important HED tags and terminology used in HED.
-
-A major improvement in vocabulary design was the adoption of the requirement that individual nodes or terms in the HED vocabulary must be unique. This allows users to use individual node names (short form) rather than the full paths to the schema root during annotation, resulting in substantially simpler, more readable annotations.
-
-To enable and regulate the extension process, *HED library schemas* were introduced to allow detailed annotation of terms of importance to individual user communities without complicating the standard schema. For example, researchers who design and perform experiments to study brain and language, brain and music, or brain dynamics in natural or virtual reality environments have specialized vocabulary requirements. The HED library schema concept may also be used to extend HED annotation to encompass specialized vocabularies used in clinical research and practice.
-
-HED-3G also introduced a number of advanced tagging concepts that allow users to represent events with temporal duration, as well as annotations that represent experimental design.
-
-## 1.3. Goals of HED
+## 1.2. Goals of HED
 
 An event is a process that unfolds over time and represents something that happens. Events are typically measured by noting sequences of time points (event markers) marking specific transition points.
 
@@ -79,9 +42,9 @@ A central goal of HED is to enable building of archives of brain imaging data in
 
 Most experiments have a limited number of distinct event types, which are often identified in the original experiment by local event codes. The strategy for assigning local codes to individual events depends on the format of the data set. However, in practice, HED tagging usually involves annotating a few event types or codes for an entire study, not tagging individual instances of events in individual data recordings.
 
-## 1.4. HED design principles
+## 1.3. HED design principles
 
-More than a decade of effort to develop effective event annotation for neurophysiological and behavioral data, culminating to date in HED-3G, has revealed the importance of four principles (aka the PASS principles), all of which have roots in other fields:
+The Hierarchical Event Descriptor ecosystem is based on the following principles:
 
 ```{admonition} **The PASS principles for HED design.**
 ---
@@ -93,13 +56,13 @@ class: tip
 4. **Separate implementation** from the interface (for flexibility).
 ```
 
-Orthogonality, the notion of keeping independently applicable concepts in separate hierarchies (1 above), has long been recognized as a fundamental principle in reusable software design, distilled in the design rule: *Favor composition over inheritance* (Gamma et al. 1994).
+Orthogonality, the notion of keeping independently applicable concepts in separate hierarchies (1 above), has long been recognized as a fundamental principle in reusable software design, distilled in the design rule: *Favor composition over inheritance*.
 
 Abstraction of functionality into layers (2) and separation of content from presentation (3) are well-known principles in user-interface and graphics design that allow tools to maintain a single internal representation of needed information while emphasizing different aspects of the information when presenting it to users.
 
 Similarly, making validation and analysis code independent of the HED schema (4) allows redesign of the schema without having to re-implement the annotation tools. A well-specified and stable API (application program interface) empowers tool developers.
 
-## 1.5. Specification organization
+## 1.4. Specification organization
 
 This specification is meant to provide guidelines for tool-builders as well as HED annotators. [Chapter 2: HED terminology](02_Terminology.md) reviews the basic terminology used in HED, and [Chapter 3: HED formats](03_HED_formats.md) specifies the formats for HED vocabularies and annotations. Basic and advanced event models and their annotations are explained in [Chapter 4: Basic annotation](04_Basic_annotation.md) and [Chapter 5: Advanced annotation](05_Advanced_annotation.md). [Chapter 6: Infrastructure and tools](06_Infrastructure_and_tools.md) discusses how tags should be handled by HED-compliant tools. [Chapter 7: Library schemas](07_Library_schemas.md) discusses the basic rules for library schema creation. [Chapter 8: The HED ontology](08_HED_ontology.md) describes how HED schemas map to the HED ontology and how `hedId` identifiers are assigned.
 
@@ -109,14 +72,6 @@ Other resources include a comprehensive list of [HED resources](https://www.hedt
 
 All HED source code and resources are open-source and staged in the HED Standards Organization GitHub repository [https://github.com/hed-standard](https://github.com/hed-standard).
 
-## 1.6. Semantic versioning
+## 1.5. Semantic versioning
 
 HED schemas and the HED specification use semantic versioning (*major.minor.patch*). The rules that decide which level of version change a schema change requires are given in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates), which is normative.
-
-## 1.7. References
-
-Bigdely-Shamlo, N., Kreutz-Delgado, K., Robbins, K., Miyakoshi, M., Westerfield, M., Bel-Bahar, T., Kothe, C., Hsi, J., and Makeig, S. (2013). Hierarchical Event Descriptor (HED) tags for analysis of event-related EEG studies. *2013 IEEE Global Conference on Signal and Information Processing*, 1-4. [https://doi.org/10.1109/GlobalSIP.2013.6736796](https://doi.org/10.1109/GlobalSIP.2013.6736796)
-
-Gamma, E., Helm, R., Johnson, R., and Vlissides, J. (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley. ISBN 0-201-63361-2.
-
-Turner, J. A., and Laird, A. R. (2012). The Cognitive Paradigm Ontology: Design and Application. *Neuroinformatics*, 10(1), 57-66. [https://doi.org/10.1007/s12021-011-9126-x](https://doi.org/10.1007/s12021-011-9126-x)
