@@ -31,7 +31,7 @@ HED schema developers are mainly concerned with errors and inconsistencies in th
 **Notes:**
 
 1. Different parts of a HED string have different rules for acceptable characters. For example tag names MUST satisfy the rules for the HED name class. The values used after tag names depend on the value classes of the tag and the unit classes of the tag.
-2. A textClass value containing a parenthesis, number sign, or tilde is CHARACTER_INVALID under the value class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
+2. A textClass value containing a parenthesis, number sign, tilde, or double quote is CHARACTER_INVALID under the value class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 3. The character sets named here and in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as [`character_sets.json`](_static/character_sets.json). A validator reporting this error names the character, its position, and the set it failed.
 
 **See also:**
@@ -131,20 +131,22 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ### SCHEMA_LOAD_FAILED
 
-**a.** Different standard schema partner versions in a merge group.\
+**a.** The partnered library schemas of a merge group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
 **b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same merge group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
 **c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a merge group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
 **e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same merge group have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
 **g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
-**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).
+**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
+**i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
+**j.** An unpartnered library schema is listed in the same namespace as another schema.
 
 **Note:** Depending on the validator, a missing file or a file that cannot be parsed may be reported through a file error exception (e.g., a `HedFileError` exception in the Python tools) rather than as `SCHEMA_LOAD_FAILED`.
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
-A version specification that violates any rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) is this error, including an unpartnered library schema that shares its namespace with another schema.
+A version specification that violates any rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) is this error.
 
 See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
 
@@ -275,10 +277,10 @@ See [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-pro
 
 ### TAG_REQUIRES_CHILD
 
-**a.** A tag has the `requireChild` schema attribute but does not have a child.\
+**a.** A tag ends at a schema node that has the `requireChild` schema attribute: no value or extension follows the node.\
 **b.** A structural reserved tag whose `requireValue` is true in `reserved_tags.json` (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)) has no value.
 
-See [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for an explanation of the `requireChild` attribute.
+See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for the rule and [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for the `requireChild` attribute.
 
 ### TEMPORAL_TAG_ERROR
 
@@ -449,7 +451,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
 **h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
-**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)).\
+**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\

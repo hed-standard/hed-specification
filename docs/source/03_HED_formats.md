@@ -223,7 +223,7 @@ Units appear after the value in annotations. The `unitPrefix` attribute once mar
 
 If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section other than the unit class definition section of the schema, an error occurs. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for additional details and a listing.
 
-**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
+**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute, or from the plural of such a unit name, by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
 
 A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit name MUST appear at most once in a schema, compared exactly as written, whether in one unit class or in two; a violation is an error. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`), in one unit class or in two. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
@@ -264,12 +264,16 @@ The specification of which type of schema elements a particular schema attribute
 
 The value of a schema attribute MUST satisfy the rule for that attribute; a violation is [SCHEMA_ATTRIBUTE_VALUE_INVALID](./Appendix_B.md#schema_attribute_value_invalid) unless another code is named:
 
-1. `allowedCharacter`: a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there, or a single character.
-2. `conversionFactor`: a positive number.
-3. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
-4. `isPartOf`, `relatedTag`, and `suggestedTag`: an existing tag of the schema, or of the merged schema for a partnered library schema.
-5. `deprecatedFrom`: as stated in [3.1.3. Version updates](#313-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
-6. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
+01. `allowedCharacter`: a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there, or a single character.
+02. `conversionFactor`: a positive number.
+03. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
+04. `isPartOf`, `relatedTag`, and `suggestedTag`: an existing tag of the schema, or of the merged schema for a partnered library schema.
+05. `deprecatedFrom`: as stated in [3.1.3. Version updates](#313-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
+06. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
+07. `unitClass`: a unit class defined in the schema, or in the merged schema for a partnered library schema, under the further rules of [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
+09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)).
+10. `rooted`: as stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged) ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)).
 
 See appendices [A.1.4. Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for additional details and a listing for the standard schema.
 
@@ -396,7 +400,9 @@ Units and unit modifiers are matched with their case preserved, as stated in [3.
 
 A HED tag that takes a value corresponds to a schema node whose unique child is a `#` leaf node. The actual schema `takesValue` attribute appears on the `#` placeholder rather than on the tag itself.
 
-These tags may appear with or without a value. When used with a value, the tag term is followed by a slash, followed by a value.
+These tags may appear with or without a value, unless the schema node has the `requireChild` schema attribute. When used with a value, the tag term is followed by a slash, followed by a value.
+
+A tag MUST NOT end at a schema node that has the `requireChild` schema attribute. If the node has a `#` child, the tag has a value (`Def/MyDef`, not `Def`). If it has none, the tag is replaced by one of the node's descendants or is extended (see [3.2.5. Tag extensions](#325-tag-extensions)). The attribute is not inherited: a tag that ends at a descendant of the node satisfies the rule. The structural reserved tags that require a value are also given by the Value column of [3.2.8. Reserved tags](#328-reserved-tags).
 
 A placeholder or its direct parent tag MUST NOT be extended in any other way. Thus, tags that have placeholder children cannot be extended even if they inherit an `extensionAllowed` attribute from an ancestor. The parsers treat any child of these tags as a value substituted for the placeholder rather than as a tag extension.
 

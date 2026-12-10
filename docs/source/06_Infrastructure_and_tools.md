@@ -95,7 +95,7 @@ The most common types of BIDS tabular files are shown in the following table.
 | `samples.tsv`       | No    | Properties of a particular sample (e.g., tissue). |
 | `phenotype/xxx.tsv` | No    | A measurement from a particular participant.      |
 
-HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables allow `Onset`, `Inset`, `Offset`, and `Delay` tags in their annotations and receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that these tags are properly matched.
+HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` groups are properly matched.
 
 The tags allowed only in timeline tables are given by the Timeline only column of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 

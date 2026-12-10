@@ -258,7 +258,7 @@ Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `
 4. The `nameClass` is for schema nodes.
 5. Values of `numericClass` MUST be equivalent to a valid floating point value.
 6. Scientific notation is supported with the `numericClass`.
-7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde MUST NOT appear in a value; they are structural characters of HED strings.
+7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, the tilde, and the double quote MUST NOT appear in a value; they are structural characters of HED strings or characters that no HED string may contain.
 8. The characters of `posixPath` are the POSIX portable filename character set (`letters`, `digits`, `period`, `underscore`, `hyphen`) and the `slash` that separates filenames in a pathname. A value is checked only for its characters, not for the structure of a pathname: `a//b` is a valid value. No placeholder of a standard schema through `8.6.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
 
 ````
@@ -428,7 +428,7 @@ The `relatedTag` attribute specifies a HED tag that is closely related to the cu
 
 #### A.1.4.11. requireChild
 
-The `requireChild` attribute indicates that a tag MUST have at least one child tag when used in an annotation. This attribute enforces structural requirements to ensure annotations are sufficiently specific. For example, a general category tag with `requireChild` cannot be used alone; users MUST select a more specific descendant. If a tag with the `requireChild` attribute appears without a child in an annotation, an error is generated. This attribute helps maintain annotation quality by preventing overly generic tags from being used when more specific information is required. The `requireChild` attribute is also used for certain tags with placeholder children, such as `Delay`, which are not meaningful without a value.
+The `requireChild` attribute marks a tag that cannot be used by itself. A tag with a placeholder child, such as `Delay`, is not meaningful without a value; a general category tag without one is replaced by a more specific descendant or is extended. The rule is stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values).
 
 #### A.1.4.12. reserved
 
@@ -472,7 +472,7 @@ The `unique` attribute marks a tag that appears at most once in an assembled ann
 
 #### A.1.4.22. unitClass
 
-The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value MUST be a unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
+The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. Its value is the name of a unit class, such as `timeUnits`, `physicalLengthUnits`, or `frequencyUnits`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.23. unitPrefix
 
@@ -484,7 +484,7 @@ The `unitSymbol` attribute indicates that a unit represents an abbreviated symbo
 
 #### A.1.4.25. valueClass
 
-The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value MUST be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
+The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. Its value is the name of a value class, such as `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, or `posixPath`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
 ### A.1.5. Schema properties
 

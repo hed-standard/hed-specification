@@ -24,7 +24,7 @@ HED annotations may be included in BIDS (Brain Imaging Data Structure) datasets 
 
 An event is a process that unfolds over time and represents something that happens. Events are typically measured by noting sequences of time points (event markers) marking specific transition points.
 
-HED annotation documents what happens at these event markers in order to facilitate data analysis and interpretation. Commonly recorded event markers in electrophysiological data collection include the initiation, termination, or other features of **sensory presentations** and **participant actions**.
+HED annotations document what happens at these event markers in order to facilitate data analysis and interpretation. Commonly recorded event markers in electrophysiological data include the initiation, termination, or other features of **sensory presentations** and **participant actions**.
 
 Other events may be **unplanned environmental events** such as noise and vibration from construction work unrelated to the experiment, laboratory device malfunction, **changes in experiment control** parameters as well as **data features** and control **mishaps** that cause operation to fall outside of normal experiment parameters. The goals of HED are to provide a standardized annotation and supporting infrastructure.
 
