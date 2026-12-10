@@ -31,7 +31,7 @@ HED schema developers are mainly concerned with errors and inconsistencies in th
 **Notes:**
 
 1. Different parts of a HED string have different rules for acceptable characters. For example tag names MUST satisfy the rules for the HED name class. The values used after tag names depend on the value classes of the tag and the unit classes of the tag.
-2. A textClass value containing a parenthesis, number sign, or tilde is CHARACTER_INVALID under the value class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
+2. A textClass value containing a parenthesis, number sign, tilde, or double quote is CHARACTER_INVALID under the value class. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 3. The character sets named here and in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) are published as [`character_sets.json`](_static/character_sets.json). A validator reporting this error names the character, its position, and the set it failed.
 
 **See also:**
@@ -105,7 +105,7 @@ See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for the rul
 
 (WARNING)
 
-**a.** The rows of a timeline table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is `n/a` are not considered. The warning is reported once for the table.
+**a.** The rows of a timeline table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is not a number are not considered. The warning is reported once for the table.
 
 See [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) for the rule.
 
@@ -131,20 +131,22 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ### SCHEMA_LOAD_FAILED
 
-**a.** Different standard schema partner versions in a merge group.\
+**a.** The partnered library schemas of a merge group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
 **b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same merge group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
 **c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a merge group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
 **e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same merge group have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
 **g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
-**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).
+**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
+**i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
+**j.** An unpartnered library schema is listed in the same namespace as another schema.
 
 **Note:** Depending on the validator, a missing file or a file that cannot be parsed may be reported through a file error exception (e.g., a `HedFileError` exception in the Python tools) rather than as `SCHEMA_LOAD_FAILED`.
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
-A version specification that violates any rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) is this error, including an unpartnered library schema that shares its namespace with another schema.
+A version specification that violates any rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) is this error.
 
 See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
 
@@ -275,10 +277,10 @@ See [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-pro
 
 ### TAG_REQUIRES_CHILD
 
-**a.** A tag has the `requireChild` schema attribute but does not have a child.\
+**a.** A tag ends at a schema node that has the `requireChild` schema attribute: no value or extension follows the node.\
 **b.** A structural reserved tag whose `requireValue` is true in `reserved_tags.json` (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)) has no value.
 
-See [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for an explanation of the `requireChild` attribute.
+See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for the rule and [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for the `requireChild` attribute.
 
 ### TEMPORAL_TAG_ERROR
 
@@ -296,7 +298,8 @@ See [A.1.4.11. requireChild](./Appendix_A.md#a1411-requirechild) for an explanat
 **l.** A `Duration` or `Delay` tag group contains extra tags or groups, or is missing the required group. A `Delay` group that does not contain `Onset`, `Offset`, or `Inset` MUST have exactly one inner group, so `(Delay/2 s)` alone is an error.\
 **m.** More than one of the tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` appears in the same group (`(Def/X, Onset, Offset)`, `(Duration/3 s, Onset, (Red))`), except that one `Delay` MAY be paired with one `Duration`, `Onset`, `Offset`, or `Inset`.\
 **n.** In a timeline table (a table with an `onset` or equivalent column), a `Duration` or `Delay` tag has a value that cannot be converted to the default units of its unit class (non-numeric value, invalid units, or units with no `conversionFactor`, such as `month` or `year`), so the delayed onset (`Delay`) or the end time (`Duration`) cannot be placed on the table's timeline. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
-**o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is `n/a`. A `Duration` tag MAY appear in such a row.
+**o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is not a number (`n/a`, an empty cell, or any other text). A `Duration` tag MAY appear in such a row.\
+**p.** A `Duration` or `Delay` tag has a negative value (`Delay/-2 s`).
 
 **See also:** [TAG_GROUP_ERROR](#tag_group_error).
 
@@ -349,7 +352,8 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 **b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag).\
 **c.** A schema attribute is used in an invalid way.\
 **d.** The pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.\
-**e.** A schema property is used in the schema, but is not defined in the schema properties section.
+**e.** A schema property is used in the schema, but is not defined in the schema properties section.\
+**f.** A `#` placeholder is not the only child of its parent node, or has children of its own.
 
 | Attribute        | Invalid Usage Location                                    |
 | ---------------- | --------------------------------------------------------- |
@@ -371,7 +375,8 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 #### SCHEMA_ATTRIBUTE_VALUE_INVALID
 
-**a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.
+**a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.\
+**b.** In a `.mediawiki`, `.xml`, or TSV schema, a schema attribute that has the `boolRange` property is written with a value (`takesValue=true`). The JSON value `true` that the JSON format writes for such an attribute is not an error.
 
 | Attribute          | Invalid Attribute Value                                                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -408,10 +413,10 @@ Note: tag extensions may contain `nonascii` characters.
 
 **a.** The value of `deprecatedFrom` is not a previously released HED schema version.\
 **b.** A deprecated tag is used as a `suggestedTag` or a `relatedTag` in a non-deprecated tag.\
-**c.** A child tag of a deprecated tag does not have the `deprecatedFrom` attribute.\
+**c.** A child of a deprecated tag (a tag or the `#` placeholder) does not have the `deprecatedFrom` attribute.\
 **d.** A deprecated attribute is used on a non-deprecated element.\
 **e.** A deprecated unit class has non-deprecated units.\
-**f.** A non-deprecated tag names a deprecated unit class or value class.\
+**f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
 See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
@@ -421,7 +426,8 @@ See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the ru
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
+**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -449,12 +455,13 @@ Library schema errors are specific to library schema. Library schema may also ra
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
 **h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
-**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)).\
+**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
-**n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.
+**n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
+**o.** The `unmerged` attribute has the value true in a header that does not have the `withStandard` attribute.
 
 #### SCHEMA_MISSING_EXTRA\*
 

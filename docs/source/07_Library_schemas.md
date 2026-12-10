@@ -135,7 +135,7 @@ In the following example, all the library schemas are partnered with standard sc
 ```
 ````
 
-The full set of rules governing merge groups and partnered combination is given in the rule table of [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. An incompatible list of schemas cannot be loaded.
+The full set of rules governing merge groups and partnered combination is given in the rule table of [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. There is no example for the Extra sections rows or for the rule about loading an unmerged partnered library schema. An incompatible list of schemas cannot be loaded.
 
 ```{admonition} Avoid new auxiliary section entries in library schemas.
 ---
@@ -160,7 +160,7 @@ The worked examples in the following subsections use four test-only library sche
 | ---------------------------------------------------------------- | ---------------------------------------- |
 | `testconflict_1.0.0`, `testconflict_1.1.0`, `testconflict_1.1.2` | None (unpartnered)                       |
 | `testconflict_2.0.0`, `testconflict_2.1.0`, `testconflict_2.1.1` | `8.5.0`                                  |
-| `testclash_1.0.0` through `testclash_19.0.0`                     | `8.5.0`                                  |
+| `testclash_1.0.0` through `testclash_21.0.0`                     | `8.5.0`                                  |
 | `testminimal_1.0.0`                                              | None (unpartnered)                       |
 | `testminimal_2.0.0`                                              | `8.4.0`                                  |
 | `testminimal_2.1.0`                                              | `8.5.0`                                  |
@@ -170,7 +170,7 @@ The examples rely on the following facts about these libraries:
 
 - `testconflict_2.1.0` is `testconflict_2.0.0` plus one added tag. `testconflict_2.1.1` differs from `testconflict_2.1.0` only in one revised tag description (a patch-level change).
 - `testconflict_2.0.0` declares the top-level tags `Shared-item`, `Attribute-item` (with `suggestedTag=Object-one`), `Description-item`, `Anchor-item` (with child `Nested-item`), `Placeholder-item` (with a `#` child), and `Rooted-tag` (with `rooted=Event`), whose children are `Rooted-one` (with child `Deep-one`) and `Rooted-two`.
-- Each `testclash` version declares its own `Clash-tag` subtree plus at most one probe element also declared by another test library, identical except for at most one controlled difference. Versions `1.0.0` through `12.0.0` probe tag elements declared by `testconflict_2.0.0`; the differences are tabulated in [7.3.6.5. Element compatibility examples](#7365-element-compatibility-examples). Versions `13.0.0` through `19.0.0` probe auxiliary elements and a schema attribute declared by `testaux_1.0.0`; the differences are tabulated in [7.3.6.6. Auxiliary element examples](#7366-auxiliary-element-examples).
+- Each `testclash` version declares its own `Clash-tag` subtree plus at most one probe element also declared by another test library, identical except for at most one controlled difference. Versions `1.0.0` through `12.0.0` and version `21.0.0` probe tag elements declared by `testconflict_2.0.0`; the differences are tabulated in [7.3.6.5. Element compatibility examples](#7365-element-compatibility-examples). Versions `13.0.0` through `20.0.0` probe auxiliary elements and a schema attribute declared by `testaux_1.0.0`; the differences are tabulated in [7.3.6.6. Auxiliary element examples](#7366-auxiliary-element-examples).
 - `testminimal` declares only its own `Mini-tag` subtree, which is disjoint from the vocabularies of the other libraries.
 - `testaux_1.0.0` declares one auxiliary element of each kind - the unit class `auxUnits` (with units `auxunit` and `bigauxunit`), the unit modifier `auxMod`, and the value class `auxClass` - and the schema attribute `auxAttribute`, plus the tags `Aux-measure` (which takes a value with `auxUnits` units) and `Aux-value` (which takes a value of the `auxClass` value class). Its vocabulary is disjoint from the other libraries and from the standard schema.
 
@@ -205,7 +205,7 @@ The examples rely on the following facts about these libraries:
 
 #### 7.3.6.5. Element compatibility examples
 
-Each example in this subsection loads `testconflict_2.0.0` together with one of the `testclash` versions `1.0.0` through `12.0.0`, each of which carries at most one probe element shared with `testconflict_2.0.0`, so each pair isolates a single element compatibility rule:
+Each example in this subsection loads `testconflict_2.0.0` together with one of the `testclash` versions `1.0.0` through `12.0.0` or `21.0.0`, each of which carries at most one probe element shared with `testconflict_2.0.0`, so each pair isolates a single element compatibility rule:
 
 | Version specification                        | Probe element        | Difference from `testconflict_2.0.0`                                                                                                                                                                                                                                  | Loads |
 | -------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
@@ -221,6 +221,7 @@ Each example in this subsection loads `testconflict_2.0.0` together with one of 
 | `['testconflict_2.0.0', 'testclash_10.0.0']` | `Rooted-tag`         | Identical, but its only child is `testclash`'s own `Rooted-four`: a shared element's children may be entirely disjoint.                                                                                                                                               | Yes   |
 | `['testconflict_2.0.0', 'testclash_11.0.0']` | `Rooted-tag` subtree | The chain `Rooted-tag`/`Rooted-one` is identical; below it `testclash` declares `Deep-two` where `testconflict` declares `Deep-one`. The differing grandchildren are not shared, so the merged `Rooted-one` carries both.                                             | Yes   |
 | `['testconflict_2.0.0', 'testclash_12.0.0']` | `Rooted-tag` subtree | The shared grandchild `Deep-one` carries a different description. Compatibility applies at every depth of a shared hierarchy.                                                                                                                                         | No    |
+| `['testconflict_2.0.0', 'testclash_21.0.0']` | `Shared-item`        | Has a `hedId`, while `testconflict`'s has none. The `hedId` attribute is excluded from the comparison of attribute values.                                                                                                                                            | Yes   |
 
 Two versions of one library are never compared element by element, because different versions of the same schema cannot appear in the same merge group: `['testconflict_2.1.0', 'testconflict_2.1.1']` fails to load on that rule alone. To use two versions together, give one its own namespace, for example `['testconflict_2.1.0', 'alt:testconflict_2.1.1']` (a name such as `v2` is not a namespace name; see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).
 
@@ -228,7 +229,7 @@ Any failing pair in this subsection can still be used together by giving one sch
 
 #### 7.3.6.6. Auxiliary element examples
 
-The element compatibility rules apply to the auxiliary elements (unit classes, units, unit modifiers, and value classes) and to schema attributes exactly as they do to tags. The first example pairs `testconflict_2.0.0`, which declares neither, with `testaux_1.0.0` to show direct merging; each remaining example loads `testaux_1.0.0` together with one of the `testclash` versions `13.0.0` through `19.0.0`, so each pair isolates a single rule:
+The element compatibility rules apply to the auxiliary elements (unit classes, units, unit modifiers, and value classes) and to schema attributes exactly as they do to tags. The first example pairs `testconflict_2.0.0`, which declares neither, with `testaux_1.0.0` to show direct merging; each remaining example loads `testaux_1.0.0` together with one of the `testclash` versions `13.0.0` through `20.0.0`, so each pair isolates a single rule:
 
 | Version specification                     | Probe element                   | Difference from `testaux_1.0.0`                                                                                                                                                                                  | Loads |
 | ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
@@ -240,6 +241,7 @@ The element compatibility rules apply to the auxiliary elements (unit classes, u
 | `['testaux_1.0.0', 'testclash_17.0.0']`   | schema attribute `auxAttribute` | Declared without `boolRange`: for a schema attribute the schema properties are the attribute values that are compared.                                                                                           | No    |
 | `['testaux_1.0.0', 'testclash_18.0.0']`   | schema attribute `auxAttribute` | The description text differs.                                                                                                                                                                                    | No    |
 | `['testaux_1.0.0', 'testclash_19.0.0']`   | unit modifier `auxMod`          | The `conversionFactor` value differs: the attribute values of a shared unit modifier differ.                                                                                                                     | No    |
+| `['testaux_1.0.0', 'testclash_20.0.0']`   | unit `bigauxunit`               | Listed in the unit class `auxOtherUnits` instead of `auxUnits`: the ancestor path of a unit is its unit class.                                                                                                   | No    |
 
 ## 7.4. Library schema design
 

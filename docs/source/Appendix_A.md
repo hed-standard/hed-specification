@@ -258,7 +258,7 @@ Other ISO 8601 forms (a date without a time, a space instead of `T`, lowercase `
 4. The `nameClass` is for schema nodes.
 5. Values of `numericClass` MUST be equivalent to a valid floating point value.
 6. Scientific notation is supported with the `numericClass`.
-7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, and the tilde MUST NOT appear in a value; they are structural characters of HED strings.
+7. The `textClass` is for descriptions, mainly for use with the `Description` tag. Its values use the `value-text` character set, so parentheses, the number sign, the tilde, and the double quote MUST NOT appear in a value; they are structural characters of HED strings or characters that no HED string may contain.
 8. The characters of `posixPath` are the POSIX portable filename character set (`letters`, `digits`, `period`, `underscore`, `hyphen`) and the `slash` that separates filenames in a pathname. A value is checked only for its characters, not for the structure of a pathname: `a//b` is a valid value. No placeholder of a standard schema through `8.6.0` has `valueClass=posixPath`: `Pathname/#` has no value class, so its values are `textClass` values.
 
 ````
@@ -333,11 +333,11 @@ header-rows: 1
   - boolean
   - This unit represents an SI unit and can be modified.
 * - [`SIUnitModifier`](#a1415-siunitmodifier)
-  - unitModifier
+  - unit modifier
   - boolean
   - Modifier applies to base units.
 * - [`SIUnitSymbolModifier`](#a1416-siunitsymbolmodifier)
-  - unitModifier
+  - unit modifier
   - boolean
   - Modifier applies to unit symbols.
 * - [`suggestedTag`](#a1417-suggestedtag)
@@ -406,7 +406,7 @@ A validator issues a warning when an annotation uses a deprecated element (see [
 
 #### A.1.4.6. extensionAllowed
 
-The `extensionAllowed` attribute indicates that annotators may add unlimited levels of child nodes (extensions) under this tag without validation errors. This attribute enables domain-specific customization and extension of the HED vocabulary beyond the terms explicitly defined in the schema. When a tag has `extensionAllowed`, validators will accept any child path extensions provided they satisfy the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions). The attribute is typically propagated to child nodes in the schema, allowing extensions at any level of the subtree. However, nodes that have a placeholder (`#`) child cannot be extended, regardless of the `extensionAllowed` attribute, since the `#` placeholder indicates the node takes a user-supplied value rather than extended taxonomy terms. For example, if `Property` has `extensionAllowed`, then `Property/My-custom-property` is valid even though `My-custom-property` is not in the schema. An extension may have several levels: `Item/Blech/Blech1/Blech2` extends `Item` by three terms, each subject to the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions).
+The `extensionAllowed` attribute indicates that annotators may add unlimited levels of child nodes (extensions) under this tag without validation errors. This attribute enables domain-specific customization and extension of the HED vocabulary beyond the terms explicitly defined in the schema. When a tag has `extensionAllowed`, validators will accept any child path extensions provided they satisfy the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions). The attribute is inherited by the descendants of the tag, allowing extensions at any level of the subtree. However, nodes that have a placeholder (`#`) child cannot be extended, regardless of the `extensionAllowed` attribute, since the `#` placeholder indicates the node takes a user-supplied value rather than extended taxonomy terms. For example, if `Property` has `extensionAllowed`, then `Property/My-custom-property` is valid even though `My-custom-property` is not in the schema. An extension may have several levels: `Item/Blech/Blech1/Blech2` extends `Item` by three terms, each subject to the rules of [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions).
 
 #### A.1.4.7. hedId
 
@@ -428,7 +428,7 @@ The `relatedTag` attribute specifies a HED tag that is closely related to the cu
 
 #### A.1.4.11. requireChild
 
-The `requireChild` attribute indicates that a tag MUST have at least one child tag when used in an annotation. This attribute enforces structural requirements to ensure annotations are sufficiently specific. For example, a general category tag with `requireChild` cannot be used alone; users MUST select a more specific descendant. If a tag with the `requireChild` attribute appears without a child in an annotation, an error is generated. This attribute helps maintain annotation quality by preventing overly generic tags from being used when more specific information is required. The `requireChild` attribute is also used for certain tags with placeholder children, such as `Delay`, which are not meaningful without a value.
+The `requireChild` attribute marks a tag that cannot be used by itself. A tag with a placeholder child, such as `Delay`, is not meaningful without a value; a general category tag without one is replaced by a more specific descendant or is extended. The rule is stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values).
 
 #### A.1.4.12. reserved
 
@@ -472,7 +472,7 @@ The `unique` attribute marks a tag that appears at most once in an assembled ann
 
 #### A.1.4.22. unitClass
 
-The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. The attribute value MUST be a unit class defined in the schema (e.g., `timeUnits`, `physicalLengthUnits`, `frequencyUnits`). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
+The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. Its value is the name of a unit class, such as `timeUnits`, `physicalLengthUnits`, or `frequencyUnits`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.23. unitPrefix
 
@@ -484,7 +484,7 @@ The `unitSymbol` attribute indicates that a unit represents an abbreviated symbo
 
 #### A.1.4.25. valueClass
 
-The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. The attribute value MUST be a valid value class defined in the schema (e.g., `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, `posixPath`). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
+The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. Its value is the name of a value class, such as `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, or `posixPath`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
 ### A.1.5. Schema properties
 
@@ -538,10 +538,10 @@ Property names ending in `Domain` indicate the type of schema element that a sch
 class: tip
 ---
 **Attributes with boolean range** (`boolRange`):
-  - In `.xml` the attribute appears as a `<name>` element with the property's name but no
+  - In `.xml` the attribute appears as a `<name>` element with the attribute's name but no
 `<value>` in an `<attribute>` section of the schema element.
   - In `.mediawiki`, the attribute name appears in curly braces in the element's specification line.
-  - In either case presence of the property indicates true, and absence indicates false.
+  - In either case presence of the attribute indicates true, and absence indicates false.
 <p></p>
 
 **Attributes without a boolean range**:
@@ -549,6 +549,7 @@ class: tip
   - In `.mediawiki`, the schema element has the `{name=value}` in the element's specification line.
   - These schema attributes may appear multiple times in an element with different values if appropriate.
 
+The JSON and TSV forms are given in [A.4.5. JSON sections after the schema section](#a45-json-sections-after-the-schema-section) and [A.5.12. TSV format conventions](#a512-tsv-format-conventions).
 ```
 
 See [property example](#a255-schema-properties) for an example in MediaWiki format.
@@ -1635,6 +1636,7 @@ The `tags` section is an object where each key is a tag name and the value is an
 - `children`: Array of child tag names
 - `attributes`: All attributes including inherited ones
 - `explicitAttributes`: Only attributes explicitly assigned to this tag
+- `placeholder`: Present only for a tag that takes a value. An object holding the schema attributes of the tag's `#` child (`takesValue`, `valueClass`, `unitClass`, `hedId`, and `deprecatedFrom` when it is deprecated) and its `description` when it has one. The `#` child is not a key of `tags` and is not listed in `children`.
 
 ````{admonition} Example JSON tag element.
 ```json
@@ -1651,6 +1653,30 @@ The `tags` section is an object where each key is a tag name and the value is an
   "explicitAttributes": {
     "suggestedTag": ["Task-event-role", "Agent"],
     "hedId": "HED_0012003"
+  }
+}
+```
+````
+
+````{admonition} Example JSON tag element for a tag that takes a value.
+```json
+"Age": {
+  "short_form": "Age",
+  "long_form": "Property/Agent-property/Agent-trait/Age",
+  "description": "Length of time elapsed time since birth of the agent.",
+  "parent": "Agent-trait",
+  "children": [],
+  "attributes": {
+    "hedId": "HED_0012474"
+  },
+  "explicitAttributes": {
+    "hedId": "HED_0012474"
+  },
+  "placeholder": {
+    "takesValue": true,
+    "unitClass": ["timeUnits"],
+    "valueClass": ["numericClass"],
+    "hedId": "HED_0012475"
   }
 }
 ```
@@ -2165,6 +2191,8 @@ Each entry of `tags` has the fields below. The **Column** is the heading of the 
 | `name`                   | string             | Tag           | The tag name; equal to the entry's key.                                                                                                                                                                                                                                                                                                                                                                           |
 | `noExtension`            | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
 | `requireValue`           | boolean            | Value         | The Value column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                               |
+| `minValue`               | number or `null`   | -             | The least value the tag may have: the number in the value, as written, MUST NOT be less than it. `null` means no limit.                                                                                                                                                                                                                                                                                           |
+| `maxValue`               | number or `null`   | -             | The greatest value the tag may have: the number in the value, as written, MUST NOT be greater than it. `null` means no limit.                                                                                                                                                                                                                                                                                     |
 | `tagGroup`               | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
 | `topLevelTagGroup`       | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
 | `requiresDef`            | boolean            | Anchor        | The Anchor column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                              |
@@ -2175,6 +2203,8 @@ Each entry of `tags` has the fields below. The **Column** is the heading of the 
 | `requiresTimeline`       | boolean            | Timeline only | The Timeline only column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                       |
 | `allowSpliceInGroup`     | boolean            | { } allowed   | The { } allowed column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                         |
 | `ERROR_CODE`             | string             | -             | The error code reported by default when a rule of the entry is violated; a heading of [Appendix B](./Appendix_B.md), which gives the violations reported under another code.                                                                                                                                                                                                                                      |
+
+The limits `minValue` and `maxValue` apply to the number as written, before any unit conversion; a value outside them is reported under the entry's `ERROR_CODE`.
 
 ### A.6.3. Value forms
 

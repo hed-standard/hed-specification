@@ -2,7 +2,7 @@
 
 This document contains the specification of HED (Hierarchical Event Descriptors), a standardized system for annotating what happens during experiments. This specification is meant for the implementers and users of HED tools. Other tutorials and tagging guides are available to researchers using HED to annotate their data. This specification applies to HED standard schema versions `8.5.0` and above and the library schemas partnered with them. The rules are stated for the latest released standard schema; a tool that also accepts an earlier schema version >= `8.0.0` applies the differences listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
-The aspects of HED that are described in this document are supported or will soon be supported by validators and other tools and are available for immediate use by annotators. The schema vocabulary can be viewed using an expandable [schema viewer](https://www.hedtags.org/hed-schema-browser).
+The aspects of HED that are described in this document are available for immediate use by annotators. Validators and other tools support them, although a tool might not yet check a rule that is new in this version of the specification. The schema vocabulary can be viewed using an expandable [schema viewer](https://www.hedtags.org/hed-schema-browser).
 
 All HED-related source and documentation repositories are housed on the HED-standard organization GitHub site, [https://github.com/hed-standard](https://github.com/hed-standard), which is maintained by the HED Working Group. HED development is open-source and community-based. Also see the official HED website [https://www.hedtags.org](https://www.hedtags.org) for a list of additional resources.
 
@@ -24,7 +24,7 @@ HED annotations may be included in BIDS (Brain Imaging Data Structure) datasets 
 
 An event is a process that unfolds over time and represents something that happens. Events are typically measured by noting sequences of time points (event markers) marking specific transition points.
 
-HED annotation documents what happens at these event markers in order to facilitate data analysis and interpretation. Commonly recorded event markers in electrophysiological data collection include the initiation, termination, or other features of **sensory presentations** and **participant actions**.
+HED annotations document what happens at these event markers in order to facilitate data analysis and interpretation. Commonly recorded event markers in electrophysiological data include the initiation, termination, or other features of **sensory presentations** and **participant actions**.
 
 Other events may be **unplanned environmental events** such as noise and vibration from construction work unrelated to the experiment, laboratory device malfunction, **changes in experiment control** parameters as well as **data features** and control **mishaps** that cause operation to fall outside of normal experiment parameters. The goals of HED are to provide a standardized annotation and supporting infrastructure.
 

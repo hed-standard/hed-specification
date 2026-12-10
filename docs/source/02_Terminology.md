@@ -2,7 +2,7 @@
 
 The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this specification are to be interpreted as described in \[[RFC2119](https://www.ietf.org/rfc/rfc2119.txt)\].
 
-This specification uses a list of terms and abbreviations whose meaning is clarified here. Note: We here hyphenate multi-word terms as they appear in HED strings themselves; in plain text usage they may not need to be hyphenated. Starred variables [\*] correspond to actual HED tags.
+This specification uses terms and abbreviations whose meanings are clarified here. Note: We here hyphenate multi-word terms as they appear in HED strings themselves; in plain text usage they may not need to be hyphenated. Starred variables [\*] correspond to actual HED tags.
 
 ## 2.1. Definitions
 
@@ -40,11 +40,15 @@ Something that happens during the recording or that may be perceived by a partic
 
 ### Event-context [\*]
 
-In general, context is the set of circumstances or background information that helps explain or gives meaning to what is happening at a specific point in time. In HED, the event context specifically means something ongoing that started at another point in time (such as the display of an image that started earlier but continues to be displayed at this time).
+In general, context is the set of circumstances or background information that helps explain or gives meaning to what is happening at a specific point in time. An example of context is information about an ongoing event process such as the display of an image that began at a previous time. HED provides the `Event-context` tag to allow tools to map context into an assembled annotation.
 
 ### Event marker
 
 A time point relative to the experimental timeline that can be associated with an annotation. Often such a marker indicates a transition point for some underlying event process.
+
+### Event process
+
+Something that happens over an interval of time rather than at an instant, such as the display of an image. Its start and its end are [event markers](#event-marker), and the interval between them is its [temporal scope](#temporal-scope).
 
 ### Event-stream [\*]
 
@@ -68,15 +72,15 @@ The representation of the HED schemas as an ontology, which supports semantic an
 
 ### HED schema
 
-A formal specification of the vocabulary and rules of a particular version of HED for use in annotation, validation, and analysis. A HED schema is given in one of four formats: MediaWiki, XML, JSON, or TSV. The top-level versioned HED schema is used for all HED event annotations. Named and versioned HED library schema may be used as well to make use of descriptive terms used by a particular research community. (For example, an experiment on comprehension of connected speech might annotate events using a grammatical vocabulary contained in a linguistics HED schema library.)
+A formal specification of the vocabulary and rules of a particular version of HED for use in annotation, validation, and analysis. A HED schema is given in one of four formats: MediaWiki, XML, JSON, or TSV. The [standard schema](#standard-schema) is used for all HED event annotations. [Library schemas](#library-schema) contain descriptive terms used by a particular research community. (For example, an experiment on comprehension of connected speech might annotate events using a grammatical vocabulary contained in a linguistics HED schema library.)
 
 ### HED string
 
-A comma-separated list of HED tags and/or tag-groups.
+A comma-separated list of HED tags and/or tag groups.
 
 ### HED tag
 
-A valid path along one branch of a HED vocabulary hierarchy. A valid long-form HED tag is a slash-separated path following the schema tree hierarchy from its root to a term along some branch. The short form of a tag is the last schema node of its path alone; a path that starts at a node between the root and the last node is an intermediate form. A value or an extension that follows the last schema node is kept in every form: `Weight/3 lbs` is a short form. No white space is allowed within terms themselves. For example, the long form of the HED tag specifying an experiment participant is: `Property/Agent-property/Agent-task-role/Experiment-participant`. The short form is `Experiment-participant`; the intermediate forms are `Agent-task-role/Experiment-participant` and `Agent-property/Agent-task-role/Experiment-participant`.
+A valid path along one branch of a HED vocabulary hierarchy (schema). A valid long-form HED tag is a slash-separated path following the schema tree hierarchy from its root to a term along some branch. The short form of a tag is the last schema node of its path alone; a path that starts at a node between the root and the last node is an intermediate form. A value or an extension that follows the last schema node is kept in every form: `Weight/3 lbs` is a short form. No white space is allowed within terms themselves. For example, the long form of the HED tag specifying an experiment participant is: `Property/Agent-property/Agent-task-role/Experiment-participant`. The short form is `Experiment-participant`; the intermediate forms are `Agent-task-role/Experiment-participant` and `Agent-property/Agent-task-role/Experiment-participant`.
 
 ### hedId
 
@@ -156,15 +160,15 @@ One of the three parts of a HED schema that describe the schema itself and hold 
 
 ### Table
 
-An arrangement of rows and columns that carries HED annotations in a `HED` column, in an associated sidecar, or in both. A table may be stored as a tabular (`.tsv`) file, as a spreadsheet, or in a container such as an NWB table. A table that has an `onset` column or its equivalent, such as the NWB `timestamp` column, is a *timeline table*, such as the contents of a BIDS `events.tsv` file; any other table is a *descriptor table*, such as the contents of a BIDS `participants.tsv` file.
+An arrangement of rows and columns that carries data. A table may be stored as a tabular (`.tsv`) file, as a spreadsheet, or in a data structure or container such as an NWB table. In the HED ecosystem, a table has a header and may carry HED annotations in a `HED` column, in an associated sidecar, or in both. A table that has an `onset` column or its equivalent, such as the NWB `timestamp` column, is a *timeline table*, such as the contents of a BIDS `events.tsv` file; any other table is a *descriptor table*, such as the contents of a BIDS `participants.tsv` file.
 
 ### Tag extension
 
 A term that a user adds as a child of an existing schema [node](#node), as a more specific term for an item already in the schema, as `Helicopter` in `Aircraft/Helicopter`. A tag extension is not a [value](#placeholder).
 
-### Tag-group
+### Tag group
 
-One or more valid, comma-separated HED tags enclosed in parentheses to indicate that these tags belong together. Tag-groups may contain arbitrary nestings of other tags and tag-groups.
+One or more valid, comma-separated HED tags enclosed in parentheses to indicate that these tags belong together. Tag groups may contain arbitrary nestings of other tags and tag groups.
 
 ### Task [\*]
 
@@ -172,7 +176,7 @@ A set of structured activities performed by the participant that are integrally 
 
 ### Temporal scope
 
-The time interval between the start and end of an event process. Often the start time is annotated with the `Onset` tag, and the end time is annotated with the `Offset` tag. Since in practical terms the time is measured in discrete samples, the temporal scope includes the start time sample but does not include the end time sample. A process does not appear in the event context of the event marker at which it starts, which holds the process's own annotation, nor of the one at which it ends.
+The time interval between the start and end of an event process. Often the start time is annotated with the `Onset` tag, and the end time is annotated with the `Offset` tag. Since in practical terms the time is measured in discrete samples, the temporal scope includes the start time sample but does not include the end time sample.
 
 ### Time-block [\*]
 
@@ -188,59 +192,59 @@ The schema version, or the list of schema versions, that names the HED schemas u
 
 ## 2.2. Character sets and restrictions
 
-The types of characters referred to in this specification are:
+The character sets used in the specification of a HED schema and the characters allowed in the values substituted for placeholders (`#`) in HED annotations have restrictions. The named character sets used to state these restrictions are given in the following table:
 
 <!-- character-sets:begin -->
 
-| Name            | Description                                                                       |
-| --------------- | --------------------------------------------------------------------------------- |
-| `alphanumeric`  | `letters` and/or `digits`                                                         |
-| `ampersand`     | ASCII code 38                                                                     |
-| `ascii`         | utf-8 codes 0 to 127 (single byte)                                                |
-| `asterisk`      | ASCII code 42                                                                     |
-| `at-sign`       | ASCII code 64                                                                     |
-| `backslash`     | ASCII code 92                                                                     |
-| `blank`         | ASCII code 32                                                                     |
-| `caret`         | ASCII code 94                                                                     |
-| `colon`         | ASCII code 58                                                                     |
-| `comma`         | ASCII code 44                                                                     |
-| `digits`        | 0-9                                                                               |
-| `dollar`        | ASCII code 36                                                                     |
-| `double-quote`  | ASCII code 34                                                                     |
-| `equals`        | ASCII code 61                                                                     |
-| `exclamation`   | ASCII code 33                                                                     |
-| `forward-slash` | ASCII code 47                                                                     |
-| `greater-than`  | ASCII code 62                                                                     |
-| `hyphen`        | ASCII code 45                                                                     |
-| `left-paren`    | ASCII code 40                                                                     |
-| `less-than`     | ASCII code 60                                                                     |
-| `letters`       | `lowercase` and/or `uppercase`                                                    |
-| `lowercase`     | ASCII characters a-z                                                              |
-| `name`          | `alphanumeric`, `hyphen`, `underscore`, `nonascii`                                |
-| `newline`       | ASCII code 10 (linefeed)                                                          |
-| `nonascii`      | utf-8 codes 160 and above (multi-byte)                                            |
-| `number-sign`   | ASCII code 35                                                                     |
-| `percent-sign`  | ASCII code 37                                                                     |
-| `period`        | ASCII code 46                                                                     |
-| `plus`          | ASCII code 43                                                                     |
-| `printable`     | ASCII codes 32 to 126                                                             |
-| `question-mark` | ASCII code 63                                                                     |
-| `right-paren`   | ASCII code 41                                                                     |
-| `semicolon`     | ASCII code 59                                                                     |
-| `single-quote`  | ASCII code 39                                                                     |
-| `slash`         | Alias of `forward-slash`.                                                         |
-| `tab`           | ASCII code 09                                                                     |
-| `text`          | `printable` and/or `nonascii` excluding comma, square brackets, and curly braces. |
-| `tilde`         | ASCII code 126                                                                    |
-| `underscore`    | ASCII code 95                                                                     |
-| `uppercase`     | ASCII characters A-Z                                                              |
-| `value-text`    | `text` excluding left and right parentheses, number sign, and tilde.              |
-| `vertical-bar`  | ASCII code 124                                                                    |
+| Name            | Description                                                                      |
+| --------------- | -------------------------------------------------------------------------------- |
+| `alphanumeric`  | Any `letters` or `digits` character                                              |
+| `ampersand`     | ASCII code 38                                                                    |
+| `ascii`         | Unicode codes 0 to 127 (one byte in UTF-8)                                       |
+| `asterisk`      | ASCII code 42                                                                    |
+| `at-sign`       | ASCII code 64                                                                    |
+| `backslash`     | ASCII code 92                                                                    |
+| `blank`         | ASCII code 32                                                                    |
+| `caret`         | ASCII code 94                                                                    |
+| `colon`         | ASCII code 58                                                                    |
+| `comma`         | ASCII code 44                                                                    |
+| `digits`        | 0-9                                                                              |
+| `dollar`        | ASCII code 36                                                                    |
+| `double-quote`  | ASCII code 34                                                                    |
+| `equals`        | ASCII code 61                                                                    |
+| `exclamation`   | ASCII code 33                                                                    |
+| `forward-slash` | ASCII code 47                                                                    |
+| `greater-than`  | ASCII code 62                                                                    |
+| `hyphen`        | ASCII code 45                                                                    |
+| `left-paren`    | ASCII code 40                                                                    |
+| `less-than`     | ASCII code 60                                                                    |
+| `letters`       | Any `lowercase` or `uppercase` character                                         |
+| `lowercase`     | ASCII characters a-z                                                             |
+| `name`          | `alphanumeric`, `hyphen`, `underscore`, `nonascii`                               |
+| `newline`       | ASCII code 10 (linefeed)                                                         |
+| `nonascii`      | Any non-ASCII character: Unicode codes 160 and above (several bytes in UTF-8)    |
+| `number-sign`   | ASCII code 35                                                                    |
+| `percent-sign`  | ASCII code 37                                                                    |
+| `period`        | ASCII code 46                                                                    |
+| `plus`          | ASCII code 43                                                                    |
+| `printable`     | ASCII codes 32 to 126                                                            |
+| `question-mark` | ASCII code 63                                                                    |
+| `right-paren`   | ASCII code 41                                                                    |
+| `semicolon`     | ASCII code 59                                                                    |
+| `single-quote`  | ASCII code 39                                                                    |
+| `slash`         | Alias of `forward-slash`.                                                        |
+| `tab`           | ASCII code 09                                                                    |
+| `text`          | `printable` or `nonascii` except comma, double quote, square and curly brackets. |
+| `tilde`         | ASCII code 126                                                                   |
+| `underscore`    | ASCII code 95                                                                    |
+| `uppercase`     | ASCII characters A-Z                                                             |
+| `value-text`    | `text` excluding left and right parentheses, number sign, and tilde.             |
+| `vertical-bar`  | ASCII code 124                                                                   |
 
 <!-- character-sets:end -->
 
-`text` together with the comma is the character set of the element descriptions of a schema; the prologue and the epilogue also allow `newline`. `value-text` is the textClass character set: the characters a value may contain without changing the structure of the HED string it is substituted into.
+`text` together with `comma` makes up the character set used for the element descriptions of a schema. The prologue and the epilogue allow `newline` and `comma` in addition to `text`. The `textClass` schema value class may use only those characters specified by `value-text`. `text`, `value-text`, and `name` include every `nonascii` character, so a value of `textClass` or `nameClass` may contain any Unicode character with code 160 or above.
 
-A schema names these sets in its `allowedCharacter` attributes (see [A.1.4.1. allowedCharacter](./Appendix_A.md#a141-allowedcharacter)). An `allowedCharacter` name is a name from this table, an alias listed in it, or a single character, which names itself: `allowedCharacter=T` allows `T`. The characters that no HED string may contain (listed in [Appendix B](./Appendix_B.md#character_invalid)) are excluded from every value whatever its value class allows.
+Schemas use these names as the values of `allowedCharacter` attributes (see [A.1.4.1. allowedCharacter](./Appendix_A.md#a141-allowedcharacter)). An `allowedCharacter` value is a name from this table, an alias listed in it, or a single character, which names itself. For example `allowedCharacter=T` indicates a value may contain `T`. The characters that no HED string may contain (listed in [Appendix B](./Appendix_B.md#character_invalid)) are excluded from every value whatever its value class allows.
 
 The table is generated from the machine-readable file [`character_sets.json`](_static/character_sets.json), published with this specification at `https://www.hedtags.org/hed-specification/_static/character_sets.json`. The file gives each set as a regular expression usable from Python and JavaScript, the default character sets of the standard value classes by schema version, and the structural characters of HED strings. Validators are expected to read that file rather than transcribe this table. [A.7. Character sets file](./Appendix_A.md#a7-character-sets-file) defines the file and its fields, including its `specification_version` and `file_version`.

@@ -34,7 +34,7 @@ The HED schema is embedded in a larger information space that includes additiona
 
 ![hed information space](_static/images/HEDInformationSpace.png)
 
-The embedding is anchored by the `hedId` schema attribute. The `hedId` values are of the form `HED_xxxxxxx` and resolve to IRIs (Internationalized Resource Identifiers) in the [https://purl.org/hed/hed.owl](https://purl.org/hed/hed.owl) file. This file is currently hosted on GitHub and does not have a mechanism to address individual IDs defined within the file. The ontology files are versioned by release date. Releases are located in the [releases](https://github.com/hed-standard/hed-ontology/tree/main/releases) subdirectory of the [hed-ontology](https://github.com/hed-standard/hed-ontology) repository on GitHub.
+The embedding is anchored by the `hedId` schema attribute. A `hedId` value has the form `HED_xxxxxxx` and gives the entity its IRI (Internationalized Resource Identifier) in the HED ontology (see [8.3.3. HED IRIs](#833-hed-iris)). The ontology is published as the file [https://purl.org/hed/hed.owl](https://purl.org/hed/hed.owl), currently hosted on GitHub. The IRI of an entity identifies the entity but does not resolve to a page of its own: only the file as a whole can be retrieved. The ontology files are versioned by release date. Releases are located in the [releases](https://github.com/hed-standard/hed-ontology/tree/main/releases) subdirectory of the [hed-ontology](https://github.com/hed-standard/hed-ontology) repository on GitHub.
 
 The extended information space is completely represented by the HED ontology in OWL format. In this document we use OWL Manchester format (`.omn`) for readability.
 
@@ -82,7 +82,7 @@ Most schema developers will only edit the `xxx_Tag.tsv` file or the `xxx_Structu
 
 #### 8.1.4.3. TSV format
 
-Each HED TSV file starts with a one-line header containing the column names of the file. The header row of each file is given in [A.5.2. TSV header formats](./Appendix_A.md#a52-tsv-header-formats). The rows of the three extras files (`xxx_Sources`, `xxx_Prefixes`, and `xxx_AnnotationPropertyExternal`) are not schema elements and have no `hedId`.
+Each HED TSV file starts with a one-line header containing the column names of the file. The header row of each file is given in [A.5.2. TSV header formats](./Appendix_A.md#a52-tsv-header-formats). The rows of the three extras files (`xxx_Sources`, `xxx_Prefixes`, and `xxx_AnnotationPropertyExternal`) are not HED entities and have no `hedId`.
 
 The prefixes on column names have the following meanings:
 
@@ -256,7 +256,7 @@ The Domain column gives the domain of the property in the ontology, which is nar
 
 Schema properties appear in the `Properties` section of a HED schema. They determine how schema attributes behave and are described in the following table. In the ontology the schema attributes are themselves properties, which is why the TSV file that holds the schema properties is named `AttributeProperty`. In this chapter a property name in code font (`ObjectProperty`, `DataProperty`, `AnnotationProperty`) is a kind of ontology property; schema property always means an entry of the `Properties` section.
 
-| Attribute name       | Description                                                                                                                                                |
+| Property name        | Description                                                                                                                                                |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `annotationProperty` | The value is not inherited by child nodes.                                                                                                                 |
 | `boolRange`          | The value can be true or false. This property was formerly named `boolProperty`.                                                                           |
@@ -396,7 +396,7 @@ All HED standard and library schema entities are mapped to the `HED_xxxxxxx` nam
 | HED_0000100-<br/>HED_0000299 | `ObjectProperty`     | Base object property (EX: `hasUnitClass`).                                  |
 | HED_0000300-<br/>HED_0000499 | `DataProperty`       | Base data property (EX: `library`).                                         |
 | HED_0000500-<br/>HED_0000999 | `AnnotationProperty` | Base annotation property (EX: `hedId`).                                     |
-| HED_0010001-<br/>HED_0010099 | `Class`              | Standard schema structure class (EX: `StandardHeader`).                     |
+| HED_0010001-<br/>HED_0010099 | `Class`              | Standard schema base class (EX: `StandardHeader`).                          |
 | HED_0010100-<br/>HED_0010299 | `ObjectProperty`     | Standard schema attribute that is an object property (EX: `suggestedTag`).  |
 | HED_0010300-<br/>HED_0010499 | `DataProperty`       | Standard schema attribute that is a data property (EX: `extensionAllowed`). |
 | HED_0010500-<br/>HED_0010699 | `AnnotationProperty` | Standard schema attribute that is not inherited (EX: `takesValue`).         |
