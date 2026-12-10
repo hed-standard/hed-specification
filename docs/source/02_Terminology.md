@@ -46,6 +46,10 @@ In general, context is the set of circumstances or background information that h
 
 A time point relative to the experimental timeline that can be associated with an annotation. Often such a marker indicates a transition point for some underlying event process.
 
+### Event process
+
+Something that happens over an interval of time rather than at an instant, such as the display of an image. Its start and its end are [event markers](#event-marker), and the interval between them is its [temporal scope](#temporal-scope).
+
 ### Event-stream [\*]
 
 A named sequence of events such as all the events that are face stimuli or all of the events that are participant responses.
@@ -68,11 +72,11 @@ The representation of the HED schemas as an ontology, which supports semantic an
 
 ### HED schema
 
-A formal specification of the vocabulary and rules of a particular version of HED for use in annotation, validation, and analysis. A HED schema is given in one of four formats: MediaWiki, XML, JSON, or TSV. The top-level versioned HED schema is used for all HED event annotations. Named and versioned HED library schemas contain descriptive terms used by a particular research community. (For example, an experiment on comprehension of connected speech might annotate events using a grammatical vocabulary contained in a linguistics HED schema library.)
+A formal specification of the vocabulary and rules of a particular version of HED for use in annotation, validation, and analysis. A HED schema is given in one of four formats: MediaWiki, XML, JSON, or TSV. The [standard schema](#standard-schema) is used for all HED event annotations. [Library schemas](#library-schema) contain descriptive terms used by a particular research community. (For example, an experiment on comprehension of connected speech might annotate events using a grammatical vocabulary contained in a linguistics HED schema library.)
 
 ### HED string
 
-A comma-separated list of HED tags and/or tag-groups.
+A comma-separated list of HED tags and/or tag groups.
 
 ### HED tag
 
@@ -162,9 +166,9 @@ An arrangement of rows and columns that carries data. A table may be stored as a
 
 A term that a user adds as a child of an existing schema [node](#node), as a more specific term for an item already in the schema, as `Helicopter` in `Aircraft/Helicopter`. A tag extension is not a [value](#placeholder).
 
-### Tag-group
+### Tag group
 
-One or more valid, comma-separated HED tags enclosed in parentheses to indicate that these tags belong together. Tag-groups may contain arbitrary nestings of other tags and tag-groups.
+One or more valid, comma-separated HED tags enclosed in parentheses to indicate that these tags belong together. Tag groups may contain arbitrary nestings of other tags and tag groups.
 
 ### Task [\*]
 

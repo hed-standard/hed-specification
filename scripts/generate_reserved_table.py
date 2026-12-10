@@ -4,7 +4,8 @@
 The block between ``<!-- reserved-tags:begin -->`` and ``<!-- reserved-tags:end -->`` in
 ``docs/source/03_HED_formats.md`` is rewritten from the JSON file, so the prose and the file that
 validators load cannot disagree. The script also checks the file itself: every row has every key
-with the right type, each row's name matches its key, the subgroup limits are consistent, every
+with the right type, each row's name matches its key, the subgroup limits and the value limits
+are consistent, every
 ``otherAllowedNonDefTags`` name is another row, every ``ERROR_CODE`` is a heading of
 ``Appendix_B.md``, every row field is documented in the Appendix A.6 field table and nothing else
 is, every ``secondaryWith`` name is an allowed companion that is not secondary in turn,
@@ -51,6 +52,8 @@ OPTIONAL_KEYS = ("secondaryWith",)
 REQUIRED_KEYS = (
     "name",
     *BOOLEAN_KEYS,
+    "minValue",
+    "maxValue",
     "minNonDefSubgroups",
     "maxNonDefSubgroups",
     "otherAllowedNonDefTags",
@@ -69,6 +72,11 @@ SECOND_PARTS = {
 def is_count(value):
     """True for a non-negative integer; JSON true and false are not counts."""
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def is_limit(value):
+    """True for null or a number; JSON true and false are not numbers."""
+    return value is None or (isinstance(value, (int, float)) and not isinstance(value, bool))
 
 
 def is_name_list(value):
@@ -130,6 +138,16 @@ def check_file(data):
             problems.append(f"{where}.maxNonDefSubgroups: not null or a non-negative integer")
         elif high is not None and low_ok and high < low:
             problems.append(f"{where}.maxNonDefSubgroups: less than the minimum")
+        least, greatest = row["minValue"], row["maxValue"]
+        limits_ok = True
+        for field, limit in (("minValue", least), ("maxValue", greatest)):
+            if not is_limit(limit):
+                problems.append(f"{where}.{field}: not null or a number")
+                limits_ok = False
+            elif limit is not None and row["requireValue"] is False:
+                problems.append(f"{where}.{field}: a limit on a tag that takes no value")
+        if limits_ok and least is not None and greatest is not None and greatest < least:
+            problems.append(f"{where}.maxValue: less than minValue")
         lists_ok = True
         for field in ("otherAllowedNonDefTags", "secondaryWith"):
             if field in row and not is_name_list(row[field]):

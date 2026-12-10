@@ -105,7 +105,7 @@ See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for the rul
 
 (WARNING)
 
-**a.** The rows of a timeline table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is `n/a` are not considered. The warning is reported once for the table.
+**a.** The rows of a timeline table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is not a number are not considered. The warning is reported once for the table.
 
 See [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) for the rule.
 
@@ -298,7 +298,8 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **l.** A `Duration` or `Delay` tag group contains extra tags or groups, or is missing the required group. A `Delay` group that does not contain `Onset`, `Offset`, or `Inset` MUST have exactly one inner group, so `(Delay/2 s)` alone is an error.\
 **m.** More than one of the tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` appears in the same group (`(Def/X, Onset, Offset)`, `(Duration/3 s, Onset, (Red))`), except that one `Delay` MAY be paired with one `Duration`, `Onset`, `Offset`, or `Inset`.\
 **n.** In a timeline table (a table with an `onset` or equivalent column), a `Duration` or `Delay` tag has a value that cannot be converted to the default units of its unit class (non-numeric value, invalid units, or units with no `conversionFactor`, such as `month` or `year`), so the delayed onset (`Delay`) or the end time (`Duration`) cannot be placed on the table's timeline. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
-**o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is `n/a`. A `Duration` tag MAY appear in such a row.
+**o.** An `Onset`, `Offset`, `Inset`, or `Delay` tag appears in a row of a timeline table whose `onset` value is not a number (`n/a`, an empty cell, or any other text). A `Duration` tag MAY appear in such a row.\
+**p.** A `Duration` or `Delay` tag has a negative value (`Delay/-2 s`).
 
 **See also:** [TAG_GROUP_ERROR](#tag_group_error).
 
@@ -351,7 +352,8 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 **b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag).\
 **c.** A schema attribute is used in an invalid way.\
 **d.** The pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.\
-**e.** A schema property is used in the schema, but is not defined in the schema properties section.
+**e.** A schema property is used in the schema, but is not defined in the schema properties section.\
+**f.** A `#` placeholder is not the only child of its parent node, or has children of its own.
 
 | Attribute        | Invalid Usage Location                                    |
 | ---------------- | --------------------------------------------------------- |
@@ -373,7 +375,8 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 #### SCHEMA_ATTRIBUTE_VALUE_INVALID
 
-**a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.
+**a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.\
+**b.** A schema attribute that has the `boolRange` property is written with a value (`takesValue=true`).
 
 | Attribute          | Invalid Attribute Value                                                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -410,10 +413,10 @@ Note: tag extensions may contain `nonascii` characters.
 
 **a.** The value of `deprecatedFrom` is not a previously released HED schema version.\
 **b.** A deprecated tag is used as a `suggestedTag` or a `relatedTag` in a non-deprecated tag.\
-**c.** A child tag of a deprecated tag does not have the `deprecatedFrom` attribute.\
+**c.** A child of a deprecated tag (a tag or the `#` placeholder) does not have the `deprecatedFrom` attribute.\
 **d.** A deprecated attribute is used on a non-deprecated element.\
 **e.** A deprecated unit class has non-deprecated units.\
-**f.** A non-deprecated tag names a deprecated unit class or value class.\
+**f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
 See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
@@ -423,7 +426,8 @@ See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the ru
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
+**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -456,7 +460,8 @@ Library schema errors are specific to library schema. Library schema may also ra
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
-**n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.
+**n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
+**o.** The `unmerged` attribute has the value true in a header that does not have the `withStandard` attribute.
 
 #### SCHEMA_MISSING_EXTRA\*
 

@@ -2,6 +2,8 @@
 
 The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This chapter describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
 
+In addition, a TypeScript version of the validator is under development. This validator will become `hed-validator` `5.0.0` when it is eventually released. At that time it will replace the JavaScript version used in the BIDS validator and other tools.
+
 In general, tools SHOULD either explicitly call HED validation to assure that the input tag strings are valid or SHOULD make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
 
 See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for more detailed specifications of HED formats.
@@ -118,7 +120,7 @@ HED annotations can also be associated with entries in other columns of the file
 
 ### 6.3.2. BIDS timeseries
 
-BIDS also includes another type of file with extension `.tsv` that represents continuous timeseries data. For example, the motion capture `_motion.tsv` files give samples from channels of a motion capture apparatus, while physiological data files `_physio.tsv` and `_stim.tsv` represent continuous physiological recordings such as cardiac and respiratory signals. These tabular files do not have column headers, but rather use other files to define the column names. **BIDS currently does not support HED in these types of files.**
+BIDS also includes tabular files that hold continuous timeseries data. For example, the motion capture `_motion.tsv` files give samples from the channels of a motion capture apparatus, while the compressed files `_physio.tsv.gz` and `_stim.tsv.gz` hold continuous physiological recordings, such as cardiac and respiratory signals, and continuously recorded stimulus signals. These tabular files do not have column headers, but rather use other files to define the column names. **BIDS currently does not support HED in these types of files.**
 
 ### 6.3.3. BIDS sidecars
 

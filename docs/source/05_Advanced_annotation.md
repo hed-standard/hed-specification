@@ -356,7 +356,7 @@ The `Duration` tag is convenient because its use does not require a definition. 
 
 ### 5.3.4. Using `Delay`
 
-The `Delay` tag is grouped with an inner tag group to indicate that the associated tag-group is actually an implicit event that occurs at a time offset from the current event. `Delay` tags do not use a definition anchor.
+The `Delay` tag is grouped with an inner tag group to indicate that the associated tag group is actually an implicit event that occurs at a time offset from the current event. `Delay` tags do not use a definition anchor.
 
 If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event with temporal extent. Otherwise, it is considered a point event. As with all HED tags and groups, order does not matter.
 
@@ -385,21 +385,21 @@ The following table summarizes the syntax for `Delay`.
 
 `Delay` is only meaningful on a timeline; the tables in which it may appear and the units its value may use are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
-A typical use case for `Delay` is when a secondary stimulus appears offset from the first. A typical use case for `Delay` combined with `Duration` is the encoding of a participant response, where the reaction time is measured relative to a secondary stimulus (such as a 'go').
+A typical use case for `Delay` is when a secondary stimulus appears offset from the first. Another typical use case is the encoding of a participant response, where the reaction time is measured relative to the stimulus. `Delay` MAY be combined with `Duration` when the delayed event also extends over time.
 
 In the following example, a trial consists of the presentation of a cross in the center of the screen. The participant responds with a button press upon seeing the cross. The response time of the button push is recorded relative to the stimulus presentation as part of the stimulus event.
 
 ```{admonition} **Example:** Use the delay mechanism for a participant response.
 
 **Short form:**
-> *(Sensory-event, (Experimental-stimulus, Visual-presentation, Cross)),*\
+> *(Sensory-event, Experimental-stimulus, Visual-presentation, Cross),*\
 > *(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))*
 
 **Long form:**
 > *(Event/<strong>Sensory-event</strong>,*\
-> *(Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
+> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
 > *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Geometric-object/2D-shape/<strong>Cross</strong>)),*\
+> *Item/Object/Geometric-object/2D-shape/<strong>Cross</strong>),*\
 > *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/2.83 s</strong>,*\
 > *(Event/<strong>Agent-action</strong>,*\
 > *Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
@@ -408,7 +408,7 @@ In the following example, a trial consists of the presentation of a cross in the
 
 ```
 
-Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag-group. This allows tools to identify this tag group as a distinct event. For BIDS datasets, such response delays would be recorded in a column of the `events.tsv` files. The HED annotation for the JSON sidecar corresponding to these files would contain a `#`. At HED expansion time, tools replace the `#` with the column value (2.83, in seconds) corresponding to each event.
+Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. For BIDS datasets, such response delays would be recorded in a column of the `events.tsv` files. The HED annotation for the JSON sidecar corresponding to these files would contain a `#`. At HED expansion time, tools replace the `#` with the column value (2.83, in seconds) corresponding to each event.
 
 The `Delay` tag can also be used in the same top level tag group as the `Duration` tag to define an event with temporal extent.
 
@@ -504,7 +504,7 @@ In analysis, the researcher would typically combine the "slow presentation" tria
 
 ```
 
-`Organizational-property` tags such as `Condition-variable` are often used in the tag-groups of temporally scoped events. The `Onset` of such an event represents the start of the `Condition-variable`. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
+`Organizational-property` tags such as `Condition-variable` are often used in the tag groups of temporally scoped events. The `Onset` of such an event represents the start of the `Condition-variable`. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
 
 ```{admonition} **Example:** Annotation using *SlowPresentation* condition.
 
@@ -551,7 +551,7 @@ The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are
 > *(Parameter-label/Face-count-since-this-face-last-shown, Parameter-value/15)*
 ```
 
-Annotate the number of times a face image has appeared and the interval since last time this face was shown using more specific tags for the value `Parameter-value`:
+The same information can be annotated with more specific tags in place of `Parameter-value`:
 
 ```{admonition} **Example:** Annotate the number of times a face image has appeared.
 

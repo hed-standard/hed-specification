@@ -46,7 +46,7 @@ A partnered library schema can be saved in two equivalent forms: *merged* or *un
 
 The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent). HED schema loaders MUST automatically load the HED standard schema partner when loading an unmerged partnered library schema. In a merged library schema the schema elements and schema attributes of the library always have the `inLibrary` schema attribute, which distinguishes them from those of the standard schema. These `inLibrary` attributes are removed when a library schema is saved in unmerged form.
 
-A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way. A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. An unmerged partnered library schema MUST NOT have a row with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. The rows of the libraries in a merge group are combined as described in [3.1.2.4. Partnered combinations](#3124-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
+A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way. A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. An unmerged partnered library schema MUST NOT have a row with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner. The rows of the libraries in a merge group are combined as described in [3.1.2.4. Partnered combinations](#3124-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
 
 #### 3.1.2.3. Merge groups
 
@@ -90,6 +90,8 @@ Loading assumes that each schema in a version specification is itself compliant.
 | Extra sections        | Rows with the same key and different contents in two library schemas of a merge group are a conflict.                                                                                                                                                                                                                                                                                |
 | Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved.                                                                                                                                                                                                                                                    |
 
+In these rules, names are compared as stated in [3.1.5. Naming conventions](#315-naming-conventions).
+
 See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process and examples.
 
 ### 3.1.3. Version updates
@@ -103,12 +105,12 @@ Here is a summary of the types of changes that correspond to different levels of
 | Major addition to HED functionality                                 | Major          |
 | Tag deleted from schema                                             | Major          |
 | Tag renamed                                                         | Major          |
-| Unit or unit class removed from node                                | Major          |
 | `#` child removed from node                                         | Major          |
 | Schema attribute, value class, or unit modifier removed from schema | Major          |
+| Unit class or unit removed from schema, unless still derivable      | Major          |
 | Schema property removed from schema                                 | Major          |
 | `allowedCharacter` narrowed, so that fewer characters are allowed   | Major          |
-| Node attribute value changed                                        | Minor          |
+| Other node attribute value changed                                  | Minor          |
 | Inherited attribute change                                          | Minor          |
 | New property added to schema                                        | Minor          |
 | New value class added to schema                                     | Minor          |
@@ -117,6 +119,7 @@ Here is a summary of the types of changes that correspond to different levels of
 | New attribute added to schema                                       | Minor          |
 | New unit class or unit added to schema                              | Minor          |
 | New unit class added to node                                        | Minor          |
+| Unit or unit class of a node changed or removed                     | Minor          |
 | New value class added to node                                       | Minor          |
 | `#` child added to node                                             | Minor          |
 | Node moved in schema without change in meaning                      | Minor          |
@@ -126,7 +129,7 @@ Here is a summary of the types of changes that correspond to different levels of
 | Standard schema partner version changed                             | Minor          |
 | Listed unit removed but still derivable (uV)                        | Patch          |
 | Revision of description field in schema                             | Patch          |
-| Correction of suggestedTag or relatedTag                            | Patch          |
+| `suggestedTag` or `relatedTag` value changed                        | Patch          |
 | Correction of wiki syntax such as closing tags                      | Patch          |
 
 Narrowing `allowedCharacter` is a major change, with one exception: narrowing it for a value class that no `#` child uses is a minor change, because it makes no annotation invalid. A `#` child uses a value class when its `valueClass` attribute names that value class.
@@ -136,11 +139,11 @@ Narrowing `allowedCharacter` is a major change, with one exception: narrowing it
 A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A deprecated element stays in the schema, and a schema with deprecated elements MUST satisfy these rules; a violation is [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error):
 
 1. The value of `deprecatedFrom` MUST be a released schema version earlier than the version of the schema.
-2. A child tag of a deprecated tag MUST be deprecated, unless it is moved to a non-deprecated parent.
+2. A child of a deprecated tag, whether a tag or the `#` placeholder, MUST be deprecated, unless a child tag is moved to a non-deprecated parent.
 3. Every unit of a deprecated unit class MUST be deprecated. A deprecated unit MAY stay in a unit class that is not deprecated (`$` in `currencyUnits`, `degree Celsius` in `temperatureUnits` in HED `8.5.0`).
 4. A non-deprecated tag MUST NOT name a deprecated tag in its `suggestedTag` or `relatedTag` attribute.
 5. A deprecated schema attribute MUST NOT be used on a non-deprecated schema element.
-6. A non-deprecated tag MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
+6. A non-deprecated `#` placeholder MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
 7. A deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
 
 ### 3.1.4. Schema layout overview
@@ -172,6 +175,8 @@ The HED tags are defined in the schema section, where the entry for a tag is cal
 
 The name of every schema element other than the `#` placeholder, of every schema attribute, and of every schema property MUST consist of `name` characters (see [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)). The name of a unit or unit modifier MAY also contain the characters that the unit or unit modifier itself declares with the `allowedCharacter` attribute: the unit `m^2` declares `allowedCharacter=caret`. Any other character in such a name is an error. The one exception is the deprecated unit `degree Celsius`, whose name contains a blank (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
 
+The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.5. Naming conventions](#315-naming-conventions). The corresponding rules for node names and unit names are stated in [3.1.4.3. The schema section](#3143-the-schema-section) and [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+
 If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
@@ -182,7 +187,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
 
-A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard`: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 The header may optionally contain an XSD namespace specification. An unrecognized header attribute does not prevent the schema from loading and does not affect the validation of annotations with that schema. It is an error in schema validation, and a tool that writes the schema writes the attribute and its value unchanged.
 
@@ -204,6 +209,8 @@ This also applies to tag extensions. Substitutions for the `#` placeholder that 
 
 The name of each node MUST be unique in the schema, without regard to case: two names that differ only in capitalization are the same name (see [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity)).
 
+A node that has a `#` child MUST NOT have any other child, and a `#` node has no children.
+
 #### 3.1.4.4. Unit classes and units
 
 A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class; a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is a schema error ([SCHEMA_DUPLICATE_NODE](./Appendix_B.md#schema_duplicate_node) c), and `anyUnits` with units or `defaultUnits` is a schema error ([SCHEMA_ATTRIBUTE_INVALID](./Appendix_B.md#schema_attribute_invalid) d). The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
@@ -217,13 +224,13 @@ Units may be in one of four forms as designated by their unit type attributes:
 | SI unit                       | only `SIUnit`                  |
 | SI unit symbol                | both `SIUnit` and `unitSymbol` |
 | unit that is not an SI unit   | no unit type attribute         |
-| unit symbol is not an SI unit | only `unitSymbol`              |
+| symbol that is not an SI unit | only `unitSymbol`              |
 
 Units appear after the value in annotations. The `unitPrefix` attribute once marked a unit that was written before its value. The attribute and the only unit that carries it, `$`, are deprecated and will be removed in a future major version, and the attribute has no effect on validation: a unit with `unitPrefix` is written after its value like any other unit. Currency values are written with the unit name, as in `5 dollars`.
 
 If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section other than the unit class definition section of the schema, an error occurs. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for additional details and a listing.
 
-**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute, or from the plural of such a unit name, by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names are case-insensitive, but MUST contain only valid `name` characters. Any other character is invalid.
+**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute, or from the plural of such a unit name, by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names MUST contain only valid `name` characters. Any other character is invalid.
 
 A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit name MUST appear at most once in a schema, compared exactly as written, whether in one unit class or in two; a violation is an error. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`), in one unit class or in two. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
@@ -242,7 +249,7 @@ component := [modifier] base ["^" digits]
 
 Here `base` is a component of the listed unit and `modifier` is an `SIUnitSymbolModifier`. Thus `cm-per-us`, `mm-per-s^2`, and `mm^3` are valid forms of `m-per-s`, `m-per-s^2`, and `m^3`, while `kmm-per-s` (two modifiers on one component), `m-per-sec` (not a symbol), and `m-per-S` (wrong case) are not. An exponent applies to the prefixed component, so `mm^3` is a cubic millimeter. The conversion factor of a compound form is the listed `conversionFactor` multiplied, for each component, by the modifier's `conversionFactor` raised to that component's exponent, negative for components after `-per-`: `cm-per-us` = 1.0 x 0.01 x (1e-6)^-1 = 10000 `m-per-s`, and `mm^3` = (0.001)^3 = 1e-9 `m^3`. A compound form that breaks these rules is an error.
 
-If a `SIUnitModifier` or `SIUnitSymbolModifier` attribute appears in a section other than unit modifier section of the schema, an error occurs.
+If a `SIUnitModifier` or `SIUnitSymbolModifier` attribute appears in a section other than the unit modifiers section of the schema, an error occurs.
 
 **Unit modifiers are case-sensitive.**
 
@@ -254,7 +261,7 @@ The value class definition section specifies rules for the values that are subst
 
 See appendix [A.1.3. Value classes](./Appendix_A.md#a13-value-classes) for additional details and a listing of values for the standard schema.
 
-Value class names are case-insensitive, but MUST contain only valid `name` characters.
+Value class names MUST contain only valid `name` characters.
 
 #### 3.1.4.7. Schema attributes
 
@@ -274,6 +281,7 @@ The value of a schema attribute MUST satisfy the rule for that attribute; a viol
 08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
 09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)).
 10. `rooted`: as stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged) ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)).
+11. A schema attribute that has the `boolRange` property: no value (see [3.1.4.8. Schema properties](#3148-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`.
 
 See appendices [A.1.4. Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for additional details and a listing for the standard schema.
 
@@ -305,7 +313,19 @@ These sections are written like every other section (see [3.1.4. Schema layout o
 
 ### 3.1.5. Naming conventions
 
-The different parts of the HED schema have different rules for the characters and the names that are allowed.
+The different parts of the HED schema have different rules for the characters and the names that are allowed. The following table gives how the case of each kind of schema name is compared. Two case-insensitive names that differ only in capitalization are the same name, both where the name is defined and where it is used.
+
+| Kind of name     | Case             | Example                                 |
+| ---------------- | ---------------- | --------------------------------------- |
+| Tag (node)       | case-insensitive | `Red` and `red`: one name               |
+| Unit class       | case-insensitive | `timeUnits` and `TimeUnits`: one name   |
+| Value class      | case-insensitive | `textClass` and `TextClass`: one name   |
+| Schema attribute | case-insensitive | `takesValue` and `takesvalue`: one name |
+| Schema property  | case-insensitive | `boolRange` and `BoolRange`: one name   |
+| Unit             | case-sensitive   | `volt` and `Volt`: two names            |
+| Unit modifier    | case-sensitive   | `m` (milli) and `M` (mega): two names   |
+
+The rules for tags, units, and unit modifiers as they appear in annotations are stated in [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity), [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units), and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
 
 #### 3.1.5.1. Node elements
 
@@ -333,8 +353,6 @@ The names of schema attributes, schema properties, unit classes, and value class
 
 Units and unit modifiers follow the naming conventions of the units they represent.
 
-The case of units and unit modifiers is stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
-
 ## 3.2. Annotation rules
 
 **HED annotations** are comma-separated strings of HED tags drawn from a HED schema vocabulary. HED validators and other tools use the information encoded in the relevant schema when performing validation and other processing of HED annotations.
@@ -345,7 +363,7 @@ Deprecated schema elements are defined in [3.1.3. Version updates](#313-version-
 
 ### 3.2.1. Vocabulary organization
 
-HED (Hierarchical Event Descriptors) are nodes (tag terms) organized hierarchically under their respective root or **top nodes**. In HED standard schemas these top nodes are: `Event`, `Agent`, `Action`, `Item`, `Property`, and `Relation`. Each top node and its subtrees represent distinct **is-a** relationships for the vocabulary schema.
+HED tags are nodes (tag terms) organized hierarchically under their respective root or **top nodes**. In HED standard schemas these top nodes are: `Event`, `Agent`, `Action`, `Item`, `Property`, and `Relation`. Each top node and its subtrees represent distinct **is-a** relationships for the vocabulary schema.
 
 The `Event` subtree tags indicate the general event category, such as whether it is a sensory event, an agent action, a data feature, or an event indicating experiment control or structure.
 
@@ -419,6 +437,8 @@ Additional checks are made on the substituted values depending on the `valueClas
 The values of HED tag placeholders cannot stand alone, but MUST include the parent when used in a HED string. For example, the `Label` node in the HED schema has the `#` child. Thus, the value `myLabel` meant to substitute for the `#` child of the `Label` node MUST include `Label` term when used in a HED tag (e.g., `Label/myLabel` not `myLabel`).
 
 The values substituted for `#` may themselves be schema node names provided they conform with any value class requirements associated with that `#`. Thus, `Label/Item` is a valid HED tag even though `Item`, itself, is a valid top tag. It is the `Label` tag with its value `Item` and is unrelated to the `Item` HED tag. However, `Data-maximum/Item` is not valid because the `#` child of `Data-maximum` has a `valueClass=numericClass` attribute and the `Item` value is not numeric.
+
+A `#` MAY appear in an annotation in only two places: the annotation of a sidecar value entry (see [3.2.9.2. Sidecar validation](#3292-sidecar-validation)) and a definition (see [3.2.8.1. The `Definition` tag](#3281-the-definition-tag)). In any other annotation, such as a categorical entry of a sidecar or the `HED` column of a table, a `#` is an error.
 
 Certain value classes allow other special characters in their value specification. These special characters are specified in the schema with the `allowedCharacter` attribute. An example of this is the colon in the `dateTimeClass` value class.
 
@@ -597,7 +617,7 @@ A `Duration` group represents an event that begins at the time of the row's even
 
 A validator MUST validate a group that contains `Delay` as though the group were in a row at the delayed time, which is the time of its row plus the delay. If the table has rows at the delayed time, the group is validated as part of their event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)); otherwise it forms an event marker of its own, together with every other group delayed to a time equal to it under the rule of 3.2.10.4, and these groups are joined and checked as one assembled annotation. What is placed at the delayed time is the group without `Delay`. For a group in which `Delay` is the only reserved tag, this is its inner group: `(Delay/2 s, (Sound))` in a row at time `1.0` is validated as `(Sound)` at time `3.0`. For a group in which `Delay` accompanies `Onset`, `Offset`, `Inset`, or `Duration`, this is the group with the `Delay` tag removed. The group is moved, not copied: it takes no part in the checks of the event marker of its own row, where `(Sound), (Delay/2 s, (Sound))` is not a repeated expression. The rules for the form of the group itself ([3.2.8. Reserved tags](#328-reserved-tags)) apply to it as it is written. Validation does not add a row to the table. An error found at the delayed time SHOULD be reported for the row in which the `Delay` group appears and SHOULD give the delayed time. A tool MAY insert rows at the delayed times for analysis.
 
-The value of `Duration` and `Delay` is a number, optionally followed by a unit of the `timeUnits` unit class; without a unit, the class's default unit (`s`) applies, so `Duration/3` means `Duration/3 s` (see [A.1.4.4](./Appendix_A.md#a144-defaultunits)). In a sidecar the value may be a `#` placeholder for such a value. In a timeline table (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)) the value is placed on the timeline represented by the table, so its unit, given or default, MUST have a `conversionFactor` in the schema; `month` and `year` have none. In a descriptor table, `Duration` MAY use any unit of its unit class.
+The value of `Duration` and `Delay` is a number, optionally followed by a unit of the `timeUnits` unit class; without a unit, the class's default unit (`s`) applies, so `Duration/3` means `Duration/3 s` (see [A.1.4.4](./Appendix_A.md#a144-defaultunits)). The value MUST NOT be negative; zero is allowed. In a sidecar the value may be a `#` placeholder for such a value. In a timeline table (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)) the value is placed on the timeline represented by the table, so its unit, given or default, MUST have a `conversionFactor` in the schema; `month` and `year` have none. In a descriptor table, `Duration` MAY use any unit of its unit class.
 
 See [5.3.3. Using Duration](./05_Advanced_annotation.md#533-using-duration) and [5.3.4. Using Delay](./05_Advanced_annotation.md#534-using-delay) for examples.
 
@@ -788,13 +808,13 @@ Notice use of curly braces in the notation. Here `"stim_file"` must correspond t
 
 Since `"stim_file"` and `"key"` appear within curly braces in annotations for `"event_type"`, their HED annotations cannot use curly braces.
 
-The `"dummy_defs"` is an example of a **dummy annotation**. The value of this entry is a dictionary with a `"HED"` key pointing to a dictionary. A dummy annotation is similar in form to a **categorical annotation**, but its keys do not correspond to any table column values. The `"HED"` key of a dummy entry may also point to a single HED string that holds only definitions. Rather it is used as a container to organize HED definitions.
+The `"dummy_defs"` is an example of a **dummy annotation**. The value of this entry is a dictionary with a `"HED"` key pointing to a dictionary. A dummy annotation is similar in form to a **categorical annotation**, but its keys do not correspond to any table column values. Rather it is used as a container to organize HED definitions. The `"HED"` key of a dummy entry may also point to a single HED string that holds only definitions.
 
 In the example, `Definition/Cue1` is a definition that does not use a placeholder (`#`) modifier in its name, while `Definition/Image/#` is a definition whose name `Image` is modified by a placeholder value. Notice that `Image` is both a definition name and an actual tag in the schema in this example. This is permitted.
 
 ### 3.2.10. Tabular files and structures
 
-A tabular (`.tsv`) file is a text file in which each line represents a row in a table. A tabular file is encoded in UTF-8. A byte-order mark at the start of the file is not part of the first column name. The column entries in a given row are separated by tabs. The first line of the file MUST contain a tab-separated list of column names. A column name MUST NOT appear more than once in the first line. A column name MUST NOT begin or end with whitespace, where whitespace means the blank (ASCII code 32), tab (9), line feed (10), and carriage return (13) characters and no others; the line terminator of the first line (LF or CRLF) is not part of the last column name. A column name MUST NOT be blank, that is, the empty string, as BIDS also requires; a first line that ends with a tab, for example, has a blank last column name. A name made only of whitespace is not blank but begins with whitespace, and is reported under the whitespace rule. Column names are compared exactly as written when looking for a repeated name: two names that differ only in leading or trailing whitespace, such as `trial` and `trial ` (with a trailing blank), are not a repeated name, and the name with the whitespace is reported under the whitespace rule. A line other than the first MUST NOT be empty, that is, have no characters before its line terminator, as BIDS also requires; a single line ending at the end of the file is allowed and does not make an empty last line, but two line endings at the end of the file do. An empty first line is a single blank column name and is reported under the blank-name rule, not as an empty line. Every line other than the first MUST have as many tab-separated cells as the first line, as BIDS also requires. A line made only of tabs that has as many cells as the first line is a row of missing values and is allowed. A line made only of blanks has one cell, so it breaks the cell-count rule unless the table has one column; in a table with one column it is a value made only of whitespace, which is an error if the column has categorical or value HED annotations (see [3.2.10.2. Table annotations](#32102-table-annotations)). When a file breaks either rule, every offending line is reported and the rows of the file are not validated. This description of tabular files conforms to that used by [BIDS](https://bids.neuroimaging.io/).
+A tabular (`.tsv`) file is a text file in which each line represents a row in a table. A tabular file is encoded in UTF-8. A byte-order mark at the start of the file is not part of the first column name. The column entries in a given row are separated by tabs. The first line of the file MUST contain a tab-separated list of column names. A column name MUST NOT appear more than once in the first line. A column name MUST NOT begin or end with whitespace, where whitespace means the blank (ASCII code 32), tab (9), line feed (10), and carriage return (13) characters and no others; the line terminator of the first line (LF or CRLF) is not part of the last column name. A column name MUST NOT be blank, that is, the empty string, as BIDS also requires; a first line that ends with a tab, for example, has a blank last column name. A name made only of whitespace is not blank but begins with whitespace, and is reported under the whitespace rule. Column names are compared exactly as written when looking for a repeated name: two names that differ only in leading or trailing whitespace, such as `trial` and `trial ` (with a trailing blank), are not a repeated name, and the name with the whitespace is reported under the whitespace rule. A line other than the first MUST NOT be empty, that is, have no characters before its line terminator, as BIDS also requires; a single line ending at the end of the file is allowed and does not make an empty last line, but two line endings at the end of the file do. An empty first line is a single blank column name and is reported under the blank-name rule, not as an empty line. Every line other than the first MUST have as many tab-separated cells as the first line, as BIDS also requires. A line made only of tabs that has as many cells as the first line is a row of missing values and is allowed. A line made only of blanks has one cell, so it breaks the cell-count rule unless the table has one column; in a table with one column it is a value made only of whitespace, which is an error if the column has categorical or value HED annotations (see [3.2.10.2. Table annotations](#32102-table-annotations)). When a file has an empty line or a line with the wrong number of cells, every offending line is reported and the rows of the file are not validated. This description of tabular files conforms to that used by [BIDS](https://bids.neuroimaging.io/).
 
 A validator MUST apply the rules of this section to every table that carries HED annotations, whether the table is stored in a file or held in a data structure in memory: a table with a column named `HED`, or a table whose associated sidecar contains HED annotations. The sidecar, too, is a JSON structure that may be stored in a file or held in memory. So that a malformed first line does not hide such a table, a text tabular file also counts as having a `HED` column when a cell of its first non-empty line is `HED` after leading and trailing whitespace is removed; the file is then validated, and its empty first line or its name with whitespace is reported under the rules above. A validator is not required to check a table that carries no HED annotations, and MAY skip it whatever its structure.
 
@@ -882,10 +902,10 @@ HED allows annotation of relationships among rows in a table. Hence, processing 
 
 In a timeline table, a validator MUST check the rules of [3.2.8.3. `Onset`, `Offset`, and `Inset`](#3283-onset-offset-and-inset) over the whole table. The rules apply to one table at a time: an event process that starts in one table cannot end in another. They use time, not row position:
 
-- The time of a row is the value in its `onset` column, or in the equivalent column (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)).
+- The time of a row is the value in its `onset` column, or in the equivalent column (see [3.3.4. Timeline versus descriptor tables](#334-timeline-versus-descriptor-tables)). A negative number is a time like any other.
 - The rows of a table need not be in time order. `Onset`, `Offset`, and `Inset` groups are matched by their times, whatever the order of the rows. A table in which the time of a row is earlier than the time of a row above it is valid, but a validator reports a warning for it, once for the table.
 - Rows whose times are equal as numbers (`1.0` and `1.00` are equal) form one event marker. Two times are equal when they differ by no more than `1e-9` seconds; with the times taken in increasing order, a row belongs to an event marker when its time equals the earliest time of that marker. Their assembled annotations are joined, in row order, with a comma, and the joined annotation is checked as one assembled annotation: the repeated-expression rule ([3.2.7.4. Repeated expressions](#3274-repeated-expressions)) and the `unique` rule ([3.2.10.3. Event-level processing](#32103-event-level-processing)) apply to it, so `Red` in two rows at time `1.0` is a repeated expression. A row whose `onset` value is `n/a` is never joined with another row.
-- A row whose `onset` value is `n/a` has no time and takes no part in the order of the rows. Its annotation MUST NOT contain `Onset`, `Offset`, `Inset`, or `Delay`; it MAY contain `Duration`. The rest of its annotation is validated as in any other row.
+- A row whose `onset` value is not a number (`n/a`, an empty cell, or any other text) has no time and takes no part in the order of the rows. Its annotation MUST NOT contain `Onset`, `Offset`, `Inset`, or `Delay`; it MAY contain `Duration`. The rest of its annotation is validated as in any other row.
 
 ## 3.3. Annotation semantics
 
@@ -899,7 +919,7 @@ This reversibility principle serves as the fundamental semantic validation test.
 
 For example, the HED string:
 
-> `Experimental-stimulus, Sensory-event, (Visual-presentation, (Red, Circle))`
+> `Experimental-stimulus, Sensory-event, Visual-presentation, (Red, Circle)`
 
 translates to: "An experimental stimulus sensory event consisting of a visual presentation of a red circle."
 
@@ -909,7 +929,9 @@ In contrast, the ungrouped version:
 
 is ambiguous: "An experimental stimulus sensory event with visual presentation; something red; something circular."
 
-The grouping `(Red, Circle)` makes it clear that both properties describe the same object. The outer grouping indicates that the red circle is something to be seen.
+The grouping `(Red, Circle)` makes it clear that both properties describe the same object.
+
+When one event has multiple sensory presentations, such as a visual and an auditory one, each presentation tag is grouped with what it presents: `Experimental-stimulus, Sensory-event, (Visual-presentation, (Red, Circle)), (Auditory-presentation, Beep)`.
 
 ### 3.3.2. Semantic grouping
 
@@ -980,5 +1002,5 @@ A table with an `onset` (or equivalent) column is a **timeline table**: each row
 
 A table without an `onset` or equivalent column is a **descriptor table**: each row describes the properties of an entity, such as a participant, session, or sample. An example of a descriptor table in BIDS is the table contained in the `participants.tsv` file.
 
-- In a timeline table, each assembled annotation includes an `Event` tag, as [3.3.2.2. Event structure](#3322-event-structure) recommends. The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
+- In a timeline table, each assembled annotation SHOULD include an `Event` tag (see [3.3.2.2. Event structure](#3322-event-structure)). The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
 - In a descriptor table, annotations describe characteristics of the entity; the tags it MUST NOT use are given by the Timeline only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).
