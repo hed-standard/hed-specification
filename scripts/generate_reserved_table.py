@@ -23,6 +23,7 @@ CI runs ``--check`` (.github/workflows/reserved-tags.yaml).
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -75,8 +76,14 @@ def is_count(value):
 
 
 def is_limit(value):
-    """True for null or a number; JSON true and false are not numbers."""
-    return value is None or (isinstance(value, (int, float)) and not isinstance(value, bool))
+    """True for null or a finite number; JSON true and false, NaN and the infinities are not limits.
+
+    Python's json module reads the literals NaN and Infinity, and a number too large for a float (1e999),
+    as non-finite floats. NaN passes every comparison of two limits and an infinite limit excludes every value.
+    """
+    if value is None:
+        return True
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def is_name_list(value):
@@ -142,7 +149,7 @@ def check_file(data):
         limits_ok = True
         for field, limit in (("minValue", least), ("maxValue", greatest)):
             if not is_limit(limit):
-                problems.append(f"{where}.{field}: not null or a number")
+                problems.append(f"{where}.{field}: not null or a finite number")
                 limits_ok = False
             elif limit is not None and row["requireValue"] is False:
                 problems.append(f"{where}.{field}: a limit on a tag that takes no value")

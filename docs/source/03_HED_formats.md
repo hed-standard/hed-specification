@@ -281,7 +281,7 @@ The value of a schema attribute MUST satisfy the rule for that attribute; a viol
 08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
 09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)).
 10. `rooted`: as stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged) ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)).
-11. A schema attribute that has the `boolRange` property: no value (see [3.1.4.8. Schema properties](#3148-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`.
+11. A schema attribute that has the `boolRange` property: no value in the `.mediawiki`, `.xml`, and TSV formats (see [3.1.4.8. Schema properties](#3148-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`. In the JSON format, where every attribute is a key with a value, the attribute is written with the JSON value `true` (`"takesValue": true`).
 
 See appendices [A.1.4. Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for additional details and a listing for the standard schema.
 

@@ -376,7 +376,7 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 #### SCHEMA_ATTRIBUTE_VALUE_INVALID
 
 **a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.\
-**b.** A schema attribute that has the `boolRange` property is written with a value (`takesValue=true`).
+**b.** In a `.mediawiki`, `.xml`, or TSV schema, a schema attribute that has the `boolRange` property is written with a value (`takesValue=true`). The JSON value `true` that the JSON format writes for such an attribute is not an error.
 
 | Attribute          | Invalid Attribute Value                                                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -455,7 +455,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
 **h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
-**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
+**i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
