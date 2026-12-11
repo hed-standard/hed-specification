@@ -14,7 +14,7 @@ Additional details about HED schema formats can be found in appendix [A. Schema 
 
 The HED ecosystem supports a standard schema and additional discipline-specific library schemas. (See the [expandable schema viewer](https://www.hedtags.org/hed-schema-browser) to explore existing schemas.) Releases of the HED standard schema are stored in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository. Releases of HED library schemas are stored in a subdirectory of [library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-Additional rules for HED annotations can be found in [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md). The [Making HED meaningful](https://www.hedtags.org/hed-resources/HedAnnotationSemantics.html) tutorial explains the semantics of HED and rules for making meaningful, standardized, and complete annotations. [B.1. HED validation errors](./Appendix_B.md#b1-hed-validation-errors) gives a complete list of HED annotation validation errors.
+Additional examples of HED annotations can be found in [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md). The [Making HED meaningful](https://www.hedtags.org/hed-resources/HedAnnotationSemantics.html) tutorial explains the semantics of HED and rules for making meaningful, standardized, and complete annotations. [B.1. HED validation errors](./Appendix_B.md#b1-hed-validation-errors) gives a complete list of HED annotation validation errors.
 
 ## 3.1. Schema rules
 
@@ -507,7 +507,7 @@ Specific rules of association will be encoded in a future version of the HED spe
 
 #### 3.2.7.2. Tag group attributes
 
-A HED tag corresponding to a schema node with the `tagGroup` attribute MUST appear inside parentheses (i.e., MUST be in a HED tag group).
+The `tagGroup` attribute is inherited: a tag has it when its schema node or any ancestor of that node has it. A HED tag that has the `tagGroup` attribute MUST appear inside parentheses (i.e., MUST be in a HED tag group).
 
 The `topLevelTagGroup` attribute is inherited: a tag has it when its schema node or any ancestor of that node has it. A HED tag that has the `topLevelTagGroup` attribute MUST appear in an unnested HED group in an assembled HED annotation. A top-level group MUST NOT contain more than one tag that has the `topLevelTagGroup` attribute, counting a tag and its descendants as separate tags (if `A` has the attribute, `(A, A/B)` is an error), except that a `Delay` tag MAY share a group with `Onset`, `Offset`, `Inset`, or `Duration` (see [3.2.8. Reserved tags](#328-reserved-tags)). The `topLevelTagGroup` attribute is usually associated with tags that have special meanings in HED such as `Definition` and `Onset`.
 
