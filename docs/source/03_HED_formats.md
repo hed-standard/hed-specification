@@ -516,6 +516,8 @@ The `topLevelTagGroup` attribute is inherited: a tag has it when its schema node
 Empty parentheses and multiple commas with no intervening tags represent empty tags and are invalid, as are HED strings with leading or trailing commas. Hence, if `A` and `B` are any HED expressions,\
 (`A`, ((`B`))) is valid but (`A`, ()) is not.
 
+A namespace prefix (see [3.2.6. Tag namespace prefixes](#326-tag-namespace-prefixes)) MUST be followed by a tag. A prefix with nothing after it before the next comma, parenthesis, or the end of the string, such as `ts:` in `Red, ts:` or `(ts:)`, is an empty tag and is invalid.
+
 #### 3.2.7.4. Repeated expressions
 
 Duplicated tag expressions at the same level in a HED tag group or HED string are not allowed. Tags are compared under the case rule of [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity). For example, the expressions (`Red`, `Blue`, `Red`) and (`Red`, `Blue`), (`Red`, `Blue`) have duplicated tag expressions at the same level and are hence invalid. Identical `Definition` groups are not repeated expressions (see [3.2.8.1. The `Definition` tag](#3281-the-definition-tag)).
