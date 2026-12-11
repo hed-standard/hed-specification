@@ -201,7 +201,8 @@ See [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-file
 
 **a.** A HED string has extra commas or parentheses separated by only white space, indicating empty tags.\
 **b.** A HED string begins or ends with a comma (ignoring white space), indicating an empty string.\
-**c.** A tag group is empty (i.e., empty parentheses are not allowed).
+**c.** A tag group is empty (i.e., empty parentheses are not allowed).\
+**d.** A namespace prefix is not followed by a tag (e.g., `ts:` or `(ts:)`).
 
 **Note:** Some of these errors MAY instead be reported as [COMMA_MISSING](#comma_missing).
 
