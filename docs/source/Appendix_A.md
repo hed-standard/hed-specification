@@ -107,27 +107,27 @@ The table below gives the plural of each unit name that has one. It is generated
 
 <!-- unit-plurals:begin -->
 
-| Unit name        | Plural            | Unit name | Plural    |
-| ---------------- | ----------------- | --------- | --------- |
-| `Volt`           | `Volts`           | `litre`   | `litres`  |
-| `ampere`         | `amperes`         | `meter`   | `meters`  |
-| `byte`           | `bytes`           | `metre`   | `metres`  |
-| `calorie`        | `calories`        | `mile`    | `miles`   |
-| `candela`        | `candelas`        | `minute`  | `minutes` |
-| `coulomb`        | `coulombs`        | `molar`   | `molars`  |
-| `day`            | `days`            | `month`   | `months`  |
-| `degree`         | `degrees`         | `newton`  | `newtons` |
-| `degree-Celsius` | `degrees-Celsius` | `ohm`     | `ohms`    |
-| `dollar`         | `dollars`         | `pascal`  | `pascals` |
-| `euro`           | `euros`           | `point`   | `points`  |
-| `foot`           | `feet`            | `pound`   | `pounds`  |
-| `gram`           | `grams`           | `radian`  | `radians` |
-| `hertz`          | `hertz`           | `second`  | `seconds` |
-| `hour`           | `hours`           | `tesla`   | `teslas`  |
-| `inch`           | `inches`          | `volt`    | `volts`   |
-| `joule`          | `joules`          | `watt`    | `watts`   |
-| `lb`             | `lbs`             | `week`    | `weeks`   |
-| `liter`          | `liters`          | `year`    | `years`   |
+| Unit name | Plural | Unit name | Plural |
+| -- | -- | -- | -- |
+| `Volt` | `Volts` | `litre` | `litres` |
+| `ampere` | `amperes` | `meter` | `meters` |
+| `byte` | `bytes` | `metre` | `metres` |
+| `calorie` | `calories` | `mile` | `miles` |
+| `candela` | `candelas` | `minute` | `minutes` |
+| `coulomb` | `coulombs` | `molar` | `molars` |
+| `day` | `days` | `month` | `months` |
+| `degree` | `degrees` | `newton` | `newtons` |
+| `degree-Celsius` | `degrees-Celsius` | `ohm` | `ohms` |
+| `dollar` | `dollars` | `pascal` | `pascals` |
+| `euro` | `euros` | `point` | `points` |
+| `foot` | `feet` | `pound` | `pounds` |
+| `gram` | `grams` | `radian` | `radians` |
+| `hertz` | `hertz` | `second` | `seconds` |
+| `hour` | `hours` | `tesla` | `teslas` |
+| `inch` | `inches` | `volt` | `volts` |
+| `joule` | `joules` | `watt` | `watts` |
+| `lb` | `lbs` | `week` | `weeks` |
+| `liter` | `liters` | `year` | `years` |
 
 <!-- unit-plurals:end -->
 
@@ -1928,20 +1928,20 @@ HED8.5.0/
 
 The twelve sections of a schema (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)) are stored in these files as follows:
 
-| Section              | TSV files                                              |
-| -------------------- | ------------------------------------------------------ |
-| Header               | `Structure`                                            |
-| Prologue             | `Structure`                                            |
-| Schema               | `Tag`                                                  |
-| Unit classes         | `UnitClass`, `Unit`                                    |
-| Unit modifiers       | `UnitModifier`                                         |
-| Value classes        | `ValueClass`                                           |
-| Schema attributes    | `DataProperty`, `ObjectProperty`, `AnnotationProperty` |
-| Schema properties    | `AttributeProperty`                                    |
-| Epilogue             | `Structure`                                            |
-| Sources              | `Sources`                                              |
-| Prefixes             | `Prefixes`                                             |
-| External annotations | `AnnotationPropertyExternal`                           |
+| Section | TSV files |
+| -- | -- |
+| Header | `Structure` |
+| Prologue | `Structure` |
+| Schema | `Tag` |
+| Unit classes | `UnitClass`, `Unit` |
+| Unit modifiers | `UnitModifier` |
+| Value classes | `ValueClass` |
+| Schema attributes | `DataProperty`, `ObjectProperty`, `AnnotationProperty` |
+| Schema properties | `AttributeProperty` |
+| Epilogue | `Structure` |
+| Sources | `Sources` |
+| Prefixes | `Prefixes` |
+| External annotations | `AnnotationPropertyExternal` |
 
 Every file is written (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); the file for a section with no entries contains only its header row. For example, the Sources file of an unmerged library schema that adds no sources of its own is the single line `source	link	Attributes	description`.
 
@@ -1949,21 +1949,21 @@ Every file is written (see [3.1.4. Schema layout overview](./03_HED_formats.md#3
 
 Each TSV file begins with a header row of column names. The header row of each file is:
 
-| File                         | Header row                                                                              |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| `Structure`                  | `hedId`, `rdfs:label`, `Attributes`, `omn:SubClassOf`, `dc:description`                 |
-| `Tag`                        | `hedId`, `Level`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`        |
-| `UnitClass`                  | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`                 |
-| `Unit`                       | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`, `hasUnitClass` |
-| `UnitModifier`               | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`                 |
-| `ValueClass`                 | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`                 |
-| `DataProperty`               | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description`                           |
-| `ObjectProperty`             | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description`                           |
-| `AnnotationProperty`         | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description`                           |
-| `AttributeProperty`          | `hedId`, `rdfs:label`, `Type`, `dc:description`                                         |
-| `Sources`                    | `source`, `link`, `Attributes`, `description`                                           |
-| `Prefixes`                   | `prefix`, `namespace`, `Attributes`, `description`                                      |
-| `AnnotationPropertyExternal` | `prefix`, `id`, `iri`, `Attributes`, `description`                                      |
+| File | Header row |
+| -- | -- |
+| `Structure` | `hedId`, `rdfs:label`, `Attributes`, `omn:SubClassOf`, `dc:description` |
+| `Tag` | `hedId`, `Level`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description` |
+| `UnitClass` | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description` |
+| `Unit` | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description`, `hasUnitClass` |
+| `UnitModifier` | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description` |
+| `ValueClass` | `hedId`, `rdfs:label`, `omn:SubClassOf`, `Attributes`, `dc:description` |
+| `DataProperty` | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description` |
+| `ObjectProperty` | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description` |
+| `AnnotationProperty` | `hedId`, `rdfs:label`, `Type`, `Properties`, `dc:description` |
+| `AttributeProperty` | `hedId`, `rdfs:label`, `Type`, `dc:description` |
+| `Sources` | `source`, `link`, `Attributes`, `description` |
+| `Prefixes` | `prefix`, `namespace`, `Attributes`, `description` |
+| `AnnotationPropertyExternal` | `prefix`, `id`, `iri`, `Attributes`, `description` |
 
 Columns are identified by name. `rdfs:label` is the name of the element, `omn:SubClassOf` its parent, `dc:description` its description, and `Level` the depth of a tag in the hierarchy. An `Attributes` cell is a comma-separated list of attribute assignments. A `Properties` cell is a comma-separated list of the schema properties of a schema attribute, together with any schema attribute other than `hedId` that is assigned to it: the cell for `unitPrefix` in HED `8.5.0` is `deprecatedFrom=8.4.0, unitDomain, boolRange` (see [A.5.12. TSV format conventions](#a512-tsv-format-conventions)). The `AttributeProperty` file has neither column: a schema property is assigned no schema attribute other than `hedId`, which has its own column (see [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties)).
 
@@ -2186,23 +2186,23 @@ A validator MUST NOT apply a file whose file version major number it does not su
 
 Each entry of `tags` has the fields below. The **Column** is the heading of the corresponding column in the first table of 3.2.8; fields that have the same value in every entry are stated in the sentences around that table instead.
 
-| Field                    | Type               | Column        | Meaning                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------ | ------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                   | string             | Tag           | The tag name; equal to the entry's key.                                                                                                                                                                                                                                                                                                                                                                           |
-| `noExtension`            | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
-| `requireValue`           | boolean            | Value         | The Value column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                               |
-| `minValue`               | number or `null`   | -             | The least value the tag may have: the number in the value, as written, MUST NOT be less than it. `null` means no limit.                                                                                                                                                                                                                                                                                           |
-| `maxValue`               | number or `null`   | -             | The greatest value the tag may have: the number in the value, as written, MUST NOT be greater than it. `null` means no limit.                                                                                                                                                                                                                                                                                     |
-| `tagGroup`               | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
-| `topLevelTagGroup`       | boolean            | -             | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                              |
-| `requiresDef`            | boolean            | Anchor        | The Anchor column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                              |
-| `otherAllowedNonDefTags` | array of tag names | Other tags    | The Other tags column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                          |
-| `minNonDefSubgroups`     | integer            | Min groups    | The Min groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted.                                                                                                                                                                                                                                                                                              |
-| `maxNonDefSubgroups`     | integer or `null`  | Max groups    | The Max groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted, and `null` means no limit.                                                                                                                                                                                                                                                                   |
-| `secondaryWith`          | array of tag names | -             | Optional. In a group that also holds one of these tags, that tag's entry gives the group rules (`requiresDef`, `otherAllowedNonDefTags`, `minNonDefSubgroups`, `maxNonDefSubgroups`, `allowSpliceInGroup`), and this entry's group rules apply only when its tag is the only one of `tags` in the group; its other fields apply wherever the tag appears (see the paragraph on `Delay` after the table of 3.2.8). |
-| `requiresTimeline`       | boolean            | Timeline only | The Timeline only column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                       |
-| `allowSpliceInGroup`     | boolean            | { } allowed   | The { } allowed column of [3.2.8](./03_HED_formats.md#328-reserved-tags).                                                                                                                                                                                                                                                                                                                                         |
-| `ERROR_CODE`             | string             | -             | The error code reported by default when a rule of the entry is violated; a heading of [Appendix B](./Appendix_B.md), which gives the violations reported under another code.                                                                                                                                                                                                                                      |
+| Field | Type | Column | Meaning |
+| -- | -- | -- | -- |
+| `name` | string | Tag | The tag name; equal to the entry's key. |
+| `noExtension` | boolean | - | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `requireValue` | boolean | Value | The Value column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `minValue` | number or `null` | - | The least value the tag may have: the number in the value, as written, MUST NOT be less than it. `null` means no limit. |
+| `maxValue` | number or `null` | - | The greatest value the tag may have: the number in the value, as written, MUST NOT be greater than it. `null` means no limit. |
+| `tagGroup` | boolean | - | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `topLevelTagGroup` | boolean | - | `true` for every entry; the rule is the sentence before the table of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `requiresDef` | boolean | Anchor | The Anchor column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `otherAllowedNonDefTags` | array of tag names | Other tags | The Other tags column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `minNonDefSubgroups` | integer | Min groups | The Min groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted. |
+| `maxNonDefSubgroups` | integer or `null` | Max groups | The Max groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted, and `null` means no limit. |
+| `secondaryWith` | array of tag names | - | Optional. In a group that also holds one of these tags, that tag's entry gives the group rules (`requiresDef`, `otherAllowedNonDefTags`, `minNonDefSubgroups`, `maxNonDefSubgroups`, `allowSpliceInGroup`), and this entry's group rules apply only when its tag is the only one of `tags` in the group; its other fields apply wherever the tag appears (see the paragraph on `Delay` after the table of 3.2.8). |
+| `requiresTimeline` | boolean | Timeline only | The Timeline only column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `allowSpliceInGroup` | boolean | { } allowed | The { } allowed column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `ERROR_CODE` | string | - | The error code reported by default when a rule of the entry is violated; a heading of [Appendix B](./Appendix_B.md), which gives the violations reported under another code. |
 
 The limits `minValue` and `maxValue` apply to the number as written, before any unit conversion; a value outside them is reported under the entry's `ERROR_CODE`.
 
@@ -2237,25 +2237,25 @@ The file is a JSON object with eleven keys:
 
 Each entry of `sets` has the fields below.
 
-| Field         | Type                           | Meaning                                                                                                                                                                                                                  |
-| ------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `regex`       | string                         | A regular expression that matches exactly one character of the set (one UTF-16 code unit in JavaScript). A validator anchors it at both ends, `^(?:regex)$`, when it tests a single character.                           |
-| `description` | string                         | The description shown in the table of 2.2.                                                                                                                                                                               |
-| `excludes`    | array of one-character strings | Optional. Characters that a set this one is built from includes and this one leaves out; `regex` matches none of them.                                                                                                   |
-| `tests`       | object                         | Optional. Its `valid` array lists characters that `regex` MUST match and its `invalid` array characters that `regex` MUST NOT match; both are checked in Python and JavaScript by `scripts/generate_character_table.py`. |
+| Field | Type | Meaning |
+| -- | -- | -- |
+| `regex` | string | A regular expression that matches exactly one character of the set (one UTF-16 code unit in JavaScript). A validator anchors it at both ends, `^(?:regex)$`, when it tests a single character. |
+| `description` | string | The description shown in the table of 2.2. |
+| `excludes` | array of one-character strings | Optional. Characters that a set this one is built from includes and this one leaves out; `regex` matches none of them. |
+| `tests` | object | Optional. Its `valid` array lists characters that `regex` MUST match and its `invalid` array characters that `regex` MUST NOT match; both are checked in Python and JavaScript by `scripts/generate_character_table.py`. |
 
 ### A.7.3. Names and value class defaults
 
 A name in an `allowedCharacter` declaration resolves to a key of `sets`, an alias in `aliases`, or a single character, which names itself (see [A.1.4.1. allowedCharacter](#a141-allowedcharacter)). The objects that state these rules have the fields below.
 
-| Field              | Object                          | Type           | Meaning                                                                                                                                                                          |
-| ------------------ | ------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rule`             | `literal_names`                 | string         | The rule that any single character is an `allowedCharacter` name for itself.                                                                                                     |
-| `regex_for`        | `literal_names`                 | string         | The regular expression of such a name: the character, regex-escaped.                                                                                                             |
-| `standard_version` | `declaration_wins_from`         | string `X.Y.Z` | The first standard schema version (`8.5.0`) from which, and in library schemas partnered with it or later, the names a value class declares define the characters of its values. |
-| `rule`             | `declaration_wins_from`         | string         | The text of that rule and of the reason earlier standard schemas use `value_class_defaults`.                                                                                     |
-| `from`             | entry of `value_class_defaults` | string `X.Y.Z` | The first standard schema version to which the entry applies.                                                                                                                    |
-| `sets`             | entry of `value_class_defaults` | array of names | The names, each resolved as above, whose union is the characters of the value class.                                                                                             |
+| Field | Object | Type | Meaning |
+| -- | -- | -- | -- |
+| `rule` | `literal_names` | string | The rule that any single character is an `allowedCharacter` name for itself. |
+| `regex_for` | `literal_names` | string | The regular expression of such a name: the character, regex-escaped. |
+| `standard_version` | `declaration_wins_from` | string `X.Y.Z` | The first standard schema version (`8.5.0`) from which, and in library schemas partnered with it or later, the names a value class declares define the characters of its values. |
+| `rule` | `declaration_wins_from` | string | The text of that rule and of the reason earlier standard schemas use `value_class_defaults`. |
+| `from` | entry of `value_class_defaults` | string `X.Y.Z` | The first standard schema version to which the entry applies. |
+| `sets` | entry of `value_class_defaults` | array of names | The names, each resolved as above, whose union is the characters of the value class. |
 
 `value_class_defaults` is keyed by standard value class (`dateTimeClass`, `nameClass`, `numericClass`, `posixPath`, `textClass`). Each value is an array of entries in increasing order of `from`. For a standard schema version before `declaration_wins_from.standard_version`, a validator applies the last entry whose `from` is less than or equal to that version. The last entry of each class is the table of [A.1.3. Value classes](#a13-value-classes); the earlier entries are described in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
@@ -2263,36 +2263,36 @@ A name in an `allowedCharacter` declaration resolves to a key of `sets`, an alia
 
 `value_class_words` is keyed by value class (`dateTimeClass`, `numericClass`). Its entries check a whole value, after the value's characters have been checked against its value class.
 
-| Field         | Type   | Meaning                                                                                                                                     |
-| ------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `regex`       | string | A regular expression, anchored with `^` and `$`, that a whole value of the class MUST match.                                                |
+| Field | Type | Meaning |
+| -- | -- | -- |
+| `regex` | string | A regular expression, anchored with `^` and `$`, that a whole value of the class MUST match. |
 | `description` | string | The format in words, including any check that follows the expression (for `dateTimeClass`, that the date exists in the Gregorian calendar). |
-| `tests`       | object | Optional. Its `valid` array lists values that `regex` MUST match and its `invalid` array values that `regex` MUST NOT match.                |
+| `tests` | object | Optional. Its `valid` array lists values that `regex` MUST match and its `invalid` array values that `regex` MUST NOT match. |
 
 ### A.7.5. HED string characters
 
 `hed_string` has three keys, `forbidden`, `structural`, and `tag_chars`, each an object. Their fields are below.
 
-| Field                 | Object       | Type                                 | Meaning                                                                                                            |
-| --------------------- | ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `forbidden`           | `hed_string` | object                               | The characters that no HED string may contain anywhere, whatever the value class.                                  |
-| `characters`          | `forbidden`  | array of one-character strings       | The forbidden characters outside `code_ranges`.                                                                    |
-| `code_ranges`         | `forbidden`  | array of `[low, high]` integer pairs | Inclusive ranges of forbidden code points.                                                                         |
-| `regex`               | `forbidden`  | string                               | A regular expression that matches any single forbidden character: the union of `characters` and `code_ranges`.     |
-| `description`         | `forbidden`  | string                               | Text for human readers.                                                                                            |
-| `structural`          | `hed_string` | object                               | The characters that give a HED string its structure; a value may contain one only where its value class allows it. |
-| `comma`               | `structural` | one-character string                 | Separates tags and tag groups.                                                                                     |
-| `group_open`          | `structural` | one-character string                 | Opens a tag group.                                                                                                 |
-| `group_close`         | `structural` | one-character string                 | Closes a tag group.                                                                                                |
-| `column_open`         | `structural` | one-character string                 | Opens a sidecar column reference.                                                                                  |
-| `column_close`        | `structural` | one-character string                 | Closes a sidecar column reference.                                                                                 |
-| `placeholder`         | `structural` | one-character string                 | The placeholder that a value replaces.                                                                             |
-| `path_separator`      | `structural` | one-character string                 | Separates the nodes of a tag path.                                                                                 |
-| `namespace_separator` | `structural` | one-character string                 | Separates a namespace prefix from a tag.                                                                           |
-| `description`         | `structural` | string                               | Text for human readers.                                                                                            |
-| `tag_chars`           | `hed_string` | object                               | The characters of a schema node name and of a tag extension.                                                       |
-| `sets`                | `tag_chars`  | array of names                       | The names, resolved as in [A.7.3](#a73-names-and-value-class-defaults), whose union is those characters.           |
-| `description`         | `tag_chars`  | string                               | Text for human readers.                                                                                            |
+| Field | Object | Type | Meaning |
+| -- | -- | -- | -- |
+| `forbidden` | `hed_string` | object | The characters that no HED string may contain anywhere, whatever the value class. |
+| `characters` | `forbidden` | array of one-character strings | The forbidden characters outside `code_ranges`. |
+| `code_ranges` | `forbidden` | array of `[low, high]` integer pairs | Inclusive ranges of forbidden code points. |
+| `regex` | `forbidden` | string | A regular expression that matches any single forbidden character: the union of `characters` and `code_ranges`. |
+| `description` | `forbidden` | string | Text for human readers. |
+| `structural` | `hed_string` | object | The characters that give a HED string its structure; a value may contain one only where its value class allows it. |
+| `comma` | `structural` | one-character string | Separates tags and tag groups. |
+| `group_open` | `structural` | one-character string | Opens a tag group. |
+| `group_close` | `structural` | one-character string | Closes a tag group. |
+| `column_open` | `structural` | one-character string | Opens a sidecar column reference. |
+| `column_close` | `structural` | one-character string | Closes a sidecar column reference. |
+| `placeholder` | `structural` | one-character string | The placeholder that a value replaces. |
+| `path_separator` | `structural` | one-character string | Separates the nodes of a tag path. |
+| `namespace_separator` | `structural` | one-character string | Separates a namespace prefix from a tag. |
+| `description` | `structural` | string | Text for human readers. |
+| `tag_chars` | `hed_string` | object | The characters of a schema node name and of a tag extension. |
+| `sets` | `tag_chars` | array of names | The names, resolved as in [A.7.3](#a73-names-and-value-class-defaults), whose union is those characters. |
+| `description` | `tag_chars` | string | Text for human readers. |
 
 ## A.8. Unit plurals file
 

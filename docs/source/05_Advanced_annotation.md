@@ -158,14 +158,14 @@ Some events, such as the setup and initiation of the environmental controls for 
 
 The mechanisms are summarized in the following table and discussed in more detail in the following sections.
 
-| Tag             | Meaning                                  | Usage                                                                                                                                                                                                                     |
-| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Onset`         | Marks start of event.                    | Used with a `Def` tag or `Def-expand` group anchor. <br/>The corresponding end is marked using<br/> `Onset` or `Offset` with same anchor.                                                                                 |
-| `Offset`        | Marks end of event.                      | Used with a `Def` tag or `Def-expand` group anchor. <br/> Marks the end of the process started by<br/> an `Onset` with the same anchor.                                                                                   |
-| `Inset`         | Marks event intermediate pt              | Used with a `Def` tag or `Def-expand` group anchor.<br/> Marks a point of the process started by<br/> an `Onset` with the same anchor.                                                                                    |
-| `Duration`      | Gives the duration of an event.          | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration.                                      |
-| `Delay`         | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
-| `Event-context` | Context of ongoing events.               | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group.                                                                                                              |
+| Tag | Meaning | Usage |
+| -- | -- | -- |
+| `Onset` | Marks start of event. | Used with a `Def` tag or `Def-expand` group anchor. <br/>The corresponding end is marked using<br/> `Onset` or `Offset` with same anchor. |
+| `Offset` | Marks end of event. | Used with a `Def` tag or `Def-expand` group anchor. <br/> Marks the end of the process started by<br/> an `Onset` with the same anchor. |
+| `Inset` | Marks event intermediate pt | Used with a `Def` tag or `Def-expand` group anchor.<br/> Marks a point of the process started by<br/> an `Onset` with the same anchor. |
+| `Duration` | Gives the duration of an event. | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration. |
+| `Delay` | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
+| `Event-context` | Context of ongoing events. | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group. |
 
 The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 

@@ -356,13 +356,13 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 **e.** A schema property is used in the schema, but is not defined in the schema properties section.\
 **f.** A `#` placeholder is not the only child of its parent node, or has children of its own.
 
-| Attribute        | Invalid Usage Location                                    |
-| ---------------- | --------------------------------------------------------- |
+| Attribute | Invalid Usage Location |
+| -- | -- |
 | `deprecatedFrom` | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error) |
-| `rooted`         | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)     |
-| `takesValue`     | Used on a non-placeholder(#) node.                        |
-| `unitClass`      | Used on a non-placeholder(#) node.                        |
-| `valueClass`     | Used on a non-placeholder(#) node.                        |
+| `rooted` | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) |
+| `takesValue` | Used on a non-placeholder(#) node. |
+| `unitClass` | Used on a non-placeholder(#) node. |
+| `valueClass` | Used on a non-placeholder(#) node. |
 
 **Notes:**
 
@@ -379,20 +379,20 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 **a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.\
 **b.** In a `.mediawiki`, `.xml`, or TSV schema, a schema attribute that has the `boolRange` property is written with a value (`takesValue=true`). The JSON value `true` that the JSON format writes for such an attribute is not an error.
 
-| Attribute          | Invalid Attribute Value                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Attribute | Invalid Attribute Value |
+| -- | -- |
 | `allowedCharacter` | Not a character set name or alias of [2.2](./02_Terminology.md#22-character-sets-and-restrictions), and not a single character. |
-| `conversionFactor` | Not a positive numeric value.                                                                                                   |
-| `defaultUnits`     | Not a unit, or a derived form of a unit, of this unit class.                                                                    |
-| `deprecatedFrom`   | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error)                                                                       |
-| `hedId`            | See [SCHEMA_HED_ID_INVALID](#schema_hed_id_invalid)                                                                             |
-| `inLibrary`        | The value of an inLibrary attribute is for the wrong library.                                                                   |
-| `isPartOf`         | Not an existing tag.                                                                                                            |
-| `relatedTag`       | Not an existing tag.                                                                                                            |
-| `rooted`           | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid)                                                                           |
-| `suggestedTag`     | Not an existing tag.                                                                                                            |
-| `unitClass`        | Not an existing unit class, more than one, or `valueClass` not `numericClass`.                                                  |
-| `valueClass`       | Not an existing value class.                                                                                                    |
+| `conversionFactor` | Not a positive numeric value. |
+| `defaultUnits` | Not a unit, or a derived form of a unit, of this unit class. |
+| `deprecatedFrom` | See [SCHEMA_DEPRECATION_ERROR](#schema_deprecation_error) |
+| `hedId` | See [SCHEMA_HED_ID_INVALID](#schema_hed_id_invalid) |
+| `inLibrary` | The value of an inLibrary attribute is for the wrong library. |
+| `isPartOf` | Not an existing tag. |
+| `relatedTag` | Not an existing tag. |
+| `rooted` | See [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) |
+| `suggestedTag` | Not an existing tag. |
+| `unitClass` | Not an existing unit class, more than one, or `valueClass` not `numericClass`. |
+| `valueClass` | Not an existing value class. |
 
 For earlier schema versions, where the `valueClass` condition in the `unitClass` row is not checked, see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 

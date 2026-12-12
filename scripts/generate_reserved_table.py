@@ -216,13 +216,9 @@ def tag_list(names):
 
 
 def render_table(header, rows):
-    """Render a markdown table, aligned the way mdformat aligns it."""
-    widths = [max(len(header[i]), *(len(r[i]) for r in rows)) for i in range(len(header))]
-    lines = [
-        "| " + " | ".join(h.ljust(w) for h, w in zip(header, widths)) + " |",
-        "| " + " | ".join("-" * w for w in widths) + " |",
-    ]
-    lines += ["| " + " | ".join(c.ljust(w) for c, w in zip(row, widths)) + " |" for row in rows]
+    """Render a markdown table unpadded, the way mdformat with compact_tables writes it."""
+    lines = ["| " + " | ".join(header) + " |", "| " + " | ".join("--" for _ in header) + " |"]
+    lines += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(lines)
 
 

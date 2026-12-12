@@ -88,14 +88,14 @@ The most common types of BIDS tabular files are shown in the following table.
 
 (tabular-types-anchor)=
 
-| Ends with           | Time? | A row represents                                  |
-| ------------------- | ----- | ------------------------------------------------- |
-| `events.tsv`        | Yes   | Markers on the timeline of another file.          |
-| `participants.tsv`  | No    | Metadata about one dataset subject.               |
-| `scans.tsv`         | No    | Metadata about one dataset recording.             |
-| `beh.tsv`           | No    | A measurement not associated with an `onset`.     |
-| `samples.tsv`       | No    | Properties of a particular sample (e.g., tissue). |
-| `phenotype/xxx.tsv` | No    | A measurement from a particular participant.      |
+| Ends with | Time? | A row represents |
+| -- | -- | -- |
+| `events.tsv` | Yes | Markers on the timeline of another file. |
+| `participants.tsv` | No | Metadata about one dataset subject. |
+| `scans.tsv` | No | Metadata about one dataset recording. |
+| `beh.tsv` | No | A measurement not associated with an `onset`. |
+| `samples.tsv` | No | Properties of a particular sample (e.g., tissue). |
+| `phenotype/xxx.tsv` | No | A measurement from a particular participant. |
 
 HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` groups are properly matched.
 
@@ -207,24 +207,24 @@ An `EventsTable` is a `DynamicTable` for events. Its `TimestampVectorData` colum
 
 The ndx-hed extension defines four types.
 
-| Type                | Extends              | Holds                                                                                                                             |
-| ------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `HedLabMetaData`    | `LabMetaData`        | The HED version of the file and, optionally, HED definitions.                                                                     |
-| `HedTags`           | `VectorData`         | A column named `HED` that has one HED string for each row. NWB allows at most one per table; NWB checks this, not HED validation. |
-| `HedValueVector`    | `VectorData`         | A column of values with one HED annotation, containing a `#` placeholder, that applies to every value of the column.              |
-| `HedDurationVector` | `DurationVectorData` | The `duration` column of an `EventsTable` with such an annotation.                                                                |
+| Type | Extends | Holds |
+| -- | -- | -- |
+| `HedLabMetaData` | `LabMetaData` | The HED version of the file and, optionally, HED definitions. |
+| `HedTags` | `VectorData` | A column named `HED` that has one HED string for each row. NWB allows at most one per table; NWB checks this, not HED validation. |
+| `HedValueVector` | `VectorData` | A column of values with one HED annotation, containing a `#` placeholder, that applies to every value of the column. |
+| `HedDurationVector` | `DurationVectorData` | The `duration` column of an `EventsTable` with such an annotation. |
 
 A column of categorical values has no HED type of its own. It is a `VectorData` column that is annotated by a `MeaningsTable`, which lists the values of the column, and a `HedTags` column in that `MeaningsTable` gives the HED annotation of each value.
 
 The following table shows where a BIDS dataset and an NWB file hold the same information.
 
-| Information                          | BIDS                                             | NWB with ndx-hed                                                  |
-| ------------------------------------ | ------------------------------------------------ | ----------------------------------------------------------------- |
-| HED annotation of a row              | `HED` column of a `.tsv` file                    | `HedTags` column of a `DynamicTable`                              |
-| HED annotation of a value column     | sidecar entry with a `#` placeholder             | `hed` attribute of a `HedValueVector` or `HedDurationVector`      |
+| Information | BIDS | NWB with ndx-hed |
+| -- | -- | -- |
+| HED annotation of a row | `HED` column of a `.tsv` file | `HedTags` column of a `DynamicTable` |
+| HED annotation of a value column | sidecar entry with a `#` placeholder | `hed` attribute of a `HedValueVector` or `HedDurationVector` |
 | HED annotation of categorical values | sidecar entry with one annotation for each value | `HedTags` column of the `MeaningsTable` that annotates the column |
-| HED version                          | `HEDVersion` in `dataset_description.json`       | `hed_schema_version` attribute of the `HedLabMetaData`            |
-| HED definitions                      | sidecar entries                                  | `definitions` attribute of the `HedLabMetaData`                   |
+| HED version | `HEDVersion` in `dataset_description.json` | `hed_schema_version` attribute of the `HedLabMetaData` |
+| HED definitions | sidecar entries | `definitions` attribute of the `HedLabMetaData` |
 
 ### 6.4.3. Annotation assembly in NWB
 

@@ -42,13 +42,13 @@ The extended information space is completely represented by the HED ontology in 
 
 The HED vocabularies are held in the four schema formats (MediaWiki, XML, JSON, and TSV; see [3.1. Schema rules](./03_HED_formats.md#31-schema-rules)), which are equivalent, and in the HED ontology (OWL), as shown in the following table:
 
-| Format    | Content                                | Uses                                                                                      | Editing                                                        |
-| --------- | -------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| MediaWiki | Schema                                 | Schema development<br/>Schema updating                                                    | Manual editing<br/>Updated from TSV                            |
-| XML       | Schema                                 | Annotation tools<br/>Validation tools<br/>Analysis tools                                  | Generated from MediaWiki                                       |
-| JSON      | Schema                                 | AI tools                                                                                  | Generated from MediaWiki                                       |
-| TSV       | Schema, with optional ontology columns | Schema development<br/>Schema updating<br/>Ontology updating                              | Manual editing<br/>Updated from MediaWiki<br/>Updated from OWL |
-| OWL       | Complete                               | Ontology updating<br/>Semantic validation<br/>Documentation generation<br/>Semantic tools | Manual editing<br/>Updated from TSV                            |
+| Format | Content | Uses | Editing |
+| -- | -- | -- | -- |
+| MediaWiki | Schema | Schema development<br/>Schema updating | Manual editing<br/>Updated from TSV |
+| XML | Schema | Annotation tools<br/>Validation tools<br/>Analysis tools | Generated from MediaWiki |
+| JSON | Schema | AI tools | Generated from MediaWiki |
+| TSV | Schema, with optional ontology columns | Schema development<br/>Schema updating<br/>Ontology updating | Manual editing<br/>Updated from MediaWiki<br/>Updated from OWL |
+| OWL | Complete | Ontology updating<br/>Semantic validation<br/>Documentation generation<br/>Semantic tools | Manual editing<br/>Updated from TSV |
 
 The HED schema, which contains the core HED vocabulary and captures the "annotator's view" of HED, can be completely represented in the HED MediaWiki, XML, JSON, or TSV formats. The HED schema is used for annotation, validation, searching, and most analyses. Tools access the HED schema in its XML format, but schema developers usually create and update the schema in MediaWiki format, which is easier to read and displays as formatted MarkDown on GitHub. Alternatively schema developers may opt to create or update schemas from the HED TSV files.
 
@@ -60,21 +60,21 @@ The MediaWiki format is line-oriented with each non-blank line corresponding to 
 
 The TSV format consists of 13 tab-separated value (tsv) files each containing the information for one type of HED entity as summarized in the following table.
 
-| tsv filename                     | Contents                                                                               |
-| -------------------------------- | -------------------------------------------------------------------------------------- |
-| `xxx_AnnotationProperty`         | These correspond to schema attributes that are not inherited.                          |
-| `xxx_AnnotationPropertyExternal` | Rows of the `External annotations` extra section.                                      |
-| `xxx_AttributeProperty`          | Definitions of the schema properties (the `Properties` section of the MediaWiki file). |
-| `xxx_DataProperty`               | Schema attributes whose value is a literal such as boolean, string or numeric.         |
-| `xxx_ObjectProperty`             | Schema attributes whose value is another schema entity such as a HED tag.              |
-| `xxx_Prefixes`                   | Rows of the `Prefixes` extra section.                                                  |
-| `xxx_Sources`                    | Rows of the `Sources` extra section.                                                   |
-| `xxx_Structure`                  | The structural elements: header, prologue, and epilogue.                               |
-| `xxx_Tag`                        | Definitions of the HED tags (vocabulary) in the schema.                                |
-| `xxx_Unit`                       | Definitions of the HED unit entities.                                                  |
-| `xxx_UnitClass`                  | Definitions of the HED unit classes.                                                   |
-| `xxx_UnitModifier`               | Definitions of the HED unit modifiers.                                                 |
-| `xxx_ValueClass`                 | Definitions of the HED value classes.                                                  |
+| tsv filename | Contents |
+| -- | -- |
+| `xxx_AnnotationProperty` | These correspond to schema attributes that are not inherited. |
+| `xxx_AnnotationPropertyExternal` | Rows of the `External annotations` extra section. |
+| `xxx_AttributeProperty` | Definitions of the schema properties (the `Properties` section of the MediaWiki file). |
+| `xxx_DataProperty` | Schema attributes whose value is a literal such as boolean, string or numeric. |
+| `xxx_ObjectProperty` | Schema attributes whose value is another schema entity such as a HED tag. |
+| `xxx_Prefixes` | Rows of the `Prefixes` extra section. |
+| `xxx_Sources` | Rows of the `Sources` extra section. |
+| `xxx_Structure` | The structural elements: header, prologue, and epilogue. |
+| `xxx_Tag` | Definitions of the HED tags (vocabulary) in the schema. |
+| `xxx_Unit` | Definitions of the HED unit entities. |
+| `xxx_UnitClass` | Definitions of the HED unit classes. |
+| `xxx_UnitModifier` | Definitions of the HED unit modifiers. |
+| `xxx_ValueClass` | Definitions of the HED value classes. |
 
 The `xxx_` prefix identifies the schema version. For example, the prefix for standard schema version `8.3.0` is `HED8.3.0_` and the prefix for SCORE library schema `2.0.0` is `HED_score_2.0.0_`.
 
@@ -86,11 +86,11 @@ Each HED TSV file starts with a one-line header containing the column names of t
 
 The prefixes on column names have the following meanings:
 
-| Column name prefix | Meaning                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `rdfs:`            | from [RDF Schema](https://en.wikipedia.org/wiki/RDF_Schema) (i.e., the Resource Description Framework Schema). |
-| `dc:`              | from [DublinCore Ontology](https://www.dublincore.org/resources/glossary/ontology/).                           |
-| `omn:`             | translated directly to OWL Manchester Format.                                                                  |
+| Column name prefix | Meaning |
+| -- | -- |
+| `rdfs:` | from [RDF Schema](https://en.wikipedia.org/wiki/RDF_Schema) (i.e., the Resource Description Framework Schema). |
+| `dc:` | from [DublinCore Ontology](https://www.dublincore.org/resources/glossary/ontology/). |
+| `omn:` | translated directly to OWL Manchester Format. |
 
 Users may add additional columns corresponding to annotation properties from the Dublin Core or the RDF schema (e.g., `dc:comment`) and the HED ontology framework will include them in the ontology. However, these columns do not impact the HED schema.
 
@@ -108,14 +108,14 @@ The schema elements (tags with their `#` placeholders, unit classes, units, unit
 
 The mapping of the TSV row and column values to a class in the HED ontology is further explained in the following table:
 
-| TSV<br/>column     |     Row value     | Ontology format                                                                                                                         |
-| ------------------ | :---------------: | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **hedId**          |       *xxx*       | `Class: hed:xxx`                                                                                                                        |
-| **rdfs:label**     |       *yyy*       | `rdfs:label yyy` in the `Annotations` section                                                                                           |
-| **Level**          |        *n*        | Redundant information - can be recovered using class hierarchy.                                                                         |
-| **omn:SubClassOf** |       *zzz*       | The tag is either a `SubClassOf` or `EquivalentTo` *zzz*<br/>but *zzz* is identified in the ontology<br/>by **hedId** rather than name. |
-| **Attributes**     | *uuu*, *vvv*, ... | If non-empty, then these appear as restrictions<br/> in the `EquivalentTo`. See [8.2.3. Schema attributes](#823-schema-attributes)      |
-| **dc:description** |       *www*       | `dc:description www` in the `Annotations` section.                                                                                      |
+| TSV<br/>column | Row value | Ontology format |
+| -- | :-: | -- |
+| **hedId** | *xxx* | `Class: hed:xxx` |
+| **rdfs:label** | *yyy* | `rdfs:label yyy` in the `Annotations` section |
+| **Level** | *n* | Redundant information - can be recovered using class hierarchy. |
+| **omn:SubClassOf** | *zzz* | The tag is either a `SubClassOf` or `EquivalentTo` *zzz*<br/>but *zzz* is identified in the ontology<br/>by **hedId** rather than name. |
+| **Attributes** | *uuu*, *vvv*, ... | If non-empty, then these appear as restrictions<br/> in the `EquivalentTo`. See [8.2.3. Schema attributes](#823-schema-attributes) |
+| **dc:description** | *www* | `dc:description www` in the `Annotations` section. |
 
 The next section describes the ontology structure in more detail.
 
@@ -242,11 +242,11 @@ The purpose of HED schema attributes is to specify characteristics and/or behavi
 
 A given HED schema attribute's representation in the HED ontology is determined by its domain, its range, and whether the attribute is inherited. The mapping strategy is summarized in the following table.
 
-| Ontology             | Domain         | Range                                       | Inherited? |
-| -------------------- | -------------- | ------------------------------------------- | ---------- |
-| `AnnotationProperty` | schema element | string, numeric, boolean, or schema element | No         |
-| `DataProperty`       | schema element | string, numeric, boolean                    | Yes        |
-| `ObjectProperty`     | schema element | schema element                              | Yes        |
+| Ontology | Domain | Range | Inherited? |
+| -- | -- | -- | -- |
+| `AnnotationProperty` | schema element | string, numeric, boolean, or schema element | No |
+| `DataProperty` | schema element | string, numeric, boolean | Yes |
+| `ObjectProperty` | schema element | schema element | Yes |
 
 The Domain column gives the domain of the property in the ontology, which is narrower than where the schema attribute may be written in a schema: [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties) also allows an attribute that has `elementDomain` to be assigned to a schema attribute, and `hedId` to a schema property. The `hedId` of a schema attribute or of a schema property is the identifier of its ontology property.
 
@@ -256,22 +256,22 @@ The Domain column gives the domain of the property in the ontology, which is nar
 
 Schema properties appear in the `Properties` section of a HED schema. They determine how schema attributes behave and are described in the following table. In the ontology the schema attributes are themselves properties, which is why the TSV file that holds the schema properties is named `AttributeProperty`. In this chapter a property name in code font (`ObjectProperty`, `DataProperty`, `AnnotationProperty`) is a kind of ontology property; schema property always means an entry of the `Properties` section.
 
-| Property name        | Description                                                                                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `annotationProperty` | The value is not inherited by child nodes.                                                                                                                 |
-| `boolRange`          | The value can be true or false. This property was formerly named `boolProperty`.                                                                           |
-| `elementDomain`      | The attribute can apply to any type of element (tag, unit, unit class, unit modifier, or value class). This property was formerly named `elementProperty`. |
-| `tagDomain`          | The attribute can apply to node (tag-term) elements. This property was formerly named `nodeProperty`.                                                      |
-| `tagRange`           | The value can be a node (tag).                                                                                                                             |
-| `numericRange`       | The value can be numeric.                                                                                                                                  |
-| `stringRange`        | The value can be a string.                                                                                                                                 |
-| `unitClassDomain`    | The attribute can apply to unit classes. This property was formerly named `unitClassProperty`.                                                             |
-| `unitClassRange`     | The value can be a unit class.                                                                                                                             |
-| `unitModifierDomain` | The attribute can apply to unit modifiers. This property was formerly named `unitModifierProperty`.                                                        |
-| `unitDomain`         | The attribute can apply to units. This property was formerly named `unitProperty`.                                                                         |
-| `unitRange`          | The value can be units.                                                                                                                                    |
-| `valueClassDomain`   | The attribute can apply to value classes. This property was formerly named `valueClassProperty`.                                                           |
-| `valueClassRange`    | The value can be a value class.                                                                                                                            |
+| Property name | Description |
+| -- | -- |
+| `annotationProperty` | The value is not inherited by child nodes. |
+| `boolRange` | The value can be true or false. This property was formerly named `boolProperty`. |
+| `elementDomain` | The attribute can apply to any type of element (tag, unit, unit class, unit modifier, or value class). This property was formerly named `elementProperty`. |
+| `tagDomain` | The attribute can apply to node (tag-term) elements. This property was formerly named `nodeProperty`. |
+| `tagRange` | The value can be a node (tag). |
+| `numericRange` | The value can be numeric. |
+| `stringRange` | The value can be a string. |
+| `unitClassDomain` | The attribute can apply to unit classes. This property was formerly named `unitClassProperty`. |
+| `unitClassRange` | The value can be a unit class. |
+| `unitModifierDomain` | The attribute can apply to unit modifiers. This property was formerly named `unitModifierProperty`. |
+| `unitDomain` | The attribute can apply to units. This property was formerly named `unitProperty`. |
+| `unitRange` | The value can be units. |
+| `valueClassDomain` | The attribute can apply to value classes. This property was formerly named `valueClassProperty`. |
+| `valueClassRange` | The value can be a value class. |
 
 Each schema property is translated to an `AnnotationProperty` in the ontology.
 
@@ -279,33 +279,33 @@ Each schema property is translated to an `AnnotationProperty` in the ontology.
 
 The following table lists schema attributes with their types (A=`AnnotationProperty`, D=`DataProperty`, and O=`ObjectProperty`), domains and ranges.
 
-| Attribute              | Type | Domain                                                       | Range             | Handling                                  |
-| ---------------------- | ---- | ------------------------------------------------------------ | ----------------- | ----------------------------------------- |
-| `allowedCharacter`     | D    | `unitDomain`<br/>`unitModifierDomain`<br/>`valueClassDomain` | `stringRange`     |                                           |
-| `annotation`           | A    | `elementDomain`                                              | `stringRange`     |                                           |
-| `conversionFactor`     | D    | `unitDomain`<br/>`unitModifierDomain`                        | `numericRange`    |                                           |
-| `defaultUnits`         | O    | `unitClassDomain`                                            | `unitRange`       |                                           |
-| `deprecatedFrom`       | D    | `elementDomain`                                              | `stringRange`     |                                           |
-| `extensionAllowed`     | D    | `tagDomain`                                                  | `boolRange`       |                                           |
-| `hedId`                | A    | `elementDomain`                                              | `stringRange`     | Tools: Assign and verify.                 |
-| `inLibrary`            | D    | `elementDomain`                                              | `stringRange`     |                                           |
-| `isPartOf`             | O    | `tagDomain`                                                  | `tagRange`        |                                           |
-| `relatedTag`           | O    | `tagDomain`                                                  | `tagRange`        |                                           |
-| `requireChild`         | A    | `tagDomain`                                                  | `boolRange`       | Tools: Verify.                            |
-| `reserved`             | D    | `tagDomain`                                                  | `boolRange`       |                                           |
-| `rooted`               | A    | `tagDomain`                                                  | `tagRange`        | Tools: make tag subclass of tag in range. |
-| `SIUnit`               | D    | `unitDomain`                                                 | `boolRange`       |                                           |
-| `SIUnitModifier`       | D    | `unitModifierDomain`                                         | `boolRange`       |                                           |
-| `SIUnitSymbolModifier` | D    | `unitModifierDomain`                                         | `boolRange`       |                                           |
-| `suggestedTag`         | O    | `tagDomain`                                                  | `tagRange`        |                                           |
-| `tagGroup`             | D    | `tagDomain`                                                  | `boolRange`       |                                           |
-| `takesValue`           | A    | `tagDomain`                                                  | `boolRange`       | Only placeholders                         |
-| `topLevelTagGroup`     | D    | `tagDomain`                                                  | `boolRange`       |                                           |
-| `unique`               | D    | `tagDomain`                                                  | `boolRange`       |                                           |
-| `unitClass`            | O    | `tagDomain`                                                  | `unitClassRange`  |                                           |
-| `unitPrefix`           | D    | `unitDomain`                                                 | `boolRange`       |                                           |
-| `unitSymbol`           | D    | `unitDomain`                                                 | `boolRange`       |                                           |
-| `valueClass`           | O    | `tagDomain`                                                  | `valueClassRange` |                                           |
+| Attribute | Type | Domain | Range | Handling |
+| -- | -- | -- | -- | -- |
+| `allowedCharacter` | D | `unitDomain`<br/>`unitModifierDomain`<br/>`valueClassDomain` | `stringRange` |  |
+| `annotation` | A | `elementDomain` | `stringRange` |  |
+| `conversionFactor` | D | `unitDomain`<br/>`unitModifierDomain` | `numericRange` |  |
+| `defaultUnits` | O | `unitClassDomain` | `unitRange` |  |
+| `deprecatedFrom` | D | `elementDomain` | `stringRange` |  |
+| `extensionAllowed` | D | `tagDomain` | `boolRange` |  |
+| `hedId` | A | `elementDomain` | `stringRange` | Tools: Assign and verify. |
+| `inLibrary` | D | `elementDomain` | `stringRange` |  |
+| `isPartOf` | O | `tagDomain` | `tagRange` |  |
+| `relatedTag` | O | `tagDomain` | `tagRange` |  |
+| `requireChild` | A | `tagDomain` | `boolRange` | Tools: Verify. |
+| `reserved` | D | `tagDomain` | `boolRange` |  |
+| `rooted` | A | `tagDomain` | `tagRange` | Tools: make tag subclass of tag in range. |
+| `SIUnit` | D | `unitDomain` | `boolRange` |  |
+| `SIUnitModifier` | D | `unitModifierDomain` | `boolRange` |  |
+| `SIUnitSymbolModifier` | D | `unitModifierDomain` | `boolRange` |  |
+| `suggestedTag` | O | `tagDomain` | `tagRange` |  |
+| `tagGroup` | D | `tagDomain` | `boolRange` |  |
+| `takesValue` | A | `tagDomain` | `boolRange` | Only placeholders |
+| `topLevelTagGroup` | D | `tagDomain` | `boolRange` |  |
+| `unique` | D | `tagDomain` | `boolRange` |  |
+| `unitClass` | O | `tagDomain` | `unitClassRange` |  |
+| `unitPrefix` | D | `unitDomain` | `boolRange` |  |
+| `unitSymbol` | D | `unitDomain` | `boolRange` |  |
+| `valueClass` | O | `tagDomain` | `valueClassRange` |  |
 
 #### 8.2.3.4. OWL format for attributes
 
@@ -390,26 +390,26 @@ The HED ontology uses globally unique identifiers (GUIDs) of the form `HED_xxxxx
 
 All HED standard and library schema entities are mapped to the `HED_xxxxxxx` namespace using the range assignments described in the following table.
 
-| HED ID                       | Owl type             | Description                                                                 |
-| ---------------------------- | -------------------- | --------------------------------------------------------------------------- |
-| HED_0000001-<br/>HED_0000099 | `Class`              | Base class (EX: `HedTag`).                                                  |
-| HED_0000100-<br/>HED_0000299 | `ObjectProperty`     | Base object property (EX: `hasUnitClass`).                                  |
-| HED_0000300-<br/>HED_0000499 | `DataProperty`       | Base data property (EX: `library`).                                         |
-| HED_0000500-<br/>HED_0000999 | `AnnotationProperty` | Base annotation property (EX: `hedId`).                                     |
-| HED_0010001-<br/>HED_0010099 | `Class`              | Standard schema base class (EX: `StandardHeader`).                          |
-| HED_0010100-<br/>HED_0010299 | `ObjectProperty`     | Standard schema attribute that is an object property (EX: `suggestedTag`).  |
-| HED_0010300-<br/>HED_0010499 | `DataProperty`       | Standard schema attribute that is a data property (EX: `extensionAllowed`). |
-| HED_0010500-<br/>HED_0010699 | `AnnotationProperty` | Standard schema attribute that is not inherited (EX: `takesValue`).         |
-| HED_0010700-<br/>HED_0010899 | `AnnotationProperty` | Standard schema property (EX: `tagDomain`).                                 |
-| HED_0011300-<br/>HED_0011399 | `HedValueClass`      | Standard schema value class (EX:`textClass`).                               |
-| HED_0011400-<br/>HED_0011499 | `HedUnitModifier`    | Standard schema unit modifier (EX: `deca`).                                 |
-| HED_0011500-<br/>HED_0011599 | `HedUnitClass`       | Standard schema unit class (EX: `timeUnits`).                               |
-| HED_0011600-<br/>HED_0011699 | `HedUnit`            | Standard schema unit (EX: `hour`).                                          |
-| HED_0012000-<br/>HED_0039999 | `HedTag`             | Standard schema HED tag (EX: `Sensory-event`).                              |
-| HED_0042000-<br/>HED_0059999 | `HedTag`             | SCORE schema HED tag (EX: `Episode`).                                       |
-| HED_0062000-<br/>HED_0079999 | `HedTag`             | LANG schema HED tag.                                                        |
-| HED_0082000-<br/>HED_0099999 | `HedTag`             | SLAM schema HED tag.                                                        |
-| HED_0102000-<br/>HED_0119999 | `HedTag`             | MOUSE schema HED tag (EX: `Lick`).                                          |
+| HED ID | Owl type | Description |
+| -- | -- | -- |
+| HED_0000001-<br/>HED_0000099 | `Class` | Base class (EX: `HedTag`). |
+| HED_0000100-<br/>HED_0000299 | `ObjectProperty` | Base object property (EX: `hasUnitClass`). |
+| HED_0000300-<br/>HED_0000499 | `DataProperty` | Base data property (EX: `library`). |
+| HED_0000500-<br/>HED_0000999 | `AnnotationProperty` | Base annotation property (EX: `hedId`). |
+| HED_0010001-<br/>HED_0010099 | `Class` | Standard schema base class (EX: `StandardHeader`). |
+| HED_0010100-<br/>HED_0010299 | `ObjectProperty` | Standard schema attribute that is an object property (EX: `suggestedTag`). |
+| HED_0010300-<br/>HED_0010499 | `DataProperty` | Standard schema attribute that is a data property (EX: `extensionAllowed`). |
+| HED_0010500-<br/>HED_0010699 | `AnnotationProperty` | Standard schema attribute that is not inherited (EX: `takesValue`). |
+| HED_0010700-<br/>HED_0010899 | `AnnotationProperty` | Standard schema property (EX: `tagDomain`). |
+| HED_0011300-<br/>HED_0011399 | `HedValueClass` | Standard schema value class (EX:`textClass`). |
+| HED_0011400-<br/>HED_0011499 | `HedUnitModifier` | Standard schema unit modifier (EX: `deca`). |
+| HED_0011500-<br/>HED_0011599 | `HedUnitClass` | Standard schema unit class (EX: `timeUnits`). |
+| HED_0011600-<br/>HED_0011699 | `HedUnit` | Standard schema unit (EX: `hour`). |
+| HED_0012000-<br/>HED_0039999 | `HedTag` | Standard schema HED tag (EX: `Sensory-event`). |
+| HED_0042000-<br/>HED_0059999 | `HedTag` | SCORE schema HED tag (EX: `Episode`). |
+| HED_0062000-<br/>HED_0079999 | `HedTag` | LANG schema HED tag. |
+| HED_0082000-<br/>HED_0099999 | `HedTag` | SLAM schema HED tag. |
+| HED_0102000-<br/>HED_0119999 | `HedTag` | MOUSE schema HED tag (EX: `Lick`). |
 
 ### 8.3.3. HED IRIs
 

@@ -86,13 +86,13 @@ There are several significant differences between merged and unmerged partnered 
 
 To support partnered library schema the following items were introduced:
 
-| Name           | Type              | Role                                                                                                                                                                                                                                                                                                         |
-| -------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `withStandard` | Header attribute  | <ul><li>Indicates that this is a partnered library schema.</li><li>Its value is the version of its standard schema partner.</li></ul>                                                                                                                                                                        |
-| `unmerged`     | Header attribute  | <ul><li>A value of "true" indicates that this schema contains only library information.</li><li>Its value is either "true" or "false" (case-insensitive).</li><li>If "false", the attribute SHOULD be omitted.</li></ul>                                                                                     |
-| `inLibrary`    | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>Its treatment when schemas are merged is stated in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations).</li></ul> |
-| `rooted=XXX`   | Node attribute    | <ul><li>Indicates that this library schema node is to appear directly under<br/> standard schema node `XXX` in the merged schema.</li><li>Its rules are stated in [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged).</li></ul>                                                                            |
-| `reserved`     | Node attribute    | <ul><li>Indicates that this node has a specified meaning in the HED ecosystem; see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li><li>Where it may appear is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li></ul>                                          |
+| Name | Type | Role |
+| -- | -- | -- |
+| `withStandard` | Header attribute | <ul><li>Indicates that this is a partnered library schema.</li><li>Its value is the version of its standard schema partner.</li></ul> |
+| `unmerged` | Header attribute | <ul><li>A value of "true" indicates that this schema contains only library information.</li><li>Its value is either "true" or "false" (case-insensitive).</li><li>If "false", the attribute SHOULD be omitted.</li></ul> |
+| `inLibrary` | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>Its treatment when schemas are merged is stated in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations).</li></ul> |
+| `rooted=XXX` | Node attribute | <ul><li>Indicates that this library schema node is to appear directly under<br/> standard schema node `XXX` in the merged schema.</li><li>Its rules are stated in [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged).</li></ul> |
+| `reserved` | Node attribute | <ul><li>Indicates that this node has a specified meaning in the HED ecosystem; see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li><li>Where it may appear is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li></ul> |
 
 ### 7.3.5. Motivation for partners
 
@@ -156,15 +156,15 @@ entry might be added to the standard schema instead.
 
 The worked examples in the following subsections use four test-only library schemas: **testconflict**, **testclash**, **testminimal**, and **testaux**. These schemas are maintained in the [hed-tests](https://github.com/hed-standard/hed-tests) repository (under `json_test_data/test_schemas/`) and are not released HED schemas. Their contents are fully controlled, so each example exercises exactly one rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). Each example mirrors a test case in that repository's `json_test_data/validation_test_data/SCHEMA_LOAD_FAILED.json`, keeping the specification and the validator test suites in sync.
 
-| Schema versions                                                  | Standard schema partner (`withStandard`) |
-| ---------------------------------------------------------------- | ---------------------------------------- |
-| `testconflict_1.0.0`, `testconflict_1.1.0`, `testconflict_1.1.2` | None (unpartnered)                       |
-| `testconflict_2.0.0`, `testconflict_2.1.0`, `testconflict_2.1.1` | `8.5.0`                                  |
-| `testclash_1.0.0` through `testclash_21.0.0`                     | `8.5.0`                                  |
-| `testminimal_1.0.0`                                              | None (unpartnered)                       |
-| `testminimal_2.0.0`                                              | `8.4.0`                                  |
-| `testminimal_2.1.0`                                              | `8.5.0`                                  |
-| `testaux_1.0.0`                                                  | `8.5.0`                                  |
+| Schema versions | Standard schema partner (`withStandard`) |
+| -- | -- |
+| `testconflict_1.0.0`, `testconflict_1.1.0`, `testconflict_1.1.2` | None (unpartnered) |
+| `testconflict_2.0.0`, `testconflict_2.1.0`, `testconflict_2.1.1` | `8.5.0` |
+| `testclash_1.0.0` through `testclash_21.0.0` | `8.5.0` |
+| `testminimal_1.0.0` | None (unpartnered) |
+| `testminimal_2.0.0` | `8.4.0` |
+| `testminimal_2.1.0` | `8.5.0` |
+| `testaux_1.0.0` | `8.5.0` |
 
 The examples rely on the following facts about these libraries:
 
@@ -176,52 +176,52 @@ The examples rely on the following facts about these libraries:
 
 #### 7.3.6.2. Merge group examples
 
-| Version specification                                            | Loads | Explanation                                                                                                                                             |
-| ---------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `['testconflict_2.1.0', 'testclash_1.0.0', 'testminimal_2.1.0']` | Yes   | All three libraries are partnered with `8.5.0`, and their elements are either disjoint or identical, so they merge into a single unprefixed vocabulary. |
-| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']`     | Yes   | Three merge groups (unprefixed, `sc:`, `ts:`) resolve independently; the standard schema partners of different groups do not have to agree.             |
-| `['8.5.0', 'sc:8.4.0']`                                          | Yes   | A standard schema in its own namespace forms its own merge group, so the two standard versions do not conflict.                                         |
-| `['testconflict_2.0.0', 'testconflict_2.0.0']`                   | No    | Duplicate schemas (the same name, whatever the version) cannot appear in the same merge group; an exact duplicate fails like two different versions.    |
-| `['testconflict_2.0.0', 'testconflict_2.1.0']`                   | No    | Different versions of the same schema cannot appear in the same merge group, even though these two share the `8.5.0` partner and have no conflicts.     |
-| `['8.5.0', 'sc:testconflict_2.0.0', 'sc:testminimal_2.0.0']`     | No    | The rules apply inside each namespace: the `sc` namespace has conflicting partners (`8.5.0` versus `8.4.0`), even though the default namespace is fine. |
+| Version specification | Loads | Explanation |
+| -- | -- | -- |
+| `['testconflict_2.1.0', 'testclash_1.0.0', 'testminimal_2.1.0']` | Yes | All three libraries are partnered with `8.5.0`, and their elements are either disjoint or identical, so they merge into a single unprefixed vocabulary. |
+| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes | Three merge groups (unprefixed, `sc:`, `ts:`) resolve independently; the standard schema partners of different groups do not have to agree. |
+| `['8.5.0', 'sc:8.4.0']` | Yes | A standard schema in its own namespace forms its own merge group, so the two standard versions do not conflict. |
+| `['testconflict_2.0.0', 'testconflict_2.0.0']` | No | Duplicate schemas (the same name, whatever the version) cannot appear in the same merge group; an exact duplicate fails like two different versions. |
+| `['testconflict_2.0.0', 'testconflict_2.1.0']` | No | Different versions of the same schema cannot appear in the same merge group, even though these two share the `8.5.0` partner and have no conflicts. |
+| `['8.5.0', 'sc:testconflict_2.0.0', 'sc:testminimal_2.0.0']` | No | The rules apply inside each namespace: the `sc` namespace has conflicting partners (`8.5.0` versus `8.4.0`), even though the default namespace is fine. |
 
 #### 7.3.6.3. Standard partner examples
 
-| Version specification                         | Loads | Explanation                                                                                                                                                                       |
-| --------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `['testconflict_2.0.0']`                      | Yes   | A partnered library schema automatically includes its standard schema partner (`8.5.0`), so standard schema tags such as `Red` validate without the standard schema being listed. |
-| `['8.5.0', 'testconflict_2.0.0']`             | Yes   | A standard schema matching the group partner is allowed and adds nothing to the merged result.                                                                                    |
-| `['8.4.0', 'testconflict_2.0.0']`             | No    | A standard schema in a merge group must match the group partner; `testconflict_2.0.0` is partnered with `8.5.0`, not `8.4.0`.                                                     |
-| `['testconflict_2.0.0', 'testminimal_2.0.0']` | No    | Partnered library schemas in a merge group must have the same partner; here the partners are `8.5.0` and `8.4.0`.                                                                 |
-| `['8.4.0', '8.5.0']`                          | No    | Two standard schemas cannot be listed in the same merge group, whatever their versions; `['8.5.0', '8.5.0']` fails as well.                                                       |
+| Version specification | Loads | Explanation |
+| -- | -- | -- |
+| `['testconflict_2.0.0']` | Yes | A partnered library schema automatically includes its standard schema partner (`8.5.0`), so standard schema tags such as `Red` validate without the standard schema being listed. |
+| `['8.5.0', 'testconflict_2.0.0']` | Yes | A standard schema matching the group partner is allowed and adds nothing to the merged result. |
+| `['8.4.0', 'testconflict_2.0.0']` | No | A standard schema in a merge group must match the group partner; `testconflict_2.0.0` is partnered with `8.5.0`, not `8.4.0`. |
+| `['testconflict_2.0.0', 'testminimal_2.0.0']` | No | Partnered library schemas in a merge group must have the same partner; here the partners are `8.5.0` and `8.4.0`. |
+| `['8.4.0', '8.5.0']` | No | Two standard schemas cannot be listed in the same merge group, whatever their versions; `['8.5.0', '8.5.0']` fails as well. |
 
 #### 7.3.6.4. Unpartnered examples
 
-| Version specification                                        | Loads | Explanation                                                                                                           |
-| ------------------------------------------------------------ | ----- | --------------------------------------------------------------------------------------------------------------------- |
-| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes   | The unpartnered `testminimal_1.0.0` is alone in its own `ts` namespace, which is where an unpartnered schema must be. |
-| `['8.5.0', 'testconflict_1.1.0']`                            | No    | The unpartnered `testconflict_1.1.0` cannot share the unprefixed merge group with another schema.                     |
-| `['ts:testconflict_1.1.2', 'ts:testminimal_1.0.0']`          | No    | Two unpartnered library schemas cannot share a namespace; each needs its own.                                         |
+| Version specification | Loads | Explanation |
+| -- | -- | -- |
+| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes | The unpartnered `testminimal_1.0.0` is alone in its own `ts` namespace, which is where an unpartnered schema must be. |
+| `['8.5.0', 'testconflict_1.1.0']` | No | The unpartnered `testconflict_1.1.0` cannot share the unprefixed merge group with another schema. |
+| `['ts:testconflict_1.1.2', 'ts:testminimal_1.0.0']` | No | Two unpartnered library schemas cannot share a namespace; each needs its own. |
 
 #### 7.3.6.5. Element compatibility examples
 
 Each example in this subsection loads `testconflict_2.0.0` together with one of the `testclash` versions `1.0.0` through `12.0.0` or `21.0.0`, each of which carries at most one probe element shared with `testconflict_2.0.0`, so each pair isolates a single element compatibility rule:
 
-| Version specification                        | Probe element        | Difference from `testconflict_2.0.0`                                                                                                                                                                                                                                  | Loads |
-| -------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `['testconflict_2.0.0', 'testclash_1.0.0']`  | `Shared-item`        | None: an identical copy. Identical shared elements are compatible, and the merged vocabulary keeps a single copy.                                                                                                                                                     | Yes   |
-| `['testconflict_2.0.0', 'testclash_2.0.0']`  | `Attribute-item`     | The `suggestedTag` value is `Clash-one` instead of `Object-one`: the attribute values differ.                                                                                                                                                                         | No    |
-| `['testconflict_2.0.0', 'testclash_3.0.0']`  | `Description-item`   | The description text differs.                                                                                                                                                                                                                                         | No    |
-| `['testconflict_2.0.0', 'testclash_4.0.0']`  | `Nested-item`        | Declared at the top level instead of as a child of `Anchor-item`: the ancestor paths differ.                                                                                                                                                                          | No    |
-| `['testconflict_2.0.0', 'testclash_5.0.0']`  | `Placeholder-item`   | Has no `#` child, while `testconflict`'s has one.                                                                                                                                                                                                                     | No    |
-| `['testconflict_2.0.0', 'testclash_6.0.0']`  | `Rooted-tag`         | Declared as an ordinary top-level tag instead of with `rooted=Event`: the merged ancestor paths differ (`Rooted-tag` versus `Event/Rooted-tag`).                                                                                                                      | No    |
-| `['testconflict_2.0.0', 'testclash_7.0.0']`  | `Rooted-tag`         | Declared with `rooted=Item` instead of `rooted=Event`: the same tag is anchored at different standard schema nodes.                                                                                                                                                   | No    |
-| `['testconflict_2.0.0', 'testclash_8.0.0']`  | `Rooted-tag` subtree | `Rooted-tag` and its child `Rooted-one` are identical; `testclash` adds its own child `Rooted-three`. A shared element may have different non-`#` children, so the merged `Rooted-tag` has children `Rooted-one` (with `Deep-one`), `Rooted-two`, and `Rooted-three`. | Yes   |
-| `['testconflict_2.0.0', 'testclash_9.0.0']`  | `Rooted-tag` subtree | The shared child `Rooted-one` carries a different description. The compatibility rules apply to shared children, so the changed shared child fails the merge even though the non-shared sibling `Rooted-three` would be allowed.                                      | No    |
-| `['testconflict_2.0.0', 'testclash_10.0.0']` | `Rooted-tag`         | Identical, but its only child is `testclash`'s own `Rooted-four`: a shared element's children may be entirely disjoint.                                                                                                                                               | Yes   |
-| `['testconflict_2.0.0', 'testclash_11.0.0']` | `Rooted-tag` subtree | The chain `Rooted-tag`/`Rooted-one` is identical; below it `testclash` declares `Deep-two` where `testconflict` declares `Deep-one`. The differing grandchildren are not shared, so the merged `Rooted-one` carries both.                                             | Yes   |
-| `['testconflict_2.0.0', 'testclash_12.0.0']` | `Rooted-tag` subtree | The shared grandchild `Deep-one` carries a different description. Compatibility applies at every depth of a shared hierarchy.                                                                                                                                         | No    |
-| `['testconflict_2.0.0', 'testclash_21.0.0']` | `Shared-item`        | Has a `hedId`, while `testconflict`'s has none. The `hedId` attribute is excluded from the comparison of attribute values.                                                                                                                                            | Yes   |
+| Version specification | Probe element | Difference from `testconflict_2.0.0` | Loads |
+| -- | -- | -- | -- |
+| `['testconflict_2.0.0', 'testclash_1.0.0']` | `Shared-item` | None: an identical copy. Identical shared elements are compatible, and the merged vocabulary keeps a single copy. | Yes |
+| `['testconflict_2.0.0', 'testclash_2.0.0']` | `Attribute-item` | The `suggestedTag` value is `Clash-one` instead of `Object-one`: the attribute values differ. | No |
+| `['testconflict_2.0.0', 'testclash_3.0.0']` | `Description-item` | The description text differs. | No |
+| `['testconflict_2.0.0', 'testclash_4.0.0']` | `Nested-item` | Declared at the top level instead of as a child of `Anchor-item`: the ancestor paths differ. | No |
+| `['testconflict_2.0.0', 'testclash_5.0.0']` | `Placeholder-item` | Has no `#` child, while `testconflict`'s has one. | No |
+| `['testconflict_2.0.0', 'testclash_6.0.0']` | `Rooted-tag` | Declared as an ordinary top-level tag instead of with `rooted=Event`: the merged ancestor paths differ (`Rooted-tag` versus `Event/Rooted-tag`). | No |
+| `['testconflict_2.0.0', 'testclash_7.0.0']` | `Rooted-tag` | Declared with `rooted=Item` instead of `rooted=Event`: the same tag is anchored at different standard schema nodes. | No |
+| `['testconflict_2.0.0', 'testclash_8.0.0']` | `Rooted-tag` subtree | `Rooted-tag` and its child `Rooted-one` are identical; `testclash` adds its own child `Rooted-three`. A shared element may have different non-`#` children, so the merged `Rooted-tag` has children `Rooted-one` (with `Deep-one`), `Rooted-two`, and `Rooted-three`. | Yes |
+| `['testconflict_2.0.0', 'testclash_9.0.0']` | `Rooted-tag` subtree | The shared child `Rooted-one` carries a different description. The compatibility rules apply to shared children, so the changed shared child fails the merge even though the non-shared sibling `Rooted-three` would be allowed. | No |
+| `['testconflict_2.0.0', 'testclash_10.0.0']` | `Rooted-tag` | Identical, but its only child is `testclash`'s own `Rooted-four`: a shared element's children may be entirely disjoint. | Yes |
+| `['testconflict_2.0.0', 'testclash_11.0.0']` | `Rooted-tag` subtree | The chain `Rooted-tag`/`Rooted-one` is identical; below it `testclash` declares `Deep-two` where `testconflict` declares `Deep-one`. The differing grandchildren are not shared, so the merged `Rooted-one` carries both. | Yes |
+| `['testconflict_2.0.0', 'testclash_12.0.0']` | `Rooted-tag` subtree | The shared grandchild `Deep-one` carries a different description. Compatibility applies at every depth of a shared hierarchy. | No |
+| `['testconflict_2.0.0', 'testclash_21.0.0']` | `Shared-item` | Has a `hedId`, while `testconflict`'s has none. The `hedId` attribute is excluded from the comparison of attribute values. | Yes |
 
 Two versions of one library are never compared element by element, because different versions of the same schema cannot appear in the same merge group: `['testconflict_2.1.0', 'testconflict_2.1.1']` fails to load on that rule alone. To use two versions together, give one its own namespace, for example `['testconflict_2.1.0', 'alt:testconflict_2.1.1']` (a name such as `v2` is not a namespace name; see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).
 
@@ -231,17 +231,17 @@ Any failing pair in this subsection can still be used together by giving one sch
 
 The element compatibility rules apply to the auxiliary elements (unit classes, units, unit modifiers, and value classes) and to schema attributes exactly as they do to tags. The first example pairs `testconflict_2.0.0`, which declares neither, with `testaux_1.0.0` to show direct merging; each remaining example loads `testaux_1.0.0` together with one of the `testclash` versions `13.0.0` through `20.0.0`, so each pair isolates a single rule:
 
-| Version specification                     | Probe element                   | Difference from `testaux_1.0.0`                                                                                                                                                                                  | Loads |
-| ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| `['testconflict_2.0.0', 'testaux_1.0.0']` | all auxiliary elements          | None shared: every `testaux` auxiliary element and its schema attribute are new to the merge group. New unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. | Yes   |
-| `['testaux_1.0.0', 'testclash_13.0.0']`   | all auxiliary elements          | None: identical copies. Identical shared auxiliary elements and schema attributes are compatible, and the merged vocabulary keeps a single copy of each.                                                         | Yes   |
-| `['testaux_1.0.0', 'testclash_14.0.0']`   | unit `auxunit`                  | The `conversionFactor` value differs: the attribute values of a shared unit differ.                                                                                                                              | No    |
-| `['testaux_1.0.0', 'testclash_15.0.0']`   | unit class `auxUnits`           | The shared units are identical; `testclash` adds its own unit `smallauxunit`. New units under an existing unit class are merged if there are no conflicts.                                                       | Yes   |
-| `['testaux_1.0.0', 'testclash_16.0.0']`   | value class `auxClass`          | The `allowedCharacter` value is `digits` instead of `letters`: the attribute values of a shared value class differ.                                                                                              | No    |
-| `['testaux_1.0.0', 'testclash_17.0.0']`   | schema attribute `auxAttribute` | Declared without `boolRange`: for a schema attribute the schema properties are the attribute values that are compared.                                                                                           | No    |
-| `['testaux_1.0.0', 'testclash_18.0.0']`   | schema attribute `auxAttribute` | The description text differs.                                                                                                                                                                                    | No    |
-| `['testaux_1.0.0', 'testclash_19.0.0']`   | unit modifier `auxMod`          | The `conversionFactor` value differs: the attribute values of a shared unit modifier differ.                                                                                                                     | No    |
-| `['testaux_1.0.0', 'testclash_20.0.0']`   | unit `bigauxunit`               | Listed in the unit class `auxOtherUnits` instead of `auxUnits`: the ancestor path of a unit is its unit class.                                                                                                   | No    |
+| Version specification | Probe element | Difference from `testaux_1.0.0` | Loads |
+| -- | -- | -- | -- |
+| `['testconflict_2.0.0', 'testaux_1.0.0']` | all auxiliary elements | None shared: every `testaux` auxiliary element and its schema attribute are new to the merge group. New unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. | Yes |
+| `['testaux_1.0.0', 'testclash_13.0.0']` | all auxiliary elements | None: identical copies. Identical shared auxiliary elements and schema attributes are compatible, and the merged vocabulary keeps a single copy of each. | Yes |
+| `['testaux_1.0.0', 'testclash_14.0.0']` | unit `auxunit` | The `conversionFactor` value differs: the attribute values of a shared unit differ. | No |
+| `['testaux_1.0.0', 'testclash_15.0.0']` | unit class `auxUnits` | The shared units are identical; `testclash` adds its own unit `smallauxunit`. New units under an existing unit class are merged if there are no conflicts. | Yes |
+| `['testaux_1.0.0', 'testclash_16.0.0']` | value class `auxClass` | The `allowedCharacter` value is `digits` instead of `letters`: the attribute values of a shared value class differ. | No |
+| `['testaux_1.0.0', 'testclash_17.0.0']` | schema attribute `auxAttribute` | Declared without `boolRange`: for a schema attribute the schema properties are the attribute values that are compared. | No |
+| `['testaux_1.0.0', 'testclash_18.0.0']` | schema attribute `auxAttribute` | The description text differs. | No |
+| `['testaux_1.0.0', 'testclash_19.0.0']` | unit modifier `auxMod` | The `conversionFactor` value differs: the attribute values of a shared unit modifier differ. | No |
+| `['testaux_1.0.0', 'testclash_20.0.0']` | unit `bigauxunit` | Listed in the unit class `auxOtherUnits` instead of `auxUnits`: the ancestor path of a unit is its unit class. | No |
 
 ## 7.4. Library schema design
 
