@@ -196,50 +196,50 @@ The character sets used in the specification of a HED schema and the characters 
 
 <!-- character-sets:begin -->
 
-| Name            | Description                                                                      |
-| --------------- | -------------------------------------------------------------------------------- |
-| `alphanumeric`  | Any `letters` or `digits` character                                              |
-| `ampersand`     | ASCII code 38                                                                    |
-| `ascii`         | Unicode codes 0 to 127 (one byte in UTF-8)                                       |
-| `asterisk`      | ASCII code 42                                                                    |
-| `at-sign`       | ASCII code 64                                                                    |
-| `backslash`     | ASCII code 92                                                                    |
-| `blank`         | ASCII code 32                                                                    |
-| `caret`         | ASCII code 94                                                                    |
-| `colon`         | ASCII code 58                                                                    |
-| `comma`         | ASCII code 44                                                                    |
-| `digits`        | 0-9                                                                              |
-| `dollar`        | ASCII code 36                                                                    |
-| `double-quote`  | ASCII code 34                                                                    |
-| `equals`        | ASCII code 61                                                                    |
-| `exclamation`   | ASCII code 33                                                                    |
-| `forward-slash` | ASCII code 47                                                                    |
-| `greater-than`  | ASCII code 62                                                                    |
-| `hyphen`        | ASCII code 45                                                                    |
-| `left-paren`    | ASCII code 40                                                                    |
-| `less-than`     | ASCII code 60                                                                    |
-| `letters`       | Any `lowercase` or `uppercase` character                                         |
-| `lowercase`     | ASCII characters a-z                                                             |
-| `name`          | `alphanumeric`, `hyphen`, `underscore`, `nonascii`                               |
-| `newline`       | ASCII code 10 (linefeed)                                                         |
-| `nonascii`      | Any non-ASCII character: Unicode codes 160 and above (several bytes in UTF-8)    |
-| `number-sign`   | ASCII code 35                                                                    |
-| `percent-sign`  | ASCII code 37                                                                    |
-| `period`        | ASCII code 46                                                                    |
-| `plus`          | ASCII code 43                                                                    |
-| `printable`     | ASCII codes 32 to 126                                                            |
-| `question-mark` | ASCII code 63                                                                    |
-| `right-paren`   | ASCII code 41                                                                    |
-| `semicolon`     | ASCII code 59                                                                    |
-| `single-quote`  | ASCII code 39                                                                    |
-| `slash`         | Alias of `forward-slash`.                                                        |
-| `tab`           | ASCII code 09                                                                    |
-| `text`          | `printable` or `nonascii` except comma, double quote, square and curly brackets. |
-| `tilde`         | ASCII code 126                                                                   |
-| `underscore`    | ASCII code 95                                                                    |
-| `uppercase`     | ASCII characters A-Z                                                             |
-| `value-text`    | `text` excluding left and right parentheses, number sign, and tilde.             |
-| `vertical-bar`  | ASCII code 124                                                                   |
+| Name | Description |
+| -- | -- |
+| `alphanumeric` | Any `letters` or `digits` character |
+| `ampersand` | ASCII code 38 |
+| `ascii` | Unicode codes 0 to 127 (one byte in UTF-8) |
+| `asterisk` | ASCII code 42 |
+| `at-sign` | ASCII code 64 |
+| `backslash` | ASCII code 92 |
+| `blank` | ASCII code 32 |
+| `caret` | ASCII code 94 |
+| `colon` | ASCII code 58 |
+| `comma` | ASCII code 44 |
+| `digits` | 0-9 |
+| `dollar` | ASCII code 36 |
+| `double-quote` | ASCII code 34 |
+| `equals` | ASCII code 61 |
+| `exclamation` | ASCII code 33 |
+| `forward-slash` | ASCII code 47 |
+| `greater-than` | ASCII code 62 |
+| `hyphen` | ASCII code 45 |
+| `left-paren` | ASCII code 40 |
+| `less-than` | ASCII code 60 |
+| `letters` | Any `lowercase` or `uppercase` character |
+| `lowercase` | ASCII characters a-z |
+| `name` | `alphanumeric`, `hyphen`, `underscore`, `nonascii` |
+| `newline` | ASCII code 10 (linefeed) |
+| `nonascii` | Any non-ASCII character: Unicode codes 160 and above (several bytes in UTF-8) |
+| `number-sign` | ASCII code 35 |
+| `percent-sign` | ASCII code 37 |
+| `period` | ASCII code 46 |
+| `plus` | ASCII code 43 |
+| `printable` | ASCII codes 32 to 126 |
+| `question-mark` | ASCII code 63 |
+| `right-paren` | ASCII code 41 |
+| `semicolon` | ASCII code 59 |
+| `single-quote` | ASCII code 39 |
+| `slash` | Alias of `forward-slash`. |
+| `tab` | ASCII code 09 |
+| `text` | `printable` or `nonascii` except comma, double quote, square and curly brackets. |
+| `tilde` | ASCII code 126 |
+| `underscore` | ASCII code 95 |
+| `uppercase` | ASCII characters A-Z |
+| `value-text` | `text` excluding left and right parentheses, number sign, and tilde. |
+| `vertical-bar` | ASCII code 124 |
 
 <!-- character-sets:end -->
 

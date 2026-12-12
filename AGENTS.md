@@ -35,7 +35,7 @@ CI runs the same checks on every push and PR to `main` (`.github/workflows/`): d
 - **ASCII only** in prose, code, comments, and filenames: `-` not em or en dashes, `->` not arrows, `...` not an ellipsis character, straight quotes. Exception: genuine data (author names, dataset titles, recorded API responses) keeps whatever characters it actually contains.
 - Markdown headers in sentence case: capitalize the first word, proper nouns, and acronyms only (`## Build and validation`, not `## Build and Validation`).
 - Line endings are LF everywhere; `.gitattributes` normalizes on commit and `.vscode/settings.json` on save. Files always end with a newline.
-- Markdown must pass `mdformat --check --wrap no --number`.
+- Markdown must pass `mdformat --check --wrap no --number`. Tables are written without alignment padding (`compact_tables` in `.mdformat.toml`).
 - Use proper heading hierarchy: `#` chapters, `##` sections, `###` subsections.
 
 ## HED annotation conventions

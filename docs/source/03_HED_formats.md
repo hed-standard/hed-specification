@@ -38,7 +38,7 @@ Without the `withStandard` attribute in the header, a schema is considered unpar
 
 #### 3.1.2.2. Merged vs unmerged
 
-A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.2.1. Partnered vs unpartnered](#3121-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form the schema header includes the *unmerged* attribute as shown here for the XML format:
+A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.2.1. Partnered vs unpartnered](#3121-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form, the schema header includes the *unmerged* attribute as shown here for the XML format:
 
 ```xml
 <HED version="2.1.0" library="score" withStandard="8.4.0" unmerged="True">
@@ -46,19 +46,23 @@ A partnered library schema can be saved in two equivalent forms: *merged* or *un
 
 The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent). HED schema loaders MUST automatically load the HED standard schema partner when loading an unmerged partnered library schema. In a merged library schema the schema elements and schema attributes of the library always have the `inLibrary` schema attribute, which distinguishes them from those of the standard schema. These `inLibrary` attributes are removed when a library schema is saved in unmerged form.
 
-A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way. A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. An unmerged partnered library schema MUST NOT have a row with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner. The rows of the libraries in a merge group are combined as described in [3.1.2.4. Partnered combinations](#3124-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
+A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the standard partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way.
+
+A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. An unmerged partnered library schema MUST NOT have a row with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner.
+
+The rows of the libraries in a schema merge group are combined as described in [3.1.2.4. Partnered combinations](#3124-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
 
 #### 3.1.2.3. Merge groups
 
 HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **merge group**.
 
-Merge groups are defined in the schema version specification, not in the schema itself: each namespace has one merge group. The schemas listed in the default namespace (no prefix) form one merge group, and each unique prefix in the version specification designates a distinct merge group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
+Merge groups are defined in the schema version specification, not in the schema itself: each namespace represents one merge group. The schemas listed in the default namespace (no prefix) form one merge group, and each unique prefix in the version specification designates a distinct merge group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
 
 ```json
 "HEDVersion": ["lang_1.1.0", "score_2.1.0", "bc:mouse_1.0.0"]
 ```
 
-indicates for this particular BIDS dataset HED tags from the lang and score HED library schemas can be used without prefix, but tags from mouse must have the `bc:` prefix prepended. The user-selected prefix `bc:` is a namespace prefix. This dataset uses two namespaces (default and `bc:`).
+indicates for this particular BIDS dataset that HED tags from the lang and score HED library schemas can be used without prefix, but tags from mouse must have the `bc:` prefix prepended. The user-selected prefix `bc:` is a namespace prefix. This dataset uses two namespaces (default and `bc:`).
 
 #### 3.1.2.4. Partnered combinations
 
@@ -66,29 +70,29 @@ Combination of different schemas into a single vocabulary can proceed provided t
 
 Loading assumes that each schema in a version specification is itself compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when the specification breaks the version and namespace rules of [3.1.1. Schema versions](#311-schema-versions), or when its schemas break a rule of the following table.
 
-| Topic                 | Rule                                                                                                                                                                                                                                                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Merge groups          | Schemas listed in the same namespace form a single merge group.                                                                                                                                                                                                                                                                                                                      |
-| Merge groups          | Each merge group is resolved independently; the standard schema partners of different merge groups do not have to agree.                                                                                                                                                                                                                                                             |
-| Merge groups          | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order, but what element first generates a conflict depends on the order.                                                                                                                                                                                                      |
-| Merge groups          | A schema cannot be listed twice in the same merge group, in the same or in different versions: two library schemas with the same library name, or two standard schemas, are an error.                                                                                                                                                                                                |
-| Standard partner      | All partnered library schemas in a merge group MUST have the same standard schema partner (the same `withStandard` version). That version is the group partner; in a merge group with no partnered library schema, the group partner is the version of the standard schema listed in the group.                                                                                      |
-| Standard partner      | A standard schema in a merge group is allowed if its version is the same as the group partner; it adds nothing to the merged result.                                                                                                                                                                                                                                                 |
-| Standard partner      | A standard schema in a merge group raises an error if its version differs from the group partner.                                                                                                                                                                                                                                                                                    |
-| Standard partner      | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)).                                                                |
-| Unpartnered schemas   | An unpartnered library schema MUST be alone in its own namespace.                                                                                                                                                                                                                                                                                                                    |
+| Topic | Rule |
+| -- | -- |
+| Merge groups | Schemas listed in the same namespace form a single merge group. |
+| Merge groups | Each merge group is resolved independently; the standard schema partners of different merge groups do not have to agree. |
+| Merge groups | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order, but what element first generates a conflict depends on the order. |
+| Merge groups | A schema cannot be listed twice in the same merge group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same merge group is an error. |
+| Standard partner | All partnered library schemas in a merge group MUST have the same standard schema partner (the same `withStandard` version). That version is the group partner; in a merge group with no partnered library schema, the group partner is the version of the standard schema listed in the group. |
+| Standard partner | A standard schema in a merge group is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
+| Standard partner | A standard schema in a merge group raises an error if its version differs from the group partner. |
+| Standard partner | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). |
+| Unpartnered schemas | An unpartnered library schema MUST be alone in its own namespace. |
 | Element compatibility | A schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute appearing in more than one schema of a merge group MUST have the same attribute values, the same description, and the same ancestor path in each schema. The ancestor path of a unit is its unit class: a unit shared by two schemas MUST be in a unit class of the same name in each. |
-| Element compatibility | For a schema attribute, the schema properties are the attribute values that are compared: two schema attributes with the same name MUST have the same properties.                                                                                                                                                                                                                    |
-| Element compatibility | An element appearing in more than one schema of a merge group MUST either have a `#` child in all of its appearances, or in none of them. When the `#` is present, it MUST have the same attributes in all schemas.                                                                                                                                                                  |
-| Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way.                                                                                                                                                                                                                                                          |
-| Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema.                                                                                          |
-| Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result.                                                                                                                                                                                                  |
-| Auxiliary sections    | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly.                                                                                                                                                                                                                                                          |
-| Auxiliary sections    | New library schema units under an existing unit class are merged if there are no conflicts.                                                                                                                                                                                                                                                                                          |
-| Extra sections        | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library.                                                                          |
-| Extra sections        | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema.                                                                                                                                                                     |
-| Extra sections        | Rows with the same key and different contents in two library schemas of a merge group are a conflict.                                                                                                                                                                                                                                                                                |
-| Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved.                                                                                                                                                                                                                                                    |
+| Element compatibility | For a schema attribute, the schema properties are the attribute values that are compared: two schema attributes with the same name MUST have the same properties. |
+| Element compatibility | An element appearing in more than one schema of a merge group MUST either have a `#` child in all of its appearances, or in none of them. When the `#` is present, it MUST have the same attributes in all schemas. |
+| Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
+| Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
+| Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result. |
+| Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
+| Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
+| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
+| Extra sections | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema. |
+| Extra sections | Rows with the same key and different contents in two library schemas of a merge group are a conflict. |
+| Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved. |
 
 In these rules, names are compared as stated in [3.1.5. Naming conventions](#315-naming-conventions).
 
@@ -100,37 +104,37 @@ HED schemas are versioned using the semantic versioning system and use these rul
 
 Here is a summary of the types of changes that correspond to different levels of changes in the semantic version:
 
-| Change                                                              | Semantic-level |
-| ------------------------------------------------------------------- | -------------- |
-| Major addition to HED functionality                                 | Major          |
-| Tag deleted from schema                                             | Major          |
-| Tag renamed                                                         | Major          |
-| `#` child removed from node                                         | Major          |
-| Schema attribute, value class, or unit modifier removed from schema | Major          |
-| Unit class or unit removed from schema, unless still derivable      | Major          |
-| Schema property removed from schema                                 | Major          |
-| `allowedCharacter` narrowed, so that fewer characters are allowed   | Major          |
-| Other node attribute value changed                                  | Minor          |
-| Inherited attribute change                                          | Minor          |
-| New property added to schema                                        | Minor          |
-| New value class added to schema                                     | Minor          |
-| New unit modifier added to schema                                   | Minor          |
-| New tag added to the schema                                         | Minor          |
-| New attribute added to schema                                       | Minor          |
-| New unit class or unit added to schema                              | Minor          |
-| New unit class added to node                                        | Minor          |
-| Unit or unit class of a node changed or removed                     | Minor          |
-| New value class added to node                                       | Minor          |
-| `#` child added to node                                             | Minor          |
-| Node moved in schema without change in meaning                      | Minor          |
-| Schema element or schema attribute deprecated                       | Minor          |
-| `allowedCharacter` widened, so that more characters are allowed     | Minor          |
-| `allowedCharacter` of a value class that no `#` child uses narrowed | Minor          |
-| Standard schema partner version changed                             | Minor          |
-| Listed unit removed but still derivable (uV)                        | Patch          |
-| Revision of description field in schema                             | Patch          |
-| `suggestedTag` or `relatedTag` value changed                        | Patch          |
-| Correction of wiki syntax such as closing tags                      | Patch          |
+| Change | Semantic-level |
+| -- | -- |
+| Major addition to HED functionality | Major |
+| Tag deleted from schema | Major |
+| Tag renamed | Major |
+| `#` child removed from node | Major |
+| Schema attribute, value class, or unit modifier removed from schema | Major |
+| Unit class or unit removed from schema, unless still derivable | Major |
+| Schema property removed from schema | Major |
+| `allowedCharacter` narrowed, so that fewer characters are allowed | Major |
+| Other node attribute value changed | Minor |
+| Inherited attribute change | Minor |
+| New property added to schema | Minor |
+| New value class added to schema | Minor |
+| New unit modifier added to schema | Minor |
+| New tag added to the schema | Minor |
+| New attribute added to schema | Minor |
+| New unit class or unit added to schema | Minor |
+| New unit class added to node | Minor |
+| Unit or unit class of a node changed or removed | Minor |
+| New value class added to node | Minor |
+| `#` child added to node | Minor |
+| Node moved in schema without change in meaning | Minor |
+| Schema element or schema attribute deprecated | Minor |
+| `allowedCharacter` widened, so that more characters are allowed | Minor |
+| `allowedCharacter` of a value class that no `#` child uses narrowed | Minor |
+| Standard schema partner version changed | Minor |
+| Listed unit removed but still derivable (uV) | Patch |
+| Revision of description field in schema | Patch |
+| `suggestedTag` or `relatedTag` value changed | Patch |
+| Correction of wiki syntax such as closing tags | Patch |
 
 Narrowing `allowedCharacter` is a major change, with one exception: narrowing it for a value class that no `#` child uses is a minor change, because it makes no annotation invalid. A `#` child uses a value class when its `valueClass` attribute names that value class.
 
@@ -154,20 +158,20 @@ HED schema developers usually use `.mediawiki` format for more convenient editin
 
 The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section.
 
-| Order | Section              | Rules                                                                                                     |
-| ----- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| 1     | Header               | [3.1.4.1. The header](#3141-the-header)                                                                   |
-| 2     | Prologue             | [3.1.4.2. The prologue](#3142-the-prologue)                                                               |
-| 3     | Schema               | [3.1.4.3. The schema section](#3143-the-schema-section)                                                   |
-| 4     | Unit classes         | [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)                                           |
-| 5     | Unit modifiers       | [3.1.4.5. Unit modifiers](#3145-unit-modifiers)                                                           |
-| 6     | Value classes        | [3.1.4.6. Value classes](#3146-value-classes)                                                             |
-| 7     | Schema attributes    | [3.1.4.7. Schema attributes](#3147-schema-attributes)                                                     |
-| 8     | Schema properties    | [3.1.4.8. Schema properties](#3148-schema-properties)                                                     |
-| 9     | Epilogue             | [3.1.4.9. The epilogue](#3149-the-epilogue)                                                               |
-| 10    | Sources              | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
-| 11    | Prefixes             | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
-| 12    | External annotations | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
+| Order | Section | Rules |
+| -- | -- | -- |
+| 1 | Header | [3.1.4.1. The header](#3141-the-header) |
+| 2 | Prologue | [3.1.4.2. The prologue](#3142-the-prologue) |
+| 3 | Schema | [3.1.4.3. The schema section](#3143-the-schema-section) |
+| 4 | Unit classes | [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) |
+| 5 | Unit modifiers | [3.1.4.5. Unit modifiers](#3145-unit-modifiers) |
+| 6 | Value classes | [3.1.4.6. Value classes](#3146-value-classes) |
+| 7 | Schema attributes | [3.1.4.7. Schema attributes](#3147-schema-attributes) |
+| 8 | Schema properties | [3.1.4.8. Schema properties](#3148-schema-properties) |
+| 9 | Epilogue | [3.1.4.9. The epilogue](#3149-the-epilogue) |
+| 10 | Sources | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
+| 11 | Prefixes | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
+| 12 | External annotations | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
 
 The names and markers that delimit the sections in each format are given in [A.2.1. Overall file layout](./Appendix_A.md#a21-overall-file-layout) (MediaWiki), [A.3.1. XML file layout](./Appendix_A.md#a31-xml-file-layout), [A.4.1. JSON file layout](./Appendix_A.md#a41-json-file-layout), and [A.5.1. TSV file organization](./Appendix_A.md#a51-tsv-file-organization).
 
@@ -219,12 +223,12 @@ Only the singular version of each unit name is explicitly specified, but the cor
 
 Units may be in one of four forms as designated by their unit type attributes:
 
-| Unit type                     | Unit type attributes           |
-| ----------------------------- | ------------------------------ |
-| SI unit                       | only `SIUnit`                  |
-| SI unit symbol                | both `SIUnit` and `unitSymbol` |
-| unit that is not an SI unit   | no unit type attribute         |
-| symbol that is not an SI unit | only `unitSymbol`              |
+| Unit type | Unit type attributes |
+| -- | -- |
+| SI unit | only `SIUnit` |
+| SI unit symbol | both `SIUnit` and `unitSymbol` |
+| unit that is not an SI unit | no unit type attribute |
+| symbol that is not an SI unit | only `unitSymbol` |
 
 Units appear after the value in annotations. The `unitPrefix` attribute once marked a unit that was written before its value. The attribute and the only unit that carries it, `$`, are deprecated and will be removed in a future major version, and the attribute has no effect on validation: a unit with `unitPrefix` is written after its value like any other unit. Currency values are written with the unit name, as in `5 dollars`.
 
@@ -315,15 +319,15 @@ These sections are written like every other section (see [3.1.4. Schema layout o
 
 The different parts of the HED schema have different rules for the characters and the names that are allowed. The following table gives how the case of each kind of schema name is compared. Two case-insensitive names that differ only in capitalization are the same name, both where the name is defined and where it is used.
 
-| Kind of name     | Case             | Example                                 |
-| ---------------- | ---------------- | --------------------------------------- |
-| Tag (node)       | case-insensitive | `Red` and `red`: one name               |
-| Unit class       | case-insensitive | `timeUnits` and `TimeUnits`: one name   |
-| Value class      | case-insensitive | `textClass` and `TextClass`: one name   |
+| Kind of name | Case | Example |
+| -- | -- | -- |
+| Tag (node) | case-insensitive | `Red` and `red`: one name |
+| Unit class | case-insensitive | `timeUnits` and `TimeUnits`: one name |
+| Value class | case-insensitive | `textClass` and `TextClass`: one name |
 | Schema attribute | case-insensitive | `takesValue` and `takesvalue`: one name |
-| Schema property  | case-insensitive | `boolRange` and `BoolRange`: one name   |
-| Unit             | case-sensitive   | `volt` and `Volt`: two names            |
-| Unit modifier    | case-sensitive   | `m` (milli) and `M` (mega): two names   |
+| Schema property | case-insensitive | `boolRange` and `BoolRange`: one name |
+| Unit | case-sensitive | `volt` and `Volt`: two names |
+| Unit modifier | case-sensitive | `m` (milli) and `M` (mega): two names |
 
 The rules for tags, units, and unit modifiers as they appear in annotations are stated in [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity), [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units), and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
 
@@ -557,22 +561,22 @@ Each column of the table is a parameter of that file. This section states what e
 
 Every tag in the following table MUST NOT be extended and MUST appear in a top-level tag group.
 
-| Tag             | Value | Anchor | Other tags                             | Min groups | Max groups | Timeline only | { } allowed |
-| --------------- | ----- | ------ | -------------------------------------- | ---------- | ---------- | ------------- | ----------- |
-| `Definition`    | yes   | no     | none                                   | 0          | 1          | no            | no          |
-| `Delay`         | yes   | no     | `Duration`, `Onset`, `Offset`, `Inset` | 1          | 1          | yes           | yes         |
-| `Duration`      | yes   | no     | `Delay`                                | 1          | 1          | no            | yes         |
-| `Event-context` | no    | no     | none                                   | 0          | no limit   | yes           | no          |
-| `Inset`         | no    | yes    | `Delay`                                | 0          | 1          | yes           | yes         |
-| `Offset`        | no    | yes    | `Delay`                                | 0          | 0          | yes           | yes         |
-| `Onset`         | no    | yes    | `Delay`                                | 0          | 1          | yes           | yes         |
+| Tag | Value | Anchor | Other tags | Min groups | Max groups | Timeline only | { } allowed |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| `Definition` | yes | no | none | 0 | 1 | no | no |
+| `Delay` | yes | no | `Duration`, `Onset`, `Offset`, `Inset` | 1 | 1 | yes | yes |
+| `Duration` | yes | no | `Delay` | 1 | 1 | no | yes |
+| `Event-context` | no | no | none | 0 | no limit | yes | no |
+| `Inset` | no | yes | `Delay` | 0 | 1 | yes | yes |
+| `Offset` | no | yes | `Delay` | 0 | 0 | yes | yes |
+| `Onset` | no | yes | `Delay` | 0 | 1 | yes | yes |
 
 Tags whose value has two parts:
 
-| Tag          | Value                  | After the name                                                                                                                                                 |
-| ------------ | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Definition` | `name` or `name/#`     | only `#`, present exactly when the definition's contents hold one `#`                                                                                          |
-| `Def`        | `name` or `name/value` | the value of the definition's placeholder, checked against that placeholder tag's value class and units; present exactly when the definition has a placeholder |
+| Tag | Value | After the name |
+| -- | -- | -- |
+| `Definition` | `name` or `name/#` | only `#`, present exactly when the definition's contents hold one `#` |
+| `Def` | `name` or `name/value` | the value of the definition's placeholder, checked against that placeholder tag's value class and units; present exactly when the definition has a placeholder |
 | `Def-expand` | `name` or `name/value` | the value of the definition's placeholder, checked against that placeholder tag's value class and units; present exactly when the definition has a placeholder |
 
 <!-- reserved-tags:end -->

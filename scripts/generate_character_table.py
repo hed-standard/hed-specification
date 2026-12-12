@@ -256,18 +256,13 @@ def check_javascript(data_path):
 
 
 def render_table(data):
-    """Render the markdown table, aligned the way mdformat aligns it."""
+    """Render the markdown table unpadded, the way mdformat with compact_tables writes it."""
     rows = [(f"`{name}`", entry["description"]) for name, entry in data["sets"].items()]
     rows += [(f"`{alias}`", f"Alias of `{target}`.") for alias, target in data["aliases"].items()]
     rows.sort(key=lambda row: row[0])
     header = ("Name", "Description")
-    width_name = max(len(header[0]), *(len(r[0]) for r in rows))
-    width_desc = max(len(header[1]), *(len(r[1]) for r in rows))
-    lines = [
-        f"| {header[0].ljust(width_name)} | {header[1].ljust(width_desc)} |",
-        f"| {'-' * width_name} | {'-' * width_desc} |",
-    ]
-    lines += [f"| {name.ljust(width_name)} | {desc.ljust(width_desc)} |" for name, desc in rows]
+    lines = [f"| {header[0]} | {header[1]} |", "| -- | -- |"]
+    lines += [f"| {name} | {desc} |" for name, desc in rows]
     return "\n".join(lines)
 
 

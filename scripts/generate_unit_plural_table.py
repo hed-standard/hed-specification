@@ -130,7 +130,7 @@ def check_file(data, text):
 def render_table(plurals):
     """Render the markdown table, PAIRS_PER_ROW pairs to a row, reading down each pair of columns.
 
-    The cells are padded the way mdformat pads them, so the generated table passes the format check.
+    The cells are unpadded, the way mdformat with compact_tables writes them, so the generated table passes the format check.
     """
     pairs = [(f"`{name}`", f"`{plural}`") for name, plural in plurals.items()]
     height = -(-len(pairs) // PAIRS_PER_ROW)
@@ -142,12 +142,11 @@ def render_table(plurals):
             position = column * height + index
             row.extend(pairs[position] if position < len(pairs) else ("", ""))
         rows.append(row)
-    widths = [max(len(header[i]), 3, *(len(row[i]) for row in rows)) for i in range(len(header))]
 
     def line(cells):
-        return "| " + " | ".join(cell.ljust(width) for cell, width in zip(cells, widths)) + " |"
+        return "| " + " | ".join(cells) + " |"
 
-    return "\n".join([line(header), line(["-" * width for width in widths])] + [line(row) for row in rows])
+    return "\n".join([line(header), line(["--"] * len(header))] + [line(row) for row in rows])
 
 
 def render_markdown(plurals, text):

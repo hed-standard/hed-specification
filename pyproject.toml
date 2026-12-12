@@ -59,8 +59,8 @@ dev = [
     # Quality/development tools
     "typos>=1.29.0",
     "ruff>=0.8.0",
-    "mdformat>=0.7.0",
-    "mdformat-myst>=0.1.5",
+    "mdformat>=1.0.0",
+    "mdformat-myst>=0.3.0",
 ]
 
 [project.urls]
