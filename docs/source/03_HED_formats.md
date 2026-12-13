@@ -489,6 +489,8 @@ Users are free to choose any namespace name made of ASCII letters (see [3.1.1. S
 
 Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.2.3. Merge groups](#3123-merge-groups)).
 
+A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` is part of the tag's value or extension, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
+
 See [7.5. Library schemas in BIDS](./07_Library_schemas.md#75-library-schemas-in-bids) for an example of how the namespace prefix notation is used in BIDS.
 
 ### 3.2.7. Strings and groups
@@ -601,7 +603,7 @@ See [5.1. Creating definitions](./05_Advanced_annotation.md#51-creating-definiti
 
 #### 3.2.8.2. `Def` and `Def-expand` tags
 
-A definition is used in an annotation as the tag `Def/name`, or `Def/name/value` when the definition has a placeholder. The equivalent expanded forms are the groups `(Def-expand/name, (contents))` and `(Def-expand/name/value, (contents))`, whose inner group holds the definition's contents with the value substituted for the placeholder. The expanded form of a definition that has no contents, such as `(Definition/Anchor1)`, is `(Def-expand/Anchor1)`, a group with no inner group. The value MUST be present in the assembled annotation exactly when the definition has a placeholder, and it is checked as the value of the definition's placeholder tag, with that tag's value class and units: `Def/MyDef/3 Hz`. In a sidecar, the value may itself be a `#` placeholder that is filled in during assembly.
+A definition is used in an annotation as the tag `Def/name`, or `Def/name/value` when the definition has a placeholder. The equivalent expanded forms are the groups `(Def-expand/name, (contents))` and `(Def-expand/name/value, (contents))`, whose inner group holds the definition's contents with the value substituted for the placeholder. The expanded form of a definition that has no contents, such as `(Definition/Anchor1)`, is `(Def-expand/Anchor1)`, a group with no inner group. The value MUST be present in the assembled annotation exactly when the definition has a placeholder, and it is checked as the value of the definition's placeholder tag, with that tag's value class and units: `Def/MyDef/3 Hz`. The `#` in a definition MAY be followed by a unit, as in a sidecar value entry; the value of a `Def` or `Def-expand` tag for that definition is then a number without a unit, and a value with a unit is an error: with `(Definition/Freq/#, (Frequency/# Hz))`, `Def/Freq/3` stands for `Frequency/3 Hz`, while `Def/Freq/3 kHz` and `Def/Freq/3 Hz` are invalid. In a sidecar, the value may itself be a `#` placeholder that is filled in during assembly.
 
 Annotators SHOULD avoid writing `Def-expand` groups: the expanded form is generally created by tools that need the actual tags of a definition's contents during processing. Tools SHOULD be able to transform between the two forms; transforming a `Def` tag into a `Def-expand` group requires the definition, while the reverse does not.
 
