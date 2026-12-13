@@ -355,8 +355,7 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 **b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag); the notes below list the attributes each kind of element may have.\
 **c.** A schema attribute is used in an invalid way, such as an attribute in the table below used where the table says it is invalid.\
 **d.** The pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.\
-**e.** A schema property is used in the schema, but is not defined in the schema properties section.\
-**f.** A `#` placeholder is not the only child of its parent node, or has children of its own.
+**e.** A schema property is used in the schema, but is not defined in the schema properties section.
 
 | Attribute | Invalid Usage Location |
 | -- | -- |
@@ -473,6 +472,13 @@ Library schema errors are specific to library schema. Library schema may also ra
 **a.** A row of the Sources, Prefixes, or External annotations section has an empty value in a required column.
 
 See [A.1.6. Schema sources](./Appendix_A.md#a16-schema-sources), [A.1.7. Schema prefixes](./Appendix_A.md#a17-schema-prefixes), and [A.1.8. External annotations](./Appendix_A.md#a18-external-annotations) for the columns of each section.
+
+#### SCHEMA_PLACEHOLDER_INVALID
+
+**a.** A `#` placeholder is not the only child of its parent node: the parent has another child, which may be a second `#`.\
+**b.** A `#` placeholder has children of its own.
+
+See [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section) for the rule.
 
 #### SCHEMA_RESERVED_INVALID
 

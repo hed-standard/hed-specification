@@ -112,7 +112,7 @@ Error codes are defined only in Appendix B. The chapters and Appendix A state wh
 - ONSETS_UNORDERED (warning): the rows of a timeline table are not in time order.
 - SCHEMA_ATTRIBUTE_INVALID (d): the pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.
 - SCHEMA_ATTRIBUTE_INVALID (e): a schema property is used but is not defined in the properties section.
-- SCHEMA_ATTRIBUTE_INVALID (f): a `#` placeholder is not the only child of its parent node, or has children of its own; the rule is stated in 3.1.4.3.
+- SCHEMA_PLACEHOLDER_INVALID (a, b): a `#` placeholder has another child beside it, which may be a second `#` (a), or has children of its own (b); the rule is stated in 3.1.4.3.
 - TABULAR_INVALID (a-f): repeated, padded or blank column name; padded value in an annotated column; empty line (e); line with a different number of cells than the column-name line (f).
 - SCHEMA_ANNOTATION_INVALID (warning, a-e).
 - SCHEMA_MISSING_EXTRA (warning).
