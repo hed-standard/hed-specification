@@ -137,8 +137,8 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **d.** A schema with a specified name and version cannot be found.\
 **e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same merge group have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
-**g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
-**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
+**g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Version specification](./03_HED_formats.md#311-version-specification)).\
+**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
 **j.** An unpartnered library schema is listed in the same namespace as another schema.
 
@@ -146,9 +146,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
-A version specification that violates any rule of the rule table in [3.1.1.4. Partnered combinations](./03_HED_formats.md#3114-partnered-combinations) is this error.
+A version specification that violates any rule of the rule table in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) is this error.
 
-See [3.1.1.4. Partnered combinations](./03_HED_formats.md#3114-partnered-combinations) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
+See [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
 
 ### SIDECAR_BRACES_INVALID
 
@@ -421,7 +421,7 @@ Note: tag extensions may contain `nonascii` characters.
 **f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
-See [3.1.1.5. Schema version updates](./03_HED_formats.md#3115-schema-version-updates) for the rules.
+See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the rules.
 
 #### SCHEMA_DUPLICATE_NODE
 
@@ -452,7 +452,7 @@ See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 Library schema errors are specific to library schema. Library schema may also raise any of the other schema errors.\
 **a.** The specified library name is not alphabetic or lowercase.\
 **b.** The `withStandard` attribute is used in a header that does not also have the `library` attribute.\
-**c.** The `withStandard` attribute value does not correspond to a valid standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.1. Partnered vs unpartnered](./03_HED_formats.md#3111-partnered-vs-unpartnered)).\
+**c.** The `withStandard` attribute value does not correspond to a valid standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
 **d.** The `rooted` attribute appears in a schema whose header does not have both the `library` and `withStandard` attributes.\
 **e.** In an unmerged schema, a node with the `rooted` attribute is not at the top level; in a merged schema, a node with `rooted=XXX` is not a direct child of `XXX`.\
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
@@ -465,7 +465,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
 **o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.\
-**p.** A merged partnered library schema has a schema element or schema attribute without the `inLibrary` attribute whose name is written with capitalization other than that of its standard schema partner. See [3.1.1.2. Merged vs unmerged](./03_HED_formats.md#3112-merged-vs-unmerged) for the rule.
+**p.** A merged partnered library schema has a schema element or schema attribute without the `inLibrary` attribute whose name is written with capitalization other than that of its standard schema partner. See [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules) for the rule.
 
 #### SCHEMA_MISSING_EXTRA\*
 
