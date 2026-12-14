@@ -14,7 +14,7 @@ HED addresses the problem of vocabulary bloat with **HED library schemas**, whic
 
 ## 7.2. Unpartnered library schemas
 
-HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1. Version specification](./03_HED_formats.md#311-version-specification) and [3.1.1. Version specification](./03_HED_formats.md#311-version-specification) for more detailed explanations of namespaces and merge groups.
+HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces) and [3.1.1.4. Merge groups](./03_HED_formats.md#3114-merge-groups) for more detailed explanations of namespaces and merge groups.
 
 Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
 
