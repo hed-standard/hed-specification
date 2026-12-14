@@ -24,9 +24,9 @@ A HED standard schema version is a string representing a valid [semantic version
 
 A schema version specification may be preceded by a **namespace prefix**: a namespace name followed by a colon (`:`). An example of a schema version specification using a namespace prefix is `"ts:8.4.0"` or `"mystuff:lang_1.2.0"`. A namespace name consists of one or more ASCII letters (`A`-`Z`, `a`-`z`) and nothing else, so `v2` and `my_lib` are not namespace names; a version specification with any other namespace name fails to load. Namespace names are case-insensitive: `ts`, `TS`, and `Ts` are the same namespace, both among the entries of a version specification and between a version specification and the tags of an annotation, so `['ts:8.5.0', 'TS:lang_1.2.0']` lists two schemas in one namespace and `ts:Red` and `TS:Red` are the same tag. If the schema version specification has a namespace prefix, then all tags drawn from that schema MUST appear in any corresponding annotation with that namespace prefix prepended (e.g., `"ts:Sensory-event"` for the `"Sensory-event"` tag in schema `"ts:8.4.0"`). Namespaces allow annotators to use tags from incompatible HED schemas to annotate a dataset.
 
-### 3.1.2. Version combinations
+#### 3.1.1.1. Version combinations
 
-#### 3.1.2.1. Partnered vs unpartnered
+##### 3.1.1.1.1. Partnered vs unpartnered
 
 HED library schemas are of two types: **partnered** and **unpartnered**. A partnered library schema, which has a `withStandard` attribute in its header, is designed to be used with a specific version of the HED standard schema to form a single unified vocabulary. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema. For example, the score library schema version `2.1.0` is partnered with standard schema version `8.4.0` and has the header (in XML format):
 
@@ -36,9 +36,9 @@ HED library schemas are of two types: **partnered** and **unpartnered**. A partn
 
 Without the `withStandard` attribute in the header, a schema is considered unpartnered and MUST be completely self-contained. All current versions of the supported HED library schemas are partnered. A new unpartnered schema is not supported until rules for one are specified (see [7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
 
-#### 3.1.2.2. Merged vs unmerged
+##### 3.1.1.1.2. Merged vs unmerged
 
-A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.2.1. Partnered vs unpartnered](#3121-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form, the schema header includes the *unmerged* attribute as shown here for the XML format:
+A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.1.1.1. Partnered vs unpartnered](#31111-partnered-vs-unpartnered) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form, the schema header includes the *unmerged* attribute as shown here for the XML format:
 
 ```xml
 <HED version="2.1.0" library="score" withStandard="8.4.0" unmerged="True">
@@ -46,13 +46,13 @@ A partnered library schema can be saved in two equivalent forms: *merged* or *un
 
 The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent). HED schema loaders MUST automatically load the HED standard schema partner when loading an unmerged partnered library schema. In a merged library schema the schema elements and schema attributes of the library always have the `inLibrary` schema attribute, which distinguishes them from those of the standard schema. These `inLibrary` attributes are removed when a library schema is saved in unmerged form.
 
-A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the standard partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way.
+A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the standard partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way.
 
 A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. An unmerged partnered library schema MUST NOT have a row with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner.
 
-The rows of the libraries in a schema merge group are combined as described in [3.1.2.4. Partnered combinations](#3124-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
+The rows of the libraries in a schema merge group are combined as described in [3.1.1.1.4. Partnered combinations](#31114-partnered-combinations). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
 
-#### 3.1.2.3. Merge groups
+##### 3.1.1.1.3. Merge groups
 
 HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **merge group**.
 
@@ -64,7 +64,7 @@ Merge groups are defined in the schema version specification, not in the schema 
 
 indicates for this particular BIDS dataset that HED tags from the lang and score HED library schemas can be used without prefix, but tags from mouse must have the `bc:` prefix prepended. The user-selected prefix `bc:` is a namespace prefix. This dataset uses two namespaces (default and `bc:`).
 
-#### 3.1.2.4. Partnered combinations
+##### 3.1.1.1.4. Partnered combinations
 
 Combination of different schemas into a single vocabulary can proceed provided there are no conflicts as governed by the following rules. A specification that violates any of these rules cannot be loaded.
 
@@ -87,19 +87,19 @@ Loading assumes that each schema in a version specification is itself compliant.
 | Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
 | Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
 | Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result. |
-| Element compatibility | A case-insensitive name (see [3.1.5. Naming conventions](#315-naming-conventions)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict; the merged result uses the spelling of the first schema in the version specification that declares the element. |
+| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict; the merged result uses the spelling of the first schema in the version specification that declares the element. |
 | Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
 | Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
-| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
+| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.1.2. Merged vs unmerged](#31112-merged-vs-unmerged)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
 | Extra sections | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema. |
 | Extra sections | Rows with the same key and different contents in two library schemas of a merge group are a conflict. |
 | Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved. |
 
-In these rules, names are compared as stated in [3.1.5. Naming conventions](#315-naming-conventions).
+In these rules, names are compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules).
 
 See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process and examples.
 
-### 3.1.3. Schema version updates
+#### 3.1.1.2. Schema version updates
 
 HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](./02_Terminology.md#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
 
@@ -153,7 +153,7 @@ A schema element or schema attribute that has the `deprecatedFrom` attribute is 
 6. A non-deprecated `#` placeholder MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
 7. A deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
 
-### 3.1.4. Schema layout overview
+### 3.1.2. Schema layout
 
 Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML, or JSON. This section gives the rules that hold in every format; appendix [A. Schema format details](./Appendix_A.md) describes each of the four formats. The HED schema [online tools](https://hedtools.org/hed/schemas) provide an easy way for users to validate schema and convert between formats.
 
@@ -163,34 +163,34 @@ The sections of a HED schema are listed below in the order in which they MUST ap
 
 | Order | Section | Rules |
 | -- | -- | -- |
-| 1 | Header | [3.1.4.1. The header](#3141-the-header) |
-| 2 | Prologue | [3.1.4.2. The prologue](#3142-the-prologue) |
-| 3 | Schema | [3.1.4.3. The schema section](#3143-the-schema-section) |
-| 4 | Unit classes | [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) |
-| 5 | Unit modifiers | [3.1.4.5. Unit modifiers](#3145-unit-modifiers) |
-| 6 | Value classes | [3.1.4.6. Value classes](#3146-value-classes) |
-| 7 | Schema attributes | [3.1.4.7. Schema attributes](#3147-schema-attributes) |
-| 8 | Schema properties | [3.1.4.8. Schema properties](#3148-schema-properties) |
-| 9 | Epilogue | [3.1.4.9. The epilogue](#3149-the-epilogue) |
-| 10 | Sources | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
-| 11 | Prefixes | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
-| 12 | External annotations | [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations) |
+| 1 | Header | [3.1.2.1. The header](#3121-the-header) |
+| 2 | Prologue | [3.1.2.2. The prologue](#3122-the-prologue) |
+| 3 | Schema | [3.1.2.3. The schema section](#3123-the-schema-section) |
+| 4 | Unit classes | [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units) |
+| 5 | Unit modifiers | [3.1.2.5. Unit modifiers](#3125-unit-modifiers) |
+| 6 | Value classes | [3.1.2.6. Value classes](#3126-value-classes) |
+| 7 | Schema attributes | [3.1.2.7. Schema attributes](#3127-schema-attributes) |
+| 8 | Schema properties | [3.1.2.8. Schema properties](#3128-schema-properties) |
+| 9 | Epilogue | [3.1.2.9. The epilogue](#3129-the-epilogue) |
+| 10 | Sources | [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations) |
+| 11 | Prefixes | [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations) |
+| 12 | External annotations | [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations) |
 
 The names and markers that delimit the sections in each format are given in [A.2.1. Overall file layout](./Appendix_A.md#a21-overall-file-layout) (MediaWiki), [A.3.1. XML file layout](./Appendix_A.md#a31-xml-file-layout), [A.4.1. JSON file layout](./Appendix_A.md#a41-json-file-layout), and [A.5.1. TSV file organization](./Appendix_A.md#a51-tsv-file-organization).
 
 The HED tags are defined in the schema section, where the entry for a tag is called a node; the remaining sections specify additional information and behavior.
 
-The name of every schema element other than the `#` placeholder, of every schema attribute, and of every schema property MUST consist of `name` characters (see [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)). The name of a unit or unit modifier MAY also contain the characters that the unit or unit modifier itself declares with the `allowedCharacter` attribute: the unit `m^2` declares `allowedCharacter=caret`. Any other character in such a name is an error. The one exception is the deprecated unit `degree Celsius`, whose name contains a blank (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
+The name of every schema element other than the `#` placeholder, of every schema attribute, and of every schema property MUST consist of `name` characters (see [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)). The name of a unit or unit modifier MAY also contain the characters that the unit or unit modifier itself declares with the `allowedCharacter` attribute: the unit `m^2` declares `allowedCharacter=caret`. Any other character in such a name is an error. The one exception is the deprecated unit `degree Celsius`, whose name contains a blank (see [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units)).
 
-The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.5. Naming conventions](#315-naming-conventions). The corresponding rules for node names and unit names are stated in [3.1.4.3. The schema section](#3143-the-schema-section) and [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules). The corresponding rules for node names and unit names are stated in [3.1.2.3. The schema section](#3123-the-schema-section) and [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 
-If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](#31410-sources-prefixes-and-external-annotations).
+If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
 
 See [Appendix A](./Appendix_A.md) for additional details on format.
 
-#### 3.1.4.1. The header
+#### 3.1.2.1. The header
 
 The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
 
@@ -200,13 +200,13 @@ The header may optionally contain an XSD namespace specification. An unrecognize
 
 See [A.2.2. MediaWiki header](./Appendix_A.md#a22-mediawiki-header) and [A.3.2. XML header](./Appendix_A.md#a32-xml-header) for more detailed information on the MediaWiki and XML header formats, respectively.
 
-#### 3.1.4.2. The prologue
+#### 3.1.2.2. The prologue
 
-The prologue SHOULD contain a concise introduction to the schema and its purpose. Together with [the epilogue](#3149-the-epilogue) section, the contents are used by tools to provide information about the schema to the users.
+The prologue SHOULD contain a concise introduction to the schema and its purpose. Together with [the epilogue](#3129-the-epilogue) section, the contents are used by tools to provide information about the schema to the users.
 
 The prologue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
-#### 3.1.4.3. The schema section
+#### 3.1.2.3. The schema section
 
 The schema section contains the actual vocabulary contents of the schema. Each entry in this section is a *node*: it defines one tag or is the `#` placeholder of a tag that takes a value. The location of a node within the section specifies its relationship to the other nodes of the schema.
 
@@ -218,7 +218,7 @@ The name of each node MUST be unique in the schema, without regard to case: two 
 
 A node that has a `#` child MUST NOT have any other child, and a `#` node has no children.
 
-#### 3.1.4.4. Unit classes and units
+#### 3.1.2.4. Unit classes and units
 
 A unit class is an attribute of a `#` schema placeholder node. A placeholder MUST NOT have more than one unit class; a `unitClass` attribute listing several unit classes is an error. A placeholder with a unit class MUST have `valueClass=numericClass` as its only value class, because a value with units is a number to be converted; a unit class on a placeholder with any other value class, with several value classes, or with none, is likewise an error. A schema MAY define the pseudo unit class `anyUnits`, which lists no units and has no `defaultUnits`; a placeholder with `unitClass=anyUnits` accepts a unit from any unit class of the schema, listed or derived, and, when that unit has a `conversionFactor`, its value converts to the default units of the class that unit belongs to; otherwise conversion is undefined, as for any unit without a factor. A value on such a placeholder MAY be written without a unit: it is then valid as a plain number with no default unit and no conversion; unlike `Delay` and `Duration`, whose bare numbers are in the default unit `s`, it has no default unit. When a unit string resolves in more than one unit class, the class that lists it outright wins over a class that only derives it (`dB` is the decibel of `intensityUnits`, not `d` + `B` of `memorySizeUnits`); a string that two classes derive and none lists is a schema error ([SCHEMA_DUPLICATE_NODE](./Appendix_B.md#schema_duplicate_node) c), and `anyUnits` with units or `defaultUnits` is a schema error ([SCHEMA_ATTRIBUTE_INVALID](./Appendix_B.md#schema_attribute_invalid) d). The unit class definition section specifies the allowed unit classes for the schema as well as the associated units that can be used with tags that take values.
 
@@ -237,11 +237,11 @@ Units appear after the value in annotations. The `unitPrefix` attribute once mar
 
 If the `SIUnit`, `unitSymbol`, or `unitPrefix` attribute appears in a section other than the unit class definition section of the schema, an error occurs. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for additional details and a listing.
 
-**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute, or from the plural of such a unit name, by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.4.5. Unit modifiers](#3145-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names MUST contain only valid `name` characters. Any other character is invalid.
+**Unit names and unit symbols are case-sensitive and MUST NOT contain blanks. A unit in an annotation MUST be a unit listed in the schema, the plural of a listed unit name, or a form derived from a listed unit that has the `SIUnit` attribute, or from the plural of such a unit name, by prepending an SI unit modifier (for a compound unit, one modifier per component; see [3.1.2.5. Unit modifiers](#3125-unit-modifiers)), with the case of the unit and of the modifier exactly as listed. `Feet`, `Milliseconds`, and `MS` are invalid.** The deprecated unit `degree Celsius`, listed since before this rule, is the one legacy exception: its name contains a blank. It MAY still be written in an annotation, where the unit is everything after the first blank: `Temperature/3 degree Celsius` is valid with a deprecation warning. Unit class names MUST contain only valid `name` characters. Any other character is invalid.
 
 A unit class MUST NOT list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; such a unit is derived, not listed. For example, `uV` is `u` + `V` and is not listed once `V` has `SIUnit`. A violation is an error. A unit name MUST appear at most once in a schema, compared exactly as written, whether in one unit class or in two; a violation is an error. Units whose names differ only in case are different units, and a schema MAY list both (`volt` and `Volt`), in one unit class or in two. See appendix [A.1.1. Unit classes and units](./Appendix_A.md#a11-unit-classes-and-units) for the units of HED `8.5.0`.
 
-#### 3.1.4.5. Unit modifiers
+#### 3.1.2.5. Unit modifiers
 
 The unit modifier definition section lists the SI unit multiples and submultiples that are allowed to be prepended to units that have the `SIUnit` schema attribute.
 
@@ -262,7 +262,7 @@ If a `SIUnitModifier` or `SIUnitSymbolModifier` attribute appears in a section o
 
 See appendix [A.1.2. Unit modifiers](./Appendix_A.md#a12-unit-modifiers) for additional details and a listing of values for the standard schema.
 
-#### 3.1.4.6. Value classes
+#### 3.1.2.6. Value classes
 
 The value class definition section specifies rules for the values that are substituted for placeholders (`#`). Examples are special characters that are allowed for numeric values or dates. Placeholders that have no `valueClass` attributes are assumed to take `textClass` values.
 
@@ -270,7 +270,7 @@ See appendix [A.1.3. Value classes](./Appendix_A.md#a13-value-classes) for addit
 
 Value class names MUST contain only valid `name` characters.
 
-#### 3.1.4.7. Schema attributes
+#### 3.1.2.7. Schema attributes
 
 The schema attributes section defines the schema attributes that may be assigned to the schema elements: nodes, unit classes, units, unit modifiers, and value classes.
 
@@ -280,19 +280,19 @@ The value of a schema attribute MUST satisfy the rule for that attribute; a viol
 
 01. `allowedCharacter`: a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there, or a single character.
 02. `conversionFactor`: a positive number.
-03. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
+03. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units)).
 04. `isPartOf`, `relatedTag`, and `suggestedTag`: an existing tag of the schema, or of the merged schema for a partnered library schema.
-05. `deprecatedFrom`: as stated in [3.1.3. Schema version updates](#313-schema-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
+05. `deprecatedFrom`: as stated in [3.1.1.2. Schema version updates](#3112-schema-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
 06. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
-07. `unitClass`: a unit class defined in the schema, or in the merged schema for a partnered library schema, under the further rules of [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+07. `unitClass`: a unit class defined in the schema, or in the merged schema for a partnered library schema, under the further rules of [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
-09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)).
+09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.1.1.2. Merged vs unmerged](#31112-merged-vs-unmerged)).
 10. `rooted`: as stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged) ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)).
-11. A schema attribute that has the `boolRange` property: no value in the `.mediawiki`, `.xml`, and TSV formats (see [3.1.4.8. Schema properties](#3148-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`. In the JSON format, where every attribute is a key with a value, the attribute is written with the JSON value `true` (`"takesValue": true`).
+11. A schema attribute that has the `boolRange` property: no value in the `.mediawiki`, `.xml`, and TSV formats (see [3.1.2.8. Schema properties](#3128-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`. In the JSON format, where every attribute is a key with a value, the attribute is written with the JSON value `true` (`"takesValue": true`).
 
 See appendices [A.1.4. Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for additional details and a listing for the standard schema.
 
-#### 3.1.4.8. Schema properties
+#### 3.1.2.8. Schema properties
 
 The schema properties section lists the allowed properties of the schema attributes. These properties help tools validate certain requirements directly based on the HED schema rather than on a hard-coded implementation. A property that is used on a schema attribute MUST be defined in the schema properties section; otherwise an error occurs.
 
@@ -304,21 +304,21 @@ A schema attribute may have multiple domain properties, indicating that the attr
 
 See [A.1.4 Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for information and a listing of schema attributes and their respective properties.
 
-#### 3.1.4.9. The epilogue
+#### 3.1.2.9. The epilogue
 
 The epilogue SHOULD give license information, acknowledgments, and references.
 
 The epilogue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
-#### 3.1.4.10. Sources, prefixes, and external annotations
+#### 3.1.2.10. Sources, prefixes, and external annotations
 
-The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document do not pass schema compliance, but they can still be loaded (see [3.1.2.4. Partnered combinations](#3124-partnered-combinations)).
+The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document do not pass schema compliance, but they can still be loaded (see [3.1.1.1.4. Partnered combinations](#31114-partnered-combinations)).
 
 The purpose of these sections is to provide a mechanism for HED to link to external sources including other ontologies. The sources section defines external sources with links, the prefixes section defines the prefixes of the external ontologies and vocabularies, and the external annotations provide the ID links to actual UUIDs within the resources specified in the sources.
 
-These sections are written like every other section (see [3.1.4. Schema layout overview](#314-schema-layout-overview)). See [A.2.5. MediaWiki sections after the schema section](./Appendix_A.md#a25-mediawiki-sections-after-the-schema-section), [A.3.5. XML sections after the schema section](./Appendix_A.md#a35-xml-sections-after-the-schema-section), [A.4.5. JSON sections after the schema section](./Appendix_A.md#a45-json-sections-after-the-schema-section), and [A.5.11. TSV sources, prefixes, and annotations](./Appendix_A.md#a511-tsv-sources-prefixes-and-annotations) for specific format details.
+These sections are written like every other section (see [3.1.2. Schema layout](#312-schema-layout)). See [A.2.5. MediaWiki sections after the schema section](./Appendix_A.md#a25-mediawiki-sections-after-the-schema-section), [A.3.5. XML sections after the schema section](./Appendix_A.md#a35-xml-sections-after-the-schema-section), [A.4.5. JSON sections after the schema section](./Appendix_A.md#a45-json-sections-after-the-schema-section), and [A.5.11. TSV sources, prefixes, and annotations](./Appendix_A.md#a511-tsv-sources-prefixes-and-annotations) for specific format details.
 
-### 3.1.5. Naming conventions
+### 3.1.3. Schema naming rules
 
 The different parts of the HED schema have different rules for the characters and the names that are allowed. The following table gives how the case of each kind of schema name is compared. Two case-insensitive names that differ only in capitalization are the same name, both where the name is defined and where it is used.
 
@@ -332,11 +332,11 @@ The different parts of the HED schema have different rules for the characters an
 | Unit | case-sensitive | `volt` and `Volt`: two names |
 | Unit modifier | case-sensitive | `m` (milli) and `M` (mega): two names |
 
-The rules for tags, units, and unit modifiers as they appear in annotations are stated in [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity), [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units), and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
+The rules for tags, units, and unit modifiers as they appear in annotations are stated in [3.2.3. Tag case-sensitivity](#323-tag-case-sensitivity), [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units), and [3.1.2.5. Unit modifiers](#3125-unit-modifiers).
 
-#### 3.1.5.1. Node elements
+#### 3.1.3.1. Node elements
 
-Schema designers and users that extend HED schema or develop library schema will be mainly concerned with nodes (tag terms) found in the schema section. The names of these elements MUST consist of `name` characters (see [3.1.4.3. The schema section](#3143-the-schema-section)).
+Schema designers and users that extend HED schema or develop library schema will be mainly concerned with nodes (tag terms) found in the schema section. The names of these elements MUST consist of `name` characters (see [3.1.2.3. The schema section](#3123-the-schema-section)).
 
 Other conventions and requirements for the contents of schema node elements are as follows:
 
@@ -350,11 +350,11 @@ class: tip
 4. Schema descriptions may include only `text` characters and the comma, and MUST NOT contain `newline`.
 ```
 
-#### 3.1.5.2. Epilogue and prologue
+#### 3.1.3.2. Epilogue and prologue
 
-The characters allowed in the epilogue and prologue are given in [3.1.4.2. The prologue](#3142-the-prologue) and [3.1.4.9. The epilogue](#3149-the-epilogue); new lines are preserved.
+The characters allowed in the epilogue and prologue are given in [3.1.2.2. The prologue](#3122-the-prologue) and [3.1.2.9. The epilogue](#3129-the-epilogue); new lines are preserved.
 
-#### 3.1.5.3. Naming in other blocks
+#### 3.1.3.3. Naming in other blocks
 
 The names of schema attributes, schema properties, unit classes, and value classes SHOULD start with a lower case letter, with the remainder in camel case.
 
@@ -366,7 +366,7 @@ Units and unit modifiers follow the naming conventions of the units they represe
 
 Users MUST provide the version of the HED schema they are using when creating an annotation.
 
-Deprecated schema elements are defined in [3.1.3. Schema version updates](#313-schema-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
+Deprecated schema elements are defined in [3.1.1.2. Schema version updates](#3112-schema-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
 
 ### 3.2.1. Vocabulary organization
 
@@ -394,7 +394,7 @@ A **HED tag** is a term in the HED vocabulary identified by a path consisting of
 
 Valid HED tags do not have leading or trailing forward slashes (`/`). A HED tag path MUST NOT have consecutive forward slashes. A blank MUST NOT appear directly before or after a forward slash of the tag path, including the slashes of a tag extension and the slash that begins a value (for `Definition`, `Def` and `Def-expand`, also the slash before the second part of the value): `Event/ Sensory-event`, `Label/ abc` and, in a sidecar, `Label/ #` are invalid. A slash inside a value is part of the value, and the blanks next to it are judged by the rules for the value's class: `Description/left / right` is valid.
 
-Because node names are unique in the schema (see [3.1.4.3. The schema section](#3143-the-schema-section)), the user may specify as much of the path to the root as desired when using the tag in annotation.
+Because node names are unique in the schema (see [3.1.2.3. The schema section](#3123-the-schema-section)), the user may specify as much of the path to the root as desired when using the tag in annotation.
 
 The full path version is referred to as **long form**, and the version with only the final tag element (excluding placeholder) is called **short form**.
 
@@ -419,7 +419,7 @@ Although by convention tag terms start with a capital letter with the remainder 
 
 The value that replaces a `#` placeholder is not part of this rule: a value is compared exactly as written. `Label/abc` and `label/abc` are the same tag expression, whereas `Label/abc` and `Label/ABC` are different. The value that follows a definition name, as in `Def/MyDef/abc`, is such a value.
 
-Units and unit modifiers are matched with their case preserved, as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units) and [3.1.4.5. Unit modifiers](#3145-unit-modifiers).
+Units and unit modifiers are matched with their case preserved, as stated in [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units) and [3.1.2.5. Unit modifiers](#3125-unit-modifiers).
 
 ### 3.2.4. Tags that take values
 
@@ -431,7 +431,7 @@ A tag MUST NOT end at a schema node that has the `requireChild` schema attribute
 
 A placeholder or its direct parent tag MUST NOT be extended in any other way. Thus, tags that have placeholder children cannot be extended even if they inherit an `extensionAllowed` attribute from an ancestor. The parsers treat any child of these tags as a value substituted for the placeholder rather than as a tag extension.
 
-If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
+If a `unitClass` is specified as an attribute of the `#` node, then the units specified MUST be valid units for that `unitClass`. A `#` node has at most one unit class, and its unit string is checked as stated in [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 
 The characters that may be used in the value that replaces the `#` placeholder MUST be in the union of the values allowed by the `valueClass` attributes of the `#` node. When units are given, the number and the unit, on either side of the blank, are checked separately: the number against its value classes and the unit against its unit class. A unit's `allowedCharacter` attribute applies to the unit only, never to the value: `Area/3 m^2` is valid, while `Area/3^2 m^2` is VALUE_INVALID.
 
@@ -478,7 +478,7 @@ A reserved tag (see [3.2.8. Reserved tags](#328-reserved-tags)) MUST NOT be exte
 - `Item/Blech/#`, `Item/#`, and `Item/Blech/#/Foo` are errors: `#` cannot be an extension (rule 5).
 - `Age/3` is the tag `Age` with the value `3`, not an extension: `Age` has a `#` child, so any child of `Age` is a value (see [3.2.4. Tags that take values](#324-tags-that-take-values)). For the same reason `Age/Blech` is not an extension: `Blech` is a value of `Age`, and is an error because the value of `Age` must be numeric.
 
-Tag extensions SHOULD follow the same naming conventions as those for schema nodes. See [3.1.5. Naming conventions](#315-naming-conventions) for more information about HED naming conventions. No warning is issued for an extension that does not follow the convention.
+Tag extensions SHOULD follow the same naming conventions as those for schema nodes. See [3.1.3. Schema naming rules](#313-schema-naming-rules) for more information about HED naming conventions. No warning is issued for an extension that does not follow the convention.
 
 Users SHOULD NOT use tag extension unless necessary for their application, as this breaks the commonality among annotations across datasets. Please open an [issue](https://github.com/hed-standard/hed-schemas/issues) proposing that the new term be added to the schema in question, if you think the term would be useful to other users.
 
@@ -490,7 +490,7 @@ Users may select tags from multiple schemas, but additional schemas MUST be incl
 
 Users are free to choose any namespace name made of ASCII letters (see [3.1.1. Schema versions](#311-schema-versions)) and associate it with a specific schema in the HED version specification. The namespace prefix is that name followed by a colon (e.g., `sc:`); the rules for writing it on the tags of the associated schema are stated in [3.1.1. Schema versions](#311-schema-versions). The namespace name and its prefix are chosen per dataset and are not part of any schema; they are an import mechanism, like `import pandas as pd` in Python, and the same schema may be given a different prefix in another dataset.
 
-Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.2.3. Merge groups](#3123-merge-groups)).
+Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.1.1.3. Merge groups](#31113-merge-groups)).
 
 A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` does not end a prefix: it is a character of the tag's value or extension, and the character rules for that part apply. A value MAY contain a colon where its value class allows it, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. An extension term MUST contain only `name` characters (see [3.2.5. Tag extensions](#325-tag-extensions)), so `Item/Blech:Foo` is an invalid extension, not a tag with a prefix. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
 

@@ -10,9 +10,9 @@ This section describes the auxiliary sections of the HED schema, which specify t
 
 ### A.1.1. Unit classes and units
 
-Unit classes allow annotators to express the units of values in a consistent way. The rules for unit classes, for the pseudo unit class `anyUnits`, and for plurals are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units); the plurals are listed in the table at the end of this section.
+Unit classes allow annotators to express the units of values in a consistent way. The rules for unit classes, for the pseudo unit class `anyUnits`, and for plurals are stated in [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units); the plurals are listed in the table at the end of this section.
 
-Which units take SI unit modifiers, and which modifiers each takes, is stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers).
+Which units take SI unit modifiers, and which modifiers each takes, is stated in [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers).
 
 Note that some units such as byte are designated as SI units, although they are not part of the SI standard. However, they follow the same rules for unit modifiers as do SI units.
 
@@ -101,7 +101,7 @@ header-rows: 1
   - g*, gram, pound, lb
 ```
 
-The deprecated `degree Celsius` (`deprecatedFrom=8.2.0`) contains a blank and so predates the rule that unit names contain none. An annotation that uses it is valid with a deprecation warning (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)); use `degree-Celsius` or `oC` instead.
+The deprecated `degree Celsius` (`deprecatedFrom=8.2.0`) contains a blank and so predates the rule that unit names contain none. An annotation that uses it is valid with a deprecation warning (see [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units)); use `degree-Celsius` or `oC` instead.
 
 The table below gives the plural of each unit name that has one. It is generated from the unit plurals file described in [A.8. Unit plurals file](#a8-unit-plurals-file). The table covers the unit names of every released schema, so it has a row for `Volt`, which is a unit name of standard schemas `8.1.0` and `8.2.0` only. It has no row for `uV`, which standard schemas `8.3.0` and `8.4.0` list as a unit name, and none for the deprecated `degree Celsius`.
 
@@ -380,9 +380,9 @@ header-rows: 1
 
 #### A.1.4.1. allowedCharacter
 
-The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character MUST have a separate `allowedCharacter` attribute entry in the schema.
+The `allowedCharacter` attribute specifies individual characters or character groups that are allowed in the values of a value class, or in the name of a unit or unit modifier that declares it (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)). This attribute determines what characters can be used when values are substituted for placeholders or when units are specified. Each allowed character MUST have a separate `allowedCharacter` attribute entry in the schema.
 
-A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The names a value class declares define the characters its values may contain.
+A name is a row of the table in [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions), an alias listed there (`slash` for `forward-slash`), or a single character, which names itself. The rule for its value is stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes). The names a value class declares define the characters its values may contain.
 
 For example, the `numericClass` value class includes `allowedCharacter` entries for `digits`, `E`, `e`, `plus`, `hyphen`, and `period` to support scientific notation and signed decimal numbers. The union of all `allowedCharacter` values for a value class defines the complete set of permissible characters.
 
@@ -392,15 +392,15 @@ The `annotation` attribute attaches a property from an external ontology or voca
 
 #### A.1.4.3. conversionFactor
 
-The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
+The `conversionFactor` attribute of a unit is the factor by which a value expressed in that unit is multiplied to convert it to the default units of its unit class; the `conversionFactor` of a unit modifier is the factor the modifier contributes. This attribute was added to enable automatic unit conversion in tools and analyses. The rule for its value is stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes). For example, `minute` has `conversionFactor=60` because 2 minutes x 60 = 120 seconds, the default unit of `timeUnits`. A modifier's factor multiplies the unit's factor: `Duration/300 ms` converts as 300 x 0.001 (`m`) x 1.0 (`s`) = 0.3 s. For compound units the modifier factors are raised to the component exponents; see [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers). When a unit has no `conversionFactor` (in HED `8.5.0`: `month`, `year`, `euro`, `point`, `candela`, `cd`), conversion to default units is undefined, and tools MUST NOT treat such a value as already being in default units. The exception for standard schema `8.0.0`, whose units carry no `conversionFactor`, is in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions). This attribute is particularly useful for units within the same physical dimension but with different scales (e.g., meters, feet, inches).
 
 #### A.1.4.4. defaultUnits
 
-The `defaultUnits` attribute specifies which unit SHOULD be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. The rules for its value are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates).
+The `defaultUnits` attribute specifies which unit SHOULD be assumed when a value is provided without explicit units for a placeholder that has a `unitClass` attribute. This attribute is applied to unit classes rather than individual tags. For example, the `timeUnits` class has the attribute `defaultUnits=s` (seconds). When a user provides a tag like `Duration/3` without units, tools interpret this as `Duration/3 s` because the `Duration` tag's `#` placeholder has `unitClass=timeUnits`, which has `defaultUnits=s`. This feature improves annotation convenience while maintaining unambiguous interpretation. The `defaultUnits` attribute does not affect the validation of annotation values, but may be used by downstream tools; the attribute value itself is checked during schema validation as described next. The value MAY be a derived form of a listed unit rather than a listed unit: HED `8.5.0` has `defaultUnits=mA` for `currentUnits`, which lists only `ampere` and `A`, and likewise `uV`, `mW`, and `kOhm`; tools resolve such a value with the same modifier rules as annotation units. The rules for its value are stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes) and [3.1.1.2. Schema version updates](./03_HED_formats.md#3112-schema-version-updates).
 
 #### A.1.4.5. deprecatedFrom
 
-The `deprecatedFrom` attribute indicates that a schema element is deprecated (no longer recommended for use). Its value is the last released schema version in which the element was not deprecated; the element is deprecated in every later version. For example, `$` carries `deprecatedFrom=8.4.0` in HED `8.5.0`, and `degree Celsius` carries `deprecatedFrom=8.2.0` from `8.3.0` on. Since `deprecatedFrom` can be applied to a schema element of any kind and to a schema attribute, it provides a comprehensive deprecation mechanism. Deprecated elements remain in the schema for backward compatibility; the rules they must satisfy are stated in [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates).
+The `deprecatedFrom` attribute indicates that a schema element is deprecated (no longer recommended for use). Its value is the last released schema version in which the element was not deprecated; the element is deprecated in every later version. For example, `$` carries `deprecatedFrom=8.4.0` in HED `8.5.0`, and `degree Celsius` carries `deprecatedFrom=8.2.0` from `8.3.0` on. Since `deprecatedFrom` can be applied to a schema element of any kind and to a schema attribute, it provides a comprehensive deprecation mechanism. Deprecated elements remain in the schema for backward compatibility; the rules they must satisfy are stated in [3.1.1.2. Schema version updates](./03_HED_formats.md#3112-schema-version-updates).
 
 A validator issues a warning when an annotation uses a deprecated element (see [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules)).
 
@@ -416,15 +416,15 @@ A `hedId` value is the prefix `HED_` followed by a 7 digit integer. The standard
 
 #### A.1.4.8. inLibrary
 
-The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Its treatment when the schemas of a merge group are combined is stated in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations). The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)).
+The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Its treatment when the schemas of a merge group are combined is stated in [3.1.1.1.4. Partnered combinations](./03_HED_formats.md#31114-partnered-combinations). The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged)).
 
 #### A.1.4.9. isPartOf
 
-The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The rule for its value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
+The `isPartOf` attribute indicates a hierarchical or compositional relationship where the current tag is semantically considered part of another tag. This attribute helps define ontological relationships beyond the structural hierarchy of the schema tree. The rule for its value is stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes). This relationship can be used by tools for semantic reasoning and for identifying related concepts that may not share a direct parent-child relationship in the schema tree structure.
 
 #### A.1.4.10. relatedTag
 
-The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The rules for its value are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates). This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. The relationship is informational and does not impose validation constraints on annotations.
+The `relatedTag` attribute specifies a HED tag that is closely related to the current tag. The rules for its value are stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes) and [3.1.1.2. Schema version updates](./03_HED_formats.md#3112-schema-version-updates). This attribute helps tagging tools provide context and suggestions to users by identifying semantically related concepts. For example, tags describing related sensory modalities or complementary experimental conditions might reference each other. The relationship is informational and does not impose validation constraints on annotations.
 
 #### A.1.4.11. requireChild
 
@@ -440,19 +440,19 @@ The `rooted` attribute specifies where a library schema node is placed in the st
 
 #### A.1.4.14. SIUnit
 
-The `SIUnit` attribute indicates that a unit is an International System of Units (SI) unit and can be modified with SI unit prefixes (multiples and sub-multiples). Units with this attribute can be combined with modifiers like `kilo`, `mega`, `milli`, `micro`, etc. Which modifiers it takes is stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers) (`second` becomes `kilosecond`, `s` becomes `ks`). A compound unit such as `m-per-s^2` with `SIUnit` takes one modifier on each component; see [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers). The attribute enables consistent expression of scaled measurements.
+The `SIUnit` attribute indicates that a unit is an International System of Units (SI) unit and can be modified with SI unit prefixes (multiples and sub-multiples). Units with this attribute can be combined with modifiers like `kilo`, `mega`, `milli`, `micro`, etc. Which modifiers it takes is stated in [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers) (`second` becomes `kilosecond`, `s` becomes `ks`). A compound unit such as `m-per-s^2` with `SIUnit` takes one modifier on each component; see [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers). The attribute enables consistent expression of scaled measurements.
 
 #### A.1.4.15. SIUnitModifier
 
-The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. A unit name with such a modifier takes its plural as stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units): `kiloseconds` and `kilosecond` are both valid.
+The `SIUnitModifier` attribute identifies a unit modifier that can be applied to SI base units (those with the `SIUnit` attribute but not the `unitSymbol` attribute). These modifiers represent powers of 10 for scaling units and include prefixes like `kilo` (10^3), `mega` (10^6), `milli` (10^-3), and `micro` (10^-6). For example, the modifier `kilo` with `SIUnitModifier` can be applied to `second` to create `kilosecond`. A unit name with such a modifier takes its plural as stated in [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units): `kiloseconds` and `kilosecond` are both valid.
 
 #### A.1.4.16. SIUnitSymbolModifier
 
-The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Their case and the plurals of the units they modify follow [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers) and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
+The `SIUnitSymbolModifier` attribute identifies a unit modifier that can be applied to SI unit symbols (units with both `SIUnit` and `unitSymbol` attributes). These are single-letter or abbreviated prefix symbols such as `k` (kilo), `M` (mega), `m` (milli), and `u` (micro). For example, the modifier `k` can be applied to the unit symbol `s` to create `ks` (kiloseconds). Their case and the plurals of the units they modify follow [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers) and [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).
 
 #### A.1.4.17. suggestedTag
 
-The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The rules for its values are stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes) and [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements.
+The `suggestedTag` attribute specifies one or more HED tags that tagging tools might suggest to users when the current tag is used. The rules for its values are stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes) and [3.1.1.2. Schema version updates](./03_HED_formats.md#3112-schema-version-updates). This attribute is intended to help annotators by prompting them to consider related tags that often co-occur or provide complementary information. For example, a sensory event tag might suggest task-related tags. Suggested tags are informational hints for tools and do not impose validation requirements.
 
 #### A.1.4.18. tagGroup
 
@@ -472,19 +472,19 @@ The `unique` attribute marks a tag that appears at most once in an assembled ann
 
 #### A.1.4.22. unitClass
 
-The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. Its value is the name of a unit class, such as `timeUnits`, `physicalLengthUnits`, or `frequencyUnits`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
+The `unitClass` attribute specifies which unit class the value of a placeholder (`#`) node can belong to. Its value is the name of a unit class, such as `timeUnits`, `physicalLengthUnits`, or `frequencyUnits`; the rule for the value is stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes). The further rules for the attribute, including the pseudo unit class `anyUnits`, are stated in [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units). When a `unitClass` is specified, the value substituted for the placeholder may include units from that class, and validators will check that any units provided are valid members of the specified unit class. The `unitClass` attribute can only be applied to `#` placeholder nodes.
 
 #### A.1.4.23. unitPrefix
 
-The `unitPrefix` attribute marked a unit that was written before its value rather than after it, as in `$ 50`. The attribute and the only unit that carries it, `$`, are deprecated, and the attribute has no effect on validation: every unit is written after its value (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)).
+The `unitPrefix` attribute marked a unit that was written before its value rather than after it, as in `$ 50`. The attribute and the only unit that carries it, `$`, are deprecated, and the attribute has no effect on validation: every unit is written after its value (see [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units)).
 
 #### A.1.4.24. unitSymbol
 
-The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Their case and plurals follow [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units). The modifiers a unit symbol takes are stated in [3.1.4.5. Unit modifiers](./03_HED_formats.md#3145-unit-modifiers).
+The `unitSymbol` attribute indicates that a unit represents an abbreviated symbolic form rather than a full unit name. Unit symbols are typically single letters or short abbreviations (e.g., `s` for second, `m` for meter, `Hz` for hertz) and follow international conventions. Their case and plurals follow [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units). The modifiers a unit symbol takes are stated in [3.1.2.5. Unit modifiers](./03_HED_formats.md#3125-unit-modifiers).
 
 #### A.1.4.25. valueClass
 
-The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. Its value is the name of a value class, such as `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, or `posixPath`; the rule for the value is stated in [3.1.4.7. Schema attributes](./03_HED_formats.md#3147-schema-attributes). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
+The `valueClass` attribute specifies the type of value that can be substituted for a placeholder (`#`) node. Its value is the name of a value class, such as `numericClass`, `textClass`, `nameClass`, `dateTimeClass`, or `posixPath`; the rule for the value is stated in [3.1.2.7. Schema attributes](./03_HED_formats.md#3127-schema-attributes). Each value class defines a set of allowed characters and format requirements. Multiple `valueClass` attributes may be applied to a placeholder that has no unit class (see [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units)), and tools validate the substituted value against the union of allowed characters from all specified value classes. If no `valueClass` is specified, the placeholder is assumed to take `textClass` values. The `valueClass` attribute can only be applied to `#` placeholder nodes.
 
 ### A.1.5. Schema properties
 
@@ -566,7 +566,7 @@ Schema sources are the targets of `dc:source` annotations ([A.1.4.2. annotation]
 - **`link`**: A URL pointing to the source resource
 - **`description`**: A brief explanation of how the source was used or its relevance
 
-The section is required in every schema (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)). The names that each file format gives these components are in [A.2.5.7. Schema sources](#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](#a357-schema-sources) (XML), [A.4.5.6. Schema sources](#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](#a5111-sources-file) (TSV).
+The section is required in every schema (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)). The names that each file format gives these components are in [A.2.5.7. Schema sources](#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](#a357-schema-sources) (XML), [A.4.5.6. Schema sources](#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](#a5111-sources-file) (TSV).
 
 ### A.1.7. Schema prefixes
 
@@ -582,7 +582,7 @@ Each prefix entry has three required components (an empty component is reported 
 
 Common prefixes in HED schemas include Dublin Core (`dc:`), RDF Schema (`rdfs:`), OWL (`owl:`), Friend-of-a-Friend (`foaf:`), and domain-specific ontologies like NCI Thesaurus (`ncit:`) and the Gene Ontology (`obogo:`). The schema prefixes enable HED to participate in the broader linked data ecosystem and support semantic web applications.
 
-The section is required in every schema (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)). The prefixes are used in `annotation` attribute values. A library schema may add rows of its own to this section; [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged) says how they are combined with the rows of its standard schema partner.
+The section is required in every schema (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)). The prefixes are used in `annotation` attribute values. A library schema may add rows of its own to this section; [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged) says how they are combined with the rows of its standard schema partner.
 
 ### A.1.8. External annotations
 
@@ -606,7 +606,7 @@ External annotations serve multiple purposes:
 
 The external annotations section works in conjunction with the schema prefixes section. Tools can use external annotations to generate rich metadata, export schemas to RDF/OWL formats, and integrate HED with broader ontology frameworks.
 
-The section is required in every schema (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)).
+The section is required in every schema (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)).
 
 ## A.2. MediaWiki file format
 
@@ -636,7 +636,7 @@ external-annotations
 ```
 ````
 
-Every section is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries consists of its section header alone. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
+Every section is present (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)); a section with no entries consists of its section header alone. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
 
 ````{admonition} Empty extra sections at the end of a MEDIAWIKI schema file.
 
@@ -765,7 +765,7 @@ HED library="score" version="1.0.0"
 
 The `library` and `version` values are used to form the official filename `HED_score_1.0.0.mediawiki`. The file is found in [library_schemas/score/hedwiki](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas/score/hedwiki) directory of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The treatment of an unrecognized header attribute is given in [3.1.4.1. The header](./03_HED_formats.md#3141-the-header).
+The treatment of an unrecognized header attribute is given in [3.1.2.1. The header](./03_HED_formats.md#3121-the-header).
 
 ### A.2.3. MediaWiki prologue and epilogue
 
@@ -773,7 +773,7 @@ The prologue is a paragraph of text appearing after the *header*. The prologue i
 
 The epilogue is described in [Section A.2.5.6](#a256-epilogue), with the sections that follow the schema section.
 
-The characters allowed are given in [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue).
+The characters allowed are given in [3.1.2.2. The prologue](./03_HED_formats.md#3122-the-prologue) and [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue).
 
 ### A.2.4. MediaWiki schema section
 
@@ -809,7 +809,7 @@ The number of asterisks indicates the level of the node in the subtree. The attr
 
 A schema attribute that has the `boolRange` property appears as its name alone; its presence indicates that it is true. Any other schema attribute is written as a `name=value` pair. An attribute that has several values is written as several `name=value` pairs. The entries within the curly braces are separated by commas.
 
-The characters allowed in a node name and the uniqueness of node names are given in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section).
+The characters allowed in a node name and the uniqueness of node names are given in [3.1.2.3. The schema section](./03_HED_formats.md#3123-the-schema-section).
 
 For top nodes and normal nodes, everything after the node name MUST be contained within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes.
 
@@ -970,7 +970,7 @@ Each row has the `source`, `link`, and `description` pairs of [A.1.6. Schema sou
 
 The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma.
 
-In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The rows of the standard schema partner have no attribute block.
+In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged)). The rows of the standard schema partner have no attribute block.
 
 ````{admonition} **Example:** Source contributed by the lang library in a merged .mediawiki schema.
 
@@ -1081,7 +1081,7 @@ The XML schema file format has a header, prologue, main schema, definitions, and
 ```
 ````
 
-Every element is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries is an element with no children, written either as a self-closing element or as an empty start-end pair; the two forms are equivalent in XML and tools accept both. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
+Every element is present (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)); a section with no entries is an element with no children, written either as a self-closing element or as an empty start-end pair; the two forms are equivalent in XML and tools accept both. For example, the end of an unmerged library schema that adds no sources, prefixes, or external annotations of its own is:
 
 ````{admonition} Empty extra sections at the end of an XML schema file.
 ```xml
@@ -1198,7 +1198,7 @@ Library schemas MUST include the `library` attribute with the library name in th
 
 The `library` and `version` values are used to form the official xml filename `HED_score_1.0.0.xml`. The file is found in [library_schemas/score/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas/score/hedxml) directory of the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The treatment of an unrecognized header attribute is given in [3.1.4.1. The header](./03_HED_formats.md#3141-the-header).
+The treatment of an unrecognized header attribute is given in [3.1.2.1. The header](./03_HED_formats.md#3121-the-header).
 
 Library schemas may also be partnered as is `HED_mouse_1.0.0.xml`.
 
@@ -1210,7 +1210,7 @@ Library schemas may also be partnered as is `HED_mouse_1.0.0.xml`.
 
 ### A.3.3. XML prologue and epilogue
 
-The content of the `<prologue>...</prologue>` and `<epilogue>...</epilogue>` elements is not interpreted, but its characters are checked (see [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue)).
+The content of the `<prologue>...</prologue>` and `<epilogue>...</epilogue>` elements is not interpreted, but its characters are checked (see [3.1.2.2. The prologue](./03_HED_formats.md#3122-the-prologue) and [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue)).
 
 ### A.3.4. XML schema section
 
@@ -1464,7 +1464,7 @@ The `<schemaSources>` element contains zero or more `<schemaSource>` child eleme
 
 Each `<schemaSource>` element has the child elements `<name>`, `<link>`, and `<description>`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-In a merged library schema, a `<schemaSource>` element contributed by the library has one more child, an `<attribute>` element for `inLibrary` in the form used for the attributes of a `<node>` (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The elements of the standard schema partner do not have it.
+In a merged library schema, a `<schemaSource>` element contributed by the library has one more child, an `<attribute>` element for `inLibrary` in the form used for the attributes of a `<node>` (see [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged)). The elements of the standard schema partner do not have it.
 
 ````{admonition} **Example:** XML source contributed by the lang library in a merged schema.
 ```xml
@@ -1573,7 +1573,7 @@ The JSON schema file format is a nested structure representing the schema in Jav
 ```
 ````
 
-Every key is present (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); a section with no entries is an empty object (`{}`) for `units`, `unit_classes`, `unit_modifiers`, `value_classes`, `schema_attributes`, and `properties`, and an empty array (`[]`) for `sources`, `prefixes`, and `external_annotations`. For example, an unmerged library schema that adds no sources, prefixes, or external annotations of its own ends with:
+Every key is present (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)); a section with no entries is an empty object (`{}`) for `units`, `unit_classes`, `unit_modifiers`, `value_classes`, `schema_attributes`, and `properties`, and an empty array (`[]`) for `sources`, `prefixes`, and `external_annotations`. For example, an unmerged library schema that adds no sources, prefixes, or external annotations of its own ends with:
 
 ````{admonition} Empty extra sections at the end of a JSON schema file.
 ```json
@@ -1623,7 +1623,7 @@ Partnered library schemas also include `withStandard` and optionally `unmerged` 
 
 ### A.4.3. JSON prologue and epilogue
 
-The `prologue` and `epilogue` fields contain text, possibly empty, that provides documentation about the schema; the text is not interpreted, but its characters are checked (see [3.1.4.2. The prologue](./03_HED_formats.md#3142-the-prologue) and [3.1.4.9. The epilogue](./03_HED_formats.md#3149-the-epilogue)).
+The `prologue` and `epilogue` fields contain text, possibly empty, that provides documentation about the schema; the text is not interpreted, but its characters are checked (see [3.1.2.2. The prologue](./03_HED_formats.md#3122-the-prologue) and [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue)).
 
 ### A.4.4. JSON tags section
 
@@ -1834,7 +1834,7 @@ The `sources` section defines external resources used during schema development 
 
 Each source object has the properties `name`, `link`, and `description`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-In a merged library schema, a source object contributed by the library has one more property, `inLibrary`, whose value is the library name (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). The objects of the standard schema partner do not have it.
+In a merged library schema, a source object contributed by the library has one more property, `inLibrary`, whose value is the library name (see [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged)). The objects of the standard schema partner do not have it.
 
 ````{admonition} Example JSON source contributed by the lang library in a merged schema.
 ```json
@@ -1926,7 +1926,7 @@ HED8.5.0/
 ```
 ````
 
-The twelve sections of a schema (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)) are stored in these files as follows:
+The twelve sections of a schema (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)) are stored in these files as follows:
 
 | Section | TSV files |
 | -- | -- |
@@ -1943,7 +1943,7 @@ The twelve sections of a schema (see [3.1.4. Schema layout overview](./03_HED_fo
 | Prefixes | `Prefixes` |
 | External annotations | `AnnotationPropertyExternal` |
 
-Every file is written (see [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview)); the file for a section with no entries contains only its header row. For example, the Sources file of an unmerged library schema that adds no sources of its own is the single line `source	link	Attributes	description`.
+Every file is written (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)); the file for a section with no entries contains only its header row. For example, the Sources file of an unmerged library schema that adds no sources of its own is the single line `source	link	Attributes	description`.
 
 ### A.5.2. TSV header formats
 
@@ -1965,7 +1965,7 @@ Each TSV file begins with a header row of column names. The header row of each f
 | `Prefixes` | `prefix`, `namespace`, `Attributes`, `description` |
 | `AnnotationPropertyExternal` | `prefix`, `id`, `iri`, `Attributes`, `description` |
 
-Columns are identified by name. `rdfs:label` is the name of the element, `omn:SubClassOf` its parent, `dc:description` its description, and `Level` the depth of a tag in the hierarchy. An `Attributes` cell is a comma-separated list of attribute assignments. A `Properties` cell is a comma-separated list of the schema properties of a schema attribute, together with any schema attribute other than `hedId` that is assigned to it: the cell for `unitPrefix` in HED `8.5.0` is `deprecatedFrom=8.4.0, unitDomain, boolRange` (see [A.5.12. TSV format conventions](#a512-tsv-format-conventions)). The `AttributeProperty` file has neither column: a schema property is assigned no schema attribute other than `hedId`, which has its own column (see [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties)).
+Columns are identified by name. `rdfs:label` is the name of the element, `omn:SubClassOf` its parent, `dc:description` its description, and `Level` the depth of a tag in the hierarchy. An `Attributes` cell is a comma-separated list of attribute assignments. A `Properties` cell is a comma-separated list of the schema properties of a schema attribute, together with any schema attribute other than `hedId` that is assigned to it: the cell for `unitPrefix` in HED `8.5.0` is `deprecatedFrom=8.4.0, unitDomain, boolRange` (see [A.5.12. TSV format conventions](#a512-tsv-format-conventions)). The `AttributeProperty` file has neither column: a schema property is assigned no schema attribute other than `hedId`, which has its own column (see [3.1.2.8. Schema properties](./03_HED_formats.md#3128-schema-properties)).
 
 A tool that writes a schema in TSV format MUST write these columns, in this order, whatever the version of the schema. A file MAY also have columns that are not in this table, holding annotation properties for the HED ontology such as `dc:comment` (see [8.1.4.3. TSV format](./08_HED_ontology.md#8143-tsv-format)); such columns are not part of the schema. A tool that reads a schema in TSV format MUST also accept the header rows that earlier schema versions were written with, which are listed in [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions).
 
@@ -2117,7 +2117,7 @@ Wikipedia	https://en.wikipedia.org		General definitions of concepts.
 
 The file has the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-The file also has an `Attributes` column, between `link` and `description`. Its cell is empty except in a merged library schema, where a row contributed by the library has `inLibrary=xxx`, with `xxx` the library name (see [3.1.2.2. Merged vs unmerged](./03_HED_formats.md#3122-merged-vs-unmerged)). In the merged `lang` library schema `1.2.0`, for example, the `GOLD` row of the Sources file has `inLibrary=lang` and the two rows of the standard schema have an empty cell.
+The file also has an `Attributes` column, between `link` and `description`. Its cell is empty except in a merged library schema, where a row contributed by the library has `inLibrary=xxx`, with `xxx` the library name (see [3.1.1.1.2. Merged vs unmerged](./03_HED_formats.md#31112-merged-vs-unmerged)). In the merged `lang` library schema `1.2.0`, for example, the `GOLD` row of the Sources file has `inLibrary=lang` and the two rows of the standard schema have an empty cell.
 
 #### A.5.11.2. Prefixes file
 
@@ -2296,7 +2296,7 @@ A name in an `allowedCharacter` declaration resolves to a key of `sets`, an alia
 
 ## A.8. Unit plurals file
 
-The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) gives the rule on plurals.
+The plurals of the unit names are published as the JSON file [`unit_plurals.json`](https://github.com/hed-standard/hed-specification/blob/main/docs/source/_static/unit_plurals.json) (`docs/source/_static/unit_plurals.json` in the specification repository). HED validators load this file unchanged rather than deriving a plural by a rule or with a pluralize function. The table of plurals in [A.1.1. Unit classes and units](#a11-unit-classes-and-units) is generated from it, and [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units) gives the rule on plurals.
 
 ### A.8.1. File layout
 

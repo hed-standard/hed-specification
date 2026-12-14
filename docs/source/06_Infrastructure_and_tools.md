@@ -243,7 +243,7 @@ The `hed_schema_version` attribute of the `HedLabMetaData` gives the HED schemas
 ```
 ````
 
-See [3.1.2. Version combinations](./03_HED_formats.md#312-version-combinations) for the schemas that may be combined.
+See [3.1.1.1. Version combinations](./03_HED_formats.md#3111-version-combinations) for the schemas that may be combined.
 
 ### 6.4.5. HED tools for NWB
 
