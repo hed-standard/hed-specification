@@ -153,7 +153,7 @@ See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combina
 ### SIDECAR_BRACES_INVALID
 
 **a.** A name appearing in curly braces in a sidecar HED annotation is not the word `HED` or the name of a HED-annotated column in the sidecar.\
-**b.** A column name entry in a sidecar has a HED annotation with curly braces, but this name also appears in curly braces in another HED annotation.\
+**b.** A column name entry in a sidecar has a HED annotation with curly braces, but this name also appears in curly braces in a HED annotation of the sidecar, including the annotation of that column itself.\
 **c.** The curly braces in a sidecar are nested or unmatched.\
 **d.** Curly braces appear as part of another tag, such as the value that replaces its placeholder (`Label/{b}`); see also [CHARACTER_INVALID](#character_invalid) (c).
 
@@ -268,7 +268,7 @@ See [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms) for a discussion of ta
 ### TAG_NAMESPACE_PREFIX_INVALID
 
 **a.** A namespace prefix has invalid characters.\
-**b.** A tag has a namespace prefix that is not defined: no schema in the HED version specification is associated with that namespace.
+**b.** A tag has a namespace prefix that is not defined, or has no prefix when every schema in the version specification has one: no schema in the HED version specification is associated with that namespace.
 
 See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefixes) and [7. Library schema](./07_Library_schemas.md) for additional information on using multiple schemas in annotation.
 
@@ -352,11 +352,10 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 #### SCHEMA_ATTRIBUTE_INVALID
 
 **a.** An attribute is used in the schema, but is not defined in the schema attribute section.\
-**b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag).\
-**c.** A schema attribute is used in an invalid way.\
+**b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag); the notes below list the attributes each kind of element may have.\
+**c.** A schema attribute is used in an invalid way, such as an attribute in the table below used where the table says it is invalid.\
 **d.** The pseudo unit class `anyUnits` lists a unit or has `defaultUnits`.\
-**e.** A schema property is used in the schema, but is not defined in the schema properties section.\
-**f.** A `#` placeholder is not the only child of its parent node, or has children of its own.
+**e.** A schema property is used in the schema, but is not defined in the schema properties section.
 
 | Attribute | Invalid Usage Location |
 | -- | -- |
@@ -422,7 +421,7 @@ Note: tag extensions may contain `nonascii` characters.
 **f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
-See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
+See [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates) for the rules.
 
 #### SCHEMA_DUPLICATE_NODE
 
@@ -435,7 +434,8 @@ See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the ru
 #### SCHEMA_HEADER_INVALID
 
 **a.** The schema header has invalid characters or format.\
-**b.** The schema header has unrecognized attributes.
+**b.** The schema header has unrecognized attributes.\
+**c.** The `unmerged` attribute has the value true in the header of a standard schema (a header without the `library` attribute). See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
 
 #### SCHEMA_HED_ID_INVALID
 
@@ -464,7 +464,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
-**o.** The `unmerged` attribute has the value true in a header that does not have the `withStandard` attribute.
+**o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
 
 #### SCHEMA_MISSING_EXTRA\*
 
@@ -473,6 +473,13 @@ Library schema errors are specific to library schema. Library schema may also ra
 **a.** A row of the Sources, Prefixes, or External annotations section has an empty value in a required column.
 
 See [A.1.6. Schema sources](./Appendix_A.md#a16-schema-sources), [A.1.7. Schema prefixes](./Appendix_A.md#a17-schema-prefixes), and [A.1.8. External annotations](./Appendix_A.md#a18-external-annotations) for the columns of each section.
+
+#### SCHEMA_PLACEHOLDER_INVALID
+
+**a.** A `#` placeholder is not the only child of its parent node: the parent has another child, which may be a second `#`.\
+**b.** A `#` placeholder has children of its own.
+
+See [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section) for the rule.
 
 #### SCHEMA_RESERVED_INVALID
 
