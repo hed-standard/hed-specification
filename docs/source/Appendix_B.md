@@ -434,7 +434,8 @@ See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the ru
 #### SCHEMA_HEADER_INVALID
 
 **a.** The schema header has invalid characters or format.\
-**b.** The schema header has unrecognized attributes.
+**b.** The schema header has unrecognized attributes.\
+**c.** The `unmerged` attribute has the value true in the header of a standard schema (a header without the `library` attribute). See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
 
 #### SCHEMA_HED_ID_INVALID
 
@@ -463,7 +464,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
-**o.** The `unmerged` attribute has the value true in a header that does not have the `withStandard` attribute.
+**o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
 
 #### SCHEMA_MISSING_EXTRA\*
 
