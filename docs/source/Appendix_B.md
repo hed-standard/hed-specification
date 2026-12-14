@@ -421,7 +421,7 @@ Note: tag extensions may contain `nonascii` characters.
 **f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
-See [3.1.3. Version updates](./03_HED_formats.md#313-version-updates) for the rules.
+See [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates) for the rules.
 
 #### SCHEMA_DUPLICATE_NODE
 

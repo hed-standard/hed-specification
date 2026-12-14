@@ -74,4 +74,4 @@ All HED source code and resources are open-source and staged in the HED Standard
 
 ## 1.5. Semantic versioning
 
-HED schemas and the HED specification use semantic versioning (*major.minor.patch*). The rules that decide which level of version change a schema change requires are given in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates), which is normative.
+HED schemas and the HED specification use semantic versioning (*major.minor.patch*). The rules that decide which level of version change a schema change requires are given in [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates), which is normative.

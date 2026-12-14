@@ -265,7 +265,7 @@ This name MUST appear in the schema header line in the required format.
 <br/>&nbsp;<br/>
 2. **Use semantic versioning**:<br/>
 A library schema MUST use semantic versioning and follow the versioning update rules used by
-the HED standard schema as specified in [3.1.3. Version updates](./03_HED_formats.md#313-version-updates).
+the HED standard schema as specified in [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates).
 <br/>&nbsp;<br/>
 3. **Tag uniqueness**:<br/>
 The terms of a library schema follow the rules for nodes in [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section), uniqueness included.

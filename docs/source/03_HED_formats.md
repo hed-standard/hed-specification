@@ -77,8 +77,8 @@ Loading assumes that each schema in a version specification is itself compliant.
 | Merge groups | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order. Which element first generates a conflict depends on the order. |
 | Merge groups | A schema cannot be listed twice in the same merge group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same merge group is an error. |
 | Standard partner | All partnered library schemas in a merge group MUST have the same **standard schema partner** (the same `withStandard` version). That version is the **group partner**. A merge group with no partnered library schema can only contain one schema. |
-| Standard partner | A standard schema in a merge group is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
-| Standard partner | A standard schema in a merge group raises an error if its version differs from the group partner. |
+| Standard partner | A standard schema in a merge group that has a group partner is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
+| Standard partner | A standard schema in a merge group that has a group partner raises an error if its version differs from the group partner. |
 | Standard partner | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). |
 | Unpartnered schemas | An unpartnered library schema MUST be alone in its own namespace. |
 | Element compatibility | A schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute appearing in more than one schema of a merge group MUST have the same attribute values, the same description, and the same ancestor path in each schema. The ancestor path of a unit is its unit class: a unit shared by two schemas MUST be in a unit class of the same name in each. |
@@ -282,7 +282,7 @@ The value of a schema attribute MUST satisfy the rule for that attribute; a viol
 02. `conversionFactor`: a positive number.
 03. `defaultUnits`: a unit of the unit class or a form derived from one by an SI unit modifier (see [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units)).
 04. `isPartOf`, `relatedTag`, and `suggestedTag`: an existing tag of the schema, or of the merged schema for a partnered library schema.
-05. `deprecatedFrom`: as stated in [3.1.3. Version updates](#313-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
+05. `deprecatedFrom`: as stated in [3.1.3. Schema version updates](#313-schema-version-updates) ([SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error)).
 06. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
 07. `unitClass`: a unit class defined in the schema, or in the merged schema for a partnered library schema, under the further rules of [3.1.4.4. Unit classes and units](#3144-unit-classes-and-units).
 08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
@@ -366,7 +366,7 @@ Units and unit modifiers follow the naming conventions of the units they represe
 
 Users MUST provide the version of the HED schema they are using when creating an annotation.
 
-Deprecated schema elements are defined in [3.1.3. Version updates](#313-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
+Deprecated schema elements are defined in [3.1.3. Schema version updates](#313-schema-version-updates). An annotation that uses a deprecated tag, unit, or unit modifier remains valid, but a validator issues a warning for each such use.
 
 ### 3.2.1. Vocabulary organization
 
