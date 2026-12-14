@@ -492,7 +492,7 @@ Users are free to choose any namespace name made of ASCII letters (see [3.1.1. S
 
 Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.2.3. Merge groups](#3123-merge-groups)).
 
-A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` is part of the tag's value or extension, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
+A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` does not end a prefix: it is a character of the tag's value or extension, and the character rules for that part apply. A value MAY contain a colon where its value class allows it, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. An extension term MUST contain only `name` characters (see [3.2.5. Tag extensions](#325-tag-extensions)), so `Item/Blech:Foo` is an invalid extension, not a tag with a prefix. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
 
 See [7.5. Library schemas in BIDS](./07_Library_schemas.md#75-library-schemas-in-bids) for an example of how the namespace prefix notation is used in BIDS.
 

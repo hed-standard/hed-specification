@@ -153,7 +153,7 @@ See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combina
 ### SIDECAR_BRACES_INVALID
 
 **a.** A name appearing in curly braces in a sidecar HED annotation is not the word `HED` or the name of a HED-annotated column in the sidecar.\
-**b.** A column name entry in a sidecar has a HED annotation with curly braces, but this name also appears in curly braces in a HED annotation of the sidecar, its own included.\
+**b.** A column name entry in a sidecar has a HED annotation with curly braces, but this name also appears in curly braces in a HED annotation of the sidecar, including the annotation of that column itself.\
 **c.** The curly braces in a sidecar are nested or unmatched.\
 **d.** Curly braces appear as part of another tag, such as the value that replaces its placeholder (`Label/{b}`); see also [CHARACTER_INVALID](#character_invalid) (c).
 
