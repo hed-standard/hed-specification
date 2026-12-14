@@ -72,11 +72,11 @@ Loading assumes that each schema in a version specification is itself compliant.
 
 | Topic | Rule |
 | -- | -- |
-| Merge groups | Schemas listed in the same namespace form a single merge group. |
+| Merge groups | Schemas listed in the same namespace form a single **merge group**. |
 | Merge groups | Each merge group is resolved independently; the standard schema partners of different merge groups do not have to agree. |
-| Merge groups | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order, but what element first generates a conflict depends on the order. |
+| Merge groups | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order. Which element first generates a conflict depends on the order. |
 | Merge groups | A schema cannot be listed twice in the same merge group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same merge group is an error. |
-| Standard partner | All partnered library schemas in a merge group MUST have the same standard schema partner (the same `withStandard` version). That version is the group partner; in a merge group with no partnered library schema, the group partner is the version of the standard schema listed in the group. |
+| Standard partner | All partnered library schemas in a merge group MUST have the same **standard schema partner** (the same `withStandard` version). That version is the **group partner**. A merge group with no partnered library schema can only contain one schema. |
 | Standard partner | A standard schema in a merge group is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
 | Standard partner | A standard schema in a merge group raises an error if its version differs from the group partner. |
 | Standard partner | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). |
@@ -87,6 +87,7 @@ Loading assumes that each schema in a version specification is itself compliant.
 | Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
 | Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
 | Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result. |
+| Element compatibility | A case-insensitive name (see [3.1.5. Naming conventions](#315-naming-conventions)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict; the merged result uses the spelling of the first schema in the version specification that declares the element. |
 | Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
 | Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
 | Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.2.2. Merged vs unmerged](#3122-merged-vs-unmerged)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
@@ -98,7 +99,7 @@ In these rules, names are compared as stated in [3.1.5. Naming conventions](#315
 
 See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process and examples.
 
-### 3.1.3. Version updates
+### 3.1.3. Schema version updates
 
 HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](./02_Terminology.md#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
 
@@ -110,10 +111,9 @@ Here is a summary of the types of changes that correspond to different levels of
 | Tag deleted from schema | Major |
 | Tag renamed | Major |
 | `#` child removed from node | Major |
-| Schema attribute, value class, or unit modifier removed from schema | Major |
-| Unit class or unit removed from schema, unless still derivable | Major |
-| Schema property removed from schema | Major |
-| `allowedCharacter` narrowed, so that fewer characters are allowed | Major |
+| Schema attribute, value class, or unit modifier removed from schema (unless unused) | Major |
+| Unit class or unit removed from schema (unless unused or still derivable) | Major |
+| Schema property removed from schema (unless unused) | Major |
 | Other node attribute value changed | Minor |
 | Inherited attribute change | Minor |
 | New property added to schema | Minor |
@@ -128,17 +128,20 @@ Here is a summary of the types of changes that correspond to different levels of
 | `#` child added to node | Minor |
 | Node moved in schema without change in meaning | Minor |
 | Schema element or schema attribute deprecated | Minor |
-| `allowedCharacter` widened, so that more characters are allowed | Minor |
-| `allowedCharacter` of a value class that no `#` child uses narrowed | Minor |
+| `allowedCharacter` changed, so that more or fewer characters are allowed | Minor |
 | Standard schema partner version changed | Minor |
 | Listed unit removed but still derivable (uV) | Patch |
 | Revision of description field in schema | Patch |
 | `suggestedTag` or `relatedTag` value changed | Patch |
-| Correction of wiki syntax such as closing tags | Patch |
+| Correction of syntax such as closing tags in wiki format | Patch |
 
-Narrowing `allowedCharacter` is a major change, with one exception: narrowing it for a value class that no `#` child uses is a minor change, because it makes no annotation invalid. A `#` child uses a value class when its `valueClass` attribute names that value class.
+Once a `hedId` is assigned to an element with a particular name, that assignment is permanent. The element may be removed from a particular schema if it is superseded, but its `hedId` remains assigned in the underlying HED ontology namespace (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)).
 
-**Note:** It is an official policy that once in a schema, a schema element will not be removed without a major schema version change. The one exception is a listed unit that stays valid because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it): removing such a listing changes the validity of no annotation and is a patch-level change; the unit's `hedId` is retired, not reused (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)). If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
+**It is an official policy that once in a HED schema, a HED tag (e.g., a HED schema node) will not be removed without changing the major schema version.**
+
+Rules for the auxiliary sections are more flexible. Elements from the auxiliary sections may be removed from a schema on a minor version change if they are not used or are expressed in a different way in that schema. For example, a listed unit stays valid after removal because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it explicitly). Removing such a listing does not change the validity of any annotation and is a patch-level change. The unit's `hedId` remains in the HED ontology namespace and is not reused.
+
+If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
 
 A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A deprecated element stays in the schema, and a schema with deprecated elements MUST satisfy these rules; a violation is [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error):
 
