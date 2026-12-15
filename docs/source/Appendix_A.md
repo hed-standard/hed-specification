@@ -416,7 +416,7 @@ A `hedId` value is the prefix `HED_` followed by a 7 digit integer. The standard
 
 #### A.1.4.8. inLibrary
 
-The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Its treatment when the schemas of a merge group are combined is stated in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)).
+The `inLibrary` attribute indicates that a schema element or schema attribute originates from a named library schema rather than the standard schema. The attribute value is the library name in lowercase (e.g., `inLibrary=mouse`). This attribute is automatically added by tools during the schema merging process when a partnered library schema is merged with a standard schema. The attribute helps tools and validators track the provenance of schema elements when multiple schemas are combined and ensures proper validation against the original library schema definitions. Users SHOULD NOT manually add this attribute to the schema as it is managed automatically by tools. Its treatment when the schemas of a merge group are combined is stated in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). The attribute also marks the rows that a library contributes to the Sources, Prefixes, and External annotations sections of a merged schema (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)).
 
 #### A.1.4.9. isPartOf
 
@@ -582,7 +582,7 @@ Each prefix entry has three required components (an empty component is reported 
 
 Common prefixes in HED schemas include Dublin Core (`dc:`), RDF Schema (`rdfs:`), OWL (`owl:`), Friend-of-a-Friend (`foaf:`), and domain-specific ontologies like NCI Thesaurus (`ncit:`) and the Gene Ontology (`obogo:`). The schema prefixes enable HED to participate in the broader linked data ecosystem and support semantic web applications.
 
-The section is required in every schema (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)). The prefixes are used in `annotation` attribute values. A library schema may add rows of its own to this section; [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules) says how they are combined with the rows of its standard schema partner.
+The section is required in every schema (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)). The prefixes are used in `annotation` attribute values. A library schema may add rows of its own to this section; [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading) says how they are combined with the rows of its standard schema partner.
 
 ### A.1.8. External annotations
 
@@ -970,7 +970,7 @@ Each row has the `source`, `link`, and `description` pairs of [A.1.6. Schema sou
 
 The pairs of a row are written in the order shown, so `description` is the last pair. The value of `description` is everything after `description=` to the end of the row, and it may contain commas: a row is split at commas only before the `description` pair. The value of any other pair MUST NOT contain a comma.
 
-In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)). The rows of the standard schema partner have no attribute block.
+In a merged library schema, a row contributed by the library begins with the attribute block `{inLibrary=xxx}`, with `xxx` the library name, followed by a blank and the name-value pairs (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)). The rows of the standard schema partner have no attribute block.
 
 ````{admonition} **Example:** Source contributed by the lang library in a merged .mediawiki schema.
 
@@ -1464,7 +1464,7 @@ The `<schemaSources>` element contains zero or more `<schemaSource>` child eleme
 
 Each `<schemaSource>` element has the child elements `<name>`, `<link>`, and `<description>`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-In a merged library schema, a `<schemaSource>` element contributed by the library has one more child, an `<attribute>` element for `inLibrary` in the form used for the attributes of a `<node>` (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)). The elements of the standard schema partner do not have it.
+In a merged library schema, a `<schemaSource>` element contributed by the library has one more child, an `<attribute>` element for `inLibrary` in the form used for the attributes of a `<node>` (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)). The elements of the standard schema partner do not have it.
 
 ````{admonition} **Example:** XML source contributed by the lang library in a merged schema.
 ```xml
@@ -1834,7 +1834,7 @@ The `sources` section defines external resources used during schema development 
 
 Each source object has the properties `name`, `link`, and `description`, which hold the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-In a merged library schema, a source object contributed by the library has one more property, `inLibrary`, whose value is the library name (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)). The objects of the standard schema partner do not have it.
+In a merged library schema, a source object contributed by the library has one more property, `inLibrary`, whose value is the library name (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)). The objects of the standard schema partner do not have it.
 
 ````{admonition} Example JSON source contributed by the lang library in a merged schema.
 ```json
@@ -2117,7 +2117,7 @@ Wikipedia	https://en.wikipedia.org		General definitions of concepts.
 
 The file has the `source`, `link`, and `description` columns of [A.1.6. Schema sources](#a16-schema-sources).
 
-The file also has an `Attributes` column, between `link` and `description`. Its cell is empty except in a merged library schema, where a row contributed by the library has `inLibrary=xxx`, with `xxx` the library name (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)). In the merged `lang` library schema `1.2.0`, for example, the `GOLD` row of the Sources file has `inLibrary=lang` and the two rows of the standard schema have an empty cell.
+The file also has an `Attributes` column, between `link` and `description`. Its cell is empty except in a merged library schema, where a row contributed by the library has `inLibrary=xxx`, with `xxx` the library name (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)). In the merged `lang` library schema `1.2.0`, for example, the `GOLD` row of the Sources file has `inLibrary=lang` and the two rows of the standard schema have an empty cell.
 
 #### A.5.11.2. Prefixes file
 

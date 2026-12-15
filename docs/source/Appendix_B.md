@@ -429,7 +429,8 @@ See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
 **d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
-**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout).
+**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout).\
+**f.** A key of a row of the `Sources`, `Prefixes`, or `External annotations` section appears more than once in its section of one schema file, compared exactly as written (`source` in `Sources`; `prefix` in `Prefixes`; `prefix` together with `id` in `External annotations`).
 
 #### SCHEMA_HEADER_INVALID
 
@@ -465,7 +466,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
 **o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.\
-**p.** A merged partnered library schema has a schema element or schema attribute without the `inLibrary` attribute whose name is written with capitalization other than that of its standard schema partner. See [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules) for the rule.
+**p.** A merged partnered library schema has a schema element or schema attribute without the `inLibrary` attribute whose name is written with capitalization other than that of its standard schema partner. See [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading) for the rule.
 
 #### SCHEMA_MISSING_EXTRA\*
 

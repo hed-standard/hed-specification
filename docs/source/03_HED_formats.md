@@ -4,13 +4,11 @@ A **HED schema** is a formal specification of a standardized HED vocabulary incl
 
 Each HED schema vocabulary is organized hierarchically so that similar concepts and terms appear close to one another in the hierarchy.
 
-The individual vocabulary terms (the HED schema nodes) MUST satisfy an "is-a" relationship with their parent nodes in the schema. That is, if node *A* is an ancestor of node *B* in the schema, then *B* is a type of *A*. This relationship is fundamental to HED and permits search generality. Searches for *A* are able to also return instances of *B*.
+The individual vocabulary terms (the HED schema nodes or HED tags) MUST satisfy an "is-a" relationship with their parent nodes in the schema. That is, if node *A* is an ancestor of node *B* in the schema, then *B* is a type of *A*. This relationship is fundamental to HED and permits search generality. Searches for *A* are able to also return instances of *B*.
 
 A **HED annotation** is a string consisting of comma-separated (and possibly parenthesized) terms from a HED schema. HED annotations provide a standardized language for describing virtually anything. HED's primary application is to describe what happens during an experiment (the experimental events). HED annotations MUST be associated with one or more specific HED schema versions.
 
-This chapter describes the requirements and formats for HED schemas and HED annotations. The error code that a tool reports for each violation of these requirements is given in [Appendix B: HED errors](Appendix_B.md).
-
-Additional details about HED schema formats can be found in appendix [A. Schema format details](./Appendix_A.md). [7. Library schemas](./07_Library_schemas.md#7-library-schemas) discusses the additional requirements and restrictions on library schemas. [B.2. Schema validation errors](./Appendix_B.md#b2-schema-validation-errors) describes the schema errors.
+This chapter describes the requirements and formats for HED schemas and HED annotations. Additional details about HED schema formats can be found in appendix [A. Schema format details](./Appendix_A.md). [7. Library schemas](./07_Library_schemas.md#7-library-schemas) discusses the additional requirements and restrictions on library schemas. [B.2. Schema validation errors](./Appendix_B.md#b2-schema-validation-errors) describes the schema errors.
 
 The HED ecosystem supports a standard schema and additional discipline-specific library schemas. (See the [expandable schema viewer](https://www.hedtags.org/hed-schema-browser) to explore existing schemas.) Releases of the HED standard schema are stored in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository. Releases of HED library schemas are stored in a subdirectory of [library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
@@ -20,37 +18,79 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.4.0` specifies standard schema version `8.4.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the `lang` HED library schema). A standard schema version earlier than `8.0.0` is not supported: a version specification that names one fails to load.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.2` represents version `1.2.2` of the HED LANG library schema). A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
 
 #### 3.1.1.1. Namespaces
 
-A schema version specification may be preceded by a **namespace prefix**: a namespace name followed by a colon (`:`). An example of a schema version specification using a namespace prefix is `"ts:8.4.0"` or `"mystuff:lang_1.2.0"`. A namespace name consists of one or more ASCII letters (`A`-`Z`, `a`-`z`) and nothing else, so `v2` and `my_lib` are not namespace names; a version specification with any other namespace name fails to load. Namespace names are case-insensitive: `ts`, `TS`, and `Ts` are the same namespace, both among the entries of a version specification and between a version specification and the tags of an annotation, so `['ts:8.5.0', 'TS:lang_1.2.0']` lists two schemas in one namespace and `ts:Red` and `TS:Red` are the same tag. If the schema version specification has a namespace prefix, then all tags drawn from that schema MUST appear in any corresponding annotation with that namespace prefix prepended (e.g., `"ts:Sensory-event"` for the `"Sensory-event"` tag in schema `"ts:8.4.0"`). Namespaces allow annotators to use tags from incompatible HED schemas to annotate a dataset.
+Namespaces are the mechanism HED uses to allow HED annotations to use HED tags from possibly conflicting schemas in the same annotation. Namespaces are declared in a HED version specification by preceding the HED version with a **namespace prefix**: a user chosen name followed by a colon (`:`). A version that is not preceded by a namespace prefix is said to be in the **default namespace**.
+
+```{admonition} **Example:** A version specification and annotation using tags from a schema in the ts namespace.
+
+**Version specification:** *['ts:8.5.0']*
+
+**Annotation:** *ts:Sensory-event, ts:Visual-presentation, (ts:Green, ts:Triangle)*
+
+Here `ts` is the namespace name and `ts:` is the namespace prefix. Every tag drawn from standard schema `8.5.0` carries the prefix. The annotation `Sensory-event` without the prefix would be invalid, because no schema of this version specification is in the default namespace.
+```
+
+```{admonition} Rules for namespace names and prefixes.
+---
+class: tip
+---
+1. A namespace name MUST consist of one or more ASCII letters (`A`-`Z`, `a`-`z`) and nothing else, so `v2` and `my_lib` are not namespace names.
+2. Namespace names are case-insensitive: `ts`, `TS`, and `Ts` are the same namespace. This holds both among the entries of a version specification and between a version specification and the tags of an annotation, so `['ts:8.5.0', 'TS:lang_1.2.0']` lists two schemas in one namespace, and `ts:Red` and `TS:Red` are the same tag.
+3. If a schema version specification has a namespace prefix, every tag drawn from that specified schema MUST appear in an annotation with that prefix prepended.
+```
 
 #### 3.1.1.2. Partnering
 
-HED library schemas are of two types: **partnered** and **unpartnered**. A partnered library schema, which has a `withStandard` attribute in its header, is designed to be used with a specific version of the HED standard schema to form a single unified vocabulary. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema. For example, the score library schema version `2.1.0` is partnered with standard schema version `8.4.0` and has the header (in XML format):
+HED library schemas are of two types: **partnered** and **unpartnered**. A partnered library schema is designed to be used with a specific version of the HED standard schema, its standard schema partner, to form a single unified vocabulary. The `withStandard` attribute in the header of a partnered library schema gives the version of its partner. A library schema whose header has no `withStandard` attribute is unpartnered. All current versions of the supported HED library schemas are partnered.
 
-```xml
-<HED version="2.1.0" library="score" withStandard="8.4.0">
+```{admonition} **Example:** The header of a partnered library schema in XML format.
+
+**Header:** `<HED version="2.2.0" library="score" withStandard="8.5.0">`
+
+Version `2.2.0` of the score library schema is partnered with standard schema version `8.5.0`.
 ```
 
-Without the `withStandard` attribute in the header, a schema is considered unpartnered and MUST be completely self-contained. All current versions of the supported HED library schemas are partnered. A new unpartnered schema is not supported until rules for one are specified (see [7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
-
-#### 3.1.1.3. Merge rules
-
-A partnered library schema can be saved in two equivalent forms: *merged* or *unmerged*. The example in [3.1.1.2. Partnering](#3112-partnering) shows a schema that has been stored in merged form as a single vocabulary with all of its standard schema partner elements included in the schema file. Because these merged schema files are very large, an alternative, equivalent unmerged file format is also allowed. When stored in unmerged form, the schema header includes the *unmerged* attribute as shown here for the XML format:
-
-```xml
-<HED version="2.1.0" library="score" withStandard="8.4.0" unmerged="True">
+```{admonition} Rules for partnered and unpartnered library schemas.
+---
+class: tip
+---
+1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema.
+2. An unpartnered library schema MUST be completely self-contained.
+3. A new unpartnered library schema is not supported until rules for one are specified (see [7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
 ```
 
-The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent). HED schema loaders MUST automatically load the HED standard schema partner when loading an unmerged partnered library schema. In a merged library schema the schema elements and schema attributes of the library always have the `inLibrary` schema attribute, which distinguishes them from those of the standard schema. These `inLibrary` attributes are removed when a library schema is saved in unmerged form. The schema elements and schema attributes of a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner, with their names written in the same capitalization. A name of the standard schema partner written with other capitalization does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader gives the element the spelling of the standard schema partner.
+#### 3.1.1.3. Unmerged loading
 
-A partnered library schema may also contribute rows of its own to the three extra sections (Sources, Prefixes, and External annotations; see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)). In unmerged form these sections hold only the rows of the library, and the rows do not carry `inLibrary`. In merged form they hold the rows of the standard schema partner together with the rows of the library, and each row of the library carries `inLibrary` with the library name, as the schema elements and schema attributes of the library do; the rows of the standard partner are unmarked. A tool that loads an unmerged partnered library schema combines the rows of the library with those of its partner in the same way.
+A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema elements and schema attributes of its standard schema partner as a single vocabulary. Because merged schemas files are very large, the library can also be saved in unmerged files that hold only the library's own schema items and contain the `unmerged` attribute in the header information.
 
-A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. A partnered library schema MUST NOT have a row of its own with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. In unmerged form every row of these sections is a row of the library; in merged form the rows of the library are those with the `inLibrary` mark. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner.
+In a merged schema, the schema elements, schema attributes, and extra section entries (Sources, Prefixes, and External annotations; see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)) that belong to the library carry the `inLibrary` attribute with the library name; those of the standard schema partner do not. In an unmerged file nothing carries `inLibrary`. Both merged and unmerged versions of the released HED schemas are available on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The rows of the libraries in a schema merge group are combined as described in [3.1.1.5. Partner combos](#3115-partner-combos). The form of the `inLibrary` mark on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
+```{admonition} **Example:** The headers of the merged and unmerged forms of a partnered library schema in XML format.
+
+**Merged:** `<HED version="2.2.0" library="score" withStandard="8.5.0">`
+
+**Unmerged:** `<HED version="2.2.0" library="score" withStandard="8.5.0" unmerged="True">`
+
+Both files hold version `2.2.0` of the score library schema. The merged file also contains every schema element and schema attribute of standard schema `8.5.0`; a tool that loads the unmerged file loads standard schema `8.5.0` itself and obtains the same vocabulary.
+```
+
+```{admonition} Rules for merged and unmerged library schemas.
+---
+class: tip
+---
+1. The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent).
+2. A HED schema loader MUST load the standard schema partner when it loads an unmerged partnered library schema.
+3. A HED schema loader MUST combine the schema elements, schema properties, and extra section information (if relevant) of the library with those of its partner in a unified schema. **Note:** Annotation validators and other tools that do not use the extra section information may choose to drop these sections on loading.
+4. Schema loaders MUST distinguish between elements of the library schema from those of its standard partner by adding the `inLibrary` attribute to the library schema elements in its internal merged representation.
+5. The `inLibrary` attribute's value is the library name, which is case insensitive.
+6. The schema elements and schema attributes of a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner, with their names written in the same capitalization. A name of the standard schema partner written with other capitalization does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader gives the element the spelling of the standard schema partner.
+7. A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. A key MUST NOT appear more than once in its section of a schema file, compared exactly as written ([SCHEMA_DUPLICATE_NODE](./Appendix_B.md#schema_duplicate_node)). A schema with a repeated key still loads with all of its rows; when it is merged with other library schemas, only the first of its rows with that key is compared with their rows. A partnered library schema MUST NOT have a row of its own with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. In unmerged form every row of these sections is a row of the library; in merged form the rows of the library are those with the `inLibrary` attribute. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner.
+```
+
+The rows of the libraries in a schema merge group are combined as described in [3.1.1.5. Partner combos](#3115-partner-combos). The form of the `inLibrary` attribute on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
 
 #### 3.1.1.4. Merge groups
 
@@ -87,11 +127,11 @@ Loading assumes that each schema in a version specification is itself compliant.
 | Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
 | Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
 | Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result. |
-| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict. An element of the standard schema partner has the spelling of the standard schema partner (see [3.1.1.3. Merge rules](#3113-merge-rules)). Any other element has the spelling of the first library schema in the version specification that contributes it. |
+| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict. An element of the standard schema partner has the spelling of the standard schema partner (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)). Any other element has the spelling of the first library schema in the version specification that contributes it. |
 | Element compatibility | A tag that a schema of a merge group adds under a tag of another schema of the group is placed under that tag as the merged result spells it, whatever capitalization the adding schema uses for the parent. |
 | Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
 | Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
-| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.3. Merge rules](#3113-merge-rules)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
+| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
 | Extra sections | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema. |
 | Extra sections | Rows with the same key and different contents in two library schemas of a merge group are a conflict. |
 | Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved. |
@@ -287,7 +327,7 @@ The value of a schema attribute MUST satisfy the rule for that attribute; a viol
 06. `hedId`: as stated in [A.1.4.7. hedId](./Appendix_A.md#a147-hedid) ([SCHEMA_HED_ID_INVALID](./Appendix_B.md#schema_hed_id_invalid)).
 07. `unitClass`: a unit class defined in the schema, or in the merged schema for a partnered library schema, under the further rules of [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 08. `valueClass`: a value class defined in the schema, or in the merged schema for a partnered library schema.
-09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.1.3. Merge rules](#3113-merge-rules)).
+09. `inLibrary`: the name of the library that the schema element, schema attribute, or row of an extra section belongs to (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)).
 10. `rooted`: as stated in [7.3.3. Merged vs unmerged](./07_Library_schemas.md#733-merged-vs-unmerged) ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)).
 11. A schema attribute that has the `boolRange` property: no value in the `.mediawiki`, `.xml`, and TSV formats (see [3.1.2.8. Schema properties](#3128-schema-properties)). Its presence is true whatever is written after it, so `takesValue=false` is read as `takesValue`. In the JSON format, where every attribute is a key with a value, the attribute is written with the JSON value `true` (`"takesValue": true`).
 

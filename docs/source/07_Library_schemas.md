@@ -72,7 +72,7 @@ There are several significant differences between merged and unmerged partnered 
 
 - An unmerged schema SHOULD have a non-empty prologue and epilogue that explain the purpose of the library schema (the sections themselves are always present, see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)). The contents of these prologue and epilogue sections become the prologue and epilogue, respectively, in the merged schema. The prologue and epilogue of the standard schema are omitted in the merged schema.
 
-- With the exception of the prologue and epilogue sections, the merged form of library schema `xxx` has the `inLibrary=xxx` attribute on every schema element and schema attribute that is in the library and on every row that the library contributes to the extra sections (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)). Here `xxx` is the name of the library. The unmerged form has none (see [3.1.1.3. Merge rules](./03_HED_formats.md#3113-merge-rules)).
+- With the exception of the prologue and epilogue sections, the merged form of library schema `xxx` has the `inLibrary=xxx` attribute on every schema element and schema attribute that is in the library and on every row that the library contributes to the extra sections (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)). Here `xxx` is the name of the library. The unmerged form has none (see [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading)).
 
 - The schema properties section of an unmerged library schema MUST always be empty except for its section header. The schema properties section of a merged schema will have only the standard schema properties.
 
