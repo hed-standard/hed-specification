@@ -64,9 +64,11 @@ class: tip
 
 #### 3.1.1.3. Unmerged loading
 
-A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema elements and schema attributes of its standard schema partner as a single vocabulary. Because merged schemas files are very large, the library can also be saved in unmerged files that hold only the library's own schema items and contain the `unmerged` attribute in the header information.
+A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema entities present in its standard schema partner as a single vocabulary. Because merged schemas files are very large, library schemas are also saved in an unmerged file format that holds only the library's own schema items and contains the `unmerged` attribute in the header information. This allows tools to cache frequently used schemas in unmerged form and create the merged vocabulary trees on the fly.
 
-In a merged schema, the schema elements, schema attributes, and extra section entries (Sources, Prefixes, and External annotations; see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)) that belong to the library carry the `inLibrary` attribute with the library name; those of the standard schema partner do not. In an unmerged file nothing carries `inLibrary`. Both merged and unmerged versions of the released HED schemas are available on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+The official merged versions of the library schemas, as given in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository, are definitive. The rules presented in this section assure that the loading of an unmerged library schema produces the same internal representation as loading a merged library schema.
+
+In a merged schema, all of the schema elements, attributes, and extra section items that belong to the library carry the `inLibrary` attribute with the library name as a value. Schema entities that came from the standard schema partner do not have `inLibrary`. An unmerged schema contains no `inLibrary` attributes. Both merged and unmerged versions of the released HED library schemas are available in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 ```{admonition} **Example:** The headers of the merged and unmerged forms of a partnered library schema in XML format.
 
@@ -74,23 +76,26 @@ In a merged schema, the schema elements, schema attributes, and extra section en
 
 **Unmerged:** `<HED version="2.2.0" library="score" withStandard="8.5.0" unmerged="True">`
 
-Both files hold version `2.2.0` of the score library schema. The merged file also contains every schema element and schema attribute of standard schema `8.5.0`; a tool that loads the unmerged file loads standard schema `8.5.0` itself and obtains the same vocabulary.
+Both merged and unmerged formats hold version `2.2.0` of the score library schema. The merged format also contains the schema entities of standard schema `8.5.0`. A tool that loads the unmerged format MUST also load standard schema `8.5.0` so that the implementation behaves as though the merged format has been loaded.
 ```
 
-```{admonition} Rules for merged and unmerged library schemas.
+It is important to distinguish between the process of **schema loading** and **schema compliance checking**. The rules for loading are as lenient as possible without resulting in ambiguity or problems with downstream processing of HED annotations. Schema compliance checking is a schema validation step that officially released schemas undergo to assure that the released schemas are as clean and uniform as possible. Many of the officially released schemas are not "compliant" under the rules of HED specification 4.0.0 or later, but all of these schemas SHOULD still load by validators.
+
+```{admonition} Rules loading for merged and unmerged library schemas.
 ---
 class: tip
 ---
 1. The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent).
-2. A HED schema loader MUST load the standard schema partner when it loads an unmerged partnered library schema.
-3. A HED schema loader MUST combine the schema elements, schema properties, and extra section information (if relevant) of the library with those of its partner in a unified schema. **Note:** Annotation validators and other tools that do not use the extra section information may choose to drop these sections on loading.
-4. Schema loaders MUST distinguish between elements of the library schema from those of its standard partner by adding the `inLibrary` attribute to the library schema elements in its internal merged representation.
-5. The `inLibrary` attribute's value is the library name, which is case insensitive.
-6. The schema elements and schema attributes of a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner, with their names written in the same capitalization. A name of the standard schema partner written with other capitalization does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader gives the element the spelling of the standard schema partner.
-7. A row of an extra section is identified by its key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations. A key MUST NOT appear more than once in its section of a schema file, compared exactly as written ([SCHEMA_DUPLICATE_NODE](./Appendix_B.md#schema_duplicate_node)). A schema with a repeated key still loads with all of its rows; when it is merged with other library schemas, only the first of its rows with that key is compared with their rows. A partnered library schema MUST NOT have a row of its own with the same key as a row of its standard schema partner, whether or not the other columns of the two rows agree. In unmerged form every row of these sections is a row of the library; in merged form the rows of the library are those with the `inLibrary` attribute. Such a row does not prevent the schema from loading: it is reported when the schema is validated ([SCHEMA_LIBRARY_INVALID](./Appendix_B.md#schema_library_invalid)), and the loader keeps the row of the standard schema partner.
+2. Schema loaders MUST load the standard schema partner when loading an unmerged partnered library schema.
+3. Schema loaders MUST combine the schema elements, schema attributes, schema properties, and extra section information of the library and standard partner in a unified schema.
+4. Tools MAY discard the extra section information internally if only validating HED annotations.
+5. Schema loaders MUST distinguish between library and standard schema entities by adding the `inLibrary` attribute to the library schema items in the internal merged representation.
+6. The `inLibrary` attribute's value is the library name, which is case insensitive.
+7. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
+8. Schema loaders should use the capitalization rules of the standard schema partner when loading unmerged library schemas.
+8. Schema loaders identify items in the extra section by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
+9. Extra section keys are case insensitive and MUST NOT appear more than once in a schema extra section.
 ```
-
-The rows of the libraries in a schema merge group are combined as described in [3.1.1.5. Partner combos](#3115-partner-combos). The form of the `inLibrary` attribute on a row in each file format is given in [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) (MediaWiki), [A.3.5.7. Schema sources](./Appendix_A.md#a357-schema-sources) (XML), [A.4.5.6. Schema sources](./Appendix_A.md#a456-schema-sources) (JSON), and [A.5.11.1. Sources file](./Appendix_A.md#a5111-sources-file) (TSV).
 
 #### 3.1.1.4. Merge groups
 
