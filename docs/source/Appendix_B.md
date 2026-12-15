@@ -457,7 +457,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **e.** In an unmerged schema, a node with the `rooted` attribute is not at the top level; in a merged schema, a node with `rooted=XXX` is not a direct child of `XXX`.\
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
-**h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
+**h.** A partnered library schema has a row of its own in an extra section (`Sources`, `Prefixes`, or `External annotations`; in a merged partnered library schema, a row with the `inLibrary` attribute) with the same key as a row of its standard schema partner.\
 **i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
