@@ -18,7 +18,7 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.2` represents version `1.2.2` of the HED LANG library schema). A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
 
 #### 3.1.1.1. Namespaces
 
@@ -59,16 +59,17 @@ class: tip
 ---
 1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema.
 2. An unpartnered library schema MUST be completely self-contained.
-3. A new unpartnered library schema is not supported until rules for one are specified (see [7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
 ```
+
+New library schemas SHOULD be partnered except in unusual circumstances; current tools do not fully support the development of unpartnered library schemas.
 
 #### 3.1.1.3. Unmerged loading
 
-A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema entities present in its standard schema partner as a single vocabulary. Because merged schema files are very large, library schemas are also saved in an unmerged file format that holds only the library's own schema items and contains the `unmerged` attribute in the header information. This allows tools to cache frequently used schemas in unmerged form and create the merged vocabulary trees on the fly.
+A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the [schema items](./02_Terminology.md#schema-item) present in its standard schema partner as a single vocabulary. Because merged schema files are very large, library schemas are also saved in an unmerged file format that holds only the library's own schema items and contains the `unmerged` attribute in the header information. This allows tools to cache frequently used schemas in unmerged form and create the merged vocabulary trees on the fly.
 
 The official merged versions of the library schemas, as given in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository, are definitive. The rules presented in this section assure that the loading of an unmerged library schema produces the same internal representation as loading a merged library schema.
 
-In a merged schema, all of the schema elements, attributes, and extra section items that belong to the library carry the `inLibrary` attribute with the library name as a value. Schema entities that came from the standard schema partner do not have `inLibrary`. An unmerged schema contains no `inLibrary` attributes. Both merged and unmerged versions of the released HED library schemas are available in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+In a merged schema, all of the schema items that belong to the library carry the `inLibrary` attribute with the library name as a value. Schema items that came from the standard schema partner do not have `inLibrary`. An unmerged schema contains no `inLibrary` attributes. Both merged and unmerged versions of the released HED library schemas are available in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 ```{admonition} **Example:** The headers of the merged and unmerged forms of a partnered library schema in XML format.
 
@@ -76,128 +77,153 @@ In a merged schema, all of the schema elements, attributes, and extra section it
 
 **Unmerged:** `<HED version="2.2.0" library="score" withStandard="8.5.0" unmerged="True">`
 
-Both merged and unmerged formats hold version `2.2.0` of the score library schema. The merged format also contains the schema entities of standard schema `8.5.0`. A tool that loads the unmerged format MUST also load standard schema `8.5.0` so that the implementation behaves as though the merged format has been loaded.
+Both merged and unmerged formats hold version `2.2.0` of the score library schema. The merged format also contains the schema items of standard schema `8.5.0`. A tool that loads the unmerged format MUST also load standard schema `8.5.0` so that the implementation behaves as though the merged format has been loaded.
 ```
 
-It is important to distinguish between the process of **schema loading** and **schema compliance checking**. The rules for loading are as lenient as possible without resulting in ambiguity or problems with downstream processing of HED annotations. Schema compliance checking is a schema validation step that officially released schemas undergo to assure that the released schemas are as clean and uniform as possible. Many of the officially released schemas are not "compliant" under the rules of HED specification 4.0.0 or later, but all of these schemas SHOULD still load by validators.
+It is important to distinguish between the process of **schema loading** and **schema compliance checking**. The rules for loading are as lenient as possible without resulting in ambiguity or problems with downstream processing of HED annotations. Schema compliance checking is a schema validation step that officially released schemas undergo to assure that the released schemas are as clean and uniform as possible. Many of the officially released schemas are not compliant under the current rules, but validators SHOULD still load all of them.
 
 ```{admonition} Rules for loading merged and unmerged library schemas.
 ---
 class: tip
 ---
 1. The value of the `unmerged` attribute is case-insensitive (`true` and `True` are equivalent).
-2. Schema loaders MUST load the standard schema partner when loading an unmerged partnered library schema.
-3. Schema loaders MUST combine the schema elements, schema attributes, schema properties, and extra section information of the library and standard partner in a unified schema.
-4. Tools MAY discard the extra section information internally if only validating HED annotations.
-5. Schema loaders MUST distinguish between library and standard schema entities by adding the `inLibrary` attribute to the library schema items in the internal merged representation.
-6. The `inLibrary` attribute's value MUST be the library name of the library from which the element was drawn. This name MUST be lowercase.
-7. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
-8. Schema loaders SHOULD use the capitalization choices of the standard schema partner when loading unmerged library schemas.
-9. Schema loaders MUST distinguish items in the extra section by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
-10. Extra section keys are case insensitive and MUST NOT appear more than once in a schema extra section.
+2. An unmerged library schema MUST NOT have a schema element or a schema attribute with the same name as one in its standard schema partner. The exception is a unit class that is named only to add new units.
+3. Schema loaders MUST load the standard schema partner when loading an unmerged partnered library schema.
+4. Schema loaders MUST combine the schema elements, schema attributes, schema properties, and extra section information of the library and standard partner in a unified schema.
+5. Tools that only validate HED annotations MAY discard the extra section information after checking it for conflicts (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
+6. Schema loaders MUST distinguish between library and standard schema items by adding the `inLibrary` attribute to the library's schema items in the internal merged representation.
+7. The `inLibrary` attribute's value MUST be the library name of the library from which the item was drawn. This name MUST be lowercase. A schema whose library name is not lowercase still loads, but it is not compliant.
+8. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
+9. Schema loaders MUST distinguish items in the extra sections by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
+10. Extra section keys are case-insensitive, both in the extra section items themselves and in references to them elsewhere in the schema.
+11. A key MUST NOT appear more than once among the extra section items of a standard schema, or among a library schema's own extra section items. A schema that breaks this rule still loads, but it is not compliant. A library schema that repeats a key of its standard schema partner with the same contents also loads but is not compliant; with different contents it does not load (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
+
 ```
 
 #### 3.1.1.4. Namespace groups
 
-HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **namespace group**.
+The schemas that a version specification lists in the same namespace form a **namespace group**. The schemas of a namespace group are combined into a single vocabulary, so a user can build a vocabulary from several compatible library schemas. Schemas that are not compatible can still be used in the same annotation if they are placed in different namespaces. Namespace groups are defined by the version specification, not by the schemas themselves.
 
-Namespace groups are defined in the schema version specification, not in the schema itself: each namespace represents one namespace group. The schemas listed in the default namespace (no prefix) form one namespace group, and each unique prefix in the version specification designates a distinct namespace group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
+```{admonition} **Example:** A version specification with two namespace groups.
 
-```json
-"HEDVersion": ["lang_1.1.0", "score_2.1.0", "bc:mouse_1.0.0"]
+**Version specification:** *['lang_1.1.0', 'score_2.1.0', 'bc:mouse_1.0.0']*
+
+**Annotation:** *Vietnamese, Manual-eye-opening, bc:Groom*
+
+The default namespace group holds the LANG and SCORE library schemas, both partnered with standard schema `8.4.0`. Their tags, such as `Vietnamese` from LANG and `Manual-eye-opening` from SCORE, are written without a prefix. The `bc` namespace group holds the MOUSE library schema, which is partnered with standard schema `8.5.0`. Its tags, such as `bc:Groom`, are written with the prefix.
 ```
 
-indicates for this particular BIDS dataset that HED tags from the lang and score HED library schemas can be used without prefix, but tags from mouse must have the `bc:` prefix prepended. The user-selected prefix `bc:` is a namespace prefix. This dataset uses two namespaces (default and `bc:`).
+```{admonition} **Example:** Library schemas that cannot be in the same namespace group.
 
-#### 3.1.1.5. Partner combos
+**Fails to load:** *['lang_1.1.0', 'score_2.2.0']*
 
-Combination of different schemas into a single vocabulary can proceed provided there are no conflicts as governed by the following rules. A specification that violates any of these rules cannot be loaded.
+**Loads:** *['lang_1.1.0', 'sc:score_2.2.0']*
 
-Loading assumes that each schema in a version specification is itself compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when the specification breaks the version and namespace rules of [3.1.1. Version specification](#311-version-specification), or when its schemas break a rule of the following table.
+Version `1.1.0` of lang is partnered with standard schema `8.4.0`, but version `2.2.0` of score is partnered with standard schema `8.5.0`. Giving score its own namespace puts the two library schemas in different namespace groups.
+```
 
-| Topic | Rule |
-| -- | -- |
-| Namespace groups | Schemas listed in the same namespace form a single **namespace group**. |
-| Namespace groups | Each namespace group is resolved independently; the standard schema partners of different namespace groups do not have to agree. |
-| Namespace groups | Schemas in a namespace group can be combined in any order. Whether or not the load fails is independent of order. Which element first generates a conflict depends on the order. |
-| Namespace groups | A schema cannot be listed twice in the same namespace group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same namespace group is an error. |
-| Standard partner | All partnered library schemas in a namespace group MUST have the same **standard schema partner** (the same `withStandard` version). That version is the **group partner**. A namespace group with no partnered library schema can only contain one schema. |
-| Standard partner | A standard schema in a namespace group that has a group partner is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
-| Standard partner | A standard schema in a namespace group that has a group partner raises an error if its version differs from the group partner. |
-| Standard partner | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). |
-| Unpartnered schemas | An unpartnered library schema MUST be alone in its own namespace. |
-| Element compatibility | A schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute appearing in more than one schema of a namespace group MUST have the same attribute values, the same description, and the same ancestor path in each schema. The ancestor path of a unit is its unit class: a unit shared by two schemas MUST be in a unit class of the same name in each. |
-| Element compatibility | For a schema attribute, the schema properties are the attribute values that are compared: two schema attributes with the same name MUST have the same properties. |
-| Element compatibility | An element appearing in more than one schema of a namespace group MUST either have a `#` child in all of its appearances, or in none of them. When the `#` is present, it MUST have the same attributes in all schemas. |
-| Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
-| Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
-| Element compatibility | A schema element or schema attribute contributed by more than one library schema of a namespace group carries one `inLibrary` value for each contributing library in the merged result. |
-| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a namespace group names one element, which is not a conflict. An element of the standard schema partner has the spelling of the standard schema partner (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)). Any other element has the spelling of the first library schema in the version specification that contributes it. |
-| Element compatibility | A tag that a schema of a namespace group adds under a tag of another schema of the group is placed under that tag as the merged result spells it, whatever capitalization the adding schema uses for the parent. |
-| Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
-| Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
-| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)) and the same contents in more than one library schema of a namespace group is kept once, with one `inLibrary` value for each contributing library. Keys that differ only in capitalization are the same key, which is not a conflict; the row has the spelling of the first library schema in the version specification that contributes it. |
-| Extra sections | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema. |
-| Extra sections | Rows with the same key and different contents in two library schemas of a namespace group are a conflict. |
-| Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a namespace group are not conflicts, since namespace groups are never saved. |
+```{admonition} Rules for namespace groups.
+---
+class: tip
+---
+1. A namespace group MUST NOT contain the same schema more than once, whether in the same or in different versions. All versions of the standard schema count as the same schema.
+2. All partnered library schemas in a namespace group MUST have the same standard schema partner, called the **group partner**.
+3. A standard schema listed with partnered library schemas MUST be the group partner. Listing it is optional and has no effect.
+4. An unpartnered library schema MUST be the only schema in its namespace group.
+5. Each namespace group is loaded independently. Different namespace groups MAY have different group partners.
+6. The order in which schemas are listed MUST NOT affect whether a namespace group loads. It can affect which conflict is found first and which capitalization of a shared name or key is kept.
+7. The schemas in a namespace group MUST be compatible (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
+```
 
-In these rules, names are compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules).
+#### 3.1.1.5. Combining schemas
 
-See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process and examples.
+The partnered library schemas of a namespace group are combined with their group partner into a single vocabulary. A **shared item** is a schema item that belongs to more than one library schema of the namespace group. Schema elements and schema attributes are matched by name, as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules), and extra section items are matched by key, as stated in [3.1.1.3. Unmerged loading](#3113-unmerged-loading). Library schemas are **compatible** if they satisfy rules 1 through 6 below.
+
+Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
+
+```{admonition} **Example:** Compatible library schemas.
+
+**Loads:** *['score_2.2.0', 'lang_1.2.0']*
+
+Both library schemas are partnered with standard schema `8.5.0`, and they have no shared items. The combined vocabulary holds the standard schema, the SCORE tags, and the LANG tags.
+
+See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for more examples, including library schemas that are not compatible.
+```
+
+```{admonition} Rules for combining schemas.
+---
+class: tip
+---
+1. A shared schema element MUST have the same attribute values, the same description, and the same ancestor path in each library schema. The ancestor path of a unit is its unit class.
+2. A shared schema attribute MUST have the same attribute values, the same description, and the same schema properties in each library schema.
+3. A shared tag with a `#` child in one library schema MUST have a `#` child, and no other children, in every library schema that has the tag. The `#` children of a shared tag MUST have the same attribute values and the same description in all schemas.
+4. A shared tag without a `#` child MAY have different child tags in different schemas. Any of these child tags that are themselves shared MUST also follow these rules.
+5. A shared unit class MAY have different units.
+6. Extra section items with the same key MUST have the same contents, whether they are in two library schemas or in a library schema and its standard schema partner.
+7. The `inLibrary` and `hedId` attributes MUST NOT be compared when determining whether library schemas are compatible, because they necessarily differ between libraries.
+8. Differences in the capitalization of case-insensitive names and extra section keys, in the prologue, and in the epilogue are not conflicts.
+9. A shared item is kept once, with one `inLibrary` value for each library that contributes it.
+10. A name or extra section key that is in the standard schema partner has the partner's capitalization. Any other shared name or key has the capitalization of the first library schema listed that contributes it.
+11. A tag whose parent comes from another schema is placed under that parent, even if the two schemas capitalize the parent differently.
+```
 
 #### 3.1.1.6. Version updates
 
-HED schemas are versioned using the semantic versioning system and use these rules for changing the *major.minor.patch* semantic version. These rules are based on the assumption that annotators using the [HED tag](./02_Terminology.md#hed-tag) short form will not have to retag their data for patch-level or minor-version changes of the schema. That is, a dataset tagged with short-form tags using schema version *X.Y.Z* has no invalid tags under a later version with the same major version *X*; values and units MAY become invalid in a minor or patch change.
+HED schemas use semantic versioning, in which a version has the form *major.minor.patch*. The level of a version change tells annotators whether their annotations are affected. A tag that is in version *X.Y.Z* of a schema is still a tag, with the same short form, in every later version with the same major version *X*, so a dataset annotated with short-form tags does not have to be retagged after a minor or patch change. Values, units, tag extensions, and the way a tag may be used MAY become invalid in a minor or patch change.
 
-Here is a summary of the types of changes that correspond to different levels of changes in the semantic version:
+**Note:** The rules in this section are for schemas that comply with HED specification `4.0.0`. Schemas released earlier do not necessarily follow them.
 
-| Change | Semantic-level |
+The following table gives the level of each type of change:
+
+| What changes | Semantic version change |
 | -- | -- |
-| Major addition to HED functionality | Major |
-| Tag deleted from schema | Major |
-| Tag renamed | Major |
-| `#` child removed from node | Major |
-| Schema attribute, value class, or unit modifier removed from schema (unless unused) | Major |
-| Unit class or unit removed from schema (unless unused or still derivable) | Major |
-| Schema property removed from schema (unless unused) | Major |
-| Other node attribute value changed | Minor |
-| Inherited attribute change | Minor |
-| New property added to schema | Minor |
-| New value class added to schema | Minor |
-| New unit modifier added to schema | Minor |
-| New tag added to the schema | Minor |
-| New attribute added to schema | Minor |
-| New unit class or unit added to schema | Minor |
-| New unit class added to node | Minor |
-| Unit or unit class of a node changed or removed | Minor |
-| New value class added to node | Minor |
-| `#` child added to node | Minor |
-| Node moved in schema without change in meaning | Minor |
-| Schema element or schema attribute deprecated | Minor |
-| `allowedCharacter` changed, so that more or fewer characters are allowed | Minor |
-| Standard schema partner version changed | Minor |
-| Listed unit removed but still derivable (uV) | Patch |
-| Revision of description field in schema | Patch |
-| `suggestedTag` or `relatedTag` value changed | Patch |
-| Correction of syntax such as closing tags in wiki format | Patch |
+| Tag | <ul><li>**Major:** Removed, renamed, or changed in meaning</li><li>**Minor:** Added, or moved with the same meaning</li></ul> |
+| `#` child of a tag | <ul><li>**Major:** Removed</li><li>**Minor:** Added</li></ul> |
+| Schema attribute value | <ul><li>**Minor:** Changed, for any attribute not listed under Patch</li><li>**Patch:** Changed, for `suggestedTag` or `relatedTag`</li></ul> |
+| Unit | <ul><li>**Major:** Removed</li><li>**Minor:** Added</li><li>**Patch:** Listing removed, but the unit is still derivable</li></ul> |
+| Unit class, unit modifier, value class, schema attribute, or schema property | <ul><li>**Major:** Removed while in use</li><li>**Minor:** Added, or removed when not in use</li></ul> |
+| Schema properties of a schema attribute | <ul><li>**Minor:** Changed</li></ul> |
+| Any schema element or schema attribute | <ul><li>**Minor:** Deprecated</li></ul> |
+| Extra section item | <ul><li>**Patch:** Added, changed, or removed</li></ul> |
+| Prologue or epilogue | <ul><li>**Patch:** Changed</li></ul> |
+| Description or file syntax | <ul><li>**Patch:** Revised or corrected</li></ul> |
+| Standard schema partner | <ul><li>**Major:** Changed to a new major version</li><li>**Minor:** Changed to a new minor or patch version</li></ul> |
+| HED functionality | <ul><li>**Major:** Major addition</li></ul> |
 
-Once a `hedId` is assigned to an element with a particular name, that assignment is permanent. The element may be removed from a particular schema if it is superseded, but its `hedId` remains assigned in the underlying HED ontology namespace (see [8.3.1. Schema namespaces versus the ontology namespace](./08_HED_ontology.md#831-schema-namespaces-versus-the-ontology-namespace)).
+```{admonition} **Example:** The version change from standard schema 8.4.0 to 8.5.0.
 
-**It is an official policy that once in a HED schema, a HED tag (e.g., a HED schema node) will not be removed without changing the major schema version.**
+Version `8.5.0` adds tags such as `Catch-trial`, moves `Line-noise-artifact` under the new tag `Electrical-artifact`, and adds unit classes such as `chargeUnits`. These are minor changes.
 
-Rules for the auxiliary sections are more flexible. Elements from the auxiliary sections may be removed from a schema on a minor version change if they are not used or are expressed in a different way in that schema. For example, a listed unit stays valid after removal because it is derived from another unit of its class by an SI unit modifier (`uV` is `u` + `V`, so HED `8.5.0` no longer lists it explicitly). Removing such a listing does not change the validity of any annotation and is a patch-level change. The unit's `hedId` remains in the HED ontology namespace and is not reused.
+It also removes the listing of the unit `uV`. This is only a patch change, because `uV` is still derived from the unit `V` and the SI unit modifier `u`, and so remains valid in annotations.
 
-If a node becomes out-of-date, the `deprecatedFrom` attribute is added to the node in the schema (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A suggested replacement SHOULD be included in the node description.
+The largest of these changes is minor, so the minor version increases.
+```
 
-A schema element or schema attribute that has the `deprecatedFrom` attribute is deprecated (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). A deprecated element stays in the schema, and a schema with deprecated elements MUST satisfy these rules; a violation is [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error):
+```{admonition} Rules for version updates.
+---
+class: tip
+---
+1. The level of a version change MUST be at least the level of the largest change made to the schema.
+2. A tag MUST NOT be removed from a schema or renamed without a change of major version.
+3. A unit class or value class is in use if a `#` placeholder of the schema names it or uses it implicitly: a placeholder without a `valueClass` attribute uses `textClass` (see [3.1.2.6. Value classes](#3126-value-classes)), and a placeholder with `unitClass=anyUnits` uses every unit class of the schema (see [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units)). A unit modifier is in use if it can modify a unit of the schema, a schema attribute if it is assigned in the schema, and a schema property if a schema attribute has it.
+4. The units of a unit class that is not in use MAY be removed together with the unit class.
+5. A schema element or schema attribute that becomes out of date SHOULD be deprecated by giving it the `deprecatedFrom` attribute (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). Its description SHOULD suggest a replacement.
+```
 
+A deprecated schema element or schema attribute stays in the schema. A schema that breaks one of the following rules has the error [SCHEMA_DEPRECATION_ERROR](./Appendix_B.md#schema_deprecation_error).
+
+```{admonition} Rules for deprecation.
+---
+class: tip
+---
 1. The value of `deprecatedFrom` MUST be a released schema version earlier than the version of the schema.
-2. A child of a deprecated tag, whether a tag or the `#` placeholder, MUST be deprecated, unless a child tag is moved to a non-deprecated parent.
+2. A child of a deprecated tag, whether a tag or the `#` placeholder, MUST be deprecated.
 3. Every unit of a deprecated unit class MUST be deprecated. A deprecated unit MAY stay in a unit class that is not deprecated (`$` in `currencyUnits`, `degree Celsius` in `temperatureUnits` in HED `8.5.0`).
 4. A non-deprecated tag MUST NOT name a deprecated tag in its `suggestedTag` or `relatedTag` attribute.
 5. A deprecated schema attribute MUST NOT be used on a non-deprecated schema element.
 6. A non-deprecated `#` placeholder MUST NOT name a deprecated unit class or value class in its `unitClass` or `valueClass` attribute.
 7. A deprecated unit MUST NOT be the `defaultUnits` of a non-deprecated unit class.
+```
 
 ### 3.1.2. Schema layout
 
@@ -240,7 +266,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
 
-A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard`: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard` and `library` values: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 The header may optionally contain an XSD namespace specification. An unrecognized header attribute does not prevent the schema from loading and does not affect the validation of annotations with that schema. It is an error in schema validation, and a tool that writes the schema writes the attribute and its value unchanged.
 
@@ -358,7 +384,7 @@ The epilogue may contain `text` characters, the comma, or `newline`. Any other c
 
 #### 3.1.2.10. Sources, prefixes, and external annotations
 
-The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document do not pass schema compliance, but they can still be loaded (see [3.1.1.5. Partner combos](#3115-partner-combos)).
+The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document do not pass schema compliance, but they can still be loaded (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
 
 The purpose of these sections is to provide a mechanism for HED to link to external sources including other ontologies. The sources section defines external sources with links, the prefixes section defines the prefixes of the external ontologies and vocabularies, and the external annotations provide the ID links to actual UUIDs within the resources specified in the sources.
 

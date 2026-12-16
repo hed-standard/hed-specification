@@ -64,7 +64,7 @@ A contiguous data period that is considered a unit used to observe or measure so
 
 ### HED entity
 
-An item of a HED schema that is assigned a [hedId](#hedid) and so has a counterpart in the [HED ontology](#hed-ontology). The HED entities of a schema are its [schema elements](#schema-element), its [schema attributes](#schema-attribute), its [schema properties](#schema-property), and its three [structural elements](#structural-element). The rows of the sources, prefixes, and external annotations sections are not HED entities: they have no `hedId`.
+A part of a HED schema that is assigned a [hedId](#hedid) and so has a counterpart in the [HED ontology](#hed-ontology). The HED entities of a schema are its [schema elements](#schema-element), its [schema attributes](#schema-attribute), its [schema properties](#schema-property), and its three [structural elements](#structural-element). The rows of the sources, prefixes, and external annotations sections are not HED entities: they have no `hedId`.
 
 ### HED ontology
 
@@ -137,6 +137,10 @@ A named characteristic that may be assigned to the [schema elements](#schema-ele
 ### Schema element
 
 A named item of the vocabulary that a HED schema defines, of one of five kinds: tag, unit class, unit, unit modifier, or value class. The `#` placeholder of a tag that takes a value is a schema element of the tag kind, although it has no name and is not itself a tag (see [Node](#node)). Schema elements are the items to which [schema attributes](#schema-attribute) are assigned; in the [HED ontology](#hed-ontology) each is a class under `HedElement`. Schema attributes, schema properties, and structural elements are [HED entities](#hed-entity) but not schema elements. The descriptions in released schemas sometimes use the word element for any HED entity.
+
+### Schema item
+
+A single piece of the content of a HED schema: a [schema element](#schema-element), a [schema attribute](#schema-attribute), a [schema property](#schema-property), or an *extra section item*, which is one entry of the sources, prefixes, or external annotations section. Extra section items are identified by a key and the other schema items by name, except for a `#` [placeholder](#placeholder), which is identified by its parent tag. The [structural elements](#structural-element) are not schema items.
 
 ### Schema property
 
