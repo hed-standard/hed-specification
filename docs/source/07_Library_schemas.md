@@ -14,7 +14,7 @@ HED addresses the problem of vocabulary bloat with **HED library schemas**, whic
 
 ## 7.2. Unpartnered library schemas
 
-HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces) and [3.1.1.4. Merge groups](./03_HED_formats.md#3114-merge-groups) for more detailed explanations of namespaces and merge groups.
+HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces) and [3.1.1.4. Namespace groups](./03_HED_formats.md#3114-namespace-groups) for more detailed explanations of namespaces and namespace groups.
 
 Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `score_1.0.0` is in the default namespace and `8.4.0` is in the `ts:` namespace:
 
@@ -124,7 +124,7 @@ Unpartnered library schemas cannot use the `suggestedTag` or `relatedTag` attrib
 
 ### 7.3.6. Lazy partnering
 
-HED allows the partnered schemas of a merge group to be combined into one unified vocabulary tree, provided that the schemas are compatible. We refer to this process as **lazy partnering**.
+HED allows the partnered schemas of a namespace group to be combined into one unified vocabulary tree, provided that the schemas are compatible. We refer to this process as **lazy partnering**.
 
 In the following example, all the library schemas are partnered with standard schema `8.4.0`. Library schemas `liba_1.0.0` and `libc_4.3.2` are merged in the default namespace, and library schemas `ac:libb_2.8.1` and `ac:exam_2.3.2` are merged in the `ac` namespace. The schema `sc:test_1.3.2` stays the same, and listing `8.4.0` adds nothing, since it is already the partner of `liba_1.0.0` and `libc_4.3.2`. If there are any conflicts during the merging process, an error is raised.
 
@@ -135,7 +135,7 @@ In the following example, all the library schemas are partnered with standard sc
 ```
 ````
 
-The full set of rules governing merge groups and partnered combination is given in the rule table of [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. There is no example for the Extra sections rows or for the rule about loading an unmerged partnered library schema. An incompatible list of schemas cannot be loaded.
+The full set of rules governing namespace groups and partnered combination is given in the rule table of [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. There is no example for the Extra sections rows or for the rule about loading an unmerged partnered library schema. An incompatible list of schemas cannot be loaded.
 
 ```{admonition} Avoid new auxiliary section entries in library schemas.
 ---
@@ -174,15 +174,15 @@ The examples rely on the following facts about these libraries:
 - `testminimal` declares only its own `Mini-tag` subtree, which is disjoint from the vocabularies of the other libraries.
 - `testaux_1.0.0` declares one auxiliary element of each kind - the unit class `auxUnits` (with units `auxunit` and `bigauxunit`), the unit modifier `auxMod`, and the value class `auxClass` - and the schema attribute `auxAttribute`, plus the tags `Aux-measure` (which takes a value with `auxUnits` units) and `Aux-value` (which takes a value of the `auxClass` value class). Its vocabulary is disjoint from the other libraries and from the standard schema.
 
-#### 7.3.6.2. Merge group examples
+#### 7.3.6.2. Namespace group examples
 
 | Version specification | Loads | Explanation |
 | -- | -- | -- |
 | `['testconflict_2.1.0', 'testclash_1.0.0', 'testminimal_2.1.0']` | Yes | All three libraries are partnered with `8.5.0`, and their elements are either disjoint or identical, so they merge into a single unprefixed vocabulary. |
-| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes | Three merge groups (unprefixed, `sc:`, `ts:`) resolve independently; the standard schema partners of different groups do not have to agree. |
-| `['8.5.0', 'sc:8.4.0']` | Yes | A standard schema in its own namespace forms its own merge group, so the two standard versions do not conflict. |
-| `['testconflict_2.0.0', 'testconflict_2.0.0']` | No | Duplicate schemas (the same name, whatever the version) cannot appear in the same merge group; an exact duplicate fails like two different versions. |
-| `['testconflict_2.0.0', 'testconflict_2.1.0']` | No | Different versions of the same schema cannot appear in the same merge group, even though these two share the `8.5.0` partner and have no conflicts. |
+| `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes | Three namespace groups (unprefixed, `sc:`, `ts:`) resolve independently; the standard schema partners of different groups do not have to agree. |
+| `['8.5.0', 'sc:8.4.0']` | Yes | A standard schema in its own namespace forms its own namespace group, so the two standard versions do not conflict. |
+| `['testconflict_2.0.0', 'testconflict_2.0.0']` | No | Duplicate schemas (the same name, whatever the version) cannot appear in the same namespace group; an exact duplicate fails like two different versions. |
+| `['testconflict_2.0.0', 'testconflict_2.1.0']` | No | Different versions of the same schema cannot appear in the same namespace group, even though these two share the `8.5.0` partner and have no conflicts. |
 | `['8.5.0', 'sc:testconflict_2.0.0', 'sc:testminimal_2.0.0']` | No | The rules apply inside each namespace: the `sc` namespace has conflicting partners (`8.5.0` versus `8.4.0`), even though the default namespace is fine. |
 
 #### 7.3.6.3. Standard partner examples
@@ -191,16 +191,16 @@ The examples rely on the following facts about these libraries:
 | -- | -- | -- |
 | `['testconflict_2.0.0']` | Yes | A partnered library schema automatically includes its standard schema partner (`8.5.0`), so standard schema tags such as `Red` validate without the standard schema being listed. |
 | `['8.5.0', 'testconflict_2.0.0']` | Yes | A standard schema matching the group partner is allowed and adds nothing to the merged result. |
-| `['8.4.0', 'testconflict_2.0.0']` | No | A standard schema in a merge group must match the group partner; `testconflict_2.0.0` is partnered with `8.5.0`, not `8.4.0`. |
-| `['testconflict_2.0.0', 'testminimal_2.0.0']` | No | Partnered library schemas in a merge group must have the same partner; here the partners are `8.5.0` and `8.4.0`. |
-| `['8.4.0', '8.5.0']` | No | Two standard schemas cannot be listed in the same merge group, whatever their versions; `['8.5.0', '8.5.0']` fails as well. |
+| `['8.4.0', 'testconflict_2.0.0']` | No | A standard schema in a namespace group must match the group partner; `testconflict_2.0.0` is partnered with `8.5.0`, not `8.4.0`. |
+| `['testconflict_2.0.0', 'testminimal_2.0.0']` | No | Partnered library schemas in a namespace group must have the same partner; here the partners are `8.5.0` and `8.4.0`. |
+| `['8.4.0', '8.5.0']` | No | Two standard schemas cannot be listed in the same namespace group, whatever their versions; `['8.5.0', '8.5.0']` fails as well. |
 
 #### 7.3.6.4. Unpartnered examples
 
 | Version specification | Loads | Explanation |
 | -- | -- | -- |
 | `['8.4.0', 'sc:testconflict_2.1.0', 'ts:testminimal_1.0.0']` | Yes | The unpartnered `testminimal_1.0.0` is alone in its own `ts` namespace, which is where an unpartnered schema must be. |
-| `['8.5.0', 'testconflict_1.1.0']` | No | The unpartnered `testconflict_1.1.0` cannot share the unprefixed merge group with another schema. |
+| `['8.5.0', 'testconflict_1.1.0']` | No | The unpartnered `testconflict_1.1.0` cannot share the unprefixed namespace group with another schema. |
 | `['ts:testconflict_1.1.2', 'ts:testminimal_1.0.0']` | No | Two unpartnered library schemas cannot share a namespace; each needs its own. |
 
 #### 7.3.6.5. Element compatibility examples
@@ -223,9 +223,9 @@ Each example in this subsection loads `testconflict_2.0.0` together with one of 
 | `['testconflict_2.0.0', 'testclash_12.0.0']` | `Rooted-tag` subtree | The shared grandchild `Deep-one` carries a different description. Compatibility applies at every depth of a shared hierarchy. | No |
 | `['testconflict_2.0.0', 'testclash_21.0.0']` | `Shared-item` | Has a `hedId`, while `testconflict`'s has none. The `hedId` attribute is excluded from the comparison of attribute values. | Yes |
 
-Two versions of one library are never compared element by element, because different versions of the same schema cannot appear in the same merge group: `['testconflict_2.1.0', 'testconflict_2.1.1']` fails to load on that rule alone. To use two versions together, give one its own namespace, for example `['testconflict_2.1.0', 'alt:testconflict_2.1.1']` (a name such as `v2` is not a namespace name; see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).
+Two versions of one library are never compared element by element, because different versions of the same schema cannot appear in the same namespace group: `['testconflict_2.1.0', 'testconflict_2.1.1']` fails to load on that rule alone. To use two versions together, give one its own namespace, for example `['testconflict_2.1.0', 'alt:testconflict_2.1.1']` (a name such as `v2` is not a namespace name; see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).
 
-Any failing pair in this subsection can still be used together by giving one schema its own namespace. For example, `['testconflict_2.0.0', 'cl:testclash_2.0.0']` loads because the two `Attribute-item` declarations are in different merge groups and are never compared.
+Any failing pair in this subsection can still be used together by giving one schema its own namespace. For example, `['testconflict_2.0.0', 'cl:testclash_2.0.0']` loads because the two `Attribute-item` declarations are in different namespace groups and are never compared.
 
 #### 7.3.6.6. Auxiliary element examples
 
@@ -233,7 +233,7 @@ The element compatibility rules apply to the auxiliary elements (unit classes, u
 
 | Version specification | Probe element | Difference from `testaux_1.0.0` | Loads |
 | -- | -- | -- | -- |
-| `['testconflict_2.0.0', 'testaux_1.0.0']` | all auxiliary elements | None shared: every `testaux` auxiliary element and its schema attribute are new to the merge group. New unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. | Yes |
+| `['testconflict_2.0.0', 'testaux_1.0.0']` | all auxiliary elements | None shared: every `testaux` auxiliary element and its schema attribute are new to the namespace group. New unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. | Yes |
 | `['testaux_1.0.0', 'testclash_13.0.0']` | all auxiliary elements | None: identical copies. Identical shared auxiliary elements and schema attributes are compatible, and the merged vocabulary keeps a single copy of each. | Yes |
 | `['testaux_1.0.0', 'testclash_14.0.0']` | unit `auxunit` | The `conversionFactor` value differs: the attribute values of a shared unit differ. | No |
 | `['testaux_1.0.0', 'testclash_15.0.0']` | unit class `auxUnits` | The shared units are identical; `testclash` adds its own unit `smallauxunit`. New units under an existing unit class are merged if there are no conflicts. | Yes |

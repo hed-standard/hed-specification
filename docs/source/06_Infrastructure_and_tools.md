@@ -162,7 +162,7 @@ It is possible to include library schema in the HED version specification of the
 
 The version specification indicates that tags from the `score` library are prefixed with `sc:` in dataset HED annotations, placing them in the `sc` namespace.
 
-As stated in [3.1.1. Version specification](./03_HED_formats.md#311-version-specification), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one merge group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
+As stated in [3.1.1. Version specification](./03_HED_formats.md#311-version-specification), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one namespace group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
 
 ````{admonition} **Example:** Prefixed standard schema in BIDS dataset description version specification.
 

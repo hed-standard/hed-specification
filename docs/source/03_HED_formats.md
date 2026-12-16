@@ -90,18 +90,18 @@ class: tip
 3. Schema loaders MUST combine the schema elements, schema attributes, schema properties, and extra section information of the library and standard partner in a unified schema.
 4. Tools MAY discard the extra section information internally if only validating HED annotations.
 5. Schema loaders MUST distinguish between library and standard schema entities by adding the `inLibrary` attribute to the library schema items in the internal merged representation.
-6. The `inLibrary` attribute's value is the library name, which is case insensitive.
+6. The `inLibrary` attribute's value MUST be the library name of the library from which the element was drawn. This name MUST be lowercase.
 7. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
-8. Schema loaders should use the capitalization rules of the standard schema partner when loading unmerged library schemas.
-8. Schema loaders identify items in the extra section by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
-9. Extra section keys are case insensitive and MUST NOT appear more than once in a schema extra section.
+8. Schema loaders SHOULD use the capitalization choices of the standard schema partner when loading unmerged library schemas.
+9. Schema loaders MUST distinguish items in the extra section by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
+10. Extra section keys are case insensitive and MUST NOT appear more than once in a schema extra section.
 ```
 
-#### 3.1.1.4. Merge groups
+#### 3.1.1.4. Namespace groups
 
-HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **merge group**.
+HED has adopted a strategy that allows multiple compatible library schemas to be combined into a single build-your-own unified vocabulary. If the library schemas are incompatible, they can still be used together by placing them in different namespaces. We refer to the schemas that a version specification lists in the same namespace as a **namespace group**.
 
-Merge groups are defined in the schema version specification, not in the schema itself: each namespace represents one merge group. The schemas listed in the default namespace (no prefix) form one merge group, and each unique prefix in the version specification designates a distinct merge group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
+Namespace groups are defined in the schema version specification, not in the schema itself: each namespace represents one namespace group. The schemas listed in the default namespace (no prefix) form one namespace group, and each unique prefix in the version specification designates a distinct namespace group. For example the following [BIDS](https://bids.neuroimaging.io/index.html) version specification:
 
 ```json
 "HEDVersion": ["lang_1.1.0", "score_2.1.0", "bc:mouse_1.0.0"]
@@ -117,29 +117,29 @@ Loading assumes that each schema in a version specification is itself compliant.
 
 | Topic | Rule |
 | -- | -- |
-| Merge groups | Schemas listed in the same namespace form a single **merge group**. |
-| Merge groups | Each merge group is resolved independently; the standard schema partners of different merge groups do not have to agree. |
-| Merge groups | Schemas in a merge group can be combined in any order. Whether or not the load fails is independent of order. Which element first generates a conflict depends on the order. |
-| Merge groups | A schema cannot be listed twice in the same merge group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same merge group is an error. |
-| Standard partner | All partnered library schemas in a merge group MUST have the same **standard schema partner** (the same `withStandard` version). That version is the **group partner**. A merge group with no partnered library schema can only contain one schema. |
-| Standard partner | A standard schema in a merge group that has a group partner is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
-| Standard partner | A standard schema in a merge group that has a group partner raises an error if its version differs from the group partner. |
+| Namespace groups | Schemas listed in the same namespace form a single **namespace group**. |
+| Namespace groups | Each namespace group is resolved independently; the standard schema partners of different namespace groups do not have to agree. |
+| Namespace groups | Schemas in a namespace group can be combined in any order. Whether or not the load fails is independent of order. Which element first generates a conflict depends on the order. |
+| Namespace groups | A schema cannot be listed twice in the same namespace group, whether in the same or in different versions. Listing two library schemas with the same library name or two standard schemas in the same namespace group is an error. |
+| Standard partner | All partnered library schemas in a namespace group MUST have the same **standard schema partner** (the same `withStandard` version). That version is the **group partner**. A namespace group with no partnered library schema can only contain one schema. |
+| Standard partner | A standard schema in a namespace group that has a group partner is allowed if its version is the same as the group partner; it adds nothing to the merged result. |
+| Standard partner | A standard schema in a namespace group that has a group partner raises an error if its version differs from the group partner. |
 | Standard partner | An unmerged partnered library schema that has a schema element or schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it, cannot be loaded (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). |
 | Unpartnered schemas | An unpartnered library schema MUST be alone in its own namespace. |
-| Element compatibility | A schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute appearing in more than one schema of a merge group MUST have the same attribute values, the same description, and the same ancestor path in each schema. The ancestor path of a unit is its unit class: a unit shared by two schemas MUST be in a unit class of the same name in each. |
+| Element compatibility | A schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute appearing in more than one schema of a namespace group MUST have the same attribute values, the same description, and the same ancestor path in each schema. The ancestor path of a unit is its unit class: a unit shared by two schemas MUST be in a unit class of the same name in each. |
 | Element compatibility | For a schema attribute, the schema properties are the attribute values that are compared: two schema attributes with the same name MUST have the same properties. |
-| Element compatibility | An element appearing in more than one schema of a merge group MUST either have a `#` child in all of its appearances, or in none of them. When the `#` is present, it MUST have the same attributes in all schemas. |
+| Element compatibility | An element appearing in more than one schema of a namespace group MUST either have a `#` child in all of its appearances, or in none of them. When the `#` is present, it MUST have the same attributes in all schemas. |
 | Element compatibility | A shared element can have different non-`#` children, but the compatibility rules apply to shared children in the same way. |
 | Element compatibility | The `inLibrary` and `hedId` attributes are excluded from the comparison of attribute values: a schema element or schema attribute contributed by different library schemas necessarily carries a different `inLibrary` value and a different `hedId` value in each library's merged schema. |
-| Element compatibility | A schema element or schema attribute contributed by more than one library schema of a merge group carries one `inLibrary` value for each contributing library in the merged result. |
-| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a merge group names one element, which is not a conflict. An element of the standard schema partner has the spelling of the standard schema partner (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)). Any other element has the spelling of the first library schema in the version specification that contributes it. |
-| Element compatibility | A tag that a schema of a merge group adds under a tag of another schema of the group is placed under that tag as the merged result spells it, whatever capitalization the adding schema uses for the parent. |
+| Element compatibility | A schema element or schema attribute contributed by more than one library schema of a namespace group carries one `inLibrary` value for each contributing library in the merged result. |
+| Element compatibility | A case-insensitive name (see [3.1.3. Schema naming rules](#313-schema-naming-rules)) written with different capitalization in two schemas of a namespace group names one element, which is not a conflict. An element of the standard schema partner has the spelling of the standard schema partner (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)). Any other element has the spelling of the first library schema in the version specification that contributes it. |
+| Element compatibility | A tag that a schema of a namespace group adds under a tag of another schema of the group is placed under that tag as the merged result spells it, whatever capitalization the adding schema uses for the parent. |
 | Auxiliary sections | New library schema unit classes with their units, unit modifiers, value classes, and schema attributes are merged directly. |
 | Auxiliary sections | New library schema units under an existing unit class are merged if there are no conflicts. |
-| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)) and the same contents in more than one library schema of a merge group is kept once, with one `inLibrary` value for each contributing library. |
+| Extra sections | A row of the Sources, Prefixes, or External annotations section that appears with the same key (see [3.1.1.3. Unmerged loading](#3113-unmerged-loading)) and the same contents in more than one library schema of a namespace group is kept once, with one `inLibrary` value for each contributing library. Keys that differ only in capitalization are the same key, which is not a conflict; the row has the spelling of the first library schema in the version specification that contributes it. |
 | Extra sections | The `inLibrary` mark of a row is excluded from the comparison of row contents: a row contributed by different library schemas necessarily carries a different `inLibrary` value in each library's merged schema. |
-| Extra sections | Rows with the same key and different contents in two library schemas of a merge group are a conflict. |
-| Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a merge group are not conflicts, since merge groups are never saved. |
+| Extra sections | Rows with the same key and different contents in two library schemas of a namespace group are a conflict. |
+| Prologue and epilogue | Differences in the prologues and epilogues of the schemas in a namespace group are not conflicts, since namespace groups are never saved. |
 
 In these rules, names are compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules).
 
@@ -536,7 +536,7 @@ Users may select tags from multiple schemas, but additional schemas MUST be incl
 
 Users are free to choose any namespace name made of ASCII letters (see [3.1.1.1. Namespaces](#3111-namespaces)) and associate it with a specific schema in the HED version specification. The namespace prefix is that name followed by a colon (e.g., `sc:`); the rules for writing it on the tags of the associated schema are stated in [3.1.1.1. Namespaces](#3111-namespaces). The namespace name and its prefix are chosen per dataset and are not part of any schema; they are an import mechanism, like `import pandas as pd` in Python, and the same schema may be given a different prefix in another dataset.
 
-Only the tags of one merge group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.1.4. Merge groups](#3114-merge-groups)).
+Only the tags of one namespace group, the schemas listed without a namespace prefix in the version specification, appear in an annotation without a prefix (see [3.1.1.4. Namespace groups](#3114-namespace-groups)).
 
 A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` does not end a prefix: it is a character of the tag's value or extension, and the character rules for that part apply. A value MAY contain a colon where its value class allows it, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. An extension term MUST contain only `name` characters (see [3.2.5. Tag extensions](#325-tag-extensions)), so `Item/Blech:Foo` is an invalid extension, not a tag with a prefix. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
 

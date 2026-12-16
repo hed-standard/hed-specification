@@ -131,11 +131,11 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ### SCHEMA_LOAD_FAILED
 
-**a.** The partnered library schemas of a merge group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
-**b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same merge group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
-**c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a merge group, in the same or in different versions.\
+**a.** The partnered library schemas of a namespace group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
+**b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same namespace group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
+**c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a namespace group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
-**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same merge group have the same key but different contents.\
+**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same namespace group have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
 **g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Version specification](./03_HED_formats.md#311-version-specification)).\
 **h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
@@ -430,7 +430,7 @@ See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the
 **c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
 **d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
 **e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout).\
-**f.** A key of a row of the `Sources`, `Prefixes`, or `External annotations` section appears more than once in its section of one schema file, compared exactly as written (`source` in `Sources`; `prefix` in `Prefixes`; `prefix` together with `id` in `External annotations`).
+**f.** A key of a row of the `Sources`, `Prefixes`, or `External annotations` section appears more than once in its section of one schema file, compared without regard to case (`source` in `Sources`; `prefix` in `Prefixes`; `prefix` together with `id` in `External annotations`).
 
 #### SCHEMA_HEADER_INVALID
 
