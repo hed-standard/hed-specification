@@ -468,7 +468,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
 **o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.\
-**p.** A merged partnered library schema does not contain the information needed to reconstruct its standard schema partner. Merging must preserve the standard schema values, including the case of the official standard schema elements. See [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading).
+**p.** A merged partnered library schema does not contain the information needed to reconstruct the schema items of its standard schema partner. Merging must preserve the standard schema values, including the case of the official standard schema elements. See [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading).
 
 #### SCHEMA_MISSING_EXTRA\*
 
@@ -546,7 +546,7 @@ The rules of this specification are stated for the latest released standard sche
 
 A standard schema < `8.5.0`, or a library schema partnered with one, loads and is used to validate annotations with the differences listed here, but it is not fully compliant with this specification: schema validation reports the rules it breaks that this section does not exempt, such as the missing Sources, Prefixes, and External annotations sections of standard schemas < `8.4.0` (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)).
 
-The released unpartnered library schema SCORE `1.0.0` has no standard schema version. It has the auxiliary sections of standard schema `8.1.0` and no TSV files, and every entry below applies to it as it applies to standard schema `8.1.0`; like that schema, it loads but is not fully compliant. A new unpartnered library schema is not supported ([7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
+The released unpartnered library schema SCORE `1.0.0` has no standard schema version. It has the auxiliary sections of standard schema `8.1.0` and no TSV files, and every entry below applies to it as it applies to standard schema `8.1.0`; like that schema, it loads but is not fully compliant. New library schemas SHOULD be partnered, and current tools do not fully support the development of unpartnered library schemas (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).
 
 **Annotation validation**
 

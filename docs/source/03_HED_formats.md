@@ -139,7 +139,7 @@ class: tip
 
 The partnered library schemas of a namespace group are combined with their group partner into a single vocabulary. A **shared item** is a schema item that belongs to more than one library schema of the namespace group. Schema elements and schema attributes are matched by name, as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules), and extra section items are matched by key, as stated in [3.1.1.3. Unmerged loading](#3113-unmerged-loading). Library schemas are **compatible** if they satisfy rules 1 through 6 below.
 
-Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when an unmerged library schema reuses a name of its standard schema partner, or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
+Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
 
 ```{admonition} **Example:** Compatible library schemas.
 
@@ -205,7 +205,7 @@ class: tip
 ---
 1. The level of a version change MUST be at least the level of the largest change made to the schema.
 2. A tag MUST NOT be removed from a schema or renamed without a change of major version.
-3. A unit class or value class is in use if a `#` placeholder of the schema names it, a unit modifier if it can modify a unit of the schema, a schema attribute if it is assigned in the schema, and a schema property if a schema attribute has it.
+3. A unit class or value class is in use if a `#` placeholder of the schema names it or uses it implicitly: a placeholder without a `valueClass` attribute uses `textClass` (see [3.1.2.6. Value classes](#3126-value-classes)), and a placeholder with `unitClass=anyUnits` uses every unit class of the schema (see [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units)). A unit modifier is in use if it can modify a unit of the schema, a schema attribute if it is assigned in the schema, and a schema property if a schema attribute has it.
 4. The units of a unit class that is not in use MAY be removed together with the unit class.
 5. A schema element or schema attribute that becomes out of date SHOULD be deprecated by giving it the `deprecatedFrom` attribute (see [A.1.4.5. deprecatedFrom](./Appendix_A.md#a145-deprecatedfrom)). Its description SHOULD suggest a replacement.
 ```
