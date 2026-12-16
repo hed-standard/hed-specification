@@ -135,7 +135,7 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same namespace group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
 **c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a namespace group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
-**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same namespace group have the same key but different contents.\
+**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same namespace group, or of a library schema and its standard schema partner, have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
 **g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Version specification](./03_HED_formats.md#311-version-specification)).\
 **h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
@@ -146,9 +146,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
-A version specification that violates any rule of the rule table in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) is this error.
+A version specification that violates a rule of [3.1.1.4. Namespace groups](./03_HED_formats.md#3114-namespace-groups) or a compatibility rule of [3.1.1.5. Combining schemas](./03_HED_formats.md#3115-combining-schemas) is this error.
 
-See [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
+See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
 
 ### SIDECAR_BRACES_INVALID
 

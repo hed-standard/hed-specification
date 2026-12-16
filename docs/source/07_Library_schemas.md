@@ -90,7 +90,7 @@ To support partnered library schema the following items were introduced:
 | -- | -- | -- |
 | `withStandard` | Header attribute | <ul><li>Indicates that this is a partnered library schema.</li><li>Its value is the version of its standard schema partner.</li></ul> |
 | `unmerged` | Header attribute | <ul><li>A value of "true" indicates that this schema contains only library information.</li><li>Its value is either "true" or "false" (case-insensitive).</li><li>If "false", the attribute SHOULD be omitted.</li></ul> |
-| `inLibrary` | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>Its treatment when schemas are merged is stated in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos).</li></ul> |
+| `inLibrary` | Element attribute | <ul><li>Indicates that this element, or this row of an extra section, is in the library schema.</li><li>Its value is the library name in lowercase.</li><li>Its treatment when schemas are merged is stated in [3.1.1.5. Combining schemas](./03_HED_formats.md#3115-combining-schemas).</li></ul> |
 | `rooted=XXX` | Node attribute | <ul><li>Indicates that this library schema node is to appear directly under<br/> standard schema node `XXX` in the merged schema.</li><li>Its rules are stated in [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged).</li></ul> |
 | `reserved` | Node attribute | <ul><li>Indicates that this node has a specified meaning in the HED ecosystem; see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li><li>Where it may appear is stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).</li></ul> |
 
@@ -135,7 +135,7 @@ In the following example, all the library schemas are partnered with standard sc
 ```
 ````
 
-The full set of rules governing namespace groups and partnered combination is given in the rule table of [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the row groups of that table. There is no example for the Extra sections rows or for the rule about loading an unmerged partnered library schema. An incompatible list of schemas cannot be loaded.
+The full set of rules governing namespace groups and partnered combination is given in [3.1.1.4. Namespace groups](./03_HED_formats.md#3114-namespace-groups) and [3.1.1.5. Combining schemas](./03_HED_formats.md#3115-combining-schemas). The subsections below give worked examples of version specifications that load and version specifications that fail, organized by the kind of rule. There is no example for the rules about the Sources, Prefixes, and External annotations sections or for the rule about loading an unmerged partnered library schema. An incompatible list of schemas cannot be loaded.
 
 ```{admonition} Avoid new auxiliary section entries in library schemas.
 ---
@@ -154,7 +154,7 @@ entry might be added to the standard schema instead.
 
 #### 7.3.6.1. Test schema examples
 
-The worked examples in the following subsections use four test-only library schemas: **testconflict**, **testclash**, **testminimal**, and **testaux**. These schemas are maintained in the [hed-tests](https://github.com/hed-standard/hed-tests) repository (under `json_test_data/test_schemas/`) and are not released HED schemas. Their contents are fully controlled, so each example exercises exactly one rule of the rule table in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos). Each example mirrors a test case in that repository's `json_test_data/validation_test_data/SCHEMA_LOAD_FAILED.json`, keeping the specification and the validator test suites in sync.
+The worked examples in the following subsections use four test-only library schemas: **testconflict**, **testclash**, **testminimal**, and **testaux**. These schemas are maintained in the [hed-tests](https://github.com/hed-standard/hed-tests) repository (under `json_test_data/test_schemas/`) and are not released HED schemas. Their contents are fully controlled, so each example exercises exactly one rule of [3.1.1.4. Namespace groups](./03_HED_formats.md#3114-namespace-groups) or [3.1.1.5. Combining schemas](./03_HED_formats.md#3115-combining-schemas). Each example mirrors a test case in that repository's `json_test_data/validation_test_data/SCHEMA_LOAD_FAILED.json`, keeping the specification and the validator test suites in sync.
 
 | Schema versions | Standard schema partner (`withStandard`) |
 | -- | -- |
