@@ -18,7 +18,7 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
 
 #### 3.1.1.1. Namespaces
 
@@ -59,8 +59,9 @@ class: tip
 ---
 1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema.
 2. An unpartnered library schema MUST be completely self-contained.
-3. A new unpartnered library schema is not supported until rules for one are specified (see [7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
 ```
+
+New library schemas SHOULD be partnered except in unusual circumstances; current tools do not fully support the development of unpartnered library schemas.
 
 #### 3.1.1.3. Unmerged loading
 
@@ -94,7 +95,8 @@ class: tip
 7. The `inLibrary` attribute's value MUST be the library name of the library from which the item was drawn. This name MUST be lowercase. A schema whose library name is not lowercase still loads, but it is not compliant.
 8. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
 9. Schema loaders MUST distinguish items in the extra sections by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
-10. Extra section keys are case-insensitive, and a key MUST NOT appear more than once in an extra section of a schema. A schema with a repeated key still loads, but it is not compliant.
+10. Extra section keys are case-insensitive, both in the extra section items themselves and in references to them elsewhere in the schema.
+11. A key MUST NOT appear more than once among the extra section items of a standard schema, or among a library schema's own extra section items. A schema that breaks this rule still loads, but it is not compliant. A library schema that repeats a key of its standard schema partner with the same contents also loads but is not compliant; with different contents it does not load (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
 
 ```
 
@@ -154,8 +156,8 @@ class: tip
 ---
 1. A shared schema element MUST have the same attribute values, the same description, and the same ancestor path in each library schema. The ancestor path of a unit is its unit class.
 2. A shared schema attribute MUST have the same attribute values, the same description, and the same schema properties in each library schema.
-3. A shared tag MUST have a `#` child in every library schema that has the tag or in none. The `#` children MUST have the same attribute values.
-4. A shared tag MAY have different children other than `#`. Any of these children that are themselves shared MUST also follow these rules.
+3. A shared tag with a `#` child in one library schema MUST have a `#` child, and no other children, in every library schema that has the tag. The `#` children of a shared tag MUST have the same attribute values and the same description in all schemas.
+4. A shared tag without a `#` child MAY have different child tags in different schemas. Any of these child tags that are themselves shared MUST also follow these rules.
 5. A shared unit class MAY have different units.
 6. Extra section items with the same key MUST have the same contents, whether they are in two library schemas or in a library schema and its standard schema partner.
 7. The `inLibrary` and `hedId` attributes MUST NOT be compared when determining whether library schemas are compatible, because they necessarily differ between libraries.
@@ -264,7 +266,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
 
-A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard`: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard` and `library` values: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 The header may optionally contain an XSD namespace specification. An unrecognized header attribute does not prevent the schema from loading and does not affect the validation of annotations with that schema. It is an error in schema validation, and a tool that writes the schema writes the attribute and its value unchanged.
 

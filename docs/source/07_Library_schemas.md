@@ -301,7 +301,7 @@ If your application requires schema classes that are not available in the standa
 
 ### 7.4.2. Unpartnered design rules
 
-A new library schema is partnered with the latest released standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)). A new unpartnered library schema is not supported until rules for one are specified: [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. The rules of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for library schemas apply to it; definitions and temporal scope come from a standard schema, either partnered with the library or listed separately in the version specification (see [7.5. Library schemas in BIDS](#75-library-schemas-in-bids)).
+A new library schema is partnered with the latest released standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)). Current tools do not fully support the development of unpartnered library schemas (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)); [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. The rules of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for library schemas apply to it; definitions and temporal scope come from a standard schema, either partnered with the library or listed separately in the version specification (see [7.5. Library schemas in BIDS](#75-library-schemas-in-bids)).
 
 ### 7.4.3. Partnered design rules
 
