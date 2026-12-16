@@ -94,13 +94,13 @@ An aspect of the experiment or task that is measured or calculated for analysis.
 
 A [HED schema](#hed-schema) that holds the vocabulary of a particular research community, identified by a library name and a version (for example, `score_2.1.0`). A library schema is either a [partnered library schema](#partnered-library-schema) or an unpartnered one.
 
-### Merge group
-
-The set of schemas that a version specification lists in the same namespace. The namespace is the name; the merge group is the set of schemas listed under it. The schemas of a merge group are combined into one vocabulary.
-
 ### Namespace
 
-A named partition of the vocabulary used when several schemas are combined. The schemas listed in a version specification with the same namespace name form one merge group; those listed with no namespace name form the merge group of the default namespace.
+A named partition of the vocabulary used when several schemas are combined. The schemas listed in a version specification with the same namespace name form one namespace group; those listed with no namespace name form the namespace group of the default namespace.
+
+### Namespace group
+
+The set of schemas that a version specification lists in the same namespace. The namespace is the name; the namespace group is the set of schemas listed under it. The schemas of a namespace group are combined into one vocabulary.
 
 ### Namespace prefix
 

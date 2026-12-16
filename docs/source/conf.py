@@ -127,7 +127,7 @@ myst_enable_extensions = [
 smartquotes_action = "q"
 
 # Configure MyST to parse headings for navigation
-myst_heading_anchors = 4
+myst_heading_anchors = 5
 
 # Disable automatic numbering in MyST
 myst_number_code_blocks = []

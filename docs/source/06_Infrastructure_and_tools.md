@@ -162,7 +162,7 @@ It is possible to include library schema in the HED version specification of the
 
 The version specification indicates that tags from the `score` library are prefixed with `sc:` in dataset HED annotations, placing them in the `sc` namespace.
 
-As stated in [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one merge group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
+As stated in [3.1.1. Version specification](./03_HED_formats.md#311-version-specification), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one namespace group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
 
 ````{admonition} **Example:** Prefixed standard schema in BIDS dataset description version specification.
 
@@ -176,7 +176,7 @@ As stated in [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions), 
 ```
 ````
 
-For this specification tags from the standard schema are prefixed by `st:` and tags from the `score` library by `sc:`; no schema is listed without a prefix, so every tag carries one. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
+For this specification tags from the standard schema are prefixed by `st:` and tags from the `score` library by `sc:`; no schema is listed without a prefix, so every tag carries one. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
 
 ```{warning}
 HED-compliant tools MUST be able to handle multiple schemas and prefixed
@@ -243,7 +243,7 @@ The `hed_schema_version` attribute of the `HedLabMetaData` gives the HED schemas
 ```
 ````
 
-See [3.1.2. Version combinations](./03_HED_formats.md#312-version-combinations) for the schemas that may be combined.
+See [3.1.1. Version specification](./03_HED_formats.md#311-version-specification) for the schemas that may be combined.
 
 ### 6.4.5. HED tools for NWB
 

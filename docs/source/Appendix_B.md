@@ -131,14 +131,14 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ### SCHEMA_LOAD_FAILED
 
-**a.** The partnered library schemas of a merge group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
-**b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same merge group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
-**c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a merge group, in the same or in different versions.\
+**a.** The partnered library schemas of a namespace group have different standard schema partners, or a standard schema listed in the group has a version other than the group partner.\
+**b.** Schema elements (tag, unit class, unit, unit modifier, or value class) or schema attributes of two library schemas in the same namespace group have the same name but have conflicting attributes, description, parents, or placeholder (`#`) children.\
+**c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a namespace group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
-**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same merge group have the same key but different contents.\
+**e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same namespace group have the same key but different contents.\
 **f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
-**g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
-**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1. Schema versions](./03_HED_formats.md#311-schema-versions)).\
+**g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Version specification](./03_HED_formats.md#311-version-specification)).\
+**h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
 **j.** An unpartnered library schema is listed in the same namespace as another schema.
 
@@ -146,9 +146,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
-A version specification that violates any rule of the rule table in [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) is this error.
+A version specification that violates any rule of the rule table in [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) is this error.
 
-See [3.1.2.4. Partnered combinations](./03_HED_formats.md#3124-partnered-combinations) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
+See [3.1.1.5. Partner combos](./03_HED_formats.md#3115-partner-combos) for the rule table and [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a description of the merging process.
 
 ### SIDECAR_BRACES_INVALID
 
@@ -405,7 +405,7 @@ For earlier schema versions, where the `valueClass` condition in the `unitClass`
 **d.** The prologue or epilogue contains a character other than `text`, the comma, or newline.\
 **e.** The description of a schema element, schema attribute, or schema property contains a character other than `text` or the comma.
 
-The deprecated unit `degree Celsius` is the one exception to **b** and **c** (see [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units)).
+The deprecated unit `degree Celsius` is the one exception to **b** and **c** (see [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units)).
 
 See [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions) for definitions of the different types of characters.
 
@@ -421,21 +421,22 @@ Note: tag extensions may contain `nonascii` characters.
 **f.** A non-deprecated `#` placeholder names a deprecated unit class or value class.\
 **g.** A non-deprecated unit class has a deprecated default unit.
 
-See [3.1.3. Schema version updates](./03_HED_formats.md#313-schema-version-updates) for the rules.
+See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the rules.
 
 #### SCHEMA_DUPLICATE_NODE
 
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
-**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).\
-**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.4. Schema layout overview](./03_HED_formats.md#314-schema-layout-overview).
+**c.** A unit string is derived by two unit classes (an SI unit modifier applied to a unit of each, or a plural) and listed by neither, so it would be ambiguous on a placeholder with `unitClass=anyUnits`. See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
+**d.** A unit name is listed more than once in the schema, in one unit class or in two, compared exactly as written (`volt` twice; `volt` and `Volt` are different units). See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).\
+**e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout).\
+**f.** A key of a row of the `Sources`, `Prefixes`, or `External annotations` section appears more than once in its section of one schema file, compared without regard to case (`source` in `Sources`; `prefix` in `Prefixes`; `prefix` together with `id` in `External annotations`).
 
 #### SCHEMA_HEADER_INVALID
 
 **a.** The schema header has invalid characters or format.\
 **b.** The schema header has unrecognized attributes.\
-**c.** The `unmerged` attribute has the value true in the header of a standard schema (a header without the `library` attribute). See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
+**c.** The `unmerged` attribute has the value true in the header of a standard schema (a header without the `library` attribute). See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.
 
 #### SCHEMA_HED_ID_INVALID
 
@@ -452,19 +453,20 @@ See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 Library schema errors are specific to library schema. Library schema may also raise any of the other schema errors.\
 **a.** The specified library name is not alphabetic or lowercase.\
 **b.** The `withStandard` attribute is used in a header that does not also have the `library` attribute.\
-**c.** The `withStandard` attribute value does not correspond to a valid standard schema version, or names a version earlier than `8.2.0` (see [3.1.2.1. Partnered vs unpartnered](./03_HED_formats.md#3121-partnered-vs-unpartnered)).\
+**c.** The `withStandard` attribute value does not correspond to a valid standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
 **d.** The `rooted` attribute appears in a schema whose header does not have both the `library` and `withStandard` attributes.\
 **e.** In an unmerged schema, a node with the `rooted` attribute is not at the top level; in a merged schema, a node with `rooted=XXX` is not a direct child of `XXX`.\
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
 **g.** A partnered library schema with the `unmerged="true"` header attribute has an `inLibrary` attribute on some schema element or schema attribute or in a row of the extra sections.\
-**h.** A partnered library schema with the `unmerged="true"` header attribute has a row of the extra sections (`Sources`, `Prefixes`, or `External annotations`) with the same key as a row of its standard schema partner.\
+**h.** A partnered library schema has a row of its own in an extra section (`Sources`, `Prefixes`, or `External annotations`; in a merged partnered library schema, a row with the `inLibrary` attribute) with the same key as a row of its standard schema partner.\
 **i.** A partnered library schema with the `unmerged="true"` header attribute has a schema element (tag, unit, unit class, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it (see [7.4.1. General design rules](./07_Library_schemas.md#741-general-design-rules)). A version specification that lists such a schema fails to load: [SCHEMA_LOAD_FAILED](#schema_load_failed) (i).\
 **j.** A partnered library schema with the `unmerged="true"` header attribute has a non-empty `Properties` section.\
 **k.** A merged partnered library schema has a `Properties` section that differs from that of its standard schema partner.\
 **l.** A library schema uses the `reserved` attribute on one of its own elements (in a merged partnered library schema, an element with the `inLibrary` attribute).\
 **m.** A library schema defines, among its own elements (in a merged partnered library schema, those with the `inLibrary` attribute), a tag whose name is a reserved tag of a standard schema. For an unmerged partnered library schema this is also reason i.\
 **n.** A partnered library schema places a node under a reserved tag with the `rooted` attribute.\
-**o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.4.1. The header](./03_HED_formats.md#3141-the-header) for the rule.
+**o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.\
+**p.** A merged partnered library schema has a schema element or schema attribute without the `inLibrary` attribute whose name is written with capitalization other than that of its standard schema partner. See [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading) for the rule.
 
 #### SCHEMA_MISSING_EXTRA\*
 
@@ -479,7 +481,7 @@ See [A.1.6. Schema sources](./Appendix_A.md#a16-schema-sources), [A.1.7. Schema 
 **a.** A `#` placeholder is not the only child of its parent node: the parent has another child, which may be a second `#`.\
 **b.** A `#` placeholder has children of its own.
 
-See [3.1.4.3. The schema section](./03_HED_formats.md#3143-the-schema-section) for the rule.
+See [3.1.2.3. The schema section](./03_HED_formats.md#3123-the-schema-section) for the rule.
 
 #### SCHEMA_RESERVED_INVALID
 
@@ -493,7 +495,7 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 **a.** A required schema section is missing.\
 **b.** The schema sections (corresponding to the prologue, schema, unit classes, unit modifiers, value classes, schema attributes, properties, epilogue, sources, prefixes, and external annotations) are not in the correct order and hence not detected.
 
-**Note:** Whether a schema without the extra sections loads is stated in [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations).
+**Note:** Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations).
 
 #### SCHEMA_VERSION_INVALID
 
@@ -540,7 +542,7 @@ JavaScript tools in contrast are mainly used for validation of HED annotations i
 
 The rules of this specification are stated for the latest released standard schema, `8.5.0`, and the library schemas partnered with it. This section lists every rule that a validator applies differently to an earlier schema version. A rule not listed here applies unchanged to all schema versions >= `8.0.0`.
 
-A standard schema < `8.5.0`, or a library schema partnered with one, loads and is used to validate annotations with the differences listed here, but it is not fully compliant with this specification: schema validation reports the rules it breaks that this section does not exempt, such as the missing Sources, Prefixes, and External annotations sections of standard schemas < `8.4.0` (see [3.1.4.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31410-sources-prefixes-and-external-annotations)).
+A standard schema < `8.5.0`, or a library schema partnered with one, loads and is used to validate annotations with the differences listed here, but it is not fully compliant with this specification: schema validation reports the rules it breaks that this section does not exempt, such as the missing Sources, Prefixes, and External annotations sections of standard schemas < `8.4.0` (see [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations)).
 
 The released unpartnered library schema SCORE `1.0.0` has no standard schema version. It has the auxiliary sections of standard schema `8.1.0` and no TSV files, and every entry below applies to it as it applies to standard schema `8.1.0`; like that schema, it loads but is not fully compliant. A new unpartnered library schema is not supported ([7.4.2. Unpartnered design rules](./07_Library_schemas.md#742-unpartnered-design-rules)).
 
@@ -556,9 +558,9 @@ The released unpartnered library schema SCORE `1.0.0` has no standard schema ver
 
 **Schema validation**
 
-- Standard schemas < `8.5.0` and library schemas partnered with them: a unit class on a placeholder whose value class is not `numericClass`, or that has no value class, is not an error (`8.3.0` and earlier have `Sampling-rate/#` with a unit class and no value class), so the `valueClass` condition of the `unitClass` row of SCHEMA_ATTRIBUTE_VALUE_INVALID (a) is not checked. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units) and [A.1.4.22. unitClass](./Appendix_A.md#a1422-unitclass).
-- Standard schemas < `8.5.0` and library schemas partnered with them: a unit class may list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; these schemas remain valid (`8.3.0` and `8.4.0` list `uV`), and SCHEMA_DUPLICATE_NODE (b) is not reported. See [3.1.4.4. Unit classes and units](./03_HED_formats.md#3144-unit-classes-and-units).
-- Standard schemas < `8.3.0`: the schema properties had other names: `boolProperty` for `boolRange`, and `elementProperty`, `nodeProperty`, `unitClassProperty`, `unitModifierProperty`, `unitProperty`, and `valueClassProperty` for `elementDomain`, `tagDomain`, `unitClassDomain`, `unitModifierDomain`, `unitDomain`, and `valueClassDomain`. No error code applies. See [3.1.4.8. Schema properties](./03_HED_formats.md#3148-schema-properties) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for the mapping.
+- Standard schemas < `8.5.0` and library schemas partnered with them: a unit class on a placeholder whose value class is not `numericClass`, or that has no value class, is not an error (`8.3.0` and earlier have `Sampling-rate/#` with a unit class and no value class), so the `valueClass` condition of the `unitClass` row of SCHEMA_ATTRIBUTE_VALUE_INVALID (a) is not checked. See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units) and [A.1.4.22. unitClass](./Appendix_A.md#a1422-unitclass).
+- Standard schemas < `8.5.0` and library schemas partnered with them: a unit class may list a unit that can be formed by applying an SI unit modifier to another unit of the same class that has the `SIUnit` attribute; these schemas remain valid (`8.3.0` and `8.4.0` list `uV`), and SCHEMA_DUPLICATE_NODE (b) is not reported. See [3.1.2.4. Unit classes and units](./03_HED_formats.md#3124-unit-classes-and-units).
+- Standard schemas < `8.3.0`: the schema properties had other names: `boolProperty` for `boolRange`, and `elementProperty`, `nodeProperty`, `unitClassProperty`, `unitModifierProperty`, `unitProperty`, and `valueClassProperty` for `elementDomain`, `tagDomain`, `unitClassDomain`, `unitModifierDomain`, `unitDomain`, and `valueClassDomain`. No error code applies. See [3.1.2.8. Schema properties](./03_HED_formats.md#3128-schema-properties) and [A.1.5. Schema properties](./Appendix_A.md#a15-schema-properties) for the mapping.
 - Standard schemas < `8.5.0` and library schemas partnered with them: an `annotation` value is not required to have the form `prefix:id value`. Earlier schemas wrote a bare term such as `ncit:C25499`; files partnered with standard schemas before `8.5.0` keep that form, and tools do not check it, so SCHEMA_ANNOTATION_INVALID is not reported. See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation).
 - Standard schemas < `8.3.0`: SCHEMA_RESERVED_INVALID (a) requires less. `Inset` MUST exist only from `8.2.0`; the `reserved` attribute on every row of `tags` and on `Def` and `Def-expand`, and the `topLevelTagGroup` attribute on `Delay` and `Duration`, are required only from `8.2.0`; `reserved` on the ten organizational reserved tags is required only from `8.3.0`. See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [A.6. Reserved tags file](./Appendix_A.md#a6-reserved-tags-file).
 
