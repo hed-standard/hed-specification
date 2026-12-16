@@ -64,7 +64,7 @@ class: tip
 
 #### 3.1.1.3. Unmerged loading
 
-A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema entities present in its standard schema partner as a single vocabulary. Because merged schemas files are very large, library schemas are also saved in an unmerged file format that holds only the library's own schema items and contains the `unmerged` attribute in the header information. This allows tools to cache frequently used schemas in unmerged form and create the merged vocabulary trees on the fly.
+A partnered library schema can be saved in two equivalent forms: **merged** or **unmerged**. A merged library schema holds the library together with all the schema entities present in its standard schema partner as a single vocabulary. Because merged schema files are very large, library schemas are also saved in an unmerged file format that holds only the library's own schema items and contains the `unmerged` attribute in the header information. This allows tools to cache frequently used schemas in unmerged form and create the merged vocabulary trees on the fly.
 
 The official merged versions of the library schemas, as given in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository, are definitive. The rules presented in this section assure that the loading of an unmerged library schema produces the same internal representation as loading a merged library schema.
 
@@ -81,7 +81,7 @@ Both merged and unmerged formats hold version `2.2.0` of the score library schem
 
 It is important to distinguish between the process of **schema loading** and **schema compliance checking**. The rules for loading are as lenient as possible without resulting in ambiguity or problems with downstream processing of HED annotations. Schema compliance checking is a schema validation step that officially released schemas undergo to assure that the released schemas are as clean and uniform as possible. Many of the officially released schemas are not "compliant" under the rules of HED specification 4.0.0 or later, but all of these schemas SHOULD still load by validators.
 
-```{admonition} Rules loading for merged and unmerged library schemas.
+```{admonition} Rules for loading merged and unmerged library schemas.
 ---
 class: tip
 ---
