@@ -76,3 +76,4 @@ CI runs the same checks on every push and PR to `main` (`.github/workflows/`): d
 - When you are guessing about an external API or data format, say so explicitly rather than assuming.
 - Show evidence, not assertions: the command you ran and its actual output.
 - Do not commit, push, or create branches unless asked.
+- Work goes on the current branch, never on `main`. If the current branch is `main`, ask before editing.
