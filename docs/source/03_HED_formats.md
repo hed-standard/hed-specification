@@ -18,7 +18,7 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools. A version specification MUST name at least one schema. A tool MUST NOT choose a schema version when none is given.
 
 #### 3.1.1.1. Namespaces
 
@@ -93,7 +93,7 @@ class: tip
 5. Tools that only validate HED annotations MAY discard the extra section information after checking it for conflicts (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
 6. Schema loaders MUST distinguish between library and standard schema items by adding the `inLibrary` attribute to the library's schema items in the internal merged representation.
 7. The `inLibrary` attribute's value MUST be the library name of the library from which the item was drawn. This name MUST be lowercase. A schema whose library name is not lowercase still loads, but it is not compliant.
-8. Items in a merged library schema that do not have the `inLibrary` attribute MUST be the same as those of its standard schema partner.
+8. A merged library schema MUST hold every schema item of its standard schema partner, and its items that do not have the `inLibrary` attribute MUST be the same as those of the partner. A merged library schema that leaves out or changes an item of its partner still loads, but it is not compliant.
 9. Schema loaders MUST distinguish items in the extra sections by key: `source` in Sources, `prefix` in Prefixes, and `prefix` together with `id` in External annotations.
 10. Extra section keys are case-insensitive, both in the extra section items themselves and in references to them elsewhere in the schema.
 11. A key MUST NOT appear more than once among the extra section items of a standard schema, or among a library schema's own extra section items. A schema that breaks this rule still loads, but it is not compliant. A library schema that repeats a key of its standard schema partner with the same contents also loads but is not compliant; with different contents it does not load (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
@@ -139,7 +139,7 @@ class: tip
 
 The partnered library schemas of a namespace group are combined with their group partner into a single vocabulary. A **shared item** is a schema item that belongs to more than one library schema of the namespace group. Schema elements and schema attributes are matched by name, as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules), and extra section items are matched by key, as stated in [3.1.1.3. Unmerged loading](#3113-unmerged-loading). Library schemas are **compatible** if they satisfy rules 1 through 6 below.
 
-Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
+Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when a schema file does not have a required section or a valid version in its header (see [3.1.2. Schema layout](#312-schema-layout)), when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
 
 ```{admonition} **Example:** Compatible library schemas.
 
@@ -171,7 +171,7 @@ class: tip
 
 HED schemas use semantic versioning, in which a version has the form *major.minor.patch*. The level of a version change tells annotators whether their annotations are affected. A tag that is in version *X.Y.Z* of a schema is still a tag, with the same short form, in every later version with the same major version *X*, so a dataset annotated with short-form tags does not have to be retagged after a minor or patch change. Values, units, tag extensions, and the way a tag may be used MAY become invalid in a minor or patch change.
 
-**Note:** The rules in this section are for schemas that comply with HED specification `4.0.0`. Schemas released earlier do not necessarily follow them.
+**Note:** Schemas released before these rules were adopted do not necessarily follow them.
 
 The following table gives the level of each type of change:
 
@@ -231,7 +231,7 @@ Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML,
 
 HED schema developers usually use `.mediawiki` format for more convenient editing, display, and viewing on GitHub. However, the stable links provided for tools to access and download the HED schema are to the XML versions. TSV format is sometimes used early in schema development and JSON format is used primarily by AIs. All formats MUST be available and synchronized in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section.
+The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section. A schema file that does not have one of these sections does not load, except that a schema without the Sources, Prefixes, or External annotations section loads (see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)).
 
 | Order | Section | Rules |
 | -- | -- | -- |
@@ -256,7 +256,7 @@ The name of every schema element other than the `#` placeholder, of every schema
 
 The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules). The corresponding rules for node names and unit names are stated in [3.1.2.3. The schema section](#3123-the-schema-section) and [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 
-If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
+A schema file in the MediaWiki or XML format whose sections are out of order, so that a required section is not found, does not load. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
 
@@ -264,7 +264,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 #### 3.1.2.1. The header
 
-The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
+The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version. A schema file whose header has no version, or a version that is not a semantic version, does not load.
 
 A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard` and `library` values: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 

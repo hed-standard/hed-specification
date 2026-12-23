@@ -94,7 +94,7 @@ The prefixes on column names have the following meanings:
 
 Users may add additional columns corresponding to annotation properties from the Dublin Core or the RDF schema (e.g., `dc:comment`) and the HED ontology framework will include them in the ontology. However, these columns do not impact the HED schema.
 
-HED schema developers can develop in either HED MediaWiki or HED TSV (tab-separated-value) file format and can use tools to update the representations; [A.5. TSV file format](./Appendix_A.md#a5-tsv-file-format) describes the columns of each file. Users MUST NOT assign or modify the `hedId`. When creating a new entity such as a tag, leave the `hedId` column blank. If adding a new tag to the MediaWiki file, schema developers SHOULD omit the `hedId`. Tools will assign and validate the `hedId` during the update process.
+HED schema developers can develop in either HED MediaWiki or HED TSV (tab-separated-value) file format and can use tools to update the representations; [A.5. TSV file format](./Appendix_A.md#a5-tsv-file-format) describes the columns of each file. Users MUST NOT assign or modify the `hedId`. When creating a new entity such as a tag, leave the `hedId` column blank. When adding a new tag to the MediaWiki file, leave out the `hedId`. Tools will assign and validate the `hedId` during the update process.
 
 #### 8.1.4.4. Tag TSV file \<--> Ontology
 
@@ -359,7 +359,8 @@ AnnotationProperty: hed:HED_0010502
         dc:description "This top-level library schema node should have a parent which is the indicated node in the partnered standard schema.",
         rdfs:label "rooted",
         hed:HED_0010704 true,
-		hed:HED_0010705 true
+        hed:HED_0010705 true
+```
 ````
 
 ### 8.2.4. Other auxiliary sections

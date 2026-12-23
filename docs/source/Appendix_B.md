@@ -138,13 +138,16 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **c.** The same schema (a library schema with the same library name, or the standard schema) is listed more than once in a namespace group, in the same or in different versions.\
 **d.** A schema with a specified name and version cannot be found.\
 **e.** Rows of the `Sources`, `Prefixes`, or `External annotations` section of two library schemas in the same namespace group, or of a library schema and its standard schema partner, have the same key but different contents.\
-**f.** A schema file cannot be parsed in its format, and no code of [B.2.2. MediaWiki format errors](#b22-mediawiki-format-errors) or [B.2.3. XML format errors](#b23-xml-format-errors) applies. No code is specific to the JSON or TSV format.\
+**f.** The format of a schema file is invalid: the file cannot be parsed in its format (XML, MediaWiki, JSON, or TSV). A validator that loads only XML schemas reports this for XML.\
 **g.** A version specification names a standard schema version earlier than `8.0.0` (see [3.1.1. Version specification](./03_HED_formats.md#311-version-specification)).\
 **h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
-**j.** An unpartnered library schema is listed in the same namespace as another schema.
+**j.** An unpartnered library schema is listed in the same namespace as another schema.\
+**k.** A schema file does not have one of the sections that loading requires, or, in the MediaWiki or XML format, has its sections out of order so that one is not found. Every section other than `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
+**l.** The header of a schema file has no version, or has a version that is not a semantic version.\
+**m.** No version specification is given, a version specification is empty, or a version in it is not a semantic version (`8.5`).
 
-**Note:** Depending on the validator, a missing file or a file that cannot be parsed may be reported through a file error exception (e.g., a `HedFileError` exception in the Python tools) rather than as `SCHEMA_LOAD_FAILED`.
+**Note:** Depending on the validator, a schema that cannot be loaded is reported as an issue or through an exception that carries this code (e.g., a `HedFileError` exception in the Python tools).
 
 **Note:** Partnered library schemas never define schema properties: the `Properties` section of an unmerged partnered library schema is empty and that of a merged partnered library schema is the `Properties` section of its standard schema partner, so conflicts with the standard partner are detected when the schema itself is validated. See reason **j** and **k** of [SCHEMA_LIBRARY_INVALID](#schema_library_invalid).
 
@@ -272,7 +275,7 @@ See [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms) for a discussion of ta
 **a.** A namespace prefix has invalid characters.\
 **b.** A tag has a namespace prefix that is not defined, or has no prefix when every schema in the version specification has one: no schema in the HED version specification is associated with that namespace.
 
-See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefixes) and [7. Library schema](./07_Library_schemas.md) for additional information on using multiple schemas in annotation.
+See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefixes) and [7. Library schemas](./07_Library_schemas.md) for additional information on using multiple schemas in annotation.
 
 ### TAG_NOT_UNIQUE
 
@@ -333,7 +336,7 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ## B.2. Schema validation errors
 
-This section is organized by the type of schema format that results in the error. Errors that might be detected regardless of the schema format start with `SCHEMA_`. Errors that are specific to the `.mediawiki` format start with `WIKI_`. Errors that occur in the construction of the XML version or that are detected by XML validators when the planned XSD validation is implemented start with `XML_`.
+The codes of this section start with `SCHEMA_`. Each reports a schema that breaks a rule of this specification, whatever the format of its file. A schema file whose format is invalid cannot be loaded and is reported as [SCHEMA_LOAD_FAILED](#schema_load_failed); see [B.2.2. Schema loading errors](#b22-schema-loading-errors).
 
 ### B.2.1. General validation errors
 
@@ -494,49 +497,15 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 
 #### SCHEMA_SECTION_MISSING
 
-**a.** A required schema section is missing.\
-**b.** The schema sections (corresponding to the prologue, schema, unit classes, unit modifiers, value classes, schema attributes, properties, epilogue, sources, prefixes, and external annotations) are not in the correct order and hence not detected.
+**a.** A schema file does not have the `Sources`, `Prefixes`, or `External annotations` section. The schema loads without it.
 
-**Note:** Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations).
+**Note:** Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations). A schema file that does not have one of the other sections does not load: see reason **k** of [SCHEMA_LOAD_FAILED](#schema_load_failed).
 
-#### SCHEMA_VERSION_INVALID
+### B.2.2. Schema loading errors
 
-**a.** The schema version in the HED line or element is invalid.\
-**b.** A HED version specification does not have the correct syntax for the schema file format.\
-**c.** A HED schema version does not comply with semantic versioning.
+Schema loading errors occur because a schema cannot be found, because the format of its file (MediaWiki, XML, JSON, or TSV) is invalid, or because the file has no required section or no valid version, or because no valid version specification is given; see reasons **d**, **f**, **k**, **l**, and **m** of [SCHEMA_LOAD_FAILED](#schema_load_failed). No code is specific to a format. Schema loading errors are handled in different ways by the Python and JavaScript tools.
 
-### B.2.2. MediaWiki format errors
-
-#### WIKI_DELIMITERS_INVALID
-
-**a.** Delimiters used in the wiki are invalid.\
-**b.** Schema line content after node name is not enclosed with `<nowiki></nowiki>` delimiters.\
-**c.** A line has unmatched or multiple `<nowiki></nowiki>`, `[ ]`, or `{ }` delimiters.\
-**d.** Attributes section of a node is malformed (e.g., hanging `=` character).\
-**e.** A comma-separated piece of a row of the Sources, Prefixes, or External annotations section that comes before the `description` pair is not a `name=value` pair. A comma in a value other than `description` has this effect.
-
-See [A.2.5.7. Schema sources](./Appendix_A.md#a257-schema-sources) for how a row of these sections is split.
-
-#### WIKI_LINE_START_INVALID
-
-**a.** Start of body line not `'''` or `*`.
-
-#### WIKI_SEPARATOR_INVALID
-
-**a.** A malformed section separator is present.\
-**b.** A duplicate section separator is present.
-
-### B.2.3. XML format errors
-
-#### XML_SYNTAX_INVALID
-
-**a.** The XML is not well formed or does not comply with the specified XSD.
-
-### B.2.4. Schema loading errors
-
-Schema loading errors can occur because the file is inaccessible or cannot be parsed in its format (MediaWiki, XML, JSON, or TSV); see reason **f** of [SCHEMA_LOAD_FAILED](#schema_load_failed). Schema loading errors are handled in different ways by the Python and JavaScript tools.
-
-Python tools generally raise a `HedFileError` exception when a failure to load the schema occurs. The calling programs are responsible for deciding how to handle such a failure. The exception carries a code that says what failed. The code is `SCHEMA_LOAD_FAILED` when the schemas of a version specification cannot be combined; for a file that is missing or cannot be parsed it is a code of the Python tools that is not listed in this appendix.
+Python tools raise a `HedFileError` exception when a failure to load the schema occurs. The calling programs are responsible for deciding how to handle such a failure. The exception carries the code `SCHEMA_LOAD_FAILED`.
 
 JavaScript tools in contrast are mainly used for validation of HED annotations in data. These tools are mainly called by the [BIDS](https://bids.neuroimaging.io/) validator. If a **BIDS dataset uses HED**, it MUST provide a HED version specification in the `dataset_description.json` file. If the HED JavaScript validator cannot load a valid HED schema based on this specification it reports a `SCHEMA_LOAD_FAILED` issue.
 
