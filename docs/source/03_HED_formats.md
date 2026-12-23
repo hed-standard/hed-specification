@@ -18,7 +18,7 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools. A version specification MUST name at least one schema. A tool MUST NOT choose a schema version when none is given.
 
 #### 3.1.1.1. Namespaces
 
@@ -231,7 +231,7 @@ Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML,
 
 HED schema developers usually use `.mediawiki` format for more convenient editing, display, and viewing on GitHub. However, the stable links provided for tools to access and download the HED schema are to the XML versions. TSV format is sometimes used early in schema development and JSON format is used primarily by AIs. All formats MUST be available and synchronized in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section.
+The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section. A schema file that does not have one of these sections does not load, except that a schema without the Sources, Prefixes, or External annotations section loads (see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)).
 
 | Order | Section | Rules |
 | -- | -- | -- |
@@ -264,7 +264,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 #### 3.1.2.1. The header
 
-The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version.
+The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version. A schema file whose header has no version, or a version that is not a semantic version, does not load.
 
 A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard` and `library` values: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
