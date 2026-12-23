@@ -440,29 +440,7 @@ Using a tag to identify an event stream makes it easier for downstream tools to 
 
 ### 5.5.1. Event contexts
 
-Event annotations generally focus on describing what happened at the instant an event was initiated. However, the details of the setting in which the event occurs also influence neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), events that occur between the `Onset` and `Offset` pairs for `PlayMovie` should inherit the information that a particular movie is playing without requiring the user to explicitly enter those tags for every intervening event.
-
-The process of event context mapping SHOULD be deferred until analysis time because other events might be added to the timeline table after the initial annotation of the recording. For example, a user might run a tool to mark blink or other features as events prior to doing other analyses. HED uses the `Event-context` tag to accomplish the required context mapping.
-
-In normal usage, **the `Event-context` tag is not used directly by annotators**. Rather, tools insert the `Event-context` tag at analysis time to handle the implicit context created by events of temporal extent. The `Event-context` tag has the `unique` attribute (see [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing)).
-
-`````{admonition} **Syntax summary for *Event-context*.**
-
-**Short form:**
- ~ *(Event-context, other-tag-groups)*
-
-**Long form:**
- ~ *(Property/Organizational-property/<strong>Event-context</strong>, other-tag-groups)*
-
-````{admonition} Notes:
-:class: tip
-1. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
-2. HED-compliant analysis tools SHOULD insert the annotations describing each temporally
-scoped event into the `Event-context` tag group of the event markers later than
-its start and earlier than its end during final assembly before analysis of the event.
-This specification does not state how a tool generates the group.
-````
-`````
+Event annotations generally focus on describing what happened at the instant an event was initiated. However, the setting in which the event occurs also influences neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), the `Onset` and `Offset` pair for `PlayMovie` says that a particular movie is playing at every event marker between them. HED provides the `Event-context` group mechanism to allow tools to map that context information into the HED annotation of each event marker. This mapping SHOULD NOT be done at annotation time, but rather deferred until this context is needed by an analysis. At that time, an analysis tool can create an `Event-context` group and append it to the HED annotation during the analysis. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 
 ### 5.5.2. Experimental design
 

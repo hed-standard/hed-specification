@@ -171,7 +171,7 @@ class: tip
 
 HED schemas use semantic versioning, in which a version has the form *major.minor.patch*. The level of a version change tells annotators whether their annotations are affected. A tag that is in version *X.Y.Z* of a schema is still a tag, with the same short form, in every later version with the same major version *X*, so a dataset annotated with short-form tags does not have to be retagged after a minor or patch change. Values, units, tag extensions, and the way a tag may be used MAY become invalid in a minor or patch change.
 
-**Note:** The rules in this section are for schemas that comply with HED specification `4.0.0`. Schemas released earlier do not necessarily follow them.
+**Note:** Schemas released before these rules were adopted do not necessarily follow them.
 
 The following table gives the level of each type of change:
 

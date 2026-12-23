@@ -68,7 +68,7 @@ If the `unmerged="true"` attribute is present in the schema header, it is unmerg
 
 There are several significant differences between merged and unmerged partnered library schema formats:
 
-- An unmerged schema has the `unmerged="true"` attribute in its header line. The merged version does not have an `unmerged` attribute in its header.
+- An unmerged schema has the `unmerged="true"` attribute in its header line. The merged version omits the `unmerged` attribute or has `unmerged="false"`.
 
 - An unmerged schema SHOULD have a non-empty prologue and epilogue that explain the purpose of the library schema (the sections themselves are always present, see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)). The contents of these prologue and epilogue sections become the prologue and epilogue, respectively, in the merged schema. The prologue and epilogue of the standard schema are omitted in the merged schema.
 

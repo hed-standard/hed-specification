@@ -2,7 +2,7 @@
 
 The HED infrastructure includes libraries written in Python, Matlab, and JavaScript that support the use of HED in validation and/or applications. This chapter describes the expected behavior of the HED infrastructure and its integration into other systems such as [BIDS](https://bids.neuroimaging.io/) and [NWB](https://www.nwb.org/).
 
-In addition, a TypeScript version of the validator is under development. This validator will become `hed-validator` `5.0.0` when it is eventually released. At that time it will replace the JavaScript version used in the BIDS validator and other tools.
+In addition, a TypeScript version of the validator is under development. This validator will replace the JavaScript version used in the BIDS validator and other tools when it is released.
 
 In general, tools SHOULD either explicitly call HED validation to assure that the input tag strings are valid or SHOULD make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
 
@@ -72,7 +72,7 @@ Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Dat
 
 The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST also check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
 
-Tools SHOULD make explicit whether they support temporal scope. Tools that support temporal scope SHOULD be able to add scoped event information to the `Event-context` tag group of the intermediate events upon request.
+Tools SHOULD make explicit whether they support temporal scope.
 
 Tools SHOULD make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify timeline tables as a preamble to processing if the tool does not support these tags.
 
