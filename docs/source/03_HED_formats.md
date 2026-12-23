@@ -139,7 +139,7 @@ class: tip
 
 The partnered library schemas of a namespace group are combined with their group partner into a single vocabulary. A **shared item** is a schema item that belongs to more than one library schema of the namespace group. Schema elements and schema attributes are matched by name, as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules), and extra section items are matched by key, as stated in [3.1.1.3. Unmerged loading](#3113-unmerged-loading). Library schemas are **compatible** if they satisfy rules 1 through 6 below.
 
-Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
+Loading does not check whether each schema is compliant. An error that concerns a single schema, such as a duplicate node or a schema attribute that is used but not defined, does not prevent the schema from loading; it is reported only when that schema is validated. A version specification fails to load (SCHEMA_LOAD_FAILED) only when a schema cannot be found or parsed, when a schema file does not have a required section or a valid version in its header (see [3.1.2. Schema layout](#312-schema-layout)), when an unmerged library schema reuses a name of its standard schema partner (rule 2 of [3.1.1.3. Unmerged loading](#3113-unmerged-loading), with its exception for a unit class), or when the specification breaks a rule of [3.1.1. Version specification](#311-version-specification) that concerns versions, namespaces, namespace groups, or compatibility.
 
 ```{admonition} **Example:** Compatible library schemas.
 
@@ -256,7 +256,7 @@ The name of every schema element other than the `#` placeholder, of every schema
 
 The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules). The corresponding rules for node names and unit names are stated in [3.1.2.3. The schema section](#3123-the-schema-section) and [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
 
-If a section of the schema is missing or, in the MediaWiki or XML format, out of order, an error occurs. This error is reported by schema validation. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
+A schema file in the MediaWiki or XML format whose sections are out of order, so that a required section is not found, does not load. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
 

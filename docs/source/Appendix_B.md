@@ -143,7 +143,7 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
 **j.** An unpartnered library schema is listed in the same namespace as another schema.\
-**k.** A schema file does not have one of the sections that loading requires, or has its sections out of order so that one is not found. Every section other than `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
+**k.** A schema file does not have one of the sections that loading requires, or, in the MediaWiki or XML format, has its sections out of order so that one is not found. Every section other than `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
 **l.** The header of a schema file has no version, or has a version that is not a semantic version.\
 **m.** No version specification is given, a version specification is empty, or a version in it is not a semantic version (`8.5`).
 
