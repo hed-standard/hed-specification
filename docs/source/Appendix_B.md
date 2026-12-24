@@ -143,9 +143,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **h.** A namespace name in a version specification is not made of ASCII letters only (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)).\
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
 **j.** An unpartnered library schema is listed in the same namespace as another schema.\
-**k.** A schema file does not have one of the sections that loading requires, or, in the MediaWiki or XML format, has its sections out of order so that one is not found. Every section other than `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
-**l.** The header of a schema file has no version, or has a version that is not a semantic version.\
-**m.** No version specification is given, a version specification is empty, or a version in it is not a semantic version (`8.5`).
+**k.** A schema file does not have one of the sections that loading requires. Every section other than the prologue, the epilogue, `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
+**l.** The header of a schema file has no version, or has a `version` or `withStandard` value that is not a semantic version.\
+**m.** No version specification is given, a version specification is empty or has an empty entry, or a version in it is not a semantic version (`8.5`, `v8.5.0`).
 
 **Note:** Depending on the validator, a schema that cannot be loaded is reported as an issue or through an exception that carries this code (e.g., a `HedFileError` exception in the Python tools).
 
@@ -458,7 +458,7 @@ See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 Library schema errors are specific to library schema. Library schema may also raise any of the other schema errors.\
 **a.** The specified library name is not alphabetic or lowercase.\
 **b.** The `withStandard` attribute is used in a header that does not also have the `library` attribute.\
-**c.** The `withStandard` attribute value does not correspond to a valid standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
+**c.** The `withStandard` attribute value is not a released standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
 **d.** The `rooted` attribute appears in a schema whose header does not have both the `library` and `withStandard` attributes.\
 **e.** In an unmerged schema, a node with the `rooted` attribute is not at the top level; in a merged schema, a node with `rooted=XXX` is not a direct child of `XXX`.\
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
@@ -497,9 +497,10 @@ See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags a
 
 #### SCHEMA_SECTION_MISSING
 
-**a.** A schema file does not have the `Sources`, `Prefixes`, or `External annotations` section. The schema loads without it.
+**a.** A schema file does not have the prologue, the epilogue, or the `Sources`, `Prefixes`, or `External annotations` section. The schema loads without it.\
+**b.** In the MediaWiki or XML format, the sections of a schema file are not in the required order. The schema loads.
 
-**Note:** Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](./03_HED_formats.md#31210-sources-prefixes-and-external-annotations). A schema file that does not have one of the other sections does not load: see reason **k** of [SCHEMA_LOAD_FAILED](#schema_load_failed).
+**Note:** Which sections a schema file may lack is stated in [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout). A schema file that does not have one of the other sections does not load: see reason **k** of [SCHEMA_LOAD_FAILED](#schema_load_failed).
 
 ### B.2.2. Schema loading errors
 
