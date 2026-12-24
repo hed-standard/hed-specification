@@ -18,7 +18,7 @@ Additional examples of HED annotations can be found in [4. Basic annotation](./0
 
 ### 3.1.1. Version specification
 
-A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools. A version specification MUST name at least one schema. A tool MUST NOT choose a schema version when none is given.
+A HED standard schema version is a string representing a valid [semantic version](https://semver.org/) (e.g., `8.5.0` specifies standard schema version `8.5.0`). HED library schemas have their semantic version appended to `"XXX_"`. Here `"XXX"` is the name of the library (e.g., `lang_1.2.0` represents version `1.2.0` of the HED LANG library schema). The library name in a version specification is case-insensitive: `Lang_1.2.0` and `lang_1.2.0` specify the same schema. A standard schema version earlier than `8.0.0` is not supported and will not be loaded by current tools. A version specification MUST name at least one schema. A tool MUST NOT choose a schema version when none is given. A tool MAY also accept a version specification as a single string in which the entries are separated by commas (`8.4.0, score_2.1.0`); spaces around an entry of such a string are ignored. An entry MUST NOT be empty, and a version MUST be written exactly as a semantic version, with no prefix such as `v` and no spaces.
 
 #### 3.1.1.1. Namespaces
 
@@ -57,7 +57,7 @@ Version `2.2.0` of the score library schema is partnered with standard schema ve
 ---
 class: tip
 ---
-1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose partner is earlier loads and merges, but it is not a compliant schema.
+1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose `withStandard` value is not a semantic version does not load. A library schema whose partner is earlier than `8.2.0` loads and merges, but it is not a compliant schema.
 2. An unpartnered library schema MUST be completely self-contained.
 ```
 
@@ -231,7 +231,7 @@ Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML,
 
 HED schema developers usually use `.mediawiki` format for more convenient editing, display, and viewing on GitHub. However, the stable links provided for tools to access and download the HED schema are to the XML versions. TSV format is sometimes used early in schema development and JSON format is used primarily by AIs. All formats MUST be available and synchronized in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. Every section is required, although a section may be empty, and a tool that writes a schema file writes every section. A schema file that does not have one of these sections does not load, except that a schema without the Sources, Prefixes, or External annotations section loads (see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)).
+The sections of a HED schema are listed below in the order in which they MUST appear in the MediaWiki and XML formats. The JSON format stores the sections under keys and the TSV format in separate files, so order has no meaning there. A schema file MUST have every section, although a section may be empty, and a tool that writes a schema file writes every section.
 
 | Order | Section | Rules |
 | -- | -- | -- |
@@ -248,6 +248,26 @@ The sections of a HED schema are listed below in the order in which they MUST ap
 | 11 | Prefixes | [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations) |
 | 12 | External annotations | [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations) |
 
+**Sections required for loading.** A schema file MUST have the following sections in order to load:
+
+- Header, with a valid version (see [3.1.2.1. The header](#3121-the-header))
+- Schema
+- Unit classes
+- Unit modifiers
+- Value classes
+- Schema attributes
+- Schema properties
+
+**Sections required for compliance only.** A schema file that is missing any of the following sections loads, but the schema is not compliant:
+
+- Prologue
+- Epilogue
+- Sources
+- Prefixes
+- External annotations
+
+**Section order.** A schema file in the MediaWiki or XML format whose sections are not in the order of the table loads, but the schema is not compliant.
+
 The names and markers that delimit the sections in each format are given in [A.2.1. Overall file layout](./Appendix_A.md#a21-overall-file-layout) (MediaWiki), [A.3.1. XML file layout](./Appendix_A.md#a31-xml-file-layout), [A.4.1. JSON file layout](./Appendix_A.md#a41-json-file-layout), and [A.5.1. TSV file organization](./Appendix_A.md#a51-tsv-file-organization).
 
 The HED tags are defined in the schema section, where the entry for a tag is called a node; the remaining sections specify additional information and behavior.
@@ -255,8 +275,6 @@ The HED tags are defined in the schema section, where the entry for a tag is cal
 The name of every schema element other than the `#` placeholder, of every schema attribute, and of every schema property MUST consist of `name` characters (see [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-and-restrictions)). The name of a unit or unit modifier MAY also contain the characters that the unit or unit modifier itself declares with the `allowedCharacter` attribute: the unit `m^2` declares `allowedCharacter=caret`. Any other character in such a name is an error. The one exception is the deprecated unit `degree Celsius`, whose name contains a blank (see [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units)).
 
 The name of a unit class, unit modifier, value class, schema attribute, or schema property MUST appear only once in its section, compared as stated in [3.1.3. Schema naming rules](#313-schema-naming-rules). The corresponding rules for node names and unit names are stated in [3.1.2.3. The schema section](#3123-the-schema-section) and [3.1.2.4. Unit classes and units](#3124-unit-classes-and-units).
-
-A schema file in the MediaWiki or XML format whose sections are out of order, so that a required section is not found, does not load. Whether a schema without the extra sections loads is stated in [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations).
 
 Each of the schema sections has "schema attributes", which are the attributes that may be assigned to elements in a given section. If a schema attribute is applied improperly to an element in a given section, an error occurs.
 
