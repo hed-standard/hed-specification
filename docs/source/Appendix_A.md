@@ -1638,6 +1638,8 @@ The `tags` section is an object where each key is a tag name and the value is an
 - `explicitAttributes`: Only attributes explicitly assigned to this tag
 - `placeholder`: Present only for a tag that takes a value. An object holding the schema attributes of the tag's `#` child (`takesValue`, `valueClass`, `unitClass`, `hedId`, and `deprecatedFrom` when it is deprecated) and its `description` when it has one. The `#` child is not a key of `tags` and is not listed in `children`.
 
+In an unmerged partnered library schema, the `parent` of a tag with the `rooted` attribute is the standard schema tag that the attribute names, and the `long_form` of the rooted tag and of each of its descendants is the path it has in the merged schema: `Fore-limb-part` of the MOUSE library schema `1.0.0`, rooted to `Body-part`, has `"parent": "Body-part"` and `"long_form": "Item/Biological-item/Anatomical-item/Body-part/Fore-limb-part"`. The standard schema tag and its ancestors are not keys of `tags`.
+
 ````{admonition} Example JSON tag element.
 ```json
 "Agent-action": {
@@ -1996,7 +1998,7 @@ HED_0012002	1	Sensory-event	Event	suggestedTag=Task-event-role, suggestedTag=Sen
 ```
 ````
 
-The `Level` column indicates the depth in the hierarchy (0 for top-level tags, 1 for children, etc.).
+The `Level` column indicates the depth in the hierarchy (0 for top-level tags, 1 for children, etc.). The `omn:SubClassOf` cell of a top-level tag is `HedTag`. In an unmerged partnered library schema, a tag with the `rooted` attribute is at `Level` 0 and its `omn:SubClassOf` cell holds the standard schema tag that the attribute names in place of `HedTag`.
 
 ### A.5.5. TSV unit class file
 

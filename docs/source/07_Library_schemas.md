@@ -78,7 +78,7 @@ There are several significant differences between merged and unmerged partnered 
 
 - An unmerged schema MUST only include content in the auxiliary sections other than the schema properties section, and in the extra sections (Sources, Prefixes, and External annotations), that it explicitly extends. An auxiliary or extra section that it does not extend is written empty (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)). The merged version will have all of the section values from both the library schema and its partner.
 
-- In an unmerged schema, nodes with the `rooted=XXX` schema attribute MUST be top-level tags, and `XXX` MUST correspond to a node in the standard schema. In the merged schema, nodes with the `rooted=XXX` schema attribute are placed directly under the standard schema node `XXX`.
+- In an unmerged schema, a node with the `rooted=XXX` schema attribute MUST be a top node of the library schema: it is not the child of another node of that file. `XXX` MUST correspond to a node in the standard schema. In the merged schema, nodes with the `rooted=XXX` schema attribute are placed directly under the standard schema node `XXX`. The JSON and TSV formats have a field for the parent of a tag, and in an unmerged schema that field of a rooted node holds `XXX` (see [A.4.4. JSON tags section](./Appendix_A.md#a44-json-tags-section) and [A.5.4. TSV tag file](./Appendix_A.md#a54-tsv-tag-file)).
 
 [A.2.4. MediaWiki schema section](./Appendix_A.md#a24-mediawiki-schema-section) shows a rooted node of the MOUSE library schema in unmerged and in merged form.
 
