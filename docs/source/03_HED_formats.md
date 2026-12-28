@@ -57,7 +57,7 @@ Version `2.2.0` of the score library schema is partnered with standard schema ve
 ---
 class: tip
 ---
-1. The value of `withStandard` MUST be a released standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose `withStandard` value is not a semantic version does not load. A library schema whose partner is earlier than `8.2.0` loads and merges, but it is not a compliant schema.
+1. The value of `withStandard` MUST be a standard schema version >= `8.2.0`, the first version with the attributes that partnering uses. A library schema whose `withStandard` value is not a semantic version does not load. A library schema whose partner is earlier than `8.2.0` loads and merges, but it is not a compliant schema. A library schema under development MAY be partnered with a prerelease standard schema: it loads and merges, and schema compliance checking reports a warning.
 2. An unpartnered library schema MUST be completely self-contained.
 ```
 
@@ -282,7 +282,7 @@ See [Appendix A](./Appendix_A.md) for additional details on format.
 
 #### 3.1.2.1. The header
 
-The schema header line MUST specify the `version` attribute whose value MUST be a valid semantic version. A schema file whose header has no version, or a version that is not a semantic version, does not load.
+The schema header MUST specify a valid semantic version. A schema file whose header has no version, or a version that is not a semantic version, does not load. The required header formats for MediaWiki, XML, JSON, and TSV are given in [A.2.2. MediaWiki header](./Appendix_A.md#a22-mediawiki-header), [A.3.2. XML header](./Appendix_A.md#a32-xml-header), [A.4.2. JSON header](./Appendix_A.md#a42-json-header), and [A.5.3. TSV structure file](./Appendix_A.md#a53-tsv-structure-file), respectively.
 
 A schema may optionally contain `library`, `withStandard`, and `unmerged` attributes for library schemas. The `unmerged` attribute MUST NOT have the value true in a header that does not also have `withStandard` and `library` values: only a partnered library schema has an unmerged form. A schema's library name or lack thereof is used to locate the schema in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
@@ -782,19 +782,19 @@ See [3.2.9.4. A sidecar example](./03_HED_formats.md#3294-a-sidecar-example) for
 
 #### 3.2.9.2. Sidecar validation
 
-All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second-level dictionary. `"HED"` MUST NOT appear as a sidecar key at any other level. A categorical entry MUST NOT have `n/a` as a key.
+All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second-level dictionary. `"HED"` MUST NOT appear as a sidecar key at any other level. The value of a `"HED"` key MUST be a string or a dictionary whose values are strings. A categorical entry MUST NOT have `n/a` as a key.
 
 A top-level sidecar key MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tabular files and structures](#3210-tabular-files-and-structures). The rule applies to every top-level key, whether or not its entry has a `"HED"` key.
 
 In a categorical entry, a column value listed as a key under `"HED"` (such as `go` in `{"trial": {"HED": {"go": "Sensory-event"}}}`) MUST NOT begin or end with whitespace either. Only these keys are checked; the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not. Since values are matched exactly, such a key could only match a column value that begins or ends with whitespace, which is itself an error (see [3.2.10.2. Table annotations](#32102-table-annotations)), so it could never annotate a row.
 
-An annotation in a categorical entry MUST NOT be empty or consist only of blanks. A column value that has no HED annotation is given the annotation `n/a` (as in `{"trial": {"HED": {"go": "Sensory-event", "rest": "n/a"}}}`), which contributes nothing when the annotation of a row is assembled; the column value then has an entry, so no warning is reported for it. The annotation of a value entry MUST contain a `#`, so it is never `n/a`: a value column that has no annotation has no `"HED"` key.
+An annotation in a categorical entry MUST NOT be empty or consist only of blanks. A column value that has no HED annotation is given the annotation `n/a` (as in `{"trial": {"HED": {"go": "Sensory-event", "rest": "n/a"}}}`), which contributes nothing when the annotation of a row is assembled; the column value then has an entry, so no warning is reported for it. The annotation of a value entry MUST contain a `#`, so it is never `n/a`: a value column that has no annotation has no `"HED"` key. The dictionary of a `"HED"` key MAY be empty (`{"trial": {"HED": {}}}`): such an entry annotates nothing.
 
 Where definitions may appear in a sidecar is stated in [3.2.8.1. The `Definition` tag](#3281-the-definition-tag).
 
 The sidecar does not have to provide a HED-relevant entry for every table column. Columns with no corresponding sidecar entry are skipped during assembly of the HED annotation for a table row. Two conditions are reported as warnings, not errors: a value in a column that the sidecar annotates as a categorical column has no HED annotation in the sidecar, and a column referenced in curly braces in the sidecar is not a column of the associated table.
 
-HED value sidecar entries MUST contain exactly one `#` placeholder in the HED string annotation associated with the entry. The `#` placeholder MUST correspond to a `#` in the HED schema, indicating that the parent tag (also included in the annotation) expects a value. These issues are errors.
+HED value sidecar entries MUST contain exactly one `#` placeholder in the HED string annotation associated with the entry. The `#` placeholder MUST correspond to a `#` in the HED schema, indicating that the parent tag (also included in the annotation) expects a value. The `#` of a `Def-expand` tag and the `#` in the inner group of the same `Def-expand` group are one placeholder: `(Def-expand/Acc/#, (Acceleration/# m-per-s^2, Red))` contains exactly one placeholder.
 
 If the placeholder is followed by a unit designator, the validator checks that these units are consistent with the unit class of the corresponding `#` in the schema. The units are not mandatory.
 
