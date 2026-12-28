@@ -705,7 +705,7 @@ The definition of the `takesValue` attribute has `boolRange`, so a definition of
 
 ### A.2.2. MediaWiki header
 
-The first line of the `.mediawiki` file MUST be a _header_ that starts with the keyword `HED` followed by a blank-separated list of name-value pairs.
+The first line of the `.mediawiki` file MUST be the header: the keyword `HED`, in upper case, followed by a blank-separated list of name-value pairs.
 
 ```{eval-rst}
 .. list-table:: Allowed HED schema header parameters
@@ -789,7 +789,7 @@ The end of the main HED-specification is marked by the *end-line*:
 !# end schema
 ```
 
-A section separator is a line starting with `!#`. The section separator lines (`!# start schema`, `!# end schema`, `!# end hed`) MUST only appear once in the file and MUST appear in that order within the file.
+A section separator is a line starting with `!#`. The section separator lines (`!# start schema`, `!# end schema`, `!# end hed`) MUST only appear once in the file and MUST appear in that order within the file. The first line after `!# end schema` that is not blank MUST be a section header: a schema file with a node line between `!# end schema` and the next section header does not load.
 
 The body of the HED specification is located between the `!# start schema` and `!# end schema` section separators. Each specification is a single line in the `.mediawiki` file.
 
@@ -811,7 +811,7 @@ A schema attribute that has the `boolRange` property appears as its name alone; 
 
 The characters allowed in a node name and the uniqueness of node names are given in [3.1.2.3. The schema section](./03_HED_formats.md#3123-the-schema-section).
 
-For top nodes and normal nodes, everything after the node name MUST be contained within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes.
+A tool that writes a schema in MediaWiki format MUST put everything after the node name of a top node or a normal node within `<nowiki></nowiki>` tags. The `#` is included within the `<nowiki></nowiki>` tags in placeholder nodes. The `<nowiki></nowiki>` markup keeps a wiki from interpreting the text and holds no schema information: a node line without it is read as written.
 
 ````{admonition} **Example:** Different types of HED node specifications in .mediawiki format.
 
@@ -1177,7 +1177,7 @@ The following is the example schema of [A.2.1. Overall file layout](#a21-overall
 
 ### A.3.2. XML header
 
-The `HED` node is the root node of the XML schema.
+The root element of the `.xml` file MUST be `HED`. This element is the header, and its XML attributes are the name-value pairs of the header.
 
 ````{admonition} **Example:** Header for Version 8.0.0 of the standard HED XML schema.
 
@@ -1241,7 +1241,7 @@ A `<node>` element contains a required `<name>` child element, an optional `<des
 ```
 ````
 
-The `<name>` element text MUST conform to the rules for naming HED schema nodes. It corresponds to the _node-name_ in the `mediawiki` specification and MUST NOT be empty. A `#` value is used to represent value place-holder elements.
+The `<name>` element text MUST conform to the rules for naming HED schema nodes. It corresponds to the _node-name_ in the `mediawiki` specification and MUST NOT be empty. A `#` value is used to represent value place-holder elements. A schema file that has a node or an attribute with an empty `<name>` element, or with no `<name>` element, does not load.
 
 The `<description>` element has the text contained in the square brackets `[ ]` in the `.mediawiki` node specification. If the `.mediawiki` description is missing or has an empty `[ ]`, the `<description>` element is omitted.
 
@@ -1585,7 +1585,7 @@ Every key is present (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-
 
 ### A.4.2. JSON header
 
-The top-level JSON object contains metadata attributes including the schema version and XML schema location information.
+A `.json` schema file MUST consist of a single JSON object. The JSON format has no separate header: each name-value pair of the schema header corresponds to a key of this object with a string value, such as `"version": "8.5.0"`. Every key of the object that is not one of the section keys shown in [A.4.1. JSON file layout](#a41-json-file-layout) belongs to the header.
 
 ````{admonition} Example JSON header for version 8.5.0 of the standard HED schema.
 ```json
@@ -1981,6 +1981,8 @@ HED_0010011	StandardPrologue		HedPrologue	The HED standard schema is...
 HED_0010012	StandardEpilogue		HedEpilogue	This schema is released under...
 ```
 ````
+
+The Structure file MUST have a row whose `omn:SubClassOf` value is `HedHeader`. This row is the header. Its `Attributes` cell holds the name-value pairs of the header, each written `name="value"` and separated by commas; the schema version is the `version` pair, as in `version="8.5.0"`.
 
 ### A.5.4. TSV tag file
 

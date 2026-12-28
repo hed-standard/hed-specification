@@ -122,7 +122,7 @@ See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-or
 
 **a.** A `#` appears in a place where it is not allowed (such as in the `HED` column of a table).\
 **b.** A JSON sidecar has a placeholder (`#`) in the HED dictionary for a categorical column.\
-**c.** A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column.\
+**c.** A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column; how the placeholders of a `Def-expand` group are counted is explained in [3.2.9.2. Sidecar validation](./03_HED_formats.md#3292-sidecar-validation).\
 **d.** A placeholder (`#`) is used in JSON sidecar or definition, but its parent in the schema does not have a placeholder child, or its parent is a user extension (`Item/Blech/#`).\
 **e.** Multiple placeholders (`#`) appear in a HED string (e.g., `"Label/#, Parameter-value/#"`).\
 **f.** A placeholder (`#`) is not the whole value of its tag, or of the second part of a `Definition`, `Def` or `Def-expand` value (e.g., `"Label/x#"`, `"Label/#x"`, `"Def/MyDef/x#"`).
@@ -144,8 +144,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 **i.** An unmerged partnered library schema has a schema element (tag, unit class, unit, unit modifier, or value class) or a schema attribute with the same name as one of its standard schema partner, other than a unit class it names only to add new units under it; see also [SCHEMA_LIBRARY_INVALID](#schema_library_invalid) (i).\
 **j.** An unpartnered library schema is listed in the same namespace as another schema.\
 **k.** A schema file does not have one of the sections that loading requires. Every section other than the prologue, the epilogue, `Sources`, `Prefixes`, and `External annotations` is required, even if it is empty.\
-**l.** The header of a schema file has no version, or has a `version` or `withStandard` value that is not a semantic version.\
-**m.** No version specification is given, a version specification is empty or has an empty entry, or a version in it is not a semantic version (`8.5`, `v8.5.0`).
+**l.** A schema file has no header, or its header has no version or has a `version` or `withStandard` value that is not a semantic version.\
+**m.** No version specification is given, a version specification is empty or has an empty entry, or a version in it is not a semantic version (`8.5`, `v8.5.0`).\
+**n.** A schema element or a schema attribute in a schema file has an empty name or no name.
 
 **Note:** Depending on the validator, a schema that cannot be loaded is reported as an issue or through an exception that carries this code (e.g., a `HedFileError` exception in the Python tools).
 
@@ -170,7 +171,8 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the r
 **b.** An annotation entry is provided for `n/a`.\
 **c.** A top-level sidecar key begins or ends with whitespace (blank, tab, line feed, or carriage return), whether or not its entry has a `"HED"` key.\
 **d.** In a categorical entry, a column value listed as a key under `"HED"` begins or ends with whitespace (blank, tab, line feed, or carriage return), such as `"go "` in `{"trial": {"HED": {"go ": "Sensory-event"}}}`.\
-**e.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.
+**e.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.\
+**f.** The value of a `"HED"` key is not a string or a dictionary whose values are strings, such as the number in `{"trial": {"HED": {"go": 3}}}`.
 
 See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanation of sidecar requirements.
 
@@ -336,11 +338,9 @@ See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values
 
 ## B.2. Schema validation errors
 
-The codes of this section start with `SCHEMA_`. Each reports a schema that breaks a rule of this specification, whatever the format of its file. A schema file whose format is invalid cannot be loaded and is reported as [SCHEMA_LOAD_FAILED](#schema_load_failed); see [B.2.2. Schema loading errors](#b22-schema-loading-errors).
+The codes of this section start with `SCHEMA_`. Each reports a schema that breaks a rule of this specification, whatever the format of its file. A schema file whose format is invalid cannot be loaded and is reported as [SCHEMA_LOAD_FAILED](#schema_load_failed).
 
-### B.2.1. General validation errors
-
-#### SCHEMA_ANNOTATION_INVALID\*
+### SCHEMA_ANNOTATION_INVALID\*
 
 (WARNING)
 
@@ -354,7 +354,7 @@ The Prefixes, External annotations, and Sources rows of a partnered library's st
 
 See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `annotation` value and [A.1.6. Schema sources](./Appendix_A.md#a16-schema-sources) for what a `dc:source` value must name.
 
-#### SCHEMA_ATTRIBUTE_INVALID
+### SCHEMA_ATTRIBUTE_INVALID
 
 **a.** An attribute is used in the schema, but is not defined in the schema attribute section.\
 **b.** A schema attribute is applied to the incorrect type (e.g., the `SIUnit` attribute, whose domain is units, appears on a tag); the notes below list the attributes each kind of element may have.\
@@ -380,7 +380,7 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 - A schema attribute can only have schema attributes that have the `elementDomain` property.
 - A schema property can only have the `hedId` attribute.
 
-#### SCHEMA_ATTRIBUTE_VALUE_INVALID
+### SCHEMA_ATTRIBUTE_VALUE_INVALID
 
 **a.** A non-boolean schema attribute has an invalid value or usage as indicated by the following table.\
 **b.** In a `.mediawiki`, `.xml`, or TSV schema, a schema attribute that has the `boolRange` property is written with a value (`takesValue=true`). The JSON value `true` that the JSON format writes for such an attribute is not an error.
@@ -402,7 +402,7 @@ See [A.1.4.2. annotation](./Appendix_A.md#a142-annotation) for the form of an `a
 
 For earlier schema versions, where the `valueClass` condition in the `unitClass` row is not checked, see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).
 
-#### SCHEMA_CHARACTER_INVALID
+### SCHEMA_CHARACTER_INVALID
 
 **a.** A non-placeholder schema node contains non-`name` characters.\
 **b.** The name of a schema element other than a tag (unit class, unit, unit modifier, or value class), of a schema attribute, or of a schema property contains a character that is neither a `name` character nor, for a unit or unit modifier, one that it declares with `allowedCharacter`.\
@@ -416,7 +416,7 @@ See [2.2 Character sets and restrictions](./02_Terminology.md#22-character-sets-
 
 Note: tag extensions may contain `nonascii` characters.
 
-#### SCHEMA_DEPRECATION_ERROR
+### SCHEMA_DEPRECATION_ERROR
 
 **a.** The value of `deprecatedFrom` is not a previously released HED schema version.\
 **b.** A deprecated tag is used as a `suggestedTag` or a `relatedTag` in a non-deprecated tag.\
@@ -428,7 +428,7 @@ Note: tag extensions may contain `nonascii` characters.
 
 See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the rules.
 
-#### SCHEMA_DUPLICATE_NODE
+### SCHEMA_DUPLICATE_NODE
 
 **a.** A schema node name appears in the schema more than once, compared without regard to case (`Red` and `red` are the same name).\
 **b.** A unit class lists a unit that is an SI unit modifier applied to another unit of the same class (`uV` beside `V`). For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
@@ -437,13 +437,13 @@ See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the
 **e.** The name of a unit class, unit modifier, value class, schema attribute, or schema property appears more than once in its section (`textClass` twice; `textClass` and `TextClass` are the same name). See [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout).\
 **f.** A key of a row of the `Sources`, `Prefixes`, or `External annotations` section appears more than once in its section of one schema file, compared without regard to case (`source` in `Sources`; `prefix` in `Prefixes`; `prefix` together with `id` in `External annotations`).
 
-#### SCHEMA_HEADER_INVALID
+### SCHEMA_HEADER_INVALID
 
 **a.** The schema header has invalid characters or format.\
 **b.** The schema header has unrecognized attributes.\
 **c.** The `unmerged` attribute has the value true in the header of a standard schema (a header with neither the `library` nor the `withStandard` attribute). See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.
 
-#### SCHEMA_HED_ID_INVALID
+### SCHEMA_HED_ID_INVALID
 
 **a.** A `hedId` value is not `HED_` followed by a 7-digit integer.\
 **b.** A `hedId` value is outside the identifier range of the schema that the HED entity belongs to.\
@@ -453,12 +453,12 @@ See [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates) for the
 
 See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 
-#### SCHEMA_LIBRARY_INVALID
+### SCHEMA_LIBRARY_INVALID
 
 Library schema errors are specific to library schema. Library schema may also raise any of the other schema errors.\
 **a.** The specified library name is not alphabetic or lowercase.\
 **b.** The `withStandard` attribute is used in a header that does not also have the `library` attribute.\
-**c.** The `withStandard` attribute value is not a released standard schema version, or names a version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
+**c.** The `withStandard` attribute value names a standard schema version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\
 **d.** The `rooted` attribute appears in a schema whose header does not have both the `library` and `withStandard` attributes.\
 **e.** In an unmerged schema, a node with the `rooted` attribute is not at the top level; in a merged schema, a node with `rooted=XXX` is not a direct child of `XXX`.\
 **f.** A node with the `rooted` attribute does not correspond to a node in its partnered standard schema.\
@@ -473,7 +473,7 @@ Library schema errors are specific to library schema. Library schema may also ra
 **o.** The `unmerged` attribute has the value true in a library schema header that does not have the `withStandard` attribute. See [3.1.2.1. The header](./03_HED_formats.md#3121-the-header) for the rule.\
 **p.** A merged partnered library schema does not contain the information needed to reconstruct the schema items of its standard schema partner. Merging must preserve the standard schema values, including the case of the official standard schema elements. See [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading).
 
-#### SCHEMA_MISSING_EXTRA\*
+### SCHEMA_MISSING_EXTRA\*
 
 (WARNING)
 
@@ -481,34 +481,33 @@ Library schema errors are specific to library schema. Library schema may also ra
 
 See [A.1.6. Schema sources](./Appendix_A.md#a16-schema-sources), [A.1.7. Schema prefixes](./Appendix_A.md#a17-schema-prefixes), and [A.1.8. External annotations](./Appendix_A.md#a18-external-annotations) for the columns of each section.
 
-#### SCHEMA_PLACEHOLDER_INVALID
+### SCHEMA_PLACEHOLDER_INVALID
 
 **a.** A `#` placeholder is not the only child of its parent node: the parent has another child, which may be a second `#`.\
 **b.** A `#` placeholder has children of its own.
 
 See [3.1.2.3. The schema section](./03_HED_formats.md#3123-the-schema-section) for the rule.
 
-#### SCHEMA_RESERVED_INVALID
+### SCHEMA_PRERELEASE_VERSION_USED\*
+
+(WARNING)
+
+**a.** The version of a schema is not a released version.\
+**b.** The `withStandard` value of a library schema is not a released standard schema version (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).
+
+### SCHEMA_RESERVED_INVALID
 
 **a.** A standard schema does not define a tag that `reserved_tags.json` names, or defines it without the attributes the rules rely on: `reserved` and `topLevelTagGroup` for every row; `reserved` on `Def` and `Def-expand`; and `reserved` on the ten organizational reserved tags. For earlier schema versions see [B.3. Differences for earlier schema versions](#b3-differences-for-earlier-schema-versions).\
 **b.** A reserved tag has a child node other than `#`.
 
 See [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for the tags and [A.6. Reserved tags file](./Appendix_A.md#a6-reserved-tags-file) for the file.
 
-#### SCHEMA_SECTION_MISSING
+### SCHEMA_SECTION_MISSING
 
 **a.** A schema file does not have the prologue, the epilogue, or the `Sources`, `Prefixes`, or `External annotations` section. The schema loads without it.\
 **b.** In the MediaWiki or XML format, the sections of a schema file are not in the required order. The schema loads.
 
 **Note:** Which sections a schema file may lack is stated in [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout). A schema file that does not have one of the other sections does not load: see reason **k** of [SCHEMA_LOAD_FAILED](#schema_load_failed).
-
-### B.2.2. Schema loading errors
-
-Schema loading errors occur because a schema cannot be found, because the format of its file (MediaWiki, XML, JSON, or TSV) is invalid, or because the file has no required section or no valid version, or because no valid version specification is given; see reasons **d**, **f**, **k**, **l**, and **m** of [SCHEMA_LOAD_FAILED](#schema_load_failed). No code is specific to a format. Schema loading errors are handled in different ways by the Python and JavaScript tools.
-
-Python tools raise a `HedFileError` exception when a failure to load the schema occurs. The calling programs are responsible for deciding how to handle such a failure. The exception carries the code `SCHEMA_LOAD_FAILED`.
-
-JavaScript tools in contrast are mainly used for validation of HED annotations in data. These tools are mainly called by the [BIDS](https://bids.neuroimaging.io/) validator. If a **BIDS dataset uses HED**, it MUST provide a HED version specification in the `dataset_description.json` file. If the HED JavaScript validator cannot load a valid HED schema based on this specification it reports a `SCHEMA_LOAD_FAILED` issue.
 
 ## B.3. Differences for earlier schema versions
 
