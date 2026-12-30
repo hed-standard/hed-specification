@@ -171,7 +171,7 @@ The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.m
 
 ### 5.3.1. Using `Onset` and `Offset`
 
-The most direct HED method of specifying scoped events combines `Onset` and `Offset` tags with defined names. Using this method, an event with temporal scope is marked by two event markers, one at its start and one at its end.
+The most direct HED method of specifying scoped events combines `Onset` and `Offset` tags with defined names. Using this method, an event with temporal scope is marked by an event marker at its start and another at its end. An event that is still ongoing at the end of the table has no end marker.
 
 The initiation event is tagged by a `(Def/xxx, Onset)` where `xxx` is a defined name. The end of the event's temporal scope is marked either by a `(Def/xxx, Offset)` or by another `(Def/xxx, Onset)`. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchor to determine where each event of temporal extent begins and ends. A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups.
 

@@ -154,7 +154,7 @@ This section puts together the annotations of the previous sections for the targ
 
 ```
 
-Each row describes one or more events, and its `onset` is the time in seconds from the start of the recording. The `event_type` column gives the kind of event. The `duration` is `n/a` because each event is modeled as a point event.
+Each row describes one or more events, and its `onset` is the time in seconds from the start of the recording. The `event_type` column gives the kind of event. The `duration` is `n/a` because the durations of the events are not given; BIDS uses a `duration` of `0` for an event known to be instantaneous. The `duration` column does not by itself affect the HED annotation: each event is modeled here as a point event.
 
 The meanings of the codes in an events table are typically stored in an accompanying JSON file, which is called a *sidecar* in BIDS. Other formats, such as NWB, have equivalent representations. The separation of the metadata from the events file allows annotations to be given once for each type of event rather than repeated for every event. A `HED` column may also be added to the events table for annotations that differ from row to row.
 
