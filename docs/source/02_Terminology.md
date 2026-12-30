@@ -122,6 +122,10 @@ A [library schema](#library-schema) whose header has the `withStandard` attribut
 
 The `#` character. In a schema it is the child [node](#node) of a tag that takes a value; in a [definition](#definition-) or a [sidecar](#sidecar) annotation it marks where a value is substituted. The *value* is the text that takes the place of the placeholder, as `3 s` in `Duration/3 s`.
 
+### Point-event model
+
+A model in which each [event](#event-) is treated as happening at a single point in time, given by its [event marker](#event-marker). An event modeled in this way is a *point event* and has no [temporal scope](#temporal-scope). An event that lasts for a time, such as the display of an image, can instead be modeled as an [event process](#event-process).
+
 ### Recording [\*]
 
 A continuous recording of data from an instrument in a single session without repositioning the recording sensors.

@@ -55,7 +55,7 @@ dev = [
     "furo>=2024.1.29",
     "myst-parser>=3.0.0",
     "sphinx-copybutton>=0.5.2",
-    "linkify-it-py>=2.0.3",
+    "linkify-it-py>=2.0.3,<3",  # 3.0.0 removed pretest(), which markdown-it-py calls
     # Quality/development tools
     "typos>=1.29.0",
     "ruff>=0.8.0",

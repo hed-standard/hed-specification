@@ -253,9 +253,9 @@ If the update can be done without conflict, this update may be initiated as part
 
 ### 7.4.1. General design rules
 
-This section summarizes the general design rules for all library schema.
+This section summarizes the general design rules for all library schemas.
 
-```{admonition} General design rules for HED library schema.
+```{admonition} General design rules for HED library schemas.
 ---
 class: tip
 ---
@@ -334,7 +334,7 @@ By far the most common use case is to tag events using a standard HED schema (pr
 
 The **official library schemas** are available at [https://github.com/hed-standard/hed-schemas/tree/main/library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas).
 
-Standard schemas are referenced by their version number (e.g., `8.1.0`), while library schema are referenced by a combination of library name and version number (e.g., `score_1.0.0`).
+Standard schemas are referenced by their version number (e.g., `8.1.0`), while library schemas are referenced by a combination of library name and version number (e.g., `score_1.0.0`).
 
 For BIDS datasets, the versions of the HED schema are specified by the `HEDVersion` field of the BIDS `dataset_description.json` file. The schema versions in this section's examples are historical: SCORE `1.0.0` (unpartnered) and SCORE `1.1.0` (partnered) are used to illustrate the difference partnering makes for annotators. The following example specifies that version `8.1.0` of the standard HED schema is to be used in addition to `score` library schema version `1.0.0`.
 

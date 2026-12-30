@@ -152,7 +152,7 @@ During analysis, tools may replace `Def/PlayMovie` with a fully expanded tag str
 
 ## 5.3. Temporal scope
 
-Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., time-marked or point events). In reality, many events unfold over extended time periods. The interval between the initiation of an event and its completion is called the **temporal scope** of the event. HED events are assumed to be point events unless they are given an explicit temporal scope (i.e., they are "scoped" events).
+Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., point events). In reality, many events unfold over extended time periods. The interval between the initiation of an event and its completion is called the **temporal scope** of the event. HED events are assumed to be point events unless they are given an explicit temporal scope (i.e., they are "scoped" events).
 
 Some events, such as the setup and initiation of the environmental controls for an experiment, may have a temporal scope that spans the entire data recording. Other events, such as the playing of a movie clip or a participant performing an action in response to a sensory presentation, may last for seconds or minutes. Temporal scope captures the effects of these extended events in a machine-actionable manner. HED has two distinct mechanisms for expressing temporal scope: `Onset`/`Offset` and `Duration`/`Delay`. Tools can transform between one representation and the other. However, transform from the `Duration`/`Delay` representation to the `Onset`/`Offset` representation may require the addition of additional rows (time markers) in the timeline table.
 
@@ -171,7 +171,7 @@ The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.m
 
 ### 5.3.1. Using `Onset` and `Offset`
 
-The most direct HED method of specifying scoped events combines `Onset` and `Offset` tags with defined names. Using this method, an event with temporal scope actually corresponds to two point events.
+The most direct HED method of specifying scoped events combines `Onset` and `Offset` tags with defined names. Using this method, an event with temporal scope is marked by an event marker at its start and another at its end. An event that is still ongoing at the end of the table has no end marker.
 
 The initiation event is tagged by a `(Def/xxx, Onset)` where `xxx` is a defined name. The end of the event's temporal scope is marked either by a `(Def/xxx, Offset)` or by another `(Def/xxx, Onset)`. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchor to determine where each event of temporal extent begins and ends. A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups.
 
@@ -348,7 +348,7 @@ Several events with temporal-scopes defined by `Duration` tag groups may appear 
 
 ```
 
-The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5.1. Event contexts](./05_Advanced_annotation.md#551-event-contexts).
+The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context).
 
 The units that a `Duration` value may use in a timeline table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
@@ -438,7 +438,7 @@ Using a tag to identify an event stream makes it easier for downstream tools to 
 
 ## 5.5. Specialized annotation
 
-### 5.5.1. Event contexts
+### 5.5.1. Event context
 
 Event annotations generally focus on describing what happened at the instant an event was initiated. However, the setting in which the event occurs also influences neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), the `Onset` and `Offset` pair for `PlayMovie` says that a particular movie is playing at every event marker between them. HED provides the `Event-context` group mechanism to allow tools to map that context information into the HED annotation of each event marker. This mapping SHOULD NOT be done at annotation time, but rather deferred until this context is needed by an analysis. At that time, an analysis tool can create an `Event-context` group and append it to the HED annotation during the analysis. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 

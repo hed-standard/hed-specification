@@ -455,7 +455,7 @@ See [A.1.4.7. hedId](./Appendix_A.md#a147-hedid).
 
 ### SCHEMA_LIBRARY_INVALID
 
-Library schema errors are specific to library schema. Library schema may also raise any of the other schema errors.\
+Library schema errors are specific to library schemas. Library schemas may also raise any of the other schema errors.\
 **a.** The specified library name is not alphabetic or lowercase.\
 **b.** The `withStandard` attribute is used in a header that does not also have the `library` attribute.\
 **c.** The `withStandard` attribute value names a standard schema version earlier than `8.2.0` (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)).\

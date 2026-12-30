@@ -1,195 +1,211 @@
-# 4. Basic annotation
+# 4. Basic event annotation
 
-This chapter illustrates the use of HED tags and discusses various tags that are used to document the structure and organization of electrophysiological experiments. The simplest annotations treat each event as happening at a single point in time. The annotation procedure for such events involves describing what happened during that event.
+This chapter demonstrates the basic use of HED tags to annotate the structure and organization of experiment events using a [**point-event model**](02_Terminology.md#point-event-model). Each point event is associated with a marker on the experimental timeline and is considered to have "happened" at that point in time. [Chapter 5: Advanced annotation](05_Advanced_annotation.md#5-advanced-annotation) introduces more advanced HED annotation constructs that support other event models and annotation applications. Unless otherwise indicated, the tags used in the examples are drawn from HED standard schema version `8.5.0`. The annotations are split over multiple lines for readability, but actual HED annotations MUST NOT contain line breaks.
 
-This chapter illustrates basic HED descriptions of four types of events that are often annotated using single event markers: **stimulus events**, **response events**, **experiment control events**, and **data features**.
+A typical example of an experiment using point-event annotation is a simple target detection task in which geometric shapes of different colors are presented on a computer screen at two-second intervals (`Sensory-event`). The green triangle appears in about 10 percent of the presentations. After every visual shape presentation, the participant is asked to press the left mouse button if the shape is a green triangle or the right mouse button otherwise (`Agent-action`). After a block of 30 such presentation-response sequences (trials), the control software sounds a buzzer to indicate that the participant can rest for 2 minutes before continuing to the next block of trials (a `Sensory-event` that gives an instruction). After the experiment is completed, the experimenter runs an eyeblink-detection tool on the EEG data and inserts an event marker at the amplitude maximum of each detected blink artifact (`Data-feature`).
 
-HED also allows more sophisticated models of events that unfold over time using multiple event markers. Downstream analyses often look for neurological effects directly following (or preceding) event markers. The addition of HED context allows information about events that occur over extended periods of time to propagate to intermediate time points. [Chapter 5: Advanced annotation](05_Advanced_annotation.md#5-advanced-annotation) develops the HED concepts needed to capture these advanced models of events as well as event and task interrelationships.
+Events can be annotated at different levels of detail. When not needed, fine details can generally be ignored, but once annotated, they can provide valuable information for later, possibly unanticipated, analysis purposes. In a series of examples, we will annotate successively more details about the experiment events. [4.7. A complete example](#47-a-complete-example) puts the annotations of these events together.
 
-## 4.1. Instantaneous events
+## 4.1. Sensory presentations
 
-This section describes HED annotation of events that are modeled as happening at an instant in time. Sometimes the event marker corresponding to such an event is inserted in the data or held in an external table containing the onset time of some action, relative to the beginning of the data recording. We refer to these events as **time-marked events**. The event marker may also point to the end/offset of some happening or to time between the onset and offset (for example, the maximum velocity point in a participant arm movement or the maximum potential peak of an eye-blink artifact).
-
-A typical example of an experiment using time-marked event annotation is a simple target detection task in which geometric shapes of different colors are presented on a computer screen at two-second intervals. After every visual shape presentation, the subject is asked to press the left mouse button if the shape is a green triangle or the right mouse button otherwise. After a block of 30 such presentation-response sequences (trials), the control software sounds a buzzer to indicate that the subject can rest for 2 minutes before continuing to the next block of trials. After the experiment is completed, the experimenter runs an eyeblink-detection tool on the EEG data and inserts an event marker at the amplitude maximum of each detected blink artifact.
-
-## 4.2. Sensory presentations
-
-The target detection experiment described above is an example of a stimulus-response paradigm: perceptually distinct sensory stimuli are presented at precisely recorded times (typically with abrupt onsets) and ensuing and/or preceding precisely-timed changes in the behavioral and physiological data streams are annotated or analyzed. Stimulus onsets (typically) are annotated with the `Sensory-event` tag. Additional tags indicate task role. Separation of what an event is (as designated by a tag from the `Event` subtree) from its task role (as indicated by other descriptive tags) is an important design change that enables effective annotation in more complex situations.
-
-A stimulus event can be annotated at different levels of detail. When not needed, fine details can generally be ignored, but once annotated can provide valuable information for later, possibly unanticipated analysis purposes. In a series of examples, we will annotate successively more details about the experiment events. Each example shows both the short form and long form. The elements in the long form that correspond to the short form are shown in bold-face. In addition, the long form includes a `Description` tag, which is omitted from the short-form for readability.
+The target detection experiment described above is an example of a stimulus-response paradigm: perceptually distinct sensory stimuli are presented at precisely recorded times (typically with abrupt onsets). Stimulus onsets are typically annotated with the `Sensory-event` tag. Additional tags indicate task role. The separation of what an event is (as designated by a tag from the `Event` subtree) from its task role (as designated by other descriptive tags) enables effective annotation in more complex situations.
 
 The following example illustrates a very basic annotation of a stimulus event, indicating the stimulus is a green triangle presented visually. The annotation states that this is a visual sensory event intended to be an experiment stimulus. `Sensory-event` is in the `Event` rooted tree and indicates the general class that this event falls into.
 
-```{admonition} **Example:** Version 1 of a visual stimulus annotation.
+```{admonition} **Example:** A simple visual stimulus annotation.
 
-**Short form:**
 > *Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)*
-
-**Long form:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *(Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Green-color/<strong>Green</strong>,*\
-> *Item/Object/Geometric-object/2D-shape/<strong>Triangle</strong>),*\
-> *Property/Informational-property/Description/An experimental stimulus consisting of*\
-> *a green triangle is displayed on the center of the screen.*
-
 ```
 
-The example HED string above illustrates the most basic form of point event annotation. As [3.3.2.2. Event structure](./03_HED_formats.md#3322-event-structure) recommends, the annotation for each event includes a tag from the `Event` tree. If there are multiple sensory presentations in the same event, a single `Sensory-event` tag covers the general category for all presentations in the event. The individual presentations (which may include different modalities) are grouped with their descriptive tags, while the `Sensory-event` tag applies overall. In this case there is only one, so the grouping is not necessary.
+Whether a particular sensory event is an experiment stimulus depends on the particular task; hence `Experimental-stimulus` is a `Task-property`, not a type of event. Sensory events that are extraneous to the task can also occur. Because every sensory event impacts the participant, it is important to distinguish those that are related to the intent of the task. A sensory event that is unrelated to the task, such as a phone beeping in the room, is annotated with `Incidental` instead of `Experimental-stimulus`.
 
-The `Experimental-stimulus` is a `Task-property` tag. Whether a particular sensory event is an experiment stimulus depends on the particular task, hence `Experimental-stimulus` is a `Task-property`. Sensory events that are extraneous to the task can also occur, so it is important to distinguish those that are related to the intent of the task.
-
-The remaining portion of the annotation describes what the sensory presentation is. The `Green` and `Triangle` tags are grouped to indicate specifically that a green triangle is presented. `Visual-presentation` is a `Sensory-property` tag from the `Property` rooted tree. The senses that are impacted by the `Sensory-event` should always be indicated, even if it appears to be obvious to the reader. The goal is to facilitate machine-actionable analysis.
-
-HED has a number of qualitative relational tags designating spatial features such as `Center-of`, which should always be included if possible. These qualitative terms provide clear search anchors for tools looking for general positional characteristics. Hemispheric and vertical distinctions have particular neurological significance. More detailed size, shape, and position information enhances the annotation. However, actual detailed information requires the specification of a frame of reference, a topic not addressed by the current HED specification.
+The remaining portion of the annotation describes what the sensory presentation is. The `Green` and `Triangle` tags are grouped to indicate specifically that a green triangle is presented. `Visual-presentation` is a `Sensory-property` tag from the `Property` rooted tree. The senses that are impacted by the `Sensory-event` should always be indicated, even if obvious. The goal is to facilitate machine-actionable analysis.
 
 **The order of the tags does not matter.** HED strings are unordered lists of HED tags and tag groups. Where the grouping of associated tags needs to be indicated, most commonly in the case of tags with modifiers, the related tags should be put in a tag group enclosed by parentheses (as above).
 
-Notice that the long form version also includes a `Description` tag that gives a text description of the event. The `Description` tag is omitted for readability in the short form examples. As a matter of practice, however, users should start with a detailed text description of each type of event before starting the annotation. This description can serve as a check on the consistency and completeness of the annotation. Generally users annotate using the short form for HED tags and use tools to map the short form into the long form during validation or analysis.
+## 4.2. Task role
 
-## 4.3. Task role
+In deciding what additional information should be included, the annotator should consider how to convey the nature and intent of the experiment and the responses that are likely to be elicited. The following annotation of the green triangle presentation includes information about the role this stimulus has in the task.
 
-In deciding what additional information should be included, the annotator should consider how to convey the nature and intent of the experiment and the EEG responses that are likely to be elicited. The brief description suggests that green triangles are something "looked for", within the structure of the task that participants are asked to perform during the experiment. The following annotation of the green triangle presentation includes information about the role this stimulus appears in the task.
+```{admonition} **Example:** A visual stimulus annotation with task information.
 
-```{admonition} **Example:** Version 2 of a visual stimulus annotation.
-
-**Short form:**
 > *Sensory-event, Experimental-stimulus, Visual-presentation,*\
-> *(Green, Triangle), (Intended-effect, Oddball), (Intended-effect, Target)*
+> *(Green, Triangle), Target, Oddball*
+```
 
-**Long form:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *(Property/Sensory-property/Sensory-attribute/Visual-attribute/Color/CSS-color/Green-color/<strong>Green</strong>,*\
-> *Item/Object/Geometric-object/2D-shape/<strong>Triangle</strong>),*\
-> *(Property/Task-property/Task-effect-evidence/<strong>Intended-effect</strong>,*\
-> *Property/Task-property/Task-stimulus-role/<strong>Oddball</strong>),*\
-> *(Property/Task-property/Task-effect-evidence/<strong>Intended-effect</strong>,*\
-> *Property/Task-property/Task-stimulus-role/<strong>Target</strong>),*\
-> *Property/Informational-property/Description/A green triangle target oddball is presented*\
-> *in the center of the screen with probability 0.1.*
+The `Target` and `Oddball` tags are examples of `Task-property` tags. `Target` indicates that the participant is looking for what is being presented, and `Oddball` indicates that it appears infrequently.
+
+## 4.3. Agent actions
+
+Many tasks are of the form: observe something (a sensory event) then do something (an action in response to the sensory event). Response events, as well as participant actions not related to the task, are annotated as `Agent-action` events as illustrated in the following example.
+
+```{admonition} **Example:** Participant button press annotation.
+
+> *Agent-action, Participant-response, (Press, Mouse-button)*
+```
+
+The `Agent-action` tag is the primary event type indicator, and the remaining tags describe the nature of the action and the role in the task, if any. The `Participant-response` tag indicates that this event represents a task-related response to a stimulus.
+
+The `Press` tag is from the `Action` subtree and is grouped with `Mouse-button` to indicate the pressing of a button. In general, `Action` elements can be considered verbs, while `Item` and `Agent` elements can be considered nouns. `Property` elements are the adjectives, adverbs, and prepositions that modify and connect these elements. An `Agent-task-role` tag such as `Experiment-participant` is a `Property` tag, but it can be used as a noun because it identifies an agent by its role in the task.
+
+```{admonition} Use sentence structure for Action tags.
+---
+class: tip
+---
+When a tag from the `Action` subtree appears in an annotation, it SHOULD appear in sentence structure either as:
+
+1. **(subject, (verb, direct-object))** as in:
+
+> *(Experiment-participant, (Press, Mouse-button))*
+
+or
+
+2. **(verb, direct-object)** as in:
+
+> *(Press, Mouse-button)*
+
+If the action has no direct object, the verb is in parentheses by itself, as in:
+
+> *(Experiment-participant, (Rest))*
 
 ```
 
-The `Intended-effect` tag is a `Task-effect-evidence` tag that describes the effect expected to be elicited from the participant experiencing the stimulus. This tag indicates that based on the specification of the task, we can conclude that the subject will be looking for the triangle (`Target`) and that its appearance is unusual (`Oddball`).
+Form 2 leaves out the subject, which is understood to be the experiment participant. It is for experiments with a single human participant, when that participant performs the action. If there is more than one participant or the subject is not a human participant, form 1 is used. The rule is stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
 
-Three other tags in the `Task-effect-evidence` are `Computational-evidence`, `External-evidence`, and `Behavioral-evidence`. In many experiments, a subject indicates that something occurs by performing an action such as pushing the left mouse button for a green triangle and the right button otherwise. When the left-mouse button is pushed, one may conclude that the participant has behaved as though the green triangle appears. If the button push is tagged with `Behavioral-evidence`, automated tools can check whether the intended effect agrees with subject behavior. An example of `External-evidence` is annotation by a speech therapist about whether the participant stuttered in a speech experiment. `Computational-evidence` might be generated from BCI annotation.
+The following example illustrates a response event annotation from an experiment with two participants (labeled Participant-1 and Participant-2).
 
-HED has more sophisticated methods of specifying the relationships of events and tasks. These require more advanced tagging mechanisms that are discussed later in this document.
+```{admonition} **Example:** Agent response in an experiment with two participants.
 
-## 4.4. Agent actions
-
-In many experiments, the participant is asked to press (or select and press) a finger button to indicate their perception of or judgment concerning the stimulus. These types of events, as well as participant actions not related to the task, are annotated as `Agent-action` events. `Agent-action` events can be annotated with varying levels of detail, as illustrated by the next two examples.
-
-```{admonition} **Example:** Version 1 of button press annotation.
-
-**Short form:**
-> *Agent-action, (Participant-response, (Press, Mouse-button))*
-
-**Long form:**
-> *Event/<strong>Agent-action</strong>,*\
-> *(Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
-> *(Action/Move/Move-body-part/Move-upper-extremity/<strong>Press</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Input-device/Computer-mouse/<strong>Mouse-button</strong>))*
-
-```
-
-The `Participant-response` tag indicates that this event represents a task-related response to a stimulus. The `Press` tag is from the `Action` subtree and is grouped with the *Mouse-button* to indicate the pressing of a button. In general, `Action` elements can be considered verbs, while `Item` and `Agent` elements can be considered nouns. These elements form a natural sentence structure: (subject, (verb, direct object)), with the subject and direct object being formed by noun elements. `Property` elements are the adjectives, adverbs, and prepositions that modify and connect these elements.
-
-```{admonition} **Example:** Version 2 of a button press annotation.
-
-**Short form:**
 > *Agent-action, Participant-response,*\
-> *((Human-agent, Experiment-participant), (Press, Mouse-button)),*\
-> *(Behavioral-evidence, Oddball), (Behavioral-evidence, Target)*
-
-**Long form:**
-> *Event/<strong>Agent-action</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
-> *((Agent/<strong>Human-agent</strong>,*\
-> *Property/Agent-property/Agent-task-role/<strong>Experiment-participant</strong>),*\
-> *(Action/Move/Move-body-part/Move-upper-extremity/<strong>Press</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Input-device/Computer-mouse/<strong>Mouse-button</strong>)),*\
-> *(Property/Task-property/Task-effect-evidence/<strong>Behavioral-evidence</strong>,*\
-> *Property/Task-property/Task-stimulus-role/<strong>Oddball</strong>),*\
-> *(Property/Task-property/Task-effect-evidence/<strong>Behavioral-evidence</strong>,*\
-> *Property/Task-property/Task-stimulus-role/<strong>Target</strong>),*\
-> *Property/Informational-property/Description/The subject pushes the left mouse button*\
-> *to indicate the appearance of an oddball target using index finger on the left hand.*
-
+> *((Experiment-participant, ID/Participant-1), (Press, (Left, Mouse-button)))*
 ```
 
-The `Participant-response` tag is modified by tags that indicate that the participant is reacting by responding as though the stimulus were an oddball target. Specifically the `Behavioral-evidence` tag documents that the subject gave a response indicating an oddball target. In other words, the participant pressed the left mouse button indicating an oddball target, which may or may not match the stimulus that was presented.
+The group `(Left, Mouse-button)` identifies the left mouse button. The group `(Experiment-participant, ID/Participant-1)` indicates that Participant-1 performed the action.
 
-Other details should be annotated, including whether the subject's left, right, or dominant hand was used to press the mouse button and whether the left mouse button or right mouse button was pressed. (This factor was indicated in the description, but not in the machine-actionable tags.)
+## 4.4. Experiment control
 
-## 4.5. Experimental control
+Experiments may have experiment control events written into the event record, often automatically by the presentation or control software. These events are indicated as `Experiment-control` events.
 
-Experiments may have experiment control events written into the event record, often automatically by the presentation or control software. In the illustration provided above, a buzzer sounded by the control software indicates that the subject should rest.
+```{admonition} **Example:** The control software writes a timeout marker.
 
-```{admonition} **Example:** A buzzer that signals a rest period.
-
-**Short form:**
-> *Sensory-event, Instructional, Auditory-presentation,*\
-> *(Buzz, (Intended-effect, Rest))*
-
-**Long form:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Instructional</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Auditory-presentation</strong>,*\
-> *(Item/Sound/Named-object-sound/<strong>Buzz</strong>,*\
-> *(Property/Task-property/Task-effect-evidence/<strong>Intended-effect</strong>,*\
-> *Action/Perform/<strong>Rest</strong>)),*\
-> *Property/Informational-property/Description/A buzzer sounds indicating a rest period.*
-
+> *Experiment-control, Time-out*
 ```
 
-## 4.6. Data features
+The marker indicates that the participant did not press a button within the time allowed. It is an `Experiment-control` event because the participant is not shown or told that the time has run out, and such a presentation would be a `Sensory-event`.
 
-Another type of tagging documents computed data features and expert annotations that have been inserted post-hoc into the experimental record as events. The `Computed-feature` and `Observation` tags designate whether the event came from a computation or from manual evaluation. The following example illustrates a HED annotation computed from a program.
+The `Experiment-control` tag SHOULD NOT be used in annotations describing sensory events that the participant perceives. While it is true that the control software is doing the action of making the sound or showing an image, the "who" doing the presenting is not visible to the participant. **HED annotations should reflect the experiment participant's viewpoint when possible.**
+
+## 4.5. Data features
+
+Another type of tagging annotates computed data features and expert annotations that have been inserted post hoc into the experimental record as events. The `Computed-feature` and `Observation` tags designate whether the event came from a computation or from manual evaluation. The following example illustrates a HED annotation of a feature computed by a program.
 
 ```{admonition} **Example:** Annotation of an inserted computed feature.
 
-**Short form:**
-> *Data-feature, (Computed-feature, Label/Blinker_BlinkMax)*
-
-**Long form:**
-> *Event/<strong>Data-feature</strong>,*\
-> *(Property/Data-property/Data-source-type/<strong>Computed-feature</strong>,*\
-> *Property/Informational-property/<strong>Label/Blinker_BlinkMax</strong>),*\
-> *Property/Informational-property/Description/Event marking the maximum signal*\
-> *deviation caused by blink inserted by the Blinker tool.*
-
+> *Data-feature, (Computed-feature, ID/Blinker_BlinkMax)*
 ```
 
-As shown by this example, the `Computed-feature` tag is grouped with a label of the form `toolName_featureName`, in this case the Blinker tool for detecting eye-blinks in EEG. The computed property is just a marker of where a feature was detected. If a value was computed at this point, an additional *Data-value* tag would be included.
+As shown by this example, the `Computed-feature` tag is grouped with an ID of the form `toolName_featureName`, in this case the Blinker tool for detecting eyeblinks in EEG. If a value was computed at this point, an additional tag from the `Data-value` subtree, such as `Data-maximum/#`, would be included in the annotation to give the value.
 
-Clinical evaluations are observational features, and many fields have standardized names for these features. Although the HED standard itself does not specify these names, library schema representing terminology in clinical or application subfields may provide the vocabulary. [Chapter 7: Library schemas](./07_Library_schemas.md) presents some rules for schema developers.
+Clinical evaluations are observational features, and many fields have standardized names for these features. Although the HED standard itself does not specify these names, HED library schemas such as SCORE, which contains terminology for clinical applications, may provide a mechanism for adding field-specific vocabulary. [Chapter 7: Library schemas](./07_Library_schemas.md) presents some rules for schema developers.
 
-The following example illustrates how annotation from a human expert can be annotated in HED.
+The following example illustrates how an annotation from a human expert can be represented in HED.
 
 ```{admonition} **Example:** Annotator AJM identifies a K-complex in a sleep record.
 
-**Short form:**
-> *Data-feature, (Observation, Label/AnnotatorAJM_K-complex)*
+> *Data-feature, (Observation, ID/AnnotatorAJM_K-complex)*
+```
 
-**Long form:**
-> *Event/<strong>Data-feature</strong>,*\
-> *(Property/Data-property/Data-source-type/<strong>Observation</strong>,*\
-> *Property/Informational-property/<strong>Label/AnnotatorAJM_K-complex</strong>),*\
-> *Property/Informational-property/Description/K-complex defined by AASM guide.*
+## 4.6. Multiple events
+
+Sometimes more than one thing happens at the same time. For example, an image might be displayed at the same moment that a beep sounds. If the image and the beep are considered to be a single event, they can be annotated as one event. The annotation has a single `Sensory-event` tag, and each presentation is grouped with the tags that describe it.
+
+```{admonition} **Example:** A green triangle and a beep annotated as a single event.
+
+> *Sensory-event, Experimental-stimulus,*\
+> *(Visual-presentation, (Green, Triangle)), (Auditory-presentation, Beep)*
+```
+
+However, annotating the image and the beep as separate events is usually preferred. Each event has its own `Event` tag, and all of the tags for that event are enclosed in parentheses.
+
+```{admonition} **Example:** A green triangle and a beep annotated as separate events.
+
+> *(Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)),*\
+> *(Sensory-event, Experimental-stimulus, Auditory-presentation, Beep)*
+```
+
+With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
+
+The parentheses are also needed when the events are in separate rows of an events table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing)).
+
+## 4.7. A complete example
+
+This section puts together the annotations of the previous sections for the target detection experiment. In a BIDS dataset, the events are recorded in the rows of an `events.tsv` file. The following excerpt shows two trials and the buzzer at the end of the block.
+
+```{admonition} **Example:** Excerpt from the events file of the target detection experiment.
+
+| onset | duration | event_type |
+| -- | -- | -- |
+| 2.00 | n/a | red_square |
+| 2.61 | n/a | right_press |
+| 3.27 | n/a | blink |
+| 4.00 | n/a | green_triangle |
+| 4.55 | n/a | left_press |
+| 62.00 | n/a | buzzer |
 
 ```
 
-## 4.7. What else?
+Each row describes one or more events, and its `onset` is the time in seconds from the start of the recording. The `event_type` column gives the kind of event. The `duration` is `n/a` because the durations of the events are not given; BIDS uses a `duration` of `0` for an event known to be instantaneous. The `duration` column does not by itself affect the HED annotation: each event is modeled here as a point event.
+
+The meanings of the codes in an events table are typically stored in an accompanying JSON file, which is called a *sidecar* in BIDS. Other formats, such as NWB, have equivalent representations. The separation of the metadata from the events file allows annotations to be given once for each type of event rather than repeated for every event. A `HED` column may also be added to the events table for annotations that differ from row to row.
+
+The following sidecar annotates the events in the table.
+
+````{admonition} **Example:** Sidecar for the target detection experiment.
+
+```json
+{
+    "event_type": {
+        "Description": "The kind of event that the marker represents.",
+        "Levels": {
+            "green_triangle": "A green triangle, the target, is displayed.",
+            "red_square": "A red square, which is not a target, is displayed.",
+            "left_press": "The participant presses the left mouse button to report a target.",
+            "right_press": "The participant presses the right mouse button to report a non-target.",
+            "buzzer": "A buzzer sounds to indicate a rest period.",
+            "blink": "The Blinker tool detected the maximum amplitude of an eyeblink."
+        },
+        "HED": {
+            "green_triangle": "Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle), Target, Oddball",
+            "red_square": "Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Square), Non-target, Expected",
+            "left_press": "Agent-action, Participant-response, (Press, (Left, Mouse-button))",
+            "right_press": "Agent-action, Participant-response, (Press, (Right, Mouse-button))",
+            "buzzer": "Sensory-event, Instructional, Auditory-presentation, Buzz",
+            "blink": "Data-feature, (Computed-feature, ID/Blinker_BlinkMax)"
+        }
+    }
+}
+```
+````
+
+The keys under `"Levels"` and `"HED"` are the values in the `event_type` column. The `"Levels"` entries describe the events in words, and the `"HED"` entries annotate them. One annotation serves every row that has the same `event_type`, however many rows the events file has. The form of a sidecar is stated in [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars).
+
+The `green_triangle` and `blink` annotations are the ones given in the previous sections. The others follow the same pattern:
+
+- **`red_square`**: `Non-target` indicates that the participant is not looking for this shape, and `Expected` indicates that non-targets appear frequently.
+- **`left_press`** and **`right_press`**: The group with `Mouse-button` indicates which button was pressed. The experiment has a single participant, so the participant is not named.
+- **`buzzer`**: The event is a `Sensory-event`, not an `Experiment-control` event, because the participant hears the buzzer. `Instructional` indicates that the sound tells the participant what to do.
+
+To find the annotation of an event marker, a tool looks up the value of `event_type` in the sidecar. The marker at 4.00 has the value `green_triangle`, so its annotation is:
+
+> *Sensory-event, Experimental-stimulus, Visual-presentation,*\
+> *(Green, Triangle), Target, Oddball*
+
+## 4.8. What else?
 
 Most event annotation focuses on basic identification and description of stimuli and the participant's direct response to those stimuli. However, for accurate comparisons across studies, much more information is required and should be documented with HED tags rather than just with text descriptions. This is particularly true if this information is relevant to the experimental intent, varied during the experiment, or likely to evoke a neural response.
 
-The example of [4.1. Instantaneous events](#41-instantaneous-events) models the sensory presentation of the stimulus images happening at a single point in time. More realistically, the green triangle might be displayed for an extended period (during which other events might occur). Further, the disappearance of the triangle is likely to elicit a neural response. Exactly how this information should be represented is discussed in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
+The example of [4.7. A complete example](#47-a-complete-example) models the sensory presentation of the stimulus images as happening at a single point in time. More realistically, the green triangle might be displayed for an extended period (during which other events might occur). Further, the disappearance of the triangle is likely to elicit a neural response. Exactly how this information should be represented is discussed in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
 
-Even for a standard setup, aspects such as the screen size, the distance and position of the participant relative to the screen and the stimulus, as well as other details of the environment, should be documented as part of the overall experiment context. These details allow analysis tools to compare and contrast studies or to translate visual stimuli into visual field information. `Event-context` tags, which are introduced in [Chapter 5.5.1: Event contexts](05_Advanced_annotation.md#551-event-contexts), allow this information to be propagated to recording events in a manner that is convenient for analysis.
+Even for a standard setup, aspects such as the screen size, the distance and position of the participant relative to the screen and the stimulus, as well as other details of the environment, should be documented as part of the overall experiment context. These details allow analysis tools to compare and contrast studies or to translate visual stimuli into visual field information.
 
-HED also allows the embedding of annotations for the design of the experiment, documenting how and when condition variables and other aspects of an experiment are changed.\
-[Chapter 5.5.2: Experimental design](05_Advanced_annotation.md#552-experimental-design) describes HED mechanisms for annotating this information.
+HED also allows the embedding of annotations for the design of the experiment, documenting how and when condition variables and other aspects of an experiment are changed. [Chapter 5.5.2: Experimental design](05_Advanced_annotation.md#552-experimental-design) describes HED mechanisms for annotating this information.
