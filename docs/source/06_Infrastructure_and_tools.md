@@ -8,7 +8,7 @@ In general, tools SHOULD either explicitly call HED validation to assure that th
 
 See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for more detailed specifications of HED formats.
 
-See [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md) for examples and usage.
+See [4. Basic event annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md) for examples and usage.
 
 ## 6.1. Basic tag handling
 
@@ -147,7 +147,7 @@ The following example `dataset_description.json` specifies that HED version `8.5
 ```
 ````
 
-It is possible to include library schema in the HED version specification of the `dataset_description.json` file as shown by the following example:
+It is possible to include library schemas in the HED version specification of the `dataset_description.json` file as shown by the following example:
 
 ````{admonition} **Example:** BIDS dataset description using HED version 8.5.0 and score library 2.2.0.
 ```json

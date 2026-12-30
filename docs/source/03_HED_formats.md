@@ -12,7 +12,7 @@ This chapter describes the requirements and formats for HED schemas and HED anno
 
 The HED ecosystem supports a standard schema and additional discipline-specific library schemas. (See the [expandable schema viewer](https://www.hedtags.org/hed-schema-browser) to explore existing schemas.) Releases of the HED standard schema are stored in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository. Releases of HED library schemas are stored in a subdirectory of [library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
-Additional examples of HED annotations can be found in [4. Basic annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md). The [Making HED meaningful](https://www.hedtags.org/hed-resources/HedAnnotationSemantics.html) tutorial explains the semantics of HED and rules for making meaningful, standardized, and complete annotations. [B.1. HED validation errors](./Appendix_B.md#b1-hed-validation-errors) gives a complete list of HED annotation validation errors.
+Additional examples of HED annotations can be found in [4. Basic event annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md). The [Making HED meaningful](https://www.hedtags.org/hed-resources/HedAnnotationSemantics.html) tutorial explains the semantics of HED and rules for making meaningful, standardized, and complete annotations. [B.1. HED validation errors](./Appendix_B.md#b1-hed-validation-errors) gives a complete list of HED annotation validation errors.
 
 ## 3.1. Schema rules
 
@@ -227,7 +227,7 @@ class: tip
 
 ### 3.1.2. Schema layout
 
-Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML, or JSON. This section gives the rules that hold in every format; appendix [A. Schema format details](./Appendix_A.md) describes each of the four formats. The HED schema [online tools](https://hedtools.org/hed/schemas) provide an easy way for users to validate schema and convert between formats.
+Schemas can be specified in any of four equivalent formats: MediaWiki, TSV, XML, or JSON. This section gives the rules that hold in every format; appendix [A. Schema format details](./Appendix_A.md) describes each of the four formats. The HED schema [online tools](https://hedtools.org/hed/schemas) provide an easy way for users to validate schemas and convert between formats.
 
 HED schema developers usually use `.mediawiki` format for more convenient editing, display, and viewing on GitHub. However, the stable links provided for tools to access and download the HED schema are to the XML versions. TSV format is sometimes used early in schema development and JSON format is used primarily by AIs. All formats MUST be available and synchronized in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
@@ -430,7 +430,7 @@ Schema designers and users that extend HED schema or develop library schema will
 
 Other conventions and requirements for the contents of schema node elements are as follows:
 
-```{admonition} Naming conventions for nodes (tag terms) in HED schema.
+```{admonition} Naming conventions for nodes (tag terms) in HED schemas.
 ---
 class: tip
 ---
@@ -728,7 +728,7 @@ An `Event-context` group records the event processes that are ongoing at the tim
 
 Because `Event-context` has the `unique` attribute, the annotation of an event marker contains at most one `Event-context` group (see [3.2.10.3. Event-level processing](#32103-event-level-processing)). The form of the group is given by the table of [3.2.8. Reserved tags](#328-reserved-tags). In addition, an `Event-context` group MUST NOT contain a `Def-expand` group at any level: a definition is referred to there by its `Def` tag (see [3.2.8.2. `Def` and `Def-expand` tags](#3282-def-and-def-expand-tags)).
 
-See [5.5.1. Event contexts](./05_Advanced_annotation.md#551-event-contexts) for background.
+See [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context) for background.
 
 ### 3.2.9. Sidecars
 
@@ -1053,6 +1053,7 @@ The following rules govern how tags should be grouped:
 
    - Pattern: `(Agent-tags, (Action-tag, Object-tags))`
    - Example: `(Experiment-participant, (Press, Mouse-button))`
+   - The agent MAY be left out when the experiment has a single human participant and that participant performs the action: `(Press, Mouse-button)`. In all other cases the agent SHOULD be given.
 
 3. **Directional relationships** - Tags from the `Relation/` subtree SHOULD be nested as follows.
 

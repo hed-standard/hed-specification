@@ -2,7 +2,7 @@
 
 # A. Schema format details
 
-This appendix augments the discussion of HED schema formats presented in [Chapter 3: HED formats](./03_HED_formats.md) of the HED specification. The appendix presents additional details on the rules with examples for standard HED schema and HED library schema in `.mediawiki`, `.xml`, `.json`, and `.tsv` formats.
+This appendix augments the discussion of HED schema formats presented in [Chapter 3: HED formats](./03_HED_formats.md) of the HED specification. The appendix presents additional details on the rules with examples for standard HED schemas and HED library schemas in `.mediawiki`, `.xml`, `.json`, and `.tsv` formats.
 
 ## A.1. Auxiliary and extra schema sections
 

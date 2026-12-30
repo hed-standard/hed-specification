@@ -49,7 +49,7 @@ CI runs the same checks on every push and PR to `main` (`.github/workflows/`): d
 
 ## Rules that are easy to get wrong
 
-- Cross-reference chapters with relative markdown links (`[Chapter 4: Basic annotation](04_Basic_annotation.md)`) and sections with anchors (`[See Definition syntax](#45-definition-syntax)`).
+- Cross-reference chapters with relative markdown links (`[Chapter 4: Basic event annotation](04_Basic_annotation.md)`) and sections with anchors (`[See Definition syntax](#45-definition-syntax)`).
 - Write for tool implementers: no ambiguous or informal language, and keep specification statements separate from implementation details.
 
 ## Related repositories
