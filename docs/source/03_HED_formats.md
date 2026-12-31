@@ -734,7 +734,7 @@ See [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context) for ba
 
 JSON sidecars are an integral part of the [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) neuroimaging standard and are used to associate metadata with data files.
 
-The JSON sidecars that are relevant to HED are associated with tables. For example, the rows of an event table represent time markers on the experimental timeline, and the assembled HED annotations for each row describe what happened at that time marker. A sidecar containing annotations associated with the columns of such a table allows HED tools to assemble HED annotations for each row of the table.
+The JSON sidecars that are relevant to HED are associated with tables. For example, the rows of an event table represent event markers on the experimental timeline, and the assembled HED annotations for each row describe what happened at that event marker. A sidecar containing annotations associated with the columns of such a table allows HED tools to assemble HED annotations for each row of the table.
 
 In addition to sidecars, HED annotations can also be given in the `HED` column of a table. At validation or analysis time the HED information from both the `HED` column of a table and its associated sidecar are assembled to provide the annotation.
 
@@ -925,7 +925,7 @@ An NWB `DynamicTable` requires its column names to be unique, but it accepts nam
 
 #### 3.2.10.1. Tabular types
 
-Generally each row in a table represents an item and the column values provide properties of that item. The most common HED-annotated table is an event table, whose rows represent event markers on the experimental timeline. The columns contain additional information pertaining to that time marker.
+Generally each row in a table represents an item and the column values provide properties of that item. The most common HED-annotated table is an event table, whose rows represent event markers on the experimental timeline. The columns contain additional information pertaining to that event marker.
 
 Another common HED-annotated table contains metadata. For example, in the BIDS `participants.tsv` each row represents a participant, and the columns provide characteristics or other information about the participant identified in that row.
 
