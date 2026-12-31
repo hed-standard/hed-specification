@@ -60,7 +60,7 @@ A named sequence of events such as all the events that are face stimuli or all o
 
 ### Event table
 
-A [table](#table) that has an `onset` column or its equivalent, such as the NWB `timestamp` column. Each row describes what happens at the time given in that column, and the rows that have the same time represent one [event marker](#event-marker). An example is the table in a BIDS `events.tsv` file.
+A [table](#table) that has an `onset` column or its equivalent, such as the NWB `timestamp` column. Each row describes what happens at the time given in that column, and the rows that have the same time represent one [event marker](#event-marker). A row whose value in that column is not a number, such as `n/a`, has no time. An example is the table in a BIDS `events.tsv` file.
 
 ### Experiment-participant [\*]
 
