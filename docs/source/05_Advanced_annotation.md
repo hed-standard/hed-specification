@@ -220,7 +220,7 @@ In the following example, an `Inset` marks the point at which the second scene o
 
 ### 5.3.3. Using `Duration`
 
-The `Duration` tag is an alternative method for specifying an event process. The event process starts at the time of the event marker in whose annotation the `Duration` tag appears, or later if the group also contains `Delay`. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the onset of the event marker associated with that `Duration` tag.
+The `Duration` tag is an alternative method for specifying an event process. The event process starts at the time of the event marker in whose annotation the `Duration` tag appears, or later if the group also contains `Delay`. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the start time of the event process.
 
 The following summarizes the syntax for `Duration`, where *xxx* is the duration, *yyy* is the delay, and *(tag-group)* describes the event process.
 
