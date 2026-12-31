@@ -208,4 +208,4 @@ The example of [4.7. A complete example](#47-a-complete-example) models the sens
 
 Even for a standard setup, aspects such as the screen size, the distance and position of the participant relative to the screen and the stimulus, as well as other details of the environment, should be documented as part of the overall experiment context. These details allow analysis tools to compare and contrast studies or to translate visual stimuli into visual field information.
 
-HED also allows the embedding of annotations for the design of the experiment, documenting how and when condition variables and other aspects of an experiment are changed. [Chapter 5.5.2: Experimental design](05_Advanced_annotation.md#552-experimental-design) describes HED mechanisms for annotating this information.
+HED also allows the embedding of annotations for the design of the experiment, documenting how and when condition variables and other aspects of an experiment are changed. [Chapter 5.5.3: Experimental design](05_Advanced_annotation.md#553-experimental-design) describes HED mechanisms for annotating this information.

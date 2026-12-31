@@ -21,8 +21,8 @@ class: tip
 
 **Notes:**
 - Here *xxx* is the name of the definition and *(definition-content)* is a tag group holding the definition's contents.
-- A definition without a *(definition-content)* group is sometimes used as a general purpose definition for anchoring `Onset` groups with varying content.
-- When a definition has a `#` placeholder, its content MUST have exactly one tag with a `#` placeholder, such as `Temporal-rate/#`.
+- A definition without a *(definition-content)* group is sometimes used as a general purpose definition for anchoring *Onset* groups with varying content.
+- When a definition has a *#* placeholder, its content MUST have exactly one tag with a *#* placeholder, such as *Temporal-rate/#*.
 ```
 
 The following example defines the *PlayMovie* term.
@@ -61,7 +61,7 @@ class: tip
  ~ *Def/xxx*
  ~ *Def/xxx/yyy*
 
- **Note:** Here *xxx* is the name of the definition and *yyy* is the value substituted for the definition's placeholder (`#`), if it has one.
+ **Note:** Here *xxx* is the name of the definition and *yyy* is the value substituted for the definition's placeholder (*#*), if it has one.
 
 ```
 
@@ -143,8 +143,8 @@ class: tip
 
 **Notes:**
 - The *(tag-group)* is the optional internal tag group.
-- In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
-- A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups, but this should only be used by tools needing the actual definition content during processing.
+- In a sidecar template, *yyy* may be *#*, which is replaced by the column value when a row is assembled.
+- A *Def-expand* tag group can also anchor the *Onset* and *Offset* groups, but this should only be used by tools needing the actual definition content during processing.
 ```
 
 A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#51-creating-definitions) just defines the playing of a movie clip on the screen. It does not become an event process until it is used to anchor an `Onset` group. The optional tag group might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips. However, because the clips have the same anchor, they cannot overlap.
@@ -261,7 +261,7 @@ The `Duration` tag is convenient because its use does not require a definition. 
 
 The `Delay` tag indicates that the event or marker described by its tag group occurs at a later time than the current event marker. `Delay` itself does not need a definition anchor, but an `Onset`, `Offset`, or `Inset` in the same group does.
 
-If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event process. If it contains an `Onset`, `Offset`, or `Inset` tag, the delay moves that marker. Otherwise, it represents a point event.
+If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event process. If it contains an `Onset`, `Offset`, or `Inset` tag, the `Delay` moves that marker. Otherwise, it represents a point event.
 
 ```{admonition} Syntax summary for <code>Delay</code>.
 ---
@@ -275,13 +275,13 @@ class: tip
  ~ *(Delay/xxx, Def/zzz, Inset, (tag-group))*
 
 **Notes:**
-- Here *xxx* is the delay, *yyy* is the duration, `Def/zzz` is the anchor, and *(tag-group)* describes the delayed event.
-- The *(tag-group)* is optional in the `Onset` and `Inset` forms.
+- Here *xxx* is the delay, *yyy* is the duration, *Def/zzz* is the anchor, and *(tag-group)* describes the delayed event.
+- The *(tag-group)* is optional in the *Onset* and *Inset* forms.
 ```
 
 `Delay` may appear only in an event table. The units its value may use are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
-A typical use case for `Delay` is when a secondary stimulus appears at a given time after the first. Another typical use case is the encoding of a participant response, where the reaction time is measured relative to the stimulus. `Delay` can be combined with `Duration` when the delayed event also extends over time.
+A typical use case for `Delay` is when a secondary stimulus appears at a given time after the first. Another typical use case is encoding a participant response when the reaction time is measured relative to the stimulus. `Delay` can be combined with `Duration` when the delayed event also extends over time.
 
 In the following example, a trial consists of the presentation of a cross in the center of the screen. The participant responds with a button press upon seeing the cross. The response time of the button press is recorded relative to the stimulus presentation as part of the stimulus event.
 
@@ -293,7 +293,7 @@ In the following example, a trial consists of the presentation of a cross in the
 
 Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. In a BIDS dataset, such response delays are recorded in a column of the event table. The annotation of that column in the JSON sidecar contains a `#`, which tools replace with the column value when they assemble the annotation of a row.
 
-The following sidecar annotates the example for an event table that has an `event_type` column and a `response_time` column.
+The following sidecar annotates an event table that has an `event_type` column and a `response_time` column.
 
 ````{admonition} **Example:** Sidecar for a participant response given as a delay.
 
@@ -313,7 +313,63 @@ The following sidecar annotates the example for an event table that has an `even
 
 A row with the values `cross` and `2.83` in these columns has the annotation of the previous example. If the participant did not respond, the `response_time` is `n/a`, and the annotation of the row has only the group for the cross.
 
-## 5.4. Event streams
+## 5.4. A complete example
+
+The example of [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example) models the display of each shape as a point event. In this section, each shape is displayed for one second, and its display is annotated as an event process. The following excerpt from the event table shows the same two trials and the buzzer, with a row for the appearance of each shape and a row for its disappearance.
+
+```{admonition} **Example:** Excerpt from the event table with the start and end of each display.
+
+| onset | duration | event_type |
+| -- | -- | -- |
+| 2.00 | n/a | red_square_on |
+| 2.61 | n/a | right_press |
+| 3.00 | n/a | red_square_off |
+| 3.27 | n/a | blink |
+| 4.00 | n/a | green_triangle_on |
+| 4.55 | n/a | left_press |
+| 5.00 | n/a | green_triangle_off |
+| 62.00 | n/a | buzzer |
+
+```
+
+The following sidecar annotates the events in the table. The `"Description"` and `"Levels"` entries are omitted here.
+
+````{admonition} **Example:** Sidecar with definitions for the displayed shapes.
+
+```json
+{
+    "event_type": {
+        "HED": {
+            "green_triangle_on": "(Def/GreenTriangle, Onset)",
+            "green_triangle_off": "(Def/GreenTriangle, Offset)",
+            "red_square_on": "(Def/RedSquare, Onset)",
+            "red_square_off": "(Def/RedSquare, Offset)",
+            "left_press": "Agent-action, Participant-response, (Press, (Left, Mouse-button))",
+            "right_press": "Agent-action, Participant-response, (Press, (Right, Mouse-button))",
+            "buzzer": "Sensory-event, Instructional, Auditory-presentation, Buzz",
+            "blink": "Data-feature, (Computed-feature, ID/Blinker_BlinkMax)"
+        }
+    },
+    "definitions": {
+        "HED": {
+            "green_triangle_def": "(Definition/GreenTriangle, (Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle), Target, Oddball))",
+            "red_square_def": "(Definition/RedSquare, (Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Square), Non-target, Expected))"
+        }
+    }
+}
+```
+````
+
+The `definitions` entry holds the definitions. Its name can be anything except the name of a column in the event table (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
+
+The markers at 4.00 and 5.00 have the same anchor, `Def/GreenTriangle`, so a tool can determine that the green triangle is displayed from 4.00 to 5.00. This gives information that the point-event annotation does not:
+
+- The disappearance of the triangle is an event with its own marker, so the neural response to it can be analyzed.
+- The button press at 4.55 occurs while the triangle is still displayed. When an analysis needs this information, a tool can add it to the annotation of the button press as described in [5.5.2. Event context](#552-event-context).
+
+## 5.5. Specialized annotation
+
+### 5.5.1. Event streams
 
 An event stream is a sequence of events in a data recording. The most obvious event stream is the sequence consisting of all the events in the recording, but there are many other possible streams such as the stream consisting of all sensory events or the stream consisting of all participant response events.
 
@@ -327,13 +383,11 @@ An event having the tag `Event-stream/xxx` indicates that the event is part of e
 > *Visual-presentation, (Image, Face)*
 ```
 
-## 5.5. Specialized annotation
-
-### 5.5.1. Event context
+### 5.5.2. Event context
 
 Event annotations generally focus on describing what happened at the instant an event was initiated. However, the setting in which the event occurs also influences neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), the `Onset` and `Offset` pair for `PlayMovie` says that a particular movie is playing at every event marker between them. HED provides the `Event-context` group mechanism to allow tools to map that context information into the HED annotation of each event marker. Annotators do not write this group: a tool creates it when an analysis needs the context. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 
-### 5.5.2. Experimental design
+### 5.5.3. Experimental design
 
 Most experiments are conducted by varying certain aspects of the experiment and measuring the resulting responses while carefully controlling other aspects. The intention of the experiment is annotated using the HED `Condition-variable`, `Control-variable`, and `Indicator-variable` tags.
 
@@ -400,7 +454,7 @@ In the following example, a time block contains two trials. The example uses the
 
 `Def/Trial/1` and `Def/Trial/2` are different anchors, so the start of trial 2 does not end trial 1, and each trial has its own `Offset`.
 
-### 5.5.3. Parameter tags
+### 5.5.4. Parameter tags
 
 The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are general-purpose tags for data types that have no tag of their own in the schema. They let annotators record experiment-specific values in a form that tools can read, without adding a new term to the schema for every experiment. For example, consider the problem of how to annotate the repetition lag between successive presentations of a particular face image. There are several ways to annotate this, but annotating with `Parameter` is a good compromise between clarity and machine-actionability.
 
@@ -419,57 +473,3 @@ The same information can be annotated with more specific tags in place of `Param
 ```
 
 Using more specific tags, as in the second version, allows downstream tools to treat the values as numbers, facilitating automated processing. The use of `Parameter` alerts downstream tools that this entity represents something that annotators regard as important to compute or record for analysis. Summary tools can extract the experimental parameters and their values, while statistical tools can look for dependencies on these variables. The parameter names are designed to be self-documenting. Parameters are often used for derived values that serve as indicator variables in the experiment. They are also sometimes used as part of control variable definitions.
-
-## 5.6. A complete example
-
-The example of [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example) models the display of each shape as a point event. In this section, each shape is displayed for one second, and its display is annotated as an event process. The following excerpt from the event table shows the same two trials and the buzzer, with a row for the appearance of each shape and a row for its disappearance.
-
-```{admonition} **Example:** Excerpt from the event table with the start and end of each display.
-
-| onset | duration | event_type |
-| -- | -- | -- |
-| 2.00 | n/a | red_square_on |
-| 2.61 | n/a | right_press |
-| 3.00 | n/a | red_square_off |
-| 3.27 | n/a | blink |
-| 4.00 | n/a | green_triangle_on |
-| 4.55 | n/a | left_press |
-| 5.00 | n/a | green_triangle_off |
-| 62.00 | n/a | buzzer |
-
-```
-
-The following sidecar annotates the events in the table. The `"Description"` and `"Levels"` entries are omitted here.
-
-````{admonition} **Example:** Sidecar with definitions for the displayed shapes.
-
-```json
-{
-    "event_type": {
-        "HED": {
-            "green_triangle_on": "(Def/GreenTriangle, Onset)",
-            "green_triangle_off": "(Def/GreenTriangle, Offset)",
-            "red_square_on": "(Def/RedSquare, Onset)",
-            "red_square_off": "(Def/RedSquare, Offset)",
-            "left_press": "Agent-action, Participant-response, (Press, (Left, Mouse-button))",
-            "right_press": "Agent-action, Participant-response, (Press, (Right, Mouse-button))",
-            "buzzer": "Sensory-event, Instructional, Auditory-presentation, Buzz",
-            "blink": "Data-feature, (Computed-feature, ID/Blinker_BlinkMax)"
-        }
-    },
-    "definitions": {
-        "HED": {
-            "green_triangle_def": "(Definition/GreenTriangle, (Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle), Target, Oddball))",
-            "red_square_def": "(Definition/RedSquare, (Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Square), Non-target, Expected))"
-        }
-    }
-}
-```
-````
-
-The `definitions` entry holds the definitions. Its name can be anything except the name of a column in the event table (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
-
-The markers at 4.00 and 5.00 have the same anchor, `Def/GreenTriangle`, so a tool can determine that the green triangle is displayed from 4.00 to 5.00. This gives information that the point-event annotation does not:
-
-- The disappearance of the triangle is an event with its own marker, so the neural response to it can be analyzed.
-- The button press at 4.55 occurs while the triangle is still displayed. When an analysis needs this information, a tool can add it to the annotation of the button press as described in [5.5.1. Event context](#551-event-context).
