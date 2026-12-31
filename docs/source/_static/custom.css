@@ -266,6 +266,17 @@ body[data-theme="dark"] .content-icon-container a[href*="github.com"]:not([href*
     height: auto;
 }
 
+/* Tables outside boxes: smaller than the text. Tables in boxes keep the size of the box. */
+@media screen {
+    article table.docutils {
+        font-size: 0.875rem;
+    }
+
+    article .admonition table.docutils {
+        font-size: inherit;
+    }
+}
+
 /* Print (the PDF made by scripts/build_pdf.py); none of this affects the screen. */
 @media print {
     @page {
