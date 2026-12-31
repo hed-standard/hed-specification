@@ -625,7 +625,7 @@ Duplicated tag expressions at the same level in a HED tag group or HED string ar
 
 A **reserved tag** is one of the nineteen tags that standard schemas mark with the `reserved` attribute (see [Chapter 2](./02_Terminology.md#reserved-tag)). Nine of these tags are *structural*: `Definition`, `Def`, `Def-expand`, `Onset`, `Offset`, `Inset`, `Delay`, `Duration`, and `Event-context`. These tags determine the structure of an annotation and carry the validation rules of this section.
 
-The other reserved tags (`Collection`, `Condition-variable`, `Task`, `Control-variable`, `Indicator-variable`, `Experimental-trial`, `Experimental-intertrial`, `Time-block`, `Recording` and `Event-stream`) carry no rules beyond their schema attributes. However, these tags are expected to be used by downstream analysis tools in specific ways. [5.5.2. Experimental design](./05_Advanced_annotation.md#552-experimental-design) describes the intended use of `Condition-variable`; how tools interpret it, like the behavior of the other tags in this list, is not yet specified. The `reserved` attribute indicates that these tags have an assigned meaning and are not to be used or modified for other purposes.
+The other reserved tags (`Collection`, `Condition-variable`, `Task`, `Control-variable`, `Indicator-variable`, `Experimental-trial`, `Experimental-intertrial`, `Time-block`, `Recording` and `Event-stream`) carry no rules beyond their schema attributes. However, these tags are expected to be used by downstream analysis tools in specific ways. [5.5.3. Experimental design](./05_Advanced_annotation.md#553-experimental-design) describes the intended use of `Condition-variable`; how tools interpret it, like the behavior of the other tags in this list, is not yet specified. The `reserved` attribute indicates that these tags have an assigned meaning and are not to be used or modified for other purposes.
 
 A library schema MUST NOT carry the `reserved` attribute on its own elements, define a tag with a reserved name, or place a node under a reserved tag with the `rooted` attribute; a merged partnered library schema keeps its partner's reserved tags unchanged. An annotation drawn only from unpartnered library schemas therefore contains no reserved tags. A reserved tag has no child node other than `#`. A standard schema MUST define every tag that `reserved_tags.json` names, each row of its `tags` with the `reserved` and `topLevelTagGroup` attributes and `Def` and `Def-expand` with `reserved`, and MUST mark the ten other reserved tags with `reserved`.
 
@@ -728,13 +728,13 @@ An `Event-context` group records the event processes that are ongoing at the tim
 
 Because `Event-context` has the `unique` attribute, the annotation of an event marker contains at most one `Event-context` group (see [3.2.10.3. Event-level processing](#32103-event-level-processing)). The form of the group is given by the table of [3.2.8. Reserved tags](#328-reserved-tags). In addition, an `Event-context` group MUST NOT contain a `Def-expand` group at any level: a definition is referred to there by its `Def` tag (see [3.2.8.2. `Def` and `Def-expand` tags](#3282-def-and-def-expand-tags)).
 
-See [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context) for background.
+See [5.5.2. Event context](./05_Advanced_annotation.md#552-event-context) for background.
 
 ### 3.2.9. Sidecars
 
 JSON sidecars are an integral part of the [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) neuroimaging standard and are used to associate metadata with data files.
 
-The JSON sidecars that are relevant to HED are associated with tables. For example, the rows of an event table represent time markers on the experimental timeline, and the assembled HED annotations for each row describe what happened at that time marker. A sidecar containing annotations associated with the columns of such a table allows HED tools to assemble HED annotations for each row of the table.
+The JSON sidecars that are relevant to HED are associated with tables. For example, the rows of an event table represent event markers on the experimental timeline, and the assembled HED annotations for each row describe what happened at that event marker. A sidecar containing annotations associated with the columns of such a table allows HED tools to assemble HED annotations for each row of the table.
 
 In addition to sidecars, HED annotations can also be given in the `HED` column of a table. At validation or analysis time the HED information from both the `HED` column of a table and its associated sidecar are assembled to provide the annotation.
 
@@ -925,7 +925,7 @@ An NWB `DynamicTable` requires its column names to be unique, but it accepts nam
 
 #### 3.2.10.1. Tabular types
 
-Generally each row in a table represents an item and the column values provide properties of that item. The most common HED-annotated table is an event table, whose rows represent event markers on the experimental timeline. The columns contain additional information pertaining to that time marker.
+Generally each row in a table represents an item and the column values provide properties of that item. The most common HED-annotated table is an event table, whose rows represent event markers on the experimental timeline. The columns contain additional information pertaining to that event marker.
 
 Another common HED-annotated table contains metadata. For example, in the BIDS `participants.tsv` each row represents a participant, and the columns provide characteristics or other information about the participant identified in that row.
 
