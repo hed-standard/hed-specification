@@ -12,7 +12,7 @@ See [4. Basic event annotation](./04_Basic_annotation.md) and [5. Advanced annot
 
 ## 6.1. Basic tag handling
 
-Tools may assume that a validated HED string satisfies the rules of [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules): its tags are in the schema and well formed, its values and units are valid, and it has no empty tags, empty groups, mismatched parentheses, or repeated expressions.
+Tools may assume that a validated HED string satisfies the rules of [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules): its tags are well formed and, apart from any extension or value, are in the schema, its values and units are valid, and it has no empty tags, empty groups, mismatched parentheses, or repeated expressions.
 
 ```{admonition} Requirements for HED-compliant tools.
 ---
@@ -43,7 +43,7 @@ Tools SHOULD make explicit whether they insert rows in an event table at the tim
 
 A BIDS tabular file is a tab-separated value file with extension `.tsv`. HED's rules for such a file are stated in [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures). HED has been incorporated into the BIDS standard as the mechanism for annotating BIDS tabular files. A BIDS tabular file can be optionally accompanied by one or more similarly named `.json` files (i.e., sidecars) containing metadata for the file.
 
-The BIDS specification determines which tabular files can have a `HED` column. They are the files whose rules in the [tabular data section of the BIDS schema](https://github.com/bids-standard/bids-specification/tree/master/src/schema/rules/tabular_data) list a `HED` column. The current ones (BIDS `1.11.2`) are shown in the following table.
+The BIDS specification determines which tabular files can have a `HED` column. The files for which the [tabular data section of the BIDS schema](https://github.com/bids-standard/bids-specification/tree/master/src/schema/rules/tabular_data) currently (BIDS `1.11.2`) defines a `HED` column are shown in the following table.
 
 | File | Table type | A row represents |
 | -- | -- | -- |
@@ -71,7 +71,7 @@ The following shows an excerpt from a BIDS event table:
 
 The first two columns in a BIDS `events.tsv` file are required to be `onset` and `duration`, respectively. The `onset` is the time in seconds of an event marker relative to the start of its corresponding data recording, while the `duration` represents the duration in seconds of some aspect of the event. The `duration` column has no HED meaning of its own: it is not a `Duration` tag and does not end an event process. It contributes to a row's annotation only through a sidecar entry that annotates it, for example `"duration": {"HED": "(Duration/# s, (Sensory-event))"}`. The remaining columns in this file are optional.
 
-BIDS reserves an optional column named `HED` for HED strings that apply only to the row in which they appear. In the above example, a phone beeped during the first trial. The `HED` column of the first row annotates the beep as a separate event, in addition to any annotations that a sidecar gives for the other columns of the row. The `HED` column of the second row contains `n/a`, so only the annotations from a sidecar apply to that row.
+BIDS reserves an optional column named `HED` for HED strings that are written for individual rows rather than for all rows with the same column value. In the above example, a phone beeped during the first trial. The `HED` column of the first row annotates the beep as a separate event, in addition to any annotations that a sidecar gives for the other columns of the row. The `HED` column of the second row contains `n/a`, so only the annotations from a sidecar apply to that row.
 
 HED annotations can also be associated with entries in other columns of the file through an associated JSON sidecar as described in [6.3.3. BIDS sidecars](#633-bids-sidecars).
 
