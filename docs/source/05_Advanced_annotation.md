@@ -1,416 +1,308 @@
 # 5. Advanced annotation
 
+This chapter describes HED annotations that go beyond the point-event model of [Chapter 4: Basic event annotation](04_Basic_annotation.md). It covers definitions, events that extend over time, event streams, and the annotation of the experimental design.
+
 ## 5.1. Creating definitions
 
-The `Definition` tag allows researchers to create a name to represent a group of tags and then use the name in place of these tags when annotating data. These short-cuts make tagging easier and reduce the chance of errors. Often laboratories have a standard setup and event codes with particular meanings. Researchers can define names and reuse them for multiple experiments.
+The `Definition` tag allows researchers to create a name to represent a group of tags and then use the name in place of these tags when annotating data. These shortcuts make tagging easier and reduce the chance of errors. Often laboratories have a standard setup and event codes with particular meanings. Researchers can define names and reuse them for multiple experiments.
 
-Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
+Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [5.3. Temporal scope](#53-temporal-scope).
 
-A **HED definition** is a tag group that includes one `Definition` tag whose required child value is the definition's name. Its form is stated in [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag). The following summarizes the syntax of HED definitions.
+A **HED definition** is a tag group that includes one `Definition` tag whose required child value is the definition's name. Its form is stated in [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag). The following summarizes the syntax of HED definitions, where *xxx* is the name of the definition and *(definition-content)* is a tag group holding the definition's contents.
 
-`````{admonition} Syntax summary for HED definitions.
-
-**Short forms:**
+```{admonition} Syntax summary for HED definitions.
+---
+class: tip
+---
+**Forms:**
  ~ *(Definition/xxx)*
  ~ *(Definition/xxx, (definition-content))*
  ~ *(Definition/xxx/#, (definition-content))*
 
-**Long forms:**
- ~ *(Property/Organizational-property/<strong>Definition/xxx</strong>)*
- ~ *(Property/Organizational-property/<strong>Definition/xxx</strong>, (definition-content))*
- ~ *(Property/Organizational-property/<strong>Definition/xxx/#</strong>, (definition-content))*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is the name of the definition, and *(definition-content)* is a tag group
-containing the tags representing the definition's contents.
-2. The *xxx/#* form is used for a definition whose *(definition-content)* holds a `#` (see [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag)).
-3. A definition without a *(definition-content)* is sometimes used as a general purpose definition for
-anchoring `Onset` groups with varying content.
-
-````
-
-`````
+**Note:**
+A definition without a *(definition-content)* group is sometimes used as a general purpose definition for anchoring `Onset` groups with varying content.
+```
 
 The following example defines the *PlayMovie* term.
 
 ```{admonition} **Example:** *PlayMovie* defines the playing of a movie on a computer screen.
 
-**Short form:** <br/>
-> *(Definition/PlayMovie, (Visual-presentation, Movie, Computer-screen))*
-
-**Long form:** <br/>
-> *(Property/Organizational-property/<strong>Definition/PlayMovie</strong>,*\
-> *(Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Man-made-object/Media/Visualization/<strong>Movie</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Output-device/Display-device/<strong>Computer-screen</strong>))*
-
+> *(Definition/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))*
 ```
 
 The next example gives a definition that uses a placeholder representing a presentation rate, for example, to annotate events in which a presentation rate is varied at random. Usually the specific value substituted for the `#` will come from one of the columns in the `events.tsv` file.
 
 ```{admonition} **Example:** Use definition with placeholder to annotate a variable presentation rate.
 
-**Short form:**
-> *(Definition/PresentationRate/#,*\
-> *(Visual-presentation, Experimental-stimulus, Temporal-rate/#))*
-
-**Long form:**
-> *(Property/Organizational-property/<strong>Definition/PresentationRate/#</strong>,*\
-> *(Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
-> *Property/Data-property/Data-value/Spatiotemporal-value/Rate-of-change/<strong>Temporal-rate/#</strong>))*
-
+> *(Definition/PresentationRate/#, (Visual-presentation, Experimental-stimulus, Temporal-rate/#))*
 ```
 
-Where definitions may appear and how they are placed in an annotation are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
+The rules for where definitions may appear and how they are used in annotations are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
-The validation checks made by the HED validator when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents. Additional checks for temporal scope are discussed in [Chapter 5.2: Using definitions](05_Advanced_annotation.md#52-using-definitions) and [Chapter 5.3: Temporal scope](05_Advanced_annotation.md#53-temporal-scope).
+Tools gather the definitions before the event annotations are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
+
+The validation checks made by HED validators when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents.
 
 ## 5.2. Using definitions
 
 This section describes how to use definitions to assist in annotation.
 
-### 5.2.1. The *Def* tag
+### 5.2.1. The `Def` tag
 
-When a definition name such as `PlayMovie` or `PresentationRate` is used in an annotation, the name is prefixed by the `Def` tag to indicate that the name represents a defined name. In other words, `Def/PlayMovie` is shorthand for `(Visual-presentation, Movie, Computer-screen)`.
+When a definition name such as `PlayMovie` or `PresentationRate` is used in an annotation, the name is prefixed by the `Def` tag to indicate that the name represents a defined name. In other words, `Def/PlayMovie` stands for `(Def-expand/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))`.
 
-The following summarizes `Def` tag syntax rules.
+The following summarizes `Def` tag syntax rules, where *xxx* is the name of the definition and *yyy* is the value substituted for the definition's placeholder (`#`), if it has one.
 
-`````{admonition} Syntax summary for the <code>Def</code> tag:
-**Short forms:**
+```{admonition} Syntax summary for the <code>Def</code> tag.
+---
+class: tip
+---
+**Forms:**
  ~ *Def/xxx*
  ~ *Def/xxx/yyy*
-
-**Long forms:**
- ~ *Property/Organizational-property/<strong>Def/xxx</strong>*
- ~ *Property/Organizational-property/<strong>Def/xxx/yyy</strong>*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is the name of the definition.
-2. *yyy* is the value that is substituted for the definition's placeholder if it has one.
-3. The *xxx/yyy* form is used for a definition that has a placeholder (see [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags)).
-````
-`````
+```
 
 The following example shows how `Def` is used in annotation.
 
-```{admonition} **Example:** Use *PresentationRate* to annotate a presentation rate of 1.5 Hz.
+```{admonition} **Example:** Use <code>Def/PresentationRate</code> to annotate a presentation rate of 1.5 Hz.
 
-**Short form:**
- ~ *Def/PresentationRate/1.5 Hz*
-
-**Long form:**
- ~ *Property/Organizational-property/<strong>Def/PresentationRate/1.5 Hz</strong>*
-
+> *Def/PresentationRate/1.5 Hz*
 ```
 
-### 5.2.2. The *Def-expand* tag
+### 5.2.2. The `Def-expand` tag
 
-The `Def-expand` tag provides an alternative to `Def` tag in annotations. Unlike the `Def` tag, a `Def-expand` tag is written in a group with the definition's contents; the rules are stated in [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags).
+The `Def-expand` tag gives the expanded form of a `Def` tag. The following summarizes `Def-expand` tag syntax rules, where *(definition-content)* holds the definition's contents with *yyy* substituted for the placeholder.
 
-The following summarizes `Def-expand` tag syntax rules.
-
-`````{admonition} Syntax summary for the <code>Def-expand</code> tag:
-**Short forms:**
+```{admonition} Syntax summary for the <code>Def-expand</code> tag.
+---
+class: tip
+---
+**Forms:**
  ~ *(Def-expand/xxx)*
  ~ *(Def-expand/xxx, (definition-content))*
  ~ *(Def-expand/xxx/yyy, (definition-content))*
-
-**Long forms:**
- ~ *(Property/Organizational-property/<strong>Def-expand/xxx</strong>)*
- ~ *(Property/Organizational-property/<strong>Def-expand/xxx</strong>, (definition-content))*
- ~ *(Property/Organizational-property/<strong>Def-expand/xxx/yyy</strong>, (definition-content))*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is the name of the definition.
-2. *yyy* is the replacement value for the `#` placeholder.
-3. In the *xxx/yyy* form, *yyy* replaces the placeholder in the definition's name and contents.
-4. The forms without an inner group are used only for a definition that has no contents.
-````
-`````
-
-The following example shows how `Def-expand` is used in an annotation.
-
-```{admonition} **Example:** Use *PresentationRate* to annotate a presentation rate of 1.5 Hz.
-
-**Short form:**
-> *(Def-expand/PresentationRate/1.5 Hz,*\
-> *(Visual-presentation, Experimental-stimulus, Temporal-rate/1.5 Hz))*
-
-**Long form:**
-> *(Property/Organizational-property/<strong>Def-expand/PresentationRate/1.5 Hz</strong>,*\
-> *(Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
-> *Property/Data-property/Data-value/Spatiotemporal-value/Rate-of-change/<strong>Temporal-rate/1.5 Hz</strong>))*
-
 ```
 
-During analysis, tools may replace `Def/PlayMovie` with a fully expanded tag string. Tools sometimes need to retain the association of the expanded tag string with the definition name for identification during searching and substitution.
+The following example shows how the `Def-expand` group appears in an annotation after a tool expands its `Def`.
+
+```{admonition} **Example:** The expanded tag string for <code>Def/PresentationRate/1.5 Hz</code>.
+
+> *(Def-expand/PresentationRate/1.5 Hz, (Visual-presentation, Experimental-stimulus, Temporal-rate/1.5 Hz))*
+```
+
+**Annotators should not use `Def-expand` directly.** During analysis, tools may replace a `Def` with its equivalent `Def-expand` group. The group keeps the definition's name together with its contents to facilitate searching and other types of analysis. Unlike the `Def` tag, a `Def-expand` tag is written in a group with the definition's contents; the rules are stated in [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags).
 
 ## 5.3. Temporal scope
 
-Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., point events). In reality, many events unfold over extended time periods. The interval between the initiation of an event and its completion is called the **temporal scope** of the event. HED events are assumed to be point events unless they are given an explicit temporal scope (i.e., they are "scoped" events).
+Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., point events). In reality, many events unfold over extended time periods. Such an event is called an [**event process**](02_Terminology.md#event-process), and the interval between its start and its end is called its [**temporal scope**](02_Terminology.md#temporal-scope). HED events are assumed to be point events unless they are given an explicit temporal scope.
 
-Some events, such as the setup and initiation of the environmental controls for an experiment, may have a temporal scope that spans the entire data recording. Other events, such as the playing of a movie clip or a participant performing an action in response to a sensory presentation, may last for seconds or minutes. Temporal scope captures the effects of these extended events in a machine-actionable manner. HED has two distinct mechanisms for expressing temporal scope: `Onset`/`Offset` and `Duration`/`Delay`. Tools can transform between one representation and the other. However, transform from the `Duration`/`Delay` representation to the `Onset`/`Offset` representation may require the addition of additional rows (time markers) in the timeline table.
+Some events, such as the setup and initiation of the environmental controls for an experiment, may have a temporal scope that spans the entire data recording. Other events, such as the playing of a movie clip or a participant performing an action in response to a sensory presentation, may last for seconds or minutes. Temporal scope captures the effects of these event processes in a machine-actionable manner.
 
-The mechanisms are summarized in the following table and discussed in more detail in the following sections.
+HED has two distinct mechanisms for expressing temporal scope: `Onset`/`Offset` and `Duration`. The `Delay` tag can be used with either to move an event initiation to a later time than the time marker at which it appears. Tools can transform between one representation and the other. However, transforming from the `Duration` representation to the `Onset`/`Offset` representation may require adding rows (time markers) in the event table.
+
+The mechanisms for temporal scope are summarized in the following table and discussed in more detail in the following sections.
 
 | Tag | Meaning | Usage |
 | -- | -- | -- |
-| `Onset` | Marks start of event. | Used with a `Def` tag or `Def-expand` group anchor. <br/>The corresponding end is marked using<br/> `Onset` or `Offset` with same anchor. |
-| `Offset` | Marks end of event. | Used with a `Def` tag or `Def-expand` group anchor. <br/> Marks the end of the process started by<br/> an `Onset` with the same anchor. |
-| `Inset` | Marks event intermediate pt | Used with a `Def` tag or `Def-expand` group anchor.<br/> Marks a point of the process started by<br/> an `Onset` with the same anchor. |
-| `Duration` | Gives the duration of an event. | Doesn't use a definition anchor.<br/>Starts at the current event marker unless `Delay`.<br/>If `Delay` included, start = current marker + delay. <br/>The offset = start + duration. |
-| `Delay` | Marks delayed time<br/>of a time marker. | Doesn't use a definition anchor.<br/>May be used with `Onset`, `Inset`, `Offset`<br/>or `Duration`. If not grouped with other temporal<br/>tags, it is treated as a point event.<br/>Commonly for delayed response times. |
-| `Event-context` | Context of ongoing events. | Should only be inserted by tools.<br/>Each unique event marker can have <br/>only one `Event-context` group. |
+| `Onset` | Marks the start of an event process. | Used with a `Def` tag anchor. The corresponding end is marked using `Onset` or `Offset` with same anchor. |
+| `Offset` | Marks the end of an event process. | Used with a `Def` tag anchor. Marks the end of the process started by an `Onset` with the same anchor. |
+| `Inset` | Marks an intermediate point of an event process. | Used with a `Def` tag anchor. Marks a point of the process started by an `Onset` with the same anchor. |
+| `Duration` | Gives the duration of an event process. | Doesn't use a definition anchor. Starts at the current event marker unless `Delay` is included. If `Delay` is included, start = current marker + delay. The offset = start + duration. |
+| `Delay` | Gives delayed time of a time marker. | Doesn't need a definition anchor of its own. May be used with `Onset`, `Inset`, `Offset` or `Duration`. If not grouped with other temporal tags, it moves a point event by the delay amount. Commonly used to express response time relative to the stimulus time marker. |
 
 The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 ### 5.3.1. Using `Onset` and `Offset`
 
-The most direct HED method of specifying scoped events combines `Onset` and `Offset` tags with defined names. Using this method, an event with temporal scope is marked by an event marker at its start and another at its end. An event that is still ongoing at the end of the table has no end marker.
+The most direct HED method of specifying event processes combines `Onset` and `Offset` tags with defined names. Using this method, an event process is marked by an event marker at its start and another at its end. An event process that is still ongoing at the end of the event table has no end marker.
 
-The initiation event is tagged by a `(Def/xxx, Onset)` where `xxx` is a defined name. The end of the event's temporal scope is marked either by a `(Def/xxx, Offset)` or by another `(Def/xxx, Onset)`. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchor to determine where each event of temporal extent begins and ends. A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups.
+The start of an event process is tagged by a `(Def/xxx, Onset)` or `(Def/xxx/yyy, Onset)` where `xxx` is the definition name and `yyy` is the value substituted for the placeholder. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchor to determine where each event process begins and ends. If the definition has a placeholder, different substitutions of the placeholder anchor distinct event processes.
 
-The `Onset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event. As with all HED tags and groups, order does not matter.
+The `Onset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event process.
 
-Event initiations identified by definitions with placeholders are handled similarly. Suppose the initiation event is tagged by a `(Def/xxx/yyy, Onset)` where `xxx` is a defined name and `yyy` is the value substituted for the `#` placeholder. The end of this event's temporal scope is marked either by `(Def/xxx/yyy, Offset)` or by another `(Def/xxx/yyy, Onset)`. An intervening `(Def/xxx/zzz, Onset)`, where `yyy` and `zzz` are different, is treated as a completely distinct temporal event.
+The end of the event process is marked either by an `Offset` group or by another `Onset` group with the same anchor, including the same placeholder value. A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups, but this should only be used by tools needing the actual definition content during processing.
 
-The following table summarizes `Onset` and `Offset` usage. **Note**: A `Def-expand/xxx` tag group can be used interchangeably with the `Def/xxx`.
+The following summarizes `Onset` and `Offset` usage, where *(tag-group)* is the optional internal tag group.
 
-`````{admonition} **Syntax summary for <code>Onset</code> and <code>Offset</code>.**
-**Short forms:**
+```{admonition} Syntax summary for <code>Onset</code> and <code>Offset</code>.
+---
+class: tip
+---
+**Forms:**
  ~ *(Def/xxx, Onset, (tag-group))*
  ~ *(Def/xxx/yyy, Onset, (tag-group))*
  ~ *(Def/xxx, Offset)*
  ~ *(Def/xxx/yyy, Offset)*
 
-**Long forms:**
- ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is the name of the definition anchoring the scoped event.
-2. *yyy* is the value substituted for a definition's placeholder if it has one.
-3. The *(tag-group)*, which is optional, contains tags specific to that temporal event.
-This tag group is not the tag group specifying the contents of the definition.
-4. The additional <em>tag-group</em> is only in effect for that particular scoped event
- and not for all events anchored by *Def/xxx*.
-5. In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
-6. The entire definition identifier *Def/xxx/yyy*, including the value *yyy*,
-is used as the anchor for temporal scope.
-````
-`````
-
-For example, the `PlayMovie` definition of the previous section just defines the playing of a movie clip on the screen. The *(tag-group)* might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips.
-
-```{admonition} **Example:** The playing of a Star Wars clip using *PlayMovie*.
-
-**Short form:**
-> [event 1]\
-> *Sensory-event, (Def/PlayMovie, Onset, (Label/StarWars, (Media-clip, ID/3284)))*
-
->         .... [The Star Wars movie clip is playing] ....
-
-> [event n]\
-> *Sensory-event, (Def/PlayMovie, Offset)*
-
-**Long form:**
-> [event 1]\
-> *Event/<strong>Sensory-event</strong>,*\
-> *(Property/Organizational-property/<strong>Def/PlayMovie</strong>,*\
-> *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>,*\
-> *(Property/Informational-property/<strong>Label/StarWars</strong>,*\
-> *(Item/Object/Man-made-object/Media/<strong>Media-clip</strong>,*\
-> *Property/Informational-property/<strong>ID/3284</strong>)))*
-
->         .... [The Star Wars movie clip is playing] ....
-
-> [event n]\
-> *Event/<strong>Sensory-event</strong>,*\
-> *(Property/Organizational-property/<strong>Def/PlayMovie</strong>,*\
-> *Property/Data-property/Data-marker/Temporal-marker/<strong>Offset</strong>)*
+**Note:**
+In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
 ```
 
-The `PlayMovie` scoped event type can be reused to annotate the playing of other movie clips. However, scoped events with the same defined name (e.g., `PlayMovie`) cannot be nested. The temporal scope of a `PlayMovie` event ends with a `PlayMovie` offset or with the onset of another `PlayMovie` event.
+A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#51-creating-definitions) just defines the playing of a movie clip on the screen. It does not become an event process until it is used to anchor an `Onset` group. The optional *(tag-group)* might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips. However, because the clips have the same anchor, they cannot overlap.
 
-In the previous example, the `Def/PlayMovie` "anchors" the temporal scope, and the appearance of another `Def/PlayMovie` indicates the previous movie has ceased. The `Label` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
+```{admonition} **Example:** The playing of a Star Wars clip using *PlayMovie* with an internal tag-group.
 
-If you want to have interleaved movies playing, use definitions with placeholder values as shown in the next example. The example uses the definition `(Definition/MyPlayMovie/#, (Visual-presentation, Movie, Label/#))`.
-
-```{admonition} **Example:** The interleaved playing of Star Wars and Forrest Gump.
-
-**Short form:**
 > [event 1]\
-> *Sensory-event, (Def/MyPlayMovie/StarWars, Onset, (Media-clip, ID/3284))*
+> *(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))*
+
+>         .... [intervening events while the Star Wars movie clip is playing] ....
+
+> [event n]\
+> *(Def/PlayMovie, Offset)*
+```
+
+In the previous example, the `Def/PlayMovie` "anchors" the temporal scope, and an `Offset` or another `Onset` with the anchor `Def/PlayMovie` indicates that the previous movie has ended. The `ID` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
+
+If movies can play at the same time, each movie needs its own anchor. The following example defines the *PlayConcurrentMovie* term, which has a placeholder for the ID of the movie.
+
+```{admonition} **Example:** *PlayConcurrentMovie* defines the playing of a movie that may overlap with other movies.
+
+> *(Definition/PlayConcurrentMovie/#, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/#), Computer-screen))*
+```
+
+The value substituted for the `#` is the ID of the movie and is part of the anchor, so `Def/PlayConcurrentMovie/StarWars_3284` and `Def/PlayConcurrentMovie/ForrestGump_5291` anchor different event processes. An internal tag group is not needed to identify the movie. The `Sensory-event` tag is in the definition rather than beside the `Onset` or `Offset` group, so that one movie can end at the same time as another starts without repeating the tag.
+
+```{admonition} **Example:** The overlapping playing of Star Wars and Forrest Gump using *PlayConcurrentMovie*.
+
+> [event 1]\
+> *(Def/PlayConcurrentMovie/StarWars_3284, Onset)*
 
 >         .... [The Star Wars movie clip is playing] ....
 
 > [event n1]\
-> *Sensory-event, (Def/MyPlayMovie/ForrestGump, Onset, (Media-clip, ID/5291))*
+> *(Def/PlayConcurrentMovie/ForrestGump_5291, Onset)*
 
 >         .... [Both Star Wars and Forrest Gump are playing] ....
 
 > [event n2]\
-> *Sensory-event, (Def/MyPlayMovie/StarWars, Offset)*
+> *(Def/PlayConcurrentMovie/StarWars_3284, Offset)*
 
 >         .... [Just Forrest Gump is playing] ....
 
 > [event n3]\
-> *Sensory-event, (Def/MyPlayMovie/ForrestGump, Offset)*
+> *(Def/PlayConcurrentMovie/ForrestGump_5291, Offset)*
 ```
-
-Tools gather the definitions before the rows are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
 
 ### 5.3.2. Using `Inset`
 
 The `Inset` tag group marks an intermediate point of an ongoing event process started by an `Onset` (see [3.2.8.3. `Onset`, `Offset`, and `Inset`](./03_HED_formats.md#3283-onset-offset-and-inset)). Like the `Offset`, the `Inset` tag is anchored by a `Def` tag or `Def-expand` tag group that is the anchor of an ongoing `Onset`.
 
-The `Inset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event. As with all HED tags and groups, order does not matter.
+The `Inset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to that point of the event process.
 
-The following table summarizes `Inset` usage. **Note**: A `Def-expand/xxx` tag group can be used interchangeably with the `Def/xxx`.
+The following summarizes `Inset` usage, where *(tag-group)* is the optional internal tag group.
 
-`````{admonition} **Syntax summary for <code>Inset</code>.**
-**Short forms:**
+```{admonition} Syntax summary for <code>Inset</code>.
+---
+class: tip
+---
+**Forms:**
  ~ *(Def/xxx, Inset, (tag-group))*
  ~ *(Def/xxx/yyy, Inset, (tag-group))*
+```
 
-**Long forms:**
- ~ *(Property/Organizational-property/<strong>Def/xxx</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Inset</strong>, <strong>(tag-group)</strong>)*
- ~ *(Property/Organizational-property/<strong>Def/xxx/yyy</strong>,*\
-   *Property/Data-property/Data-marker/Temporal-marker/<strong>Inset</strong>, <strong>(tag-group)</strong>)*
+In the following example, an `Inset` marks the point at which the second scene of a movie clip starts. The `Inset` does not end the event process: the movie is playing until the `Offset`.
 
-````{admonition} Notes:
-:class: tip
-1. *xxx* is the name of the definition anchoring the scoped event.
-2. *yyy* is the value substituted for a definition's placeholder if it has one.
-3. The *(tag-group)*, which is optional, contains information specific to that intermediate point in the ongoing event. This tag group is not the tag group specifying the contents of the definition.
-4. The additional <em>tag-group</em> is only in effect at that particular point.
-5. In the *Def/xxx/yyy* form, *yyy* is the value used for its `Onset`.
-````
-`````
+```{admonition} **Example:** Marking the start of a scene while a Star Wars clip is playing.
+
+> [event 1]\
+> *(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))*
+
+>         .... [The Star Wars movie clip is playing] ....
+
+> [event n1]\
+> *(Def/PlayMovie, Inset, (ID/Scene_2))*
+
+>         .... [The Star Wars movie clip is still playing] ....
+
+> [event n2]\
+> *(Def/PlayMovie, Offset)*
+```
 
 ### 5.3.3. Using `Duration`
 
-The `Duration` tag is an alternative method for specifying an event with temporal scope. The start of the temporal scope is the event in which the `Duration` tag appears. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the onset of the event marker associated with that `Duration` tag. As with all HED tags and groups, order does not matter.
+The `Duration` tag is an alternative method for specifying an event process. The event process starts at the time of the event marker in whose annotation the `Duration` tag appears, or later if the group also contains `Delay`. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the onset of the event marker associated with that `Duration` tag.
 
-The following table summarizes the syntax for `Duration`.
+The following summarizes the syntax for `Duration`, where *xxx* is the duration, *yyy* is the delay, and *(tag-group)* describes the event process.
 
-`````{admonition} **Syntax summary for <code>Duration</code>.**
-**Short forms:**
+```{admonition} Syntax summary for <code>Duration</code>.
+---
+class: tip
+---
+**Forms:**
  ~ *(Duration/xxx, (tag-group))*
  ~ *(Duration/xxx, Delay/yyy, (tag-group))*
-
-**Long forms:**
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/xxx</strong>,*\
-   *(tag-group))*
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/xxx</strong>,*\
- *Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/yyy</strong>,*\
-   *(tag-group))*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is a time value for the duration.
-2. *yyy* is a time value for the delay if given.
-3. The *(tag-group)* contains the additional tags specific to the temporal event whose duration is specified.
-
-````
-`````
+```
 
 `Duration` tags do not use a definition anchor. The rules for `Duration` groups are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
-If the `Duration` appears with `Delay`, the end of the temporal event is the onset of the current event plus the delay value plus the duration value.
+If the group also contains `Delay`, the event process ends at the time of the event marker plus the delay plus the duration.
 
-Several events with temporal-scopes defined by `Duration` tag groups may appear in the annotations associated with the same event marker.
+Several event processes defined by `Duration` tag groups may appear in the annotations associated with the same event marker.
 
 ```{admonition} **Example:** Use the <code>Duration</code> tag to annotate the playing of a 2-s movie clip of Star Wars.
 
-**Short form:**
-> *(Duration/2 s, (Sensory-event, Visual-presentation, (Movie, Label/StarWars)))*
-
-**Long form:**
-> *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/2 s</strong>,*\
-> *(Event/<strong>Sensory-event</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *(Item/Object/Man-made-object/Media/Visualization/<strong>Movie</strong>,*\
-> *Property/Informational-property/<strong>Label/StarWars</strong>)))*
-
+> *(Duration/2 s, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/StarWars)))*
 ```
 
 The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context).
 
 The units that a `Duration` value may use in a timeline table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
-The `Duration` tag is convenient because its use does not require a definition. However, the ending time point of events whose temporal scope is defined with `Duration` is not marked by an explicit event in the data recording. This has distinct disadvantages for analysis if the offset is expected to elicit a neural response, which is the case for many events involving visual or auditory presentations.
+The `Duration` tag is convenient because its use does not require a definition. However, the end of an event process defined with `Duration` is not marked by an explicit event in the data recording. This has distinct disadvantages for analysis if the offset is expected to elicit a neural response, which is the case for many events involving visual or auditory presentations.
 
 ### 5.3.4. Using `Delay`
 
-The `Delay` tag is grouped with an inner tag group to indicate that the associated tag group is actually an implicit event that occurs at a time offset from the current event. `Delay` tags do not use a definition anchor.
+The `Delay` tag indicates that the event or marker described by its tag group occurs at a later time than the current event marker. `Delay` itself does not need a definition anchor, but an `Onset`, `Offset`, or `Inset` in the same group does.
 
-If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event with temporal extent. Otherwise, it is considered a point event. As with all HED tags and groups, order does not matter.
+If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event process. If it contains an `Onset`, `Offset`, or `Inset` tag, the delay moves that marker. Otherwise, it represents a point event.
 
-The following table summarizes the syntax for `Delay`.
+The following summarizes the syntax for `Delay`, where *xxx* is the delay, *yyy* is the duration, *Def/zzz* is the anchor, and *(tag-group)* describes the delayed event. The *(tag-group)* is optional in the `Onset` and `Inset` forms.
 
-`````{admonition} **Syntax summary for <code>Delay</code>.**
-**Short forms:**
+```{admonition} Syntax summary for <code>Delay</code>.
+---
+class: tip
+---
+**Forms:**
  ~ *(Delay/xxx, (tag-group))*
  ~ *(Delay/xxx, Duration/yyy, (tag-group))*
-
-**Long forms:**
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/xxx</strong>,*\
-   *(tag-group))*
- ~ *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/xxx</strong>,*\
- *Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Duration/yyy</strong>,*\
-   *(tag-group))*
-
-````{admonition} Notes:
-:class: tip
-1. *xxx* is a time value for the delay.
-2. *yyy* is a time value for the duration if given.
-3. The *(tag-group)* contains the additional tags specific to the delayed event.
-
-````
-`````
+ ~ *(Delay/xxx, Def/zzz, Onset, (tag-group))*
+ ~ *(Delay/xxx, Def/zzz, Offset)*
+ ~ *(Delay/xxx, Def/zzz, Inset, (tag-group))*
+```
 
 `Delay` is only meaningful on a timeline; the tables in which it may appear and the units its value may use are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
-A typical use case for `Delay` is when a secondary stimulus appears offset from the first. Another typical use case is the encoding of a participant response, where the reaction time is measured relative to the stimulus. `Delay` MAY be combined with `Duration` when the delayed event also extends over time.
+A typical use case for `Delay` is when a secondary stimulus appears at a given time after the first. Another typical use case is the encoding of a participant response, where the reaction time is measured relative to the stimulus. `Delay` can be combined with `Duration` when the delayed event also extends over time.
 
-In the following example, a trial consists of the presentation of a cross in the center of the screen. The participant responds with a button press upon seeing the cross. The response time of the button push is recorded relative to the stimulus presentation as part of the stimulus event.
+In the following example, a trial consists of the presentation of a cross in the center of the screen. The participant responds with a button press upon seeing the cross. The response time of the button press is recorded relative to the stimulus presentation as part of the stimulus event.
 
 ```{admonition} **Example:** Use the delay mechanism for a participant response.
 
-**Short form:**
 > *(Sensory-event, Experimental-stimulus, Visual-presentation, Cross),*\
 > *(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))*
-
-**Long form:**
-> *(Event/<strong>Sensory-event</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Experimental-stimulus</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Geometric-object/2D-shape/<strong>Cross</strong>),*\
-> *(Property/Data-property/Data-value/Spatiotemporal-value/Temporal-value/<strong>Delay/2.83 s</strong>,*\
-> *(Event/<strong>Agent-action</strong>,*\
-> *Property/Task-property/Task-event-role/<strong>Participant-response</strong>,*\
-> *(Action/Move/Move-body-part/Move-upper-extremity/<strong>Press</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Input-device/Computer-mouse/<strong>Mouse-button</strong>)))*
-
 ```
 
-Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. For BIDS datasets, such response delays would be recorded in a column of the `events.tsv` files. The HED annotation for the JSON sidecar corresponding to these files would contain a `#`. At HED expansion time, tools replace the `#` with the column value (2.83, in seconds) corresponding to each event.
+Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. In a BIDS dataset, such response delays are recorded in a column of the `events.tsv` file. The annotation of that column in the JSON sidecar contains a `#`, which tools replace with the column value when they assemble the annotation of a row.
 
-The `Delay` tag can also be used in the same top level tag group as the `Duration` tag to define an event with temporal extent.
+The following sidecar annotates the example for an events file that has an `event_type` column and a `response_time` column.
+
+````{admonition} **Example:** Sidecar for a participant response given as a delay.
+
+```json
+{
+    "event_type": {
+        "HED": {
+            "cross": "(Sensory-event, Experimental-stimulus, Visual-presentation, Cross)"
+        }
+    },
+    "response_time": {
+        "HED": "(Delay/# s, (Agent-action, Participant-response, (Press, Mouse-button)))"
+    }
+}
+```
+````
+
+A row with the values `cross` and `2.83` in these columns has the annotation of the previous example. If the participant did not respond, the `response_time` is `n/a`, and the annotation of the row has only the group for the cross.
 
 ## 5.4. Event streams
 
@@ -418,131 +310,157 @@ An event stream is a sequence of events in a data recording. The most obvious ev
 
 Event streams can be identified and tagged using the `Event-stream` tag, allowing annotators to more easily identify subsets of events and interrelationships of events within those event sequences.
 
-An event having the tag `Event-stream/xxx` indicates that event or marker is part of event stream `xxx`.
+An event having the tag `Event-stream/xxx` indicates that the event is part of event stream `xxx`.
 
 ```{admonition} **Example:** Tag a face event as part of the *Face-stream* event stream.
 
-**Short form:**
-> *Sensory-event, Event-stream/Face-stream, Visual-presentation, (Image, Face)*
-
-**Long form:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *Property/Organizational-property/<strong>Event-stream/Face-stream</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *(Item/Object/Man-made-object/Media/Visualization/<strong>Image</strong>,*\
-> *Item/Biological-item/Anatomical-item/Body-part/Head-part/<strong>Face</strong>)*
-
+> *Sensory-event, Experimental-stimulus, Event-stream/Face-stream,*\
+> *Visual-presentation, (Image, Face)*
 ```
-
-Using a tag to identify an event stream makes it easier for downstream tools to compute relationships among subsets of events.
 
 ## 5.5. Specialized annotation
 
 ### 5.5.1. Event context
 
-Event annotations generally focus on describing what happened at the instant an event was initiated. However, the setting in which the event occurs also influences neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), the `Onset` and `Offset` pair for `PlayMovie` says that a particular movie is playing at every event marker between them. HED provides the `Event-context` group mechanism to allow tools to map that context information into the HED annotation of each event marker. This mapping SHOULD NOT be done at annotation time, but rather deferred until this context is needed by an analysis. At that time, an analysis tool can create an `Event-context` group and append it to the HED annotation during the analysis. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
+Event annotations generally focus on describing what happened at the instant an event was initiated. However, the setting in which the event occurs also influences neural responses. For the `PlayMovie` example of [5.3.1. Using `Onset` and `Offset`](#531-using-onset-and-offset), the `Onset` and `Offset` pair for `PlayMovie` says that a particular movie is playing at every event marker between them. HED provides the `Event-context` group mechanism to allow tools to map that context information into the HED annotation of each event marker. Annotators do not write this group: a tool creates it when an analysis needs the context. The rules for the `Event-context` group are stated in [3.2.8.5. The `Event-context` tag](./03_HED_formats.md#3285-the-event-context-tag).
 
 ### 5.5.2. Experimental design
 
 Most experiments are conducted by varying certain aspects of the experiment and measuring the resulting responses while carefully controlling other aspects. The intention of the experiment is annotated using the HED `Condition-variable`, `Control-variable`, and `Indicator-variable` tags.
 
-The `Condition-variable` tag is used to mark the independent variables of the experiment - those aspects of an experiment that are explicitly varied in order to observe an effect or to control bias. Contrasts, a term that appears in the neuroscience and statistical literature, are examples of experimental conditions as are factors in experimental designs.
+The `Condition-variable` tag is used to mark the independent variables of the experiment - those aspects of an experiment that are explicitly varied in order to observe an effect or to control bias. Factors in experimental designs are examples of experimental conditions.
 
-The `Indicator-variable` tag is used to mark quantities that are explicitly measured or calculated to evaluate the effect of varying the experimental conditions. Indicator variables often fall into the `Event/Data-feature` category. Sometimes the values of these data features are explicitly annotated as events. Researchers should provide a sufficiently detailed description of how to compute these data features so that they can be reproduced.
+The `Indicator-variable` tag is used to mark quantities that are explicitly measured or calculated to evaluate the effect of varying the experimental conditions. Indicator variables often fall into the `Data-feature` category. Sometimes the values of these data features are explicitly annotated as events. Researchers should provide a sufficiently detailed description of how to compute these data features so that they can be reproduced.
 
 The `Control-variable` tag represents an aspect of the experiment that is held constant throughout the experiment, often to remove variability.
 
 Researchers should use `Condition-variable`, `Control-variable`, and `Indicator-variable` tags to capture the experiment intent and organization in as much detail as possible. Consistent and detailed description allows tools to extract the experiment design from the data in a machine-actionable form. Good tagging processes suggest creating definitions with understandable names to define these aspects of the dataset. This promotes easy searching and extraction for analyses such as regression or other modeling of the experimental design.
 
-To illustrate the use of condition-variables to document experiment design, consider an experiment in which one of the conditions is the rate of presentation of images displayed on the screen. The experiment design compares responses under slow and fast image presentation rate conditions. To avoid unfortunate resonances due to a poor choice of rates, the "slow" and "fast" rate conditions each consist of three possible rates. Selection among the three eligible rates for the given condition is done randomly.
-
-In analysis, the researcher would typically combine the "slow presentation" trials into one group and the "fast presentation" trials into another group even though the exact task condition varies within the group. This type of grouping structure is very common in experiment design and can be captured by HED tags in a straightforward manner by defining condition variables for each group and using the `#` to capture variability within the group.
+To illustrate the use of condition variables to document experiment design, consider an experiment that compares the responses to images presented at a slow rate and at a fast rate. The presentation rate is 1 Hz in the slow condition and 5 Hz in the fast condition. Each condition has its own definition. Both definitions contain `Condition-variable/Presentation`, because the presentation rate is the aspect that is varied, and they differ in the value of `Temporal-rate`.
 
 ```{admonition} **Example:** Condition variables for slow and fast visual presentation rates.
 
-**Short form:**
-> *(Definition/SlowPresentation/#,*\
-> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/#))*
+> *(Definition/SlowPresentation,*\
+> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/1 Hz))*
 >
-> *(Definition/FastPresentation/#,*\
-> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/#))*
-
-**Long form:**
-> *(Property/Organizational-property/<strong>Definition/SlowPresentation/#</strong>,*\
-> *(Property/Organizational-property/<strong>Condition-variable/Presentation</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Output-device/Display-device/<strong>Computer-screen</strong>,*\
-> *Property/Data-property/Data-value/Spatiotemporal-value/Rate-of-change/<strong>Temporal-rate/#</strong>))*
->
-> *(Property/Organizational-property/<strong>Definition/FastPresentation/#</strong>,*\
-> *(Property/Organizational-property/<strong>Condition-variable/Presentation</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Output-device/Display-device/<strong>Computer-screen</strong>,*\
-> *Property/Data-property/Data-value/Spatiotemporal-value/Rate-of-change/<strong>Temporal-rate/#</strong>))*
-
+> *(Definition/FastPresentation,*\
+> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/5 Hz))*
 ```
 
-`Organizational-property` tags such as `Condition-variable` are often used in the tag groups of temporally scoped events. The `Onset` of such an event represents the start of the `Condition-variable`. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
+`Organizational-property` tags such as `Condition-variable` are often used in the tag groups of event processes. The `Onset` of such an event process represents the start of the condition. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
 
-```{admonition} **Example:** Annotation using *SlowPresentation* condition.
+```{admonition} **Example:** A slow condition followed by a fast condition.
 
-**Short form:**
-> *Sensory-event, (Def/SlowPresentation/1 Hz, Onset)*
+> [event 1]\
+> *Experiment-structure, (Def/SlowPresentation, Onset)*
 
-**Long form:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *(Property/Organizational-property/<strong>Def/SlowPresentation/1 Hz</strong>,*\
-> *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>)*
+>         .... [Images are presented at 1 Hz] ....
+
+> [event n1]\
+> *Experiment-structure, (Def/SlowPresentation, Offset), (Def/FastPresentation, Onset)*
+
+>         .... [Images are presented at 5 Hz] ....
+
+> [event n2]\
+> *Experiment-structure, (Def/FastPresentation, Offset)*
 ```
 
-During analysis, the `Def` tags may be replaced with the actual definition's tag group with an included `Def-expand` tag giving the definition's name. Note: expansion is done by tools at analysis time.
+`Def/SlowPresentation` and `Def/FastPresentation` are different anchors, so the start of the fast condition does not end the slow condition, which has its own `Offset`.
 
-```{admonition} **Example:** Expanded form of the previous example.
+Properly annotated condition variables and indicator variables can allow researchers to understand the details of the experiment design and perform analyses such as analysis of variance (ANOVA) or regression to extract the dependence of responses on the condition variables.
 
-**Short form with expansion:**
-> *Sensory-event,*\
-> *((Def-expand/SlowPresentation/1 Hz, (Condition-variable/Presentation,*\
-> *Visual-presentation, Computer-screen, Temporal-rate/1 Hz)), Onset)*
+The time-organization of an experiment can be annotated with the tags `Time-block` and `Experimental-trial` and used for visualizations of experimental layout. A typical experiment consists of a sequence of task-related participant activities interspersed with rest periods and/or off-line activities such as filling in a survey. The `Time-block` tag is used to mark a contiguous portion of the data recording during which some aspect of the experiment conditions is fixed. `Time-block` tags can be used to represent temporal organization in a manner similar to the way `Condition-variable` tags are used to represent factors in an experiment design. The `Experimental-trial` tag is used to mark a data period that is repeated many times during the experiment, such as a stimulus followed by a response.
 
-**Long form with expansion:**
-> *Event/<strong>Sensory-event</strong>,*\
-> *((Property/Organizational-property/<strong>Def-expand/SlowPresentation/1 Hz</strong>,*\
-> *(Property/Organizational-property/<strong>Condition-variable/Presentation</strong>,*\
-> *Property/Sensory-property/Sensory-presentation/<strong>Visual-presentation</strong>,*\
-> *Item/Object/Man-made-object/Device/IO-device/Output-device/Display-device/<strong>Computer-screen</strong>,*\
-> *Property/Data-property/Data-value/Spatiotemporal-value/Rate-of-change/<strong>Temporal-rate/1 Hz</strong>)),*\
-> *Property/Data-property/Data-marker/Temporal-marker/<strong>Onset</strong>)*
+In the following example, a time block contains two trials. The example uses the definitions `(Definition/Block/#, (Time-block/#))` and `(Definition/Trial/#, (Experimental-trial/#))`.
+
+```{admonition} **Example:** The time organization of a block with two trials.
+
+> [event 1]\
+> *Experiment-structure, (Def/Block/1, Onset), (Def/Trial/1, Onset)*
+
+>         .... [The events of trial 1] ....
+
+> [event n1]\
+> *Experiment-structure, (Def/Trial/1, Offset), (Def/Trial/2, Onset)*
+
+>         .... [The events of trial 2] ....
+
+> [event n2]\
+> *Experiment-structure, (Def/Trial/2, Offset), (Def/Block/1, Offset)*
 ```
 
-Properly annotated condition variables and response variables can allow researchers to understand the details of the experiment design and perform analyses such as ANOVA (ANalysis Of VAriance) or regression to extract the dependence of responses on the condition variables. The time-organization of an experiment can be annotated with the Organizational tags `Time-block` and `Experimental-trial` and used for visualizations of experimental layout.
-
-A typical experiment usually consists of a sequence of subject task-related activities interspersed with rest periods and/or off-line activities such as filling in a survey. The `Time-block` tag is used to mark a contiguous portion of the data recording during which some aspect of the experiment conditions is fixed. `Time-block` tags can be used to represent temporal organization in a manner similar to the way `Condition-variable` tags are used to represent factors in an experiment design.
+`Def/Trial/1` and `Def/Trial/2` are different anchors, so the start of trial 2 does not end trial 1, and each trial has its own `Offset`.
 
 ### 5.5.3. Parameter tags
 
-The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are general-purpose tags designed to fill the missing term gap. They can be used to tag important specific concepts in a way that can be used for automated tools without triggering problems of accretion. For example, consider the problem of how to annotate repetition lag between successive presentations of a particular face image. There are several ways to annotate, but annotating with `Parameter` is a good compromise between clarity and machine-actionability.
+The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are general-purpose tags for data types that have no tag of their own in the schema. They let annotators record experiment-specific values in a form that tools can read, without adding a new term to the schema for every experiment. For example, consider the problem of how to annotate repetition lag between successive presentations of a particular face image. There are several ways to annotate this, but annotating with `Parameter` is a good compromise between clarity and machine-actionability.
 
 ```{admonition} **Example:** Annotate face repetition and interval using *Parameter-value*.
 
-**Short form:**
 > *(Parameter-label/Count-of-this-face, Parameter-value/2),*\
 > *(Parameter-label/Face-count-since-this-face-last-shown, Parameter-value/15)*
 ```
 
 The same information can be annotated with more specific tags in place of `Parameter-value`:
 
-```{admonition} **Example:** Annotate the number of times a face image has appeared.
+```{admonition} **Example:** Annotate face repetition and interval using *Item-count* and *Item-interval*.
 
-**Short form:**
 > *(Parameter-label/Count-of-this-face, Item-count/2),*\
 > *(Parameter-label/Face-count-since-this-face-last-shown, Item-interval/15)*
+```
 
-**Long form:**
-> *(Property/Informational-property/Parameter/<strong>Parameter-label/Count-of-this-face</strong>,*\
-> *Property/Data-property/Data-value/Quantitative-value/<strong>Item-count/2</strong>),*\
-> *(Property/Informational-property/Parameter/<strong>Parameter-label/Face-count-since-this-face-last-shown</strong>,*\
-> *Property/Data-property/Data-value/Quantitative-value/<strong>Item-interval/15</strong>)*
+Using more specific tags as in the second version allows downstream tools to treat the values as numbers, facilitating automated processing. The use of `Parameter` alerts downstream tools that this entity represents something that annotators regard as important to compute or record for analysis. Summary tools can extract the experimental parameters and their values, while statistical tools can look for dependencies on these variables. The parameter names are designed to be self-documenting. Parameters are often used for derived values that serve as indicator variables in the experiment. They are also sometimes used as part of control variable definitions.
+
+## 5.6. A complete example
+
+The example of [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example) models the display of each shape as a point event. In this section, each shape is displayed for one second, and its display is annotated as an event process. The following excerpt from the `events.tsv` file shows the same two trials, with a row for the appearance of each shape and a row for its disappearance.
+
+```{admonition} **Example:** Excerpt from the events file with the start and end of each display.
+
+| onset | duration | event_type |
+| -- | -- | -- |
+| 2.00 | n/a | red_square_on |
+| 2.61 | n/a | right_press |
+| 3.00 | n/a | red_square_off |
+| 3.27 | n/a | blink |
+| 4.00 | n/a | green_triangle_on |
+| 4.55 | n/a | left_press |
+| 5.00 | n/a | green_triangle_off |
+| 62.00 | n/a | buzzer |
 
 ```
 
-Using more specific tags as in the second version allows downstream tools to treat the value as numeric integers, facilitating automated processing. The use of *Parameter* alerts downstream tools that this entity represents something that annotators regard as important to compute or record for analysis. Summary tools can extract the experimental parameters and their values, while statistical tools can look for dependencies on these variables. The parameter names are designed to be self-documenting. Parameters are often used for derived values such as response times that are used as indicator variables in the experiment. They are also sometimes used as part of control variable definitions.
+The following sidecar annotates the events in the table. The `"Description"` and `"Levels"` entries are omitted here.
+
+````{admonition} **Example:** Sidecar with definitions for the displayed shapes.
+
+```json
+{
+    "event_type": {
+        "HED": {
+            "green_triangle_on": "(Def/GreenTriangle, Onset)",
+            "green_triangle_off": "(Def/GreenTriangle, Offset)",
+            "red_square_on": "(Def/RedSquare, Onset)",
+            "red_square_off": "(Def/RedSquare, Offset)",
+            "left_press": "Agent-action, Participant-response, (Press, (Left, Mouse-button))",
+            "right_press": "Agent-action, Participant-response, (Press, (Right, Mouse-button))",
+            "buzzer": "Sensory-event, Instructional, Auditory-presentation, Buzz",
+            "blink": "Data-feature, (Computed-feature, ID/Blinker_BlinkMax)"
+        }
+    },
+    "definitions": {
+        "HED": {
+            "green_triangle_def": "(Definition/GreenTriangle, (Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle), Target, Oddball))",
+            "red_square_def": "(Definition/RedSquare, (Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Square), Non-target, Expected))"
+        }
+    }
+}
+```
+````
+
+The `definitions` entry holds the definitions. Its name is arbitrary, but it is not the name of a column in the events file (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
+
+The markers at 4.00 and 5.00 have the same anchor, `Def/GreenTriangle`, so a tool can determine that the green triangle is displayed from 4.00 to 5.00. This gives information that the point-event annotation does not:
+
+- The disappearance of the triangle is an event with its own marker, so the neural response to it can be analyzed.
+- The button press at 4.55 occurs while the triangle is still displayed. When an analysis needs this information, a tool can add it to the annotation of the button press as described in [5.5.1. Event context](#551-event-context).
