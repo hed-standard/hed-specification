@@ -2204,7 +2204,7 @@ Each entry of `tags` has the fields below. The **Column** is the heading of the 
 | `minNonDefSubgroups` | integer | Min groups | The Min groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted. |
 | `maxNonDefSubgroups` | integer or `null` | Max groups | The Max groups column of [3.2.8](./03_HED_formats.md#328-reserved-tags); a `Def-expand` anchor group is not counted, and `null` means no limit. |
 | `secondaryWith` | array of tag names | - | Optional. In a group that also holds one of these tags, that tag's entry gives the group rules (`requiresDef`, `otherAllowedNonDefTags`, `minNonDefSubgroups`, `maxNonDefSubgroups`, `allowSpliceInGroup`), and this entry's group rules apply only when its tag is the only one of `tags` in the group; its other fields apply wherever the tag appears (see the paragraph on `Delay` after the table of 3.2.8). |
-| `requiresTimeline` | boolean | Timeline only | The Timeline only column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
+| `requiresTimeline` | boolean | Event table only | The Event table only column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
 | `allowSpliceInGroup` | boolean | { } allowed | The { } allowed column of [3.2.8](./03_HED_formats.md#328-reserved-tags). |
 | `ERROR_CODE` | string | - | The error code reported by default when a rule of the entry is violated; a heading of [Appendix B](./Appendix_B.md), which gives the violations reported under another code. |
 

@@ -135,13 +135,13 @@ However, annotating the image and the beep as separate events is usually preferr
 
 With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
 
-The parentheses are also needed when the events are in separate rows of an events table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing)).
+The parentheses are also needed when the events are in separate rows of an event table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing)).
 
 ## 4.7. A complete example
 
-This section puts together the annotations of the previous sections for the target detection experiment. In a BIDS dataset, the events are recorded in the rows of an `events.tsv` file. The following excerpt shows two trials and the buzzer at the end of the block.
+This section puts together the annotations of the previous sections for the target detection experiment. In a BIDS dataset, the events are recorded in the rows of an [event table](02_Terminology.md#event-table), which is stored in an `events.tsv` file. The following excerpt shows two trials and the buzzer at the end of the block.
 
-```{admonition} **Example:** Excerpt from the events file of the target detection experiment.
+```{admonition} **Example:** Excerpt from the event table of the target detection experiment.
 
 | onset | duration | event_type |
 | -- | -- | -- |
@@ -156,7 +156,7 @@ This section puts together the annotations of the previous sections for the targ
 
 Each row describes one or more events, and its `onset` is the time in seconds from the start of the recording. The `event_type` column gives the kind of event. The `duration` is `n/a` because the durations of the events are not given; BIDS uses a `duration` of `0` for an event known to be instantaneous. The `duration` column does not by itself affect the HED annotation: each event is modeled here as a point event.
 
-The meanings of the codes in an events table are typically stored in an accompanying JSON file, which is called a *sidecar* in BIDS. Other formats, such as NWB, have equivalent representations. The separation of the metadata from the events file allows annotations to be given once for each type of event rather than repeated for every event. A `HED` column may also be added to the events table for annotations that differ from row to row.
+The meanings of the codes in an event table are typically stored in an accompanying JSON file, which is called a *sidecar* in BIDS. Other formats, such as NWB, have equivalent representations. The separation of the metadata from the event table allows annotations to be given once for each type of event rather than repeated for every event. A `HED` column may also be added to the event table for annotations that differ from row to row.
 
 The following sidecar annotates the events in the table.
 
@@ -187,7 +187,7 @@ The following sidecar annotates the events in the table.
 ```
 ````
 
-The keys under `"Levels"` and `"HED"` are the values in the `event_type` column. The `"Levels"` entries describe the events in words, and the `"HED"` entries annotate them. One annotation serves every row that has the same `event_type`, however many rows the events file has. The form of a sidecar is stated in [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars).
+The keys under `"Levels"` and `"HED"` are the values in the `event_type` column. The `"Levels"` entries describe the events in words, and the `"HED"` entries annotate them. One annotation serves every row that has the same `event_type`, however many rows the event table has. The form of a sidecar is stated in [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars).
 
 The `green_triangle` and `blink` annotations are the ones given in the previous sections. The others follow the same pattern:
 

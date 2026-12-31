@@ -68,13 +68,13 @@ Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](./03_H
 
 ## 6.2. Table-level handling
 
-Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) allow users to provide HED tags in multiple places. For example, the timeline tables in BIDS `events.tsv` files often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
+Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) allow users to provide HED tags in multiple places. For example, BIDS event tables often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
 
 The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST also check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
 
 Tools SHOULD make explicit whether they support temporal scope.
 
-Tools SHOULD make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify timeline tables as a preamble to processing if the tool does not support these tags.
+Tools SHOULD make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify event tables as a preamble to processing if the tool does not support these tags.
 
 ## 6.3. HED support of BIDS
 
@@ -97,13 +97,13 @@ The most common types of BIDS tabular files are shown in the following table.
 | `samples.tsv` | No | Properties of a particular sample (e.g., tissue). |
 | `phenotype/xxx.tsv` | No | A measurement from a particular participant. |
 
-HED treats the `onset` column of tables such as the ones in `events.tsv` files as expressing markers on a timeline. These timeline tables receive additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` groups are properly matched.
+HED treats the `onset` column of an event table, such as the table in an `events.tsv` file, as expressing markers on a timeline. An event table receives additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` groups are properly matched.
 
-The tags allowed only in timeline tables are given by the Timeline only column of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
+The tags allowed only in an event table are given by the Event table only column of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
-The following shows an excerpt from a BIDS `events.tsv` file:
+The following shows an excerpt from a BIDS event table:
 
-````{admonition} **Example:** Excerpt from a BIDS events.tsv file.
+````{admonition} **Example:** Excerpt from a BIDS event table.
 
 ```
 onset  duration  trial_type  response_time  HED
@@ -124,7 +124,7 @@ BIDS also includes tabular files that hold continuous timeseries data. For examp
 
 ### 6.3.3. BIDS sidecars
 
-BIDS also recommends data dictionaries in the form of JSON sidecars to document the meaning of the data in the `events.tsv` files. HEDTools supports BIDS dataset format, where event metadata is contained in compatibly-named sidecars. See the [example sidecar](./03_HED_formats.md#3294-a-sidecar-example) in Chapter 3 for an explanation of the different sidecar entries.
+BIDS also recommends data dictionaries in the form of JSON sidecars to document the meaning of the data in an event table. HEDTools supports BIDS dataset format, where event metadata is contained in compatibly-named sidecars. See the [example sidecar](./03_HED_formats.md#3294-a-sidecar-example) in Chapter 3 for an explanation of the different sidecar entries.
 
 ### 6.3.4. Annotation assembly
 
@@ -201,7 +201,7 @@ HED schema developers generally do initial development of the schema using `.med
 
 A table in an NWB file is a `DynamicTable`: a set of named columns that have the same number of rows. HED treats a `DynamicTable` as a table in the same way that it treats the contents of a BIDS `.tsv` file, and the column-name rules of [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures) apply to it.
 
-An `EventsTable` is a `DynamicTable` for events. Its `TimestampVectorData` column named `timestamp` is the equivalent of the `onset` column of a BIDS `events.tsv` file, and its optional `DurationVectorData` column named `duration` is the equivalent of the `duration` column. Which NWB tables are timeline tables is stated in [3.3.4. Timeline versus descriptor tables](./03_HED_formats.md#334-timeline-versus-descriptor-tables).
+An `EventsTable` is a `DynamicTable` for events. Its `TimestampVectorData` column named `timestamp` is the equivalent of the `onset` column of a BIDS event table, and its optional `DurationVectorData` column named `duration` is the equivalent of the `duration` column. Which NWB tables are event tables is stated in [3.3.4. Event tables and descriptor tables](./03_HED_formats.md#334-event-tables-and-descriptor-tables).
 
 ### 6.4.2. HED types in NWB
 

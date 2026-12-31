@@ -4,7 +4,7 @@ This chapter describes HED annotations that go beyond the point-event model of [
 
 ## 5.1. Creating definitions
 
-The `Definition` tag allows researchers to create a name to represent a group of tags and then use the name in place of these tags when annotating data. These shortcuts make tagging easier and reduce the chance of errors. Often laboratories have a standard setup and event codes with particular meanings. Researchers can define names and reuse them for multiple experiments.
+Often researchers have a standard setup using the same event codes with particular meanings for their experiments. The `Definition` tag allows researchers to create a name to represent a group of tags and then use the name in place of these tags when annotating data. These shortcuts enable reuse, making annotation easier and reducing the chance of errors.
 
 Another important role of definitions is to provide the structure for implementing temporal scope as introduced in [5.3. Temporal scope](#53-temporal-scope).
 
@@ -19,8 +19,9 @@ class: tip
  ~ *(Definition/xxx, (definition-content))*
  ~ *(Definition/xxx/#, (definition-content))*
 
-**Note:**
-A definition without a *(definition-content)* group is sometimes used as a general purpose definition for anchoring `Onset` groups with varying content.
+**Notes:**
+- A definition without a *(definition-content)* group is sometimes used as a general purpose definition for anchoring `Onset` groups with varying content.
+- When a definition has a `#` placeholder, its content MUST have exactly one HED tag that has a `#` child.
 ```
 
 The following example defines the *PlayMovie* term.
@@ -30,7 +31,7 @@ The following example defines the *PlayMovie* term.
 > *(Definition/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))*
 ```
 
-The next example gives a definition that uses a placeholder representing a presentation rate, for example, to annotate events in which a presentation rate is varied at random. Usually the specific value substituted for the `#` will come from one of the columns in the `events.tsv` file.
+The next example gives a definition that uses a placeholder representing a presentation rate to annotate events in which a presentation rate is varied at random. Usually the specific value substituted for the `#` will come from one of the columns in an event table.
 
 ```{admonition} **Example:** Use definition with placeholder to annotate a variable presentation rate.
 
@@ -39,7 +40,7 @@ The next example gives a definition that uses a placeholder representing a prese
 
 The rules for where definitions may appear and how they are used in annotations are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
-Tools gather the definitions before the event annotations are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
+Tools gather the definitions before HED annotations are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
 
 The validation checks made by HED validators when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents.
 
@@ -49,9 +50,7 @@ This section describes how to use definitions to assist in annotation.
 
 ### 5.2.1. The `Def` tag
 
-When a definition name such as `PlayMovie` or `PresentationRate` is used in an annotation, the name is prefixed by the `Def` tag to indicate that the name represents a defined name. In other words, `Def/PlayMovie` stands for `(Def-expand/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))`.
-
-The following summarizes `Def` tag syntax rules, where *xxx* is the name of the definition and *yyy* is the value substituted for the definition's placeholder (`#`), if it has one.
+When a definition name such as `PlayMovie` or `PresentationRate` is used in an annotation, the name is prefixed by the `Def` tag to indicate that the name represents a defined name. In other words, `Def/PlayMovie` stands for the tags `(Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen)`.
 
 ```{admonition} Syntax summary for the <code>Def</code> tag.
 ---
@@ -60,6 +59,9 @@ class: tip
 **Forms:**
  ~ *Def/xxx*
  ~ *Def/xxx/yyy*
+
+ **Note:** Here *xxx* is the name of the definition and *yyy* is the value substituted for the definition's placeholder (`#`), if it has one.
+
 ```
 
 The following example shows how `Def` is used in annotation.
@@ -71,7 +73,7 @@ The following example shows how `Def` is used in annotation.
 
 ### 5.2.2. The `Def-expand` tag
 
-The `Def-expand` tag gives the expanded form of a `Def` tag. The following summarizes `Def-expand` tag syntax rules, where *(definition-content)* holds the definition's contents with *yyy* substituted for the placeholder.
+The `Def-expand` tag gives the expanded form of a `Def` tag.
 
 ```{admonition} Syntax summary for the <code>Def-expand</code> tag.
 ---
@@ -81,6 +83,8 @@ class: tip
  ~ *(Def-expand/xxx)*
  ~ *(Def-expand/xxx, (definition-content))*
  ~ *(Def-expand/xxx/yyy, (definition-content))*
+
+ **Note:** The *(definition-content)* holds the definition's contents with *yyy* substituted for the placeholder.
 ```
 
 The following example shows how the `Def-expand` group appears in an annotation after a tool expands its `Def`.
@@ -90,39 +94,39 @@ The following example shows how the `Def-expand` group appears in an annotation 
 > *(Def-expand/PresentationRate/1.5 Hz, (Visual-presentation, Experimental-stimulus, Temporal-rate/1.5 Hz))*
 ```
 
-**Annotators should not use `Def-expand` directly.** During analysis, tools may replace a `Def` with its equivalent `Def-expand` group. The group keeps the definition's name together with its contents to facilitate searching and other types of analysis. Unlike the `Def` tag, a `Def-expand` tag is written in a group with the definition's contents; the rules are stated in [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags).
+**Annotators should not use `Def-expand` directly.** During analysis, tools may replace a `Def` with its equivalent `Def-expand` group. The group keeps the definition's name together with its contents to facilitate searching and other types of analysis. Tools may also offer the option of direct substitution of the definition contents without retaining the association with the definition's name.
+
+Unlike the `Def` tag, a `Def-expand` tag is written in a group with the definition's contents; the rules are stated in [3.2.8.2. `Def` and `Def-expand` tags](./03_HED_formats.md#3282-def-and-def-expand-tags).
 
 ## 5.3. Temporal scope
 
-Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., point events). In reality, many events unfold over extended time periods. Such an event is called an [**event process**](02_Terminology.md#event-process), and the interval between its start and its end is called its [**temporal scope**](02_Terminology.md#temporal-scope). HED events are assumed to be point events unless they are given an explicit temporal scope.
+Events are often modeled as instantaneous occurrences that occur at single points in time (i.e., point events). In reality, many events unfold over extended time periods. Such an event is called an [**event process**](02_Terminology.md#event-process), and the interval between its start and its end is called its [**temporal scope**](02_Terminology.md#temporal-scope). HED events are assumed to be point events unless they are given an explicit temporal scope. HED annotations are used in two types of tables. An [**event table**](02_Terminology.md#event-table) has an `onset` column or its equivalent, and each row describes what happened in the recording at the time given in that column. A [**descriptor table**](02_Terminology.md#descriptor-table) has no such column: each row describes the properties of an entity, such as a participant or a sample. Temporal scope applies only to an event table, because the start and the end of an event process are times in the recording, and the rows of a descriptor table are not associated with times in the recording. A `Duration` tag may also appear in a descriptor table, where it describes the entity and does not define an event process.
 
 Some events, such as the setup and initiation of the environmental controls for an experiment, may have a temporal scope that spans the entire data recording. Other events, such as the playing of a movie clip or a participant performing an action in response to a sensory presentation, may last for seconds or minutes. Temporal scope captures the effects of these event processes in a machine-actionable manner.
 
-HED has two distinct mechanisms for expressing temporal scope: `Onset`/`Offset` and `Duration`. The `Delay` tag can be used with either to move an event initiation to a later time than the time marker at which it appears. Tools can transform between one representation and the other. However, transforming from the `Duration` representation to the `Onset`/`Offset` representation may require adding rows (time markers) in the event table.
+HED has two distinct mechanisms for expressing temporal scope: `Onset`/`Offset` and `Duration`. The `Delay` tag can be used with either mechanism to move an event initiation to a later time than the time marker at which it appears. Tools can transform between one representation and the other. However, transforming from the `Duration` representation to the `Onset`/`Offset` representation may require adding rows (time markers) in the event table.
 
 The mechanisms for temporal scope are summarized in the following table and discussed in more detail in the following sections.
 
 | Tag | Meaning | Usage |
 | -- | -- | -- |
-| `Onset` | Marks the start of an event process. | Used with a `Def` tag anchor. The corresponding end is marked using `Onset` or `Offset` with same anchor. |
-| `Offset` | Marks the end of an event process. | Used with a `Def` tag anchor. Marks the end of the process started by an `Onset` with the same anchor. |
-| `Inset` | Marks an intermediate point of an event process. | Used with a `Def` tag anchor. Marks a point of the process started by an `Onset` with the same anchor. |
-| `Duration` | Gives the duration of an event process. | Doesn't use a definition anchor. Starts at the current event marker unless `Delay` is included. If `Delay` is included, start = current marker + delay. The offset = start + duration. |
-| `Delay` | Gives delayed time of a time marker. | Doesn't need a definition anchor of its own. May be used with `Onset`, `Inset`, `Offset` or `Duration`. If not grouped with other temporal tags, it moves a point event by the delay amount. Commonly used to express response time relative to the stimulus time marker. |
+| `Onset` | Start of an event process. | Used with a `Def` tag anchor. The event process starts at the current event marker unless `Delay` is included. The corresponding end is marked using `Onset` or `Offset` with same anchor. |
+| `Offset` | End of an event process. | Used with a `Def` tag anchor. Marks the end of the process started by an `Onset` with the same anchor. |
+| `Inset` | An intermediate point of an event process. | Used with a `Def` tag anchor. Marks a point of the process started by an `Onset` with the same anchor. |
+| `Duration` | Duration of an event process. | Doesn't use a definition anchor. The event process starts at the current event marker unless `Delay` is included. If `Delay` is included, start = current marker + delay. The offset = start + duration. |
+| `Delay` | Delayed time of a time marker. | Doesn't need a definition anchor of its own. May be used with `Onset`, `Inset`, `Offset` or `Duration`. If not grouped with other temporal tags, it moves a point event by the delay amount. Commonly used to express response time relative to the stimulus time marker. |
 
 The rules for these tags are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
 
 ### 5.3.1. Using `Onset` and `Offset`
 
-The most direct HED method of specifying event processes combines `Onset` and `Offset` tags with defined names. Using this method, an event process is marked by an event marker at its start and another at its end. An event process that is still ongoing at the end of the event table has no end marker.
+The most direct HED method of specifying event processes combines `Onset` and `Offset` tags with defined names. Using this method, each event process is marked by a time marker at its start and another at its end. An event process that is still ongoing at the end of the event table has no end marker.
 
-The start of an event process is tagged by a `(Def/xxx, Onset)` or `(Def/xxx/yyy, Onset)` where `xxx` is the definition name and `yyy` is the value substituted for the placeholder. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchor to determine where each event process begins and ends. If the definition has a placeholder, different substitutions of the placeholder anchor distinct event processes.
+The starting time marker of an event process is tagged by a `(Def/xxx, Onset)` or `(Def/xxx/yyy, Onset)` where *xxx* is the definition name and *yyy* is the value substituted for the placeholder. The value is required when the definition has a placeholder and is not allowed otherwise. The `Def/xxx` is said to **anchor** the `Onset` (and similarly for `Offset`). By anchor, we mean that tools use the anchors to determine where each event process begins and ends. If the definition has a placeholder, different substitutions of the placeholder anchor distinct event processes.
 
 The `Onset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to this instance of the event process.
 
-The end of the event process is marked either by an `Offset` group or by another `Onset` group with the same anchor, including the same placeholder value. A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups, but this should only be used by tools needing the actual definition content during processing.
-
-The following summarizes `Onset` and `Offset` usage, where *(tag-group)* is the optional internal tag group.
+The end of the event process is marked either by an `Offset` group or by another `Onset` group with the same anchor, including the same placeholder value. Such an `Onset` also starts a new event process. A `Delay` tag can be included in an `Onset` or `Offset` group to move the start or end of the event process to a later time, as discussed in [5.3.4. Using `Delay`](#534-using-delay).
 
 ```{admonition} Syntax summary for <code>Onset</code> and <code>Offset</code>.
 ---
@@ -134,13 +138,15 @@ class: tip
  ~ *(Def/xxx, Offset)*
  ~ *(Def/xxx/yyy, Offset)*
 
-**Note:**
-In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
+**Notes:**
+- The *(tag-group)* is the optional internal tag group.
+- In a sidecar template, *yyy* may be `#`, which is replaced by the column value when a row is assembled.
+- A `Def-expand` tag group can also anchor the `Onset` and `Offset` groups, but this should only be used by tools needing the actual definition content during processing.
 ```
 
-A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#51-creating-definitions) just defines the playing of a movie clip on the screen. It does not become an event process until it is used to anchor an `Onset` group. The optional *(tag-group)* might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips. However, because the clips have the same anchor, they cannot overlap.
+A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#51-creating-definitions) just defines the playing of a movie clip on the screen. It does not become an event process until it is used to anchor an `Onset` group. The optional tag group might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips. However, because the clips have the same anchor, they cannot overlap.
 
-```{admonition} **Example:** The playing of a Star Wars clip using *PlayMovie* with an internal tag-group.
+```{admonition} **Example:** The playing of a Star Wars clip using *PlayMovie* with an internal tag group.
 
 > [event 1]\
 > *(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))*
@@ -151,16 +157,16 @@ A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#
 > *(Def/PlayMovie, Offset)*
 ```
 
-In the previous example, the `Def/PlayMovie` "anchors" the temporal scope, and an `Offset` or another `Onset` with the anchor `Def/PlayMovie` indicates that the previous movie has ended. The `ID` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
+Here the `Def/PlayMovie` "anchors" the temporal scope, and an `Offset` or another `Onset` with the anchor `Def/PlayMovie` indicates that the previous movie has ended. The `ID` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
 
-If movies can play at the same time, each movie needs its own anchor. The following example defines the *PlayConcurrentMovie* term, which has a placeholder for the ID of the movie.
+If movies can play at the same time, each movie needs its own anchor. The following example defines the *PlayConcurrentMovie* term, which has a placeholder for the ID of the movie, thereby defining a separate type of event process for each movie.
 
 ```{admonition} **Example:** *PlayConcurrentMovie* defines the playing of a movie that may overlap with other movies.
 
 > *(Definition/PlayConcurrentMovie/#, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/#), Computer-screen))*
 ```
 
-The value substituted for the `#` is the ID of the movie and is part of the anchor, so `Def/PlayConcurrentMovie/StarWars_3284` and `Def/PlayConcurrentMovie/ForrestGump_5291` anchor different event processes. An internal tag group is not needed to identify the movie. The `Sensory-event` tag is in the definition rather than beside the `Onset` or `Offset` group, so that one movie can end at the same time as another starts without repeating the tag.
+The value substituted for the `#` is the ID of the movie and is part of the anchor, so `Def/PlayConcurrentMovie/StarWars_3284` and `Def/PlayConcurrentMovie/ForrestGump_5291` anchor different event process types. An internal tag group is not needed to identify the movie. The `Sensory-event` tag is in the definition rather than beside the `Onset` or `Offset` group, so that one movie can end at the same time as another starts without repeating the tag.
 
 ```{admonition} **Example:** The overlapping playing of Star Wars and Forrest Gump using *PlayConcurrentMovie*.
 
@@ -189,8 +195,6 @@ The `Inset` tag group marks an intermediate point of an ongoing event process st
 
 The `Inset` tag group may contain an additional internal tag group in addition to the anchor `Def` tag. This internal tag group usually contains annotations specific to that point of the event process.
 
-The following summarizes `Inset` usage, where *(tag-group)* is the optional internal tag group.
-
 ```{admonition} Syntax summary for <code>Inset</code>.
 ---
 class: tip
@@ -198,6 +202,8 @@ class: tip
 **Forms:**
  ~ *(Def/xxx, Inset, (tag-group))*
  ~ *(Def/xxx/yyy, Inset, (tag-group))*
+
+**Note:** The *(tag-group)* is the optional internal tag group.
 ```
 
 In the following example, an `Inset` marks the point at which the second scene of a movie clip starts. The `Inset` does not end the event process: the movie is playing until the `Offset`.
@@ -222,8 +228,6 @@ In the following example, an `Inset` marks the point at which the second scene o
 
 The `Duration` tag is an alternative method for specifying an event process. The event process starts at the time of the event marker in whose annotation the `Duration` tag appears, or later if the group also contains `Delay`. The end of the temporal scope is implicit and may not coincide with an actual event appearing in the recording. Instead, tools calculate when the scope ends (i.e., the event offset) by adding the value of the duration to the start time of the event process.
 
-The following summarizes the syntax for `Duration`, where *xxx* is the duration, *yyy* is the delay, and *(tag-group)* describes the event process.
-
 ```{admonition} Syntax summary for <code>Duration</code>.
 ---
 class: tip
@@ -231,6 +235,8 @@ class: tip
 **Forms:**
  ~ *(Duration/xxx, (tag-group))*
  ~ *(Duration/xxx, Delay/yyy, (tag-group))*
+
+**Note:** Here *xxx* is the duration, *yyy* is the delay, and *(tag-group)* describes the event process.
 ```
 
 `Duration` tags do not use a definition anchor. The rules for `Duration` groups are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags).
@@ -244,9 +250,7 @@ Several event processes defined by `Duration` tag groups may appear in the annot
 > *(Duration/2 s, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/StarWars)))*
 ```
 
-The `Duration` tag has the same effect on event context as the `Onset`/`Offset` mechanism explained in [5.5.1. Event context](./05_Advanced_annotation.md#551-event-context).
-
-The units that a `Duration` value may use in a timeline table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
+The units that a `Duration` value may use in an event table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
 
 The `Duration` tag is convenient because its use does not require a definition. However, the end of an event process defined with `Duration` is not marked by an explicit event in the data recording. This has distinct disadvantages for analysis if the offset is expected to elicit a neural response, which is the case for many events involving visual or auditory presentations.
 
@@ -255,8 +259,6 @@ The `Duration` tag is convenient because its use does not require a definition. 
 The `Delay` tag indicates that the event or marker described by its tag group occurs at a later time than the current event marker. `Delay` itself does not need a definition anchor, but an `Onset`, `Offset`, or `Inset` in the same group does.
 
 If the tag group containing the `Delay` also contains a `Duration` tag, then the tag group represents an event process. If it contains an `Onset`, `Offset`, or `Inset` tag, the delay moves that marker. Otherwise, it represents a point event.
-
-The following summarizes the syntax for `Delay`, where *xxx* is the delay, *yyy* is the duration, *Def/zzz* is the anchor, and *(tag-group)* describes the delayed event. The *(tag-group)* is optional in the `Onset` and `Inset` forms.
 
 ```{admonition} Syntax summary for <code>Delay</code>.
 ---
@@ -268,6 +270,10 @@ class: tip
  ~ *(Delay/xxx, Def/zzz, Onset, (tag-group))*
  ~ *(Delay/xxx, Def/zzz, Offset)*
  ~ *(Delay/xxx, Def/zzz, Inset, (tag-group))*
+
+**Notes:**
+- Here *xxx* is the delay, *yyy* is the duration, `Def/zzz` is the anchor, and *(tag-group)* describes the delayed event.
+- The *(tag-group)* is optional in the `Onset` and `Inset` forms.
 ```
 
 `Delay` is only meaningful on a timeline; the tables in which it may appear and the units its value may use are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
@@ -282,9 +288,9 @@ In the following example, a trial consists of the presentation of a cross in the
 > *(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))*
 ```
 
-Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. In a BIDS dataset, such response delays are recorded in a column of the `events.tsv` file. The annotation of that column in the JSON sidecar contains a `#`, which tools replace with the column value when they assemble the annotation of a row.
+Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. In a BIDS dataset, such response delays are recorded in a column of the event table. The annotation of that column in the JSON sidecar contains a `#`, which tools replace with the column value when they assemble the annotation of a row.
 
-The following sidecar annotates the example for an events file that has an `event_type` column and a `response_time` column.
+The following sidecar annotates the example for an event table that has an `event_type` column and a `response_time` column.
 
 ````{admonition} **Example:** Sidecar for a participant response given as a delay.
 
@@ -310,7 +316,7 @@ An event stream is a sequence of events in a data recording. The most obvious ev
 
 Event streams can be identified and tagged using the `Event-stream` tag, allowing annotators to more easily identify subsets of events and interrelationships of events within those event sequences.
 
-An event having the tag `Event-stream/xxx` indicates that the event is part of event stream `xxx`.
+An event having the tag `Event-stream/xxx` indicates that the event is part of event stream *xxx*.
 
 ```{admonition} **Example:** Tag a face event as part of the *Face-stream* event stream.
 
@@ -413,9 +419,9 @@ Using more specific tags as in the second version allows downstream tools to tre
 
 ## 5.6. A complete example
 
-The example of [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example) models the display of each shape as a point event. In this section, each shape is displayed for one second, and its display is annotated as an event process. The following excerpt from the `events.tsv` file shows the same two trials, with a row for the appearance of each shape and a row for its disappearance.
+The example of [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example) models the display of each shape as a point event. In this section, each shape is displayed for one second, and its display is annotated as an event process. The following excerpt from the event table shows the same two trials, with a row for the appearance of each shape and a row for its disappearance.
 
-```{admonition} **Example:** Excerpt from the events file with the start and end of each display.
+```{admonition} **Example:** Excerpt from the event table with the start and end of each display.
 
 | onset | duration | event_type |
 | -- | -- | -- |
@@ -458,7 +464,7 @@ The following sidecar annotates the events in the table. The `"Description"` and
 ```
 ````
 
-The `definitions` entry holds the definitions. Its name is arbitrary, but it is not the name of a column in the events file (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
+The `definitions` entry holds the definitions. Its name is arbitrary, but it is not the name of a column in the event table (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
 
 The markers at 4.00 and 5.00 have the same anchor, `Def/GreenTriangle`, so a tool can determine that the green triangle is displayed from 4.00 to 5.00. This gives information that the point-event annotation does not:
 
