@@ -4,7 +4,7 @@ The HED infrastructure includes libraries written in Python, Matlab, and JavaScr
 
 In addition, a TypeScript version of the validator is under development. This validator will replace the JavaScript version used in the BIDS validator and other tools when it is released.
 
-In general, tools SHOULD either explicitly call HED validation to assure that the input tag strings are valid or SHOULD make explicit that they assume the HED has already been validated. Most tools will use the latter approach.
+In general, tools SHOULD either explicitly call HED validation to assure that the input tag strings are valid or SHOULD make explicit that they assume the HED has already been validated.
 
 See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for more detailed specifications of HED formats.
 
@@ -12,90 +12,47 @@ See [4. Basic event annotation](./04_Basic_annotation.md) and [5. Advanced annot
 
 ## 6.1. Basic tag handling
 
-HED-compliant tools SHOULD be able to handle a HED string in its equivalent forms and using various valid syntax as described in this section.
+Tools may assume that a validated HED string satisfies the rules of [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules): its tags are in the schema and well formed, its values and units are valid, and it has no empty tags, empty groups, mismatched parentheses, or repeated expressions.
 
-### 6.1.1. Tag forms
-
-```{warning}
-HED-compliant tools SHOULD be able to handle tags in **long-form**,
-**short-form** or any valid **intermediate-form**.
-
+```{admonition} Requirements for HED-compliant tools.
+---
+class: tip
+---
+1. Tools MUST be able to handle tags in **long form**, **short form**, or any valid **intermediate form**.
+2. Tools SHOULD be able to handle arbitrary correctly **nested parentheses** and correctly distinguish differences in grouping. Grouping with parentheses in HED indicates that the tags are associated. Where possible, parentheses SHOULD be preserved.
+3. Tools SHOULD NOT rely on the order that HED tags appear within a string or group during processing.
 ```
 
-Tools may assume that validated HED tags do not have leading, trailing, or consecutive forward slashes in their names.
-
-In addition to being properly formed, validated HED strings will correspond to terms in the schemas under which they were validated.
-
-Tools treat case as stated in [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity).
-
-Tools may assume that the individual tags within validated HED strings have values of the proper form and that the units, if provided, are consistent with any unit classes.
-
-**Note**: Units are optional; what a value without units means is stated in [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values).
-
-See [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms) for more information on tag forms.
-
-### 6.1.2. Parentheses and commas
-
-Tools may assume that validated HED strings have no duplicates, empty tags, empty groups (parentheses enclosing only whitespace), or mismatched parentheses.
-
-Grouping with parentheses in HED indicates that the tags are associated. Where possible, parentheses SHOULD be preserved.
-
-```{warning}
-HED-compliant tools SHOULD be able to handle arbitrary correctly **nested parentheses**
-and correctly distinguish differences in grouping.
-
-```
-
-(tag-ordering-anchor)=
-
-### 6.1.3. Tag ordering
-
-Any ordering of HED tags and HED tag groups at the same level within a HED tag group is equivalent.
-
-Any ordering of top-level HED tags and HED tag groups in a HED string is equivalent.
-
-```{warning}
-HED-compliant tools SHOULD NOT rely on the order that HED tags appear within a string or group during processing.
-```
-
-### 6.1.4. Definitions
-
-```{warning}
-HED-compliant tools SHOULD be able to expand, shrink, or remove definitions.
-```
-
-Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
+The rules behind these requirements are stated in [3.2.2. Tag forms](./03_HED_formats.md#322-tag-forms), [3.2.3. Tag case-sensitivity](./03_HED_formats.md#323-tag-case-sensitivity), [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values), and [3.2.7. Strings and groups](./03_HED_formats.md#327-strings-and-groups).
 
 ## 6.2. Table-level handling
 
-Dataset formats such as [BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) allow users to provide HED tags in multiple places. For example, BIDS event tables often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
+Dataset formats such as BIDS allow users to provide HED tags in multiple places. For example, BIDS event tables often use local codes to identify event markers and then provide dictionaries called JSON sidecars to map local codes to annotations.
 
-The introduction of definitions and temporal scope has added additional complexity to validation and processing. Instead of being able to validate the HED string for each event individually, HED validators MUST also check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
+Definitions and temporal scope make validation and processing more complex. It is not enough to validate the annotation of each row by itself: HED validators MUST also check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
 
 Tools SHOULD make explicit whether they support temporal scope.
 
-Tools SHOULD make explicit whether they support insertion of actual events for `Delay` tag expansions and for the offsets of `Duration` tags. This information will allow analysts to call HED tools that support these operations to appropriately modify event tables as a preamble to processing if the tool does not support these tags.
+Tools SHOULD make explicit whether they insert rows in an event table at the times given by `Delay` tags and at the ends of the event processes given by `Duration` tags. If a tool does not, analysts can first use another HED tool to add these rows.
 
 ## 6.3. HED support of BIDS
 
-[BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) is a widely-adopted specification and supporting tools for organizing and describing brain imaging and behavioral data.
+[BIDS](https://bids.neuroimaging.io/) (Brain Imaging Data Structure) is a widely adopted standard, with supporting tools, for organizing and describing brain imaging and behavioral data.
 
 ### 6.3.1. BIDS tabular files
 
-A BIDS tabular file is a tab-separated value file with extension `.tsv`. The file contains a single table with a one-line header containing the column names. The remaining lines in the file represent rows in the table. HED's rules for such a file are stated in [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures). HED has been incorporated into the BIDS standard as the mechanism for annotating BIDS tabular files. A BIDS tabular file can be optionally accompanied by one or more similarly named `.json` files (i.e., sidecars) containing metadata for the file.
+A BIDS tabular file is a tab-separated value file with extension `.tsv`. HED's rules for such a file are stated in [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures). HED has been incorporated into the BIDS standard as the mechanism for annotating BIDS tabular files. A BIDS tabular file can be optionally accompanied by one or more similarly named `.json` files (i.e., sidecars) containing metadata for the file.
 
-The most common types of BIDS tabular files are shown in the following table.
+The BIDS specification determines which tabular files can have a `HED` column. They are the files whose rules in the [tabular data section of the BIDS schema](https://github.com/bids-standard/bids-specification/tree/master/src/schema/rules/tabular_data) list a `HED` column. The current ones (BIDS `1.11.2`) are shown in the following table.
 
-(tabular-types-anchor)=
-
-| Ends with | Time? | A row represents |
+| File | Table type | A row represents |
 | -- | -- | -- |
-| `events.tsv` | Yes | Markers on the timeline of another file. |
-| `participants.tsv` | No | Metadata about one dataset subject. |
-| `scans.tsv` | No | Metadata about one dataset recording. |
-| `beh.tsv` | No | A measurement not associated with an `onset`. |
-| `samples.tsv` | No | Properties of a particular sample (e.g., tissue). |
-| `phenotype/xxx.tsv` | No | A measurement from a particular participant. |
+| `events.tsv` | Event table | An event marker on the timeline of a data recording. |
+| `participants.tsv` | Descriptor table | Metadata about one participant. |
+| `sessions.tsv` | Descriptor table | Metadata about one session. |
+| `scans.tsv` | Descriptor table | Metadata about one recording file. |
+| `beh.tsv` | Descriptor table | A measurement not associated with an `onset`. |
+| `phenotype/xxx.tsv` | Descriptor table | A measurement from a particular participant. |
 
 HED treats the `onset` column of an event table, such as the table in an `events.tsv` file, as expressing markers on a timeline. An event table receives additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` groups are properly matched.
 
@@ -103,36 +60,36 @@ The tags allowed only in an event table are given by the Event table only column
 
 The following shows an excerpt from a BIDS event table:
 
-````{admonition} **Example:** Excerpt from a BIDS event table.
+```{admonition} **Example:** Excerpt from a BIDS event table.
+
+| onset | duration | trial_type | response_time | HED |
+| -- | -- | -- | -- | -- |
+| 1.2 | 0.6 | go | 1.435 | (Sensory-event, Incidental, Auditory-presentation, Beep) |
+| 5.6 | 0.6 | stop | 1.739 | n/a |
 
 ```
-onset  duration  trial_type  response_time  HED
-1.2    0.6       go          1.435          Label/Starting-point, Quiet
-5.6    0.6       stop        1.739          n/a
-```
-````
 
 The first two columns in a BIDS `events.tsv` file are required to be `onset` and `duration`, respectively. The `onset` is the time in seconds of an event marker relative to the start of its corresponding data recording, while the `duration` represents the duration in seconds of some aspect of the event. The `duration` column has no HED meaning of its own: it is not a `Duration` tag and does not end an event process. It contributes to a row's annotation only through a sidecar entry that annotates it, for example `"duration": {"HED": "(Duration/# s, (Sensory-event))"}`. The remaining columns in this file are optional.
 
-BIDS reserves an optional column named `HED` to contain HED strings relevant for the instance represented by that row. In the above example, the first row `HED` column contains `Label/Starting-point, Quiet`, meaning that the event that starts at time 1.2 has these particular annotations in addition to annotations contributed by any relevant sidecars. The `HED` column in the second row contains `n/a`, indicating that entry should be ignored. In this case only annotations from applicable sidecars are applied.
+BIDS reserves an optional column named `HED` for HED strings that apply only to the row in which they appear. In the above example, a phone beeped during the first trial. The `HED` column of the first row annotates the beep as a separate event, in addition to any annotations that a sidecar gives for the other columns of the row. The `HED` column of the second row contains `n/a`, so only the annotations from a sidecar apply to that row.
 
 HED annotations can also be associated with entries in other columns of the file through an associated JSON sidecar as described in [6.3.3. BIDS sidecars](#633-bids-sidecars).
 
 ### 6.3.2. BIDS timeseries
 
-BIDS also includes tabular files that hold continuous timeseries data. For example, the motion capture `_motion.tsv` files give samples from the channels of a motion capture apparatus, while the compressed files `_physio.tsv.gz` and `_stim.tsv.gz` hold continuous physiological recordings, such as cardiac and respiratory signals, and continuously recorded stimulus signals. These tabular files do not have column headers, but rather use other files to define the column names. **BIDS currently does not support HED in these types of files.**
+BIDS also includes tabular files that hold continuous timeseries data. For example, the motion capture `_motion.tsv` files give samples from the channels of a motion capture apparatus, while the compressed files `_physio.tsv.gz` and `_stim.tsv.gz` hold continuous physiological recordings, such as cardiac and respiratory signals, and continuously recorded stimulus signals. These tabular files do not have column headers, but rather use other files to define the column names. The BIDS specification does not currently list a `HED` column for these files (see [6.3.1. BIDS tabular files](#631-bids-tabular-files)).
 
 ### 6.3.3. BIDS sidecars
 
-BIDS also recommends data dictionaries in the form of JSON sidecars to document the meaning of the data in an event table. HEDTools supports BIDS dataset format, where event metadata is contained in compatibly-named sidecars. See the [example sidecar](./03_HED_formats.md#3294-a-sidecar-example) in Chapter 3 for an explanation of the different sidecar entries.
+BIDS also recommends data dictionaries in the form of JSON sidecars to document the meaning of the data in an event table. HED tools support the BIDS dataset format, where event metadata is contained in compatibly named sidecars. See the [example sidecar](./03_HED_formats.md#3294-a-sidecar-example) in Chapter 3 for an explanation of the different sidecar entries.
 
 ### 6.3.4. Annotation assembly
 
-HED tools assemble the annotation for each row of a table from its `HED` column and from the sidecar entries for its other columns. The procedure and a worked example (an events excerpt, its sidecar, and the assembled annotation) are in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing).
+HED tools assemble the annotation for each row of a table from its `HED` column and from the sidecar entries for its other columns. The procedure and a worked example (an excerpt from an event table, its sidecar, and the assembled annotation) are in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing).
 
 ### 6.3.5. HED version in BIDS
 
-The HED version is included as the value of the `"HEDVersion"` key in the `dataset_description.json` metadata file located at the top level in a BIDS dataset. HEDTools retrieve the appropriate HED schema directly from GitHub or from locally cached versions when needed.
+The HED version is included as the value of the `"HEDVersion"` key in the `dataset_description.json` metadata file located at the top level in a BIDS dataset. HED tools retrieve the appropriate HED schema directly from GitHub or from locally cached versions when needed.
 
 The following example `dataset_description.json` specifies that HED version `8.5.0` is used for a dataset called "A wonderful experiment".
 
@@ -141,7 +98,7 @@ The following example `dataset_description.json` specifies that HED version `8.5
 ```json
 {
    "Name": "A wonderful experiment",
-   "BIDSVersion": "1.10.0",
+   "BIDSVersion": "1.11.2",
    "HEDVersion": "8.5.0"
 }
 ```
@@ -151,10 +108,9 @@ It is possible to include library schemas in the HED version specification of th
 
 ````{admonition} **Example:** BIDS dataset description using HED version 8.5.0 and score library 2.2.0.
 ```json
-
 {
   "Name": "A great experiment",
-  "BIDSVersion": "1.10.0",
+  "BIDSVersion": "1.11.2",
   "HEDVersion": ["8.5.0", "sc:score_2.2.0"]
 }
 ```
@@ -162,36 +118,30 @@ It is possible to include library schemas in the HED version specification of th
 
 The version specification indicates that tags from the `score` library are prefixed with `sc:` in dataset HED annotations, placing them in the `sc` namespace.
 
-As stated in [3.1.1. Version specification](./03_HED_formats.md#311-version-specification), a namespace prefix (such as `sc:` for the `score` library in the previous example) is written on the tags of every schema that the version specification lists with a prefix. Schemas listed without a prefix form one namespace group, and their tags are written without a prefix. A standard schema may also be given a prefix, as the following example illustrates.
+A standard schema may also be given a prefix, as the following example illustrates.
 
 ````{admonition} **Example:** Prefixed standard schema in BIDS dataset description version specification.
 
 ```json
-
 {
   "Name": "A great experiment",
-  "BIDSVersion": "1.10.0",
+  "BIDSVersion": "1.11.2",
   "HEDVersion": ["st:8.5.0", "sc:score_2.2.0"]
 }
 ```
 ````
 
-For this specification tags from the standard schema are prefixed by `st:` and tags from the `score` library by `sc:`; no schema is listed without a prefix, so every tag carries one. The namespace names (`sc` in the previous example and `st` in this one) are short strings of ASCII letters (see [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces)) chosen by the annotator and are specific to each dataset based on its version specification; the prefix is the name followed by a colon.
+Every schema in this version specification has a prefix, so every tag carries one: `st:` for the standard schema and `sc:` for the `score` library. The rules are stated in [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces).
 
-```{warning}
-HED-compliant tools MUST be able to handle multiple schemas and prefixed
-tags.
-```
+HED-compliant tools MUST be able to handle multiple schemas and prefixed tags.
 
 ### 6.3.6. HED in the BIDS validator
 
-HED provides a JavaScript validator in the [hed-javascript](https://github.com/hed-standard/hed-javascript) repository, which is available as an installable package via [npm](https://www.npmjs.com/). The [BIDS validator](https://github.com/bids-standard/bids-validator) incorporates calls to this package to validate HED tags in BIDS datasets.
+HED provides a JavaScript validator in the [hed-javascript](https://github.com/hed-standard/hed-javascript) repository, which is available as the [hed-validator](https://www.npmjs.com/package/hed-validator) package on npm. The [BIDS validator](https://github.com/bids-standard/bids-validator) incorporates calls to this package to validate HED tags in BIDS datasets.
 
 ### 6.3.7. HED Python tools
 
 The [hedtools](https://pypi.org/project/hedtools/) package includes input functions that use [Pandas](https://pandas.pydata.org/) data frames to construct internal representations of HED-annotated tables.
-
-HED schema developers generally do initial development of the schema using `.mediawiki` format. The tools to convert a schema among the MediaWiki, XML, JSON, and TSV formats are in the `hed.schema` module of the [hed-python](https://github.com/hed-standard/hed-python) GitHub repository. A schema in any of these formats is loaded into a `HedSchema` object, which can be saved in any of them.
 
 ## 6.4. HED support of NWB
 
