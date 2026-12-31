@@ -239,7 +239,7 @@ def render_block(data):
                 yes_no(row["allowSpliceInGroup"]),
             )
         )
-    header = ("Tag", "Value", "Anchor", "Other tags", "Min groups", "Max groups", "Timeline only", "{ } allowed")
+    header = ("Tag", "Value", "Anchor", "Other tags", "Min groups", "Max groups", "Event table only", "{ } allowed")
     parts = []
     common = []
     if all(r["noExtension"] for r in tags.values()):

@@ -16,7 +16,7 @@ The [definition](#definition-) that an `Onset`, `Offset`, or `Inset` group refer
 
 ### Assembled annotation
 
-The [HED string](#hed-string) for one row of a [table](#table), formed by combining the row's entry in the `HED` column with the [sidecar](#sidecar) annotations of the row's other columns. In a timeline table, the assembled annotations of the rows that have the same time are joined into one assembled annotation for the [event marker](#event-marker) at that time.
+The [HED string](#hed-string) for one row of a [table](#table), formed by combining the row's entry in the `HED` column with the [sidecar](#sidecar) annotations of the row's other columns. In an [event table](#event-table), the assembled annotations of the rows that have the same time are joined into one assembled annotation for the [event marker](#event-marker) at that time.
 
 ### Condition-variable [\*]
 
@@ -33,6 +33,10 @@ A set of neuroimaging and behavioral data acquired for a purpose of a particular
 ### Definition [\*]
 
 A name given to a group of tags, so that an annotation can refer to the whole group with a `Def` tag. A definition is written as a [tag group](#tag-group) that contains a `Definition` tag.
+
+### Descriptor table
+
+A [table](#table) that has no `onset` column or equivalent. Each row describes the properties of an entity, such as a participant or a sample, rather than something that happens at a particular time. An example is the table in a BIDS `participants.tsv` file.
 
 ### Event [\*]
 
@@ -53,6 +57,10 @@ Something that happens over an interval of time rather than at an instant, such 
 ### Event-stream [\*]
 
 A named sequence of events such as all the events that are face stimuli or all of the events that are participant responses.
+
+### Event table
+
+A [table](#table) that has an `onset` column or its equivalent, such as the NWB `timestamp` column. Each row describes what happens at the time given in that column, and the rows that have the same time represent one [event marker](#event-marker). An example is the table in a BIDS `events.tsv` file.
 
 ### Experiment-participant [\*]
 
@@ -168,7 +176,7 @@ One of the three parts of a HED schema that describe the schema itself and hold 
 
 ### Table
 
-An arrangement of rows and columns that carries data. A table may be stored as a tabular (`.tsv`) file, as a spreadsheet, or in a data structure or container such as an NWB table. In the HED ecosystem, a table has a header and may carry HED annotations in a `HED` column, in an associated sidecar, or in both. A table that has an `onset` column or its equivalent, such as the NWB `timestamp` column, is a *timeline table*, such as the contents of a BIDS `events.tsv` file; any other table is a *descriptor table*, such as the contents of a BIDS `participants.tsv` file.
+An arrangement of rows and columns that carries data. A table may be stored as a tabular (`.tsv`) file, as a spreadsheet, or in a data structure or container such as an NWB table. In the HED ecosystem, a table has a header and may carry HED annotations in a `HED` column, in an associated sidecar, or in both. A table is either an [event table](#event-table) or a [descriptor table](#descriptor-table).
 
 ### Tag extension
 
