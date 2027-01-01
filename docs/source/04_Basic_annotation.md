@@ -14,7 +14,7 @@ The following example illustrates a very basic annotation of a stimulus event, i
 
 ```{admonition} **Example:** A simple visual stimulus annotation.
 
-> *Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)*
+> `Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)`
 ```
 
 Whether a particular sensory event is an experiment stimulus depends on the particular task; hence `Experimental-stimulus` is a `Task-property`, not a type of event. Sensory events that are extraneous to the task can also occur. Because every sensory event impacts the participant, it is important to distinguish those that are related to the intent of the task. A sensory event that is unrelated to the task, such as a phone beeping in the room, is annotated with `Incidental` instead of `Experimental-stimulus`.
@@ -29,8 +29,8 @@ In deciding what additional information should be included, the annotator should
 
 ```{admonition} **Example:** A visual stimulus annotation with task information.
 
-> *Sensory-event, Experimental-stimulus, Visual-presentation,*\
-> *(Green, Triangle), Target, Oddball*
+> `Sensory-event, Experimental-stimulus, Visual-presentation,`\
+> `(Green, Triangle), Target, Oddball`
 ```
 
 The `Target` and `Oddball` tags are examples of `Task-property` tags. `Target` indicates that the participant is looking for what is being presented, and `Oddball` indicates that it appears infrequently.
@@ -41,7 +41,7 @@ Many tasks are of the form: observe something (a sensory event) then do somethin
 
 ```{admonition} **Example:** Participant button press annotation.
 
-> *Agent-action, Participant-response, (Press, Mouse-button)*
+> `Agent-action, Participant-response, (Press, Mouse-button)`
 ```
 
 The `Agent-action` tag is the primary event type indicator, and the remaining tags describe the nature of the action and the role in the task, if any. The `Participant-response` tag indicates that this event represents a task-related response to a stimulus.
@@ -52,21 +52,21 @@ The `Press` tag is from the `Action` subtree and is grouped with `Mouse-button` 
 ---
 class: tip
 ---
-When a tag from the `Action` subtree appears in an annotation, it SHOULD appear in sentence structure either as:
+When a tag from the *Action* subtree appears in an annotation, it SHOULD appear in sentence structure either as:
 
-1. **(subject, (verb, direct-object))** as in:
+1. *(subject, (verb, direct-object))* as in:
 
-> *(Experiment-participant, (Press, Mouse-button))*
+> `(Experiment-participant, (Press, Mouse-button))`
 
 or
 
-2. **(verb, direct-object)** as in:
+2. *(verb, direct-object)* as in:
 
-> *(Press, Mouse-button)*
+> `(Press, Mouse-button)`
 
 If the action has no direct object, the verb is in parentheses by itself, as in:
 
-> *(Experiment-participant, (Rest))*
+> `(Experiment-participant, (Rest))`
 
 ```
 
@@ -76,8 +76,8 @@ The following example illustrates a response event annotation from an experiment
 
 ```{admonition} **Example:** Agent response in an experiment with two participants.
 
-> *Agent-action, Participant-response,*\
-> *((Experiment-participant, ID/Participant-1), (Press, (Left, Mouse-button)))*
+> `Agent-action, Participant-response,`\
+> `((Experiment-participant, ID/Participant-1), (Press, (Left, Mouse-button)))`
 ```
 
 The group `(Left, Mouse-button)` identifies the left mouse button. The group `(Experiment-participant, ID/Participant-1)` indicates that Participant-1 performed the action.
@@ -88,7 +88,7 @@ Experiments may have experiment control events written into the event record, of
 
 ```{admonition} **Example:** The control software writes a timeout marker.
 
-> *Experiment-control, Time-out*
+> `Experiment-control, Time-out`
 ```
 
 The marker indicates that the participant did not press a button within the time allowed. It is an `Experiment-control` event because the participant is not shown or told that the time has run out, and such a presentation would be a `Sensory-event`.
@@ -101,7 +101,7 @@ Another type of tagging annotates computed data features and expert annotations 
 
 ```{admonition} **Example:** Annotation of an inserted computed feature.
 
-> *Data-feature, (Computed-feature, ID/Blinker_BlinkMax)*
+> `Data-feature, (Computed-feature, ID/Blinker_BlinkMax)`
 ```
 
 As shown by this example, the `Computed-feature` tag is grouped with an ID of the form `toolName_featureName`, in this case the Blinker tool for detecting eyeblinks in EEG. If a value was computed at this point, an additional tag from the `Data-value` subtree, such as `Data-maximum/#`, would be included in the annotation to give the value.
@@ -112,7 +112,7 @@ The following example illustrates how an annotation from a human expert can be r
 
 ```{admonition} **Example:** Annotator AJM identifies a K-complex in a sleep record.
 
-> *Data-feature, (Observation, ID/AnnotatorAJM_K-complex)*
+> `Data-feature, (Observation, ID/AnnotatorAJM_K-complex)`
 ```
 
 ## 4.6. Multiple events
@@ -121,16 +121,16 @@ Sometimes more than one thing happens at the same time. For example, an image mi
 
 ```{admonition} **Example:** A green triangle and a beep annotated as a single event.
 
-> *Sensory-event, Experimental-stimulus,*\
-> *(Visual-presentation, (Green, Triangle)), (Auditory-presentation, Beep)*
+> `Sensory-event, Experimental-stimulus,`\
+> `(Visual-presentation, (Green, Triangle)), (Auditory-presentation, Beep)`
 ```
 
 However, annotating the image and the beep as separate events is usually preferred. Each event has its own `Event` tag, and all of the tags for that event are enclosed in parentheses.
 
 ```{admonition} **Example:** A green triangle and a beep annotated as separate events.
 
-> *(Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)),*\
-> *(Sensory-event, Experimental-stimulus, Auditory-presentation, Beep)*
+> `(Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle)),`\
+> `(Sensory-event, Experimental-stimulus, Auditory-presentation, Beep)`
 ```
 
 With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
@@ -197,8 +197,8 @@ The `green_triangle` and `blink` annotations are the ones given in the previous 
 
 To find the annotation of an event marker, a tool looks up the value of `event_type` in the sidecar. The marker at 4.00 has the value `green_triangle`, so its annotation is:
 
-> *Sensory-event, Experimental-stimulus, Visual-presentation,*\
-> *(Green, Triangle), Target, Oddball*
+> `Sensory-event, Experimental-stimulus, Visual-presentation,`\
+> `(Green, Triangle), Target, Oddball`
 
 ## 4.8. What else?
 

@@ -25,18 +25,18 @@ class: tip
 - When a definition has a *#* placeholder, its content MUST have exactly one tag with a *#* placeholder, such as *Temporal-rate/#*.
 ```
 
-The following example defines the *PlayMovie* term.
+The following example defines the `PlayMovie` term.
 
-```{admonition} **Example:** *PlayMovie* defines the playing of a movie on a computer screen.
+```{admonition} **Example:** <code>PlayMovie</code> defines the playing of a movie on a computer screen.
 
-> *(Definition/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))*
+> `(Definition/PlayMovie, (Sensory-event, Experimental-stimulus, Visual-presentation, Movie, Computer-screen))`
 ```
 
 The next example gives a definition that uses a placeholder representing a presentation rate to annotate events in which a presentation rate is varied at random. Usually the specific value substituted for the `#` will come from one of the columns in an event table.
 
 ```{admonition} **Example:** Use definition with placeholder to annotate a variable presentation rate.
 
-> *(Definition/PresentationRate/#, (Visual-presentation, Experimental-stimulus, Temporal-rate/#))*
+> `(Definition/PresentationRate/#, (Visual-presentation, Experimental-stimulus, Temporal-rate/#))`
 ```
 
 The rules for where definitions may appear and how they are used in annotations are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
@@ -69,7 +69,7 @@ The following example shows how `Def` is used in annotation.
 
 ```{admonition} **Example:** Use <code>Def/PresentationRate</code> to annotate a presentation rate of 1.5 Hz.
 
-> *Def/PresentationRate/1.5 Hz*
+> `Def/PresentationRate/1.5 Hz`
 ```
 
 ### 5.2.2. The `Def-expand` tag
@@ -92,7 +92,7 @@ The following example shows how the `Def-expand` group appears in an annotation 
 
 ```{admonition} **Example:** The expanded tag string for <code>Def/PresentationRate/1.5 Hz</code>.
 
-> *(Def-expand/PresentationRate/1.5 Hz, (Visual-presentation, Experimental-stimulus, Temporal-rate/1.5 Hz))*
+> `(Def-expand/PresentationRate/1.5 Hz, (Visual-presentation, Experimental-stimulus, Temporal-rate/1.5 Hz))`
 ```
 
 **Annotators should not use `Def-expand` directly.** During analysis, tools may replace a `Def` with its equivalent `Def-expand` group. The group keeps the definition's name together with its contents to facilitate searching and other types of analysis. Tools may also offer the option of direct substitution of the definition contents without retaining the association with the definition's name.
@@ -149,47 +149,47 @@ class: tip
 
 A definition such as the `PlayMovie` definition of [5.1. Creating definitions](#51-creating-definitions) just defines the playing of a movie clip on the screen. It does not become an event process until it is used to anchor an `Onset` group. The optional tag group might include tags identifying which clip is playing in this instance. This syntax allows one definition name to be used to represent the playing of different clips. However, because the clips have the same anchor, they cannot overlap.
 
-```{admonition} **Example:** The playing of a Star Wars clip using *PlayMovie* with an internal tag group.
+```{admonition} **Example:** The playing of a Star Wars clip using <code>PlayMovie</code> with an internal tag group.
 
 > [event 1]\
-> *(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))*
+> `(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))`
 
 >         .... [intervening events while the Star Wars movie clip is playing] ....
 
 > [event n]\
-> *(Def/PlayMovie, Offset)*
+> `(Def/PlayMovie, Offset)`
 ```
 
 Here the `Def/PlayMovie` "anchors" the temporal scope, and an `Offset` or another `Onset` with the anchor `Def/PlayMovie` indicates that the previous movie has ended. The `ID` tag identifies the particular movie but does not affect the `Onset`/`Offset` determination.
 
-If movies can play at the same time, each movie needs its own anchor. The following example defines the *PlayConcurrentMovie* term, which has a placeholder for the ID of the movie, thereby defining a separate type of event process for each movie.
+If movies can play at the same time, each movie needs its own anchor. The following example defines the `PlayConcurrentMovie` term, which has a placeholder for the ID of the movie, thereby defining a separate type of event process for each movie.
 
-```{admonition} **Example:** *PlayConcurrentMovie* defines the playing of a movie that may overlap with other movies.
+```{admonition} **Example:** <code>PlayConcurrentMovie</code> defines the playing of a movie that may overlap with other movies.
 
-> *(Definition/PlayConcurrentMovie/#, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/#), Computer-screen))*
+> `(Definition/PlayConcurrentMovie/#, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/#), Computer-screen))`
 ```
 
 The value substituted for the `#` is the ID of the movie and is part of the anchor, so `Def/PlayConcurrentMovie/StarWars_3284` and `Def/PlayConcurrentMovie/ForrestGump_5291` anchor different event process types. An internal tag group is not needed to identify the movie. The `Sensory-event` tag is in the definition rather than beside the `Onset` or `Offset` group, so that one movie can end at the same time as another starts without repeating the tag.
 
-```{admonition} **Example:** The overlapping playing of Star Wars and Forrest Gump using *PlayConcurrentMovie*.
+```{admonition} **Example:** The overlapping playing of Star Wars and Forrest Gump using <code>PlayConcurrentMovie</code>.
 
 > [event 1]\
-> *(Def/PlayConcurrentMovie/StarWars_3284, Onset)*
+> `(Def/PlayConcurrentMovie/StarWars_3284, Onset)`
 
 >         .... [The Star Wars movie clip is playing] ....
 
 > [event n1]\
-> *(Def/PlayConcurrentMovie/ForrestGump_5291, Onset)*
+> `(Def/PlayConcurrentMovie/ForrestGump_5291, Onset)`
 
 >         .... [Both Star Wars and Forrest Gump are playing] ....
 
 > [event n2]\
-> *(Def/PlayConcurrentMovie/StarWars_3284, Offset)*
+> `(Def/PlayConcurrentMovie/StarWars_3284, Offset)`
 
 >         .... [Just Forrest Gump is playing] ....
 
 > [event n3]\
-> *(Def/PlayConcurrentMovie/ForrestGump_5291, Offset)*
+> `(Def/PlayConcurrentMovie/ForrestGump_5291, Offset)`
 ```
 
 ### 5.3.2. Using `Inset`
@@ -214,17 +214,17 @@ In the following example, an `Inset` marks the point at which the second scene o
 ```{admonition} **Example:** Marking the start of a scene while a Star Wars clip is playing.
 
 > [event 1]\
-> *(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))*
+> `(Def/PlayMovie, Onset, (Media-clip, ID/StarWars_3284))`
 
 >         .... [The Star Wars movie clip is playing] ....
 
 > [event n1]\
-> *(Def/PlayMovie, Inset, (ID/Scene_2))*
+> `(Def/PlayMovie, Inset, (ID/Scene_2))`
 
 >         .... [The Star Wars movie clip is still playing] ....
 
 > [event n2]\
-> *(Def/PlayMovie, Offset)*
+> `(Def/PlayMovie, Offset)`
 ```
 
 ### 5.3.3. Using `Duration`
@@ -250,7 +250,7 @@ Several event processes defined by `Duration` tag groups may appear in the annot
 
 ```{admonition} **Example:** Use the <code>Duration</code> tag to annotate the playing of a 2-s movie clip of Star Wars.
 
-> *(Duration/2 s, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/StarWars_3284)))*
+> `(Duration/2 s, (Sensory-event, Experimental-stimulus, Visual-presentation, (Movie, ID/StarWars_3284)))`
 ```
 
 The units that a `Duration` value may use in an event table and in a descriptor table are stated in [3.2.8.4. `Duration` and `Delay`](./03_HED_formats.md#3284-duration-and-delay).
@@ -287,8 +287,8 @@ In the following example, a trial consists of the presentation of a cross in the
 
 ```{admonition} **Example:** Use the delay mechanism for a participant response.
 
-> *(Sensory-event, Experimental-stimulus, Visual-presentation, Cross),*\
-> *(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))*
+> `(Sensory-event, Experimental-stimulus, Visual-presentation, Cross),`\
+> `(Delay/2.83 s, (Agent-action, Participant-response, (Press, Mouse-button)))`
 ```
 
 Notice that the `Agent-action` tag from the `Event` subtree is included in the `Delay` tag group. This allows tools to identify this tag group as a distinct event. In a BIDS dataset, such response delays are recorded in a column of the event table. The annotation of that column in the JSON sidecar contains a `#`, which tools replace with the column value when they assemble the annotation of a row.
@@ -377,10 +377,10 @@ Event streams can be identified and tagged using the `Event-stream` tag, allowin
 
 An event having the tag `Event-stream/xxx` indicates that the event is part of event stream *xxx*.
 
-```{admonition} **Example:** Tag a face event as part of the *Face-stream* event stream.
+```{admonition} **Example:** Tag a face event as part of the <code>Face-stream</code> event stream.
 
-> *Sensory-event, Experimental-stimulus, Event-stream/Face-stream,*\
-> *Visual-presentation, (Image, Face)*
+> `Sensory-event, Experimental-stimulus, Event-stream/Face-stream,`\
+> `Visual-presentation, (Image, Face)`
 ```
 
 ### 5.5.2. Event context
@@ -403,11 +403,11 @@ To illustrate the use of condition variables to document experiment design, cons
 
 ```{admonition} **Example:** Condition variables for slow and fast visual presentation rates.
 
-> *(Definition/SlowPresentation,*\
-> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/1 Hz))*
+> `(Definition/SlowPresentation,`\
+> `(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/1 Hz))`
 >
-> *(Definition/FastPresentation,*\
-> *(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/5 Hz))*
+> `(Definition/FastPresentation,`\
+> `(Condition-variable/Presentation, Visual-presentation, Computer-screen, Temporal-rate/5 Hz))`
 ```
 
 `Organizational-property` tags such as `Condition-variable` are often used in the tag groups of event processes. The `Onset` of such an event process represents the start of the condition. The corresponding `Offset` marks the end of the period during which this condition is in effect. This type of annotation makes it straightforward to extract the experimental design from the events.
@@ -415,17 +415,17 @@ To illustrate the use of condition variables to document experiment design, cons
 ```{admonition} **Example:** A slow condition followed by a fast condition.
 
 > [event 1]\
-> *Experiment-structure, (Def/SlowPresentation, Onset)*
+> `Experiment-structure, (Def/SlowPresentation, Onset)`
 
 >         .... [Images are presented at 1 Hz] ....
 
 > [event n1]\
-> *Experiment-structure, (Def/SlowPresentation, Offset), (Def/FastPresentation, Onset)*
+> `Experiment-structure, (Def/SlowPresentation, Offset), (Def/FastPresentation, Onset)`
 
 >         .... [Images are presented at 5 Hz] ....
 
 > [event n2]\
-> *Experiment-structure, (Def/FastPresentation, Offset)*
+> `Experiment-structure, (Def/FastPresentation, Offset)`
 ```
 
 `Def/SlowPresentation` and `Def/FastPresentation` are different anchors, so the start of the fast condition does not end the slow condition, which has its own `Offset`.
@@ -439,17 +439,17 @@ In the following example, a time block contains two trials. The example uses the
 ```{admonition} **Example:** The time organization of a block with two trials.
 
 > [event 1]\
-> *Experiment-structure, (Def/Block/1, Onset), (Def/Trial/1, Onset)*
+> `Experiment-structure, (Def/Block/1, Onset), (Def/Trial/1, Onset)`
 
 >         .... [The events of trial 1] ....
 
 > [event n1]\
-> *Experiment-structure, (Def/Trial/1, Offset), (Def/Trial/2, Onset)*
+> `Experiment-structure, (Def/Trial/1, Offset), (Def/Trial/2, Onset)`
 
 >         .... [The events of trial 2] ....
 
 > [event n2]\
-> *Experiment-structure, (Def/Trial/2, Offset), (Def/Block/1, Offset)*
+> `Experiment-structure, (Def/Trial/2, Offset), (Def/Block/1, Offset)`
 ```
 
 `Def/Trial/1` and `Def/Trial/2` are different anchors, so the start of trial 2 does not end trial 1, and each trial has its own `Offset`.
@@ -458,18 +458,18 @@ In the following example, a time block contains two trials. The example uses the
 
 The `Parameter` tag and its children `Parameter-label` and `Parameter-value` are general-purpose tags for data types that have no tag of their own in the schema. They let annotators record experiment-specific values in a form that tools can read, without adding a new term to the schema for every experiment. For example, consider the problem of how to annotate the repetition lag between successive presentations of a particular face image. There are several ways to annotate this, but annotating with `Parameter` is a good compromise between clarity and machine-actionability.
 
-```{admonition} **Example:** Annotate face repetition and interval using *Parameter-value*.
+```{admonition} **Example:** Annotate face repetition and interval using <code>Parameter-value</code>.
 
-> *(Parameter-label/Count-of-this-face, Parameter-value/2),*\
-> *(Parameter-label/Face-count-since-this-face-last-shown, Parameter-value/15)*
+> `(Parameter-label/Count-of-this-face, Parameter-value/2),`\
+> `(Parameter-label/Face-count-since-this-face-last-shown, Parameter-value/15)`
 ```
 
 The same information can be annotated with more specific tags in place of `Parameter-value`:
 
-```{admonition} **Example:** Annotate face repetition and interval using *Item-count* and *Item-interval*.
+```{admonition} **Example:** Annotate face repetition and interval using <code>Item-count</code> and <code>Item-interval</code>.
 
-> *(Parameter-label/Count-of-this-face, Item-count/2),*\
-> *(Parameter-label/Face-count-since-this-face-last-shown, Item-interval/15)*
+> `(Parameter-label/Count-of-this-face, Item-count/2),`\
+> `(Parameter-label/Face-count-since-this-face-last-shown, Item-interval/15)`
 ```
 
 Using more specific tags, as in the second version, allows downstream tools to treat the values as numbers, facilitating automated processing. The use of `Parameter` alerts downstream tools that this entity represents something that annotators regard as important to compute or record for analysis. Summary tools can extract the experimental parameters and their values, while statistical tools can look for dependencies on these variables. The parameter names are designed to be self-documenting. Parameters are often used for derived values that serve as indicator variables in the experiment. They are also sometimes used as part of control variable definitions.
