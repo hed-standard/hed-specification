@@ -69,7 +69,7 @@ If the action has no direct object, the verb is in parentheses by itself, as in:
 
 ```
 
-Form 2 leaves out the subject, which is understood to be the experiment participant. It is for experiments with a single human participant, when that participant performs the action. If there is more than one participant or the subject is not a human participant, form 1 is used. The rule is stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
+Form 2 leaves out the subject, which is understood to be the experiment participant. It is for experiments with a single human participant, when that participant performs the action. If there is more than one participant or the subject is not a human participant, form 1 is used. This is rule 2 of [3.2.9. Annotation semantics](./03_HED_formats.md#329-annotation-semantics).
 
 The following example illustrates a response event annotation from an experiment with two participants (labeled Participant-1 and Participant-2).
 
@@ -131,9 +131,9 @@ However, annotating the image and the beep as separate events is usually preferr
 > `(Sensory-event, Experimental-stimulus, Auditory-presentation, Beep)`
 ```
 
-With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
+With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.2.9. Annotation semantics](./03_HED_formats.md#329-annotation-semantics); rule 4 is the one for separate events.
 
-The parentheses are also needed when the events are in separate rows of an event table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.5. Table-level processing](./03_HED_formats.md#32105-table-level-processing)).
+The parentheses are also needed when the events are in separate rows of an event table that have the same time, because the annotations of those rows are joined into a single annotation (see [6.4.4. Table-level processing](./06_Infrastructure_and_tools.md#644-table-level-processing)).
 
 ## 4.7. A complete example
 
@@ -185,7 +185,7 @@ The following sidecar annotates the events in the table.
 ```
 ````
 
-The keys under `"Levels"` and `"HED"` are the values in the `event_type` column. The `"Levels"` entries describe the events in words, and the `"HED"` entries annotate them. One annotation serves every row that has the same `event_type`, however many rows the event table has. The form of a sidecar is stated in [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars).
+The keys under `"Levels"` and `"HED"` are the values in the `event_type` column. The `"Levels"` entries describe the events in words, and the `"HED"` entries annotate them. One annotation serves every row that has the same `event_type`, however many rows the event table has. The form of a sidecar is stated in [6.3. Sidecars](./06_Infrastructure_and_tools.md#63-sidecars).
 
 The `green_triangle` and `blink` annotations are the ones given in the previous sections. The others follow the same pattern:
 

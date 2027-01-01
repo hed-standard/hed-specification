@@ -109,7 +109,7 @@ See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for the rul
 
 **a.** The rows of an event table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is not a number are not considered. The warning is reported once for the table.
 
-See [3.2.10.5. Table-level processing](./03_HED_formats.md#32105-table-level-processing) for the rule.
+See [6.4.4. Table-level processing](./06_Infrastructure_and_tools.md#644-table-level-processing) for the rule.
 
 ### PARENTHESES_MISMATCH
 
@@ -122,14 +122,14 @@ See [3.2.7.1. Parentheses and order](./03_HED_formats.md#3271-parentheses-and-or
 
 **a.** A `#` appears in a place where it is not allowed (such as in the `HED` column of a table).\
 **b.** A JSON sidecar has a placeholder (`#`) in the HED dictionary for a categorical column.\
-**c.** A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column; how the placeholders of a `Def-expand` group are counted is explained in [3.2.9.2. Sidecar validation](./03_HED_formats.md#3292-sidecar-validation).\
+**c.** A JSON sidecar does not have exactly one placeholder (`#`) in each HED string representing a value column; how the placeholders of a `Def-expand` group are counted is explained in [6.3.3. Value entries](./06_Infrastructure_and_tools.md#633-value-entries).\
 **d.** A placeholder (`#`) is used in JSON sidecar or definition, but its parent in the schema does not have a placeholder child, or its parent is a user extension (`Item/Blech/#`).\
 **e.** Multiple placeholders (`#`) appear in a HED string (e.g., `"Label/#, Parameter-value/#"`).\
 **f.** A placeholder (`#`) is not the whole value of its tag, or of the second part of a `Definition`, `Def` or `Def-expand` value (e.g., `"Label/x#"`, `"Label/#x"`, `"Def/MyDef/x#"`).
 
 **Notes:** `Onset/#` (see [3.2.5. Tag extensions](./03_HED_formats.md#325-tag-extensions)) fits PLACEHOLDER_INVALID (reason **a** or **d**) and [TAG_EXTENSION_INVALID](#tag_extension_invalid) (reason **c**). Units after the placeholder (`"Frequency/# Hz"`) are not part of its value. A validator may report a `#` with other characters in the value (reason **f**) as [VALUE_INVALID](#value_invalid) or [CHARACTER_INVALID](#character_invalid) instead, depending on which check finds it first.
 
-See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) and [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries) for information on the use of placeholders in HED.
+See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) and [6.3.3. Value entries](./06_Infrastructure_and_tools.md#633-value-entries) for information on the use of placeholders in HED.
 
 ### SCHEMA_LOAD_FAILED
 
@@ -163,7 +163,7 @@ See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for a 
 **c.** The curly braces in a sidecar are nested or unmatched.\
 **d.** Curly braces appear as part of another tag, such as the value that replaces its placeholder (`Label/{b}`); see also [CHARACTER_INVALID](#character_invalid) (c).
 
-See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the requirements for using sidecars.
+See [6.4.2. Curly braces](./06_Infrastructure_and_tools.md#642-curly-braces) for the rules for curly braces.
 
 ### SIDECAR_INVALID
 
@@ -174,7 +174,7 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for information on the r
 **e.** An annotation in a categorical entry is empty or consists only of blanks. A column value that has no HED annotation is given the annotation `n/a`.\
 **f.** The value of a `"HED"` key is not a string or a dictionary whose values are strings, such as the number in `{"trial": {"HED": {"go": 3}}}`.
 
-See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanation of sidecar requirements.
+See [6.3. Sidecars](./06_Infrastructure_and_tools.md#63-sidecars) for a general explanation of sidecar requirements.
 
 ### SIDECAR_KEY_MISSING\*
 
@@ -185,7 +185,7 @@ See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanatio
 
 **Note:** This warning is only triggered if the categorical column in which the value appears does have HED annotations.
 
-See [3.2.9. Sidecars](./03_HED_formats.md#329-sidecars) for a general explanation of sidecar requirements.
+See [6.3. Sidecars](./06_Infrastructure_and_tools.md#63-sidecars) for a general explanation of sidecar requirements.
 
 ### TABULAR_INVALID
 
@@ -202,7 +202,7 @@ For (d) the error is reported once for each distinct value with leading or trail
 
 For (e) and (f) every offending line is reported, by its line number in the file, counting from 1 with the column-name line as line 1. For (f) the error also gives the number of tab-separated cells in the line and the number expected (the number of cells in the first line). BIDS also requires reasons (e) and (f) (BIDS TSV_EMPTY_LINE and TSV_EQUAL_ROWS).
 
-See [3.2.10. Tables and tabular files](./03_HED_formats.md#3210-tables-and-tabular-files) for the requirements on tabular files.
+See [6.2. Tables and tabular files](./06_Infrastructure_and_tools.md#62-tables-and-tabular-files) for the requirements on tabular files and [6.3.5. Values in annotated columns](./06_Infrastructure_and_tools.md#635-values-in-annotated-columns) for the rule on column values.
 
 ### TAG_EMPTY
 
@@ -221,7 +221,7 @@ See [3.2.7.3. Empty tags and groups](./03_HED_formats.md#3273-empty-tags-and-gro
 
 Suppose `A`, `B`, and `C` represent HED expressions. HED strings are not ordered, so (`B`, `C`) is equivalent to (`C`, `B`). Thus, (`A`, (`A`, `B`)) is not a duplicate, but (`A`, (`B`, `C`), `A`) and (`A`, (`B`, `C`), (`C`, `B`)) are duplicates.
 
-**Note:** In a table, a repetition can also come from the assembly of a row's annotation rather than from any single annotation, for example two columns whose annotations contain the same tag. In a sidecar, a repetition can also come from a substitution of a curly-brace reference, including the removal of a reference whose column is `n/a` or blank, so `(Red, {HED}), (Red)` is this error (rule 10 of [3.2.9.3. Sidecar curly braces](./03_HED_formats.md#3293-sidecar-curly-braces)). A column name that appears twice in the first line of the file is [TABULAR_INVALID](#tabular_invalid), not this error.
+**Note:** In a table, a repetition can also come from the assembly of a row's annotation rather than from any single annotation, for example two columns whose annotations contain the same tag. In a sidecar, a repetition can also come from a substitution of a curly-brace reference, including the removal of a reference whose column is `n/a` or blank, so `(Red, {HED}), (Red)` is this error (rule 10 of [6.4.2. Curly braces](./06_Infrastructure_and_tools.md#642-curly-braces)). A column name that appears twice in the first line of the file is [TABULAR_INVALID](#tabular_invalid), not this error.
 
 See [3.2.7.4. Repeated expressions](./03_HED_formats.md#3274-repeated-expressions) for additional information on the rules for duplication.
 
@@ -283,7 +283,7 @@ See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefix
 
 **a.** A tag with the `unique` attribute and its descendants together appear more than once in an assembled annotation (`A, A` or `A, A/B` where `A` has the attribute).
 
-See [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing) for additional information on the `unique` tag.
+See [6.4.1. Table row processing](./06_Infrastructure_and_tools.md#641-table-row-processing) for additional information on the `unique` tag.
 
 ### TAG_REQUIRES_CHILD
 
@@ -330,7 +330,7 @@ See [3.2.4 Tags that take values](./03_HED_formats.md#324-tags-that-take-values)
 **a.** A tag value is incompatible with the specified value class.\
 **b.** A tag value with no value class is assumed to be textClass and contains invalid characters.\
 **c.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
-**d.** A value in a table column annotated by a sidecar value entry is invalid (see [3.2.10.3. Table annotations](./03_HED_formats.md#32103-table-annotations)). Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
+**d.** A value in a table column annotated by a sidecar value entry is invalid (see [6.3.5. Values in annotated columns](./06_Infrastructure_and_tools.md#635-values-in-annotated-columns)). Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
 
 See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for more information.
 
