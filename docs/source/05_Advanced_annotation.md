@@ -41,7 +41,7 @@ The next example gives a definition that uses a placeholder representing a prese
 
 The rules for where definitions may appear and how they are used in annotations are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
-Tools gather the definitions before HED annotations are assembled, as stated in [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing). These definitions may be given in JSON sidecars or provided externally.
+Tools gather the definitions before HED annotations are assembled, as stated in [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing). These definitions may be given in JSON sidecars or provided externally.
 
 The validation checks made by HED validators when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents.
 
