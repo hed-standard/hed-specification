@@ -202,7 +202,7 @@ For (d) the error is reported once for each distinct value with leading or trail
 
 For (e) and (f) every offending line is reported, by its line number in the file, counting from 1 with the column-name line as line 1. For (f) the error also gives the number of tab-separated cells in the line and the number expected (the number of cells in the first line). BIDS also requires reasons (e) and (f) (BIDS TSV_EMPTY_LINE and TSV_EQUAL_ROWS).
 
-See [3.2.10. Tabular files and structures](./03_HED_formats.md#3210-tabular-files-and-structures) for the requirements on tabular files.
+See [3.2.10. Tables and tabular files](./03_HED_formats.md#3210-tables-and-tabular-files) for the requirements on tabular files.
 
 ### TAG_EMPTY
 
@@ -281,9 +281,9 @@ See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefix
 
 ### TAG_NOT_UNIQUE
 
-**a.** A tag with the `unique` attribute and its descendants together appear more than once in an event-level HED string (`A, A` or `A, A/B` where `A` has the attribute).
+**a.** A tag with the `unique` attribute and its descendants together appear more than once in an assembled annotation (`A, A` or `A, A/B` where `A` has the attribute).
 
-See [3.2.10.3. Event-level processing](./03_HED_formats.md#32103-event-level-processing) for additional information on the `unique` tag.
+See [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing) for additional information on the `unique` tag.
 
 ### TAG_REQUIRES_CHILD
 
