@@ -32,7 +32,7 @@ Definitions and temporal scope make validation and processing more complex. It i
 ---
 class: tip
 ---
-1. HED validators MUST check the rules of [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) across all rows of a table.
+1. HED validators MUST check the rules of [3.2.10.5. Table-level processing](./03_HED_formats.md#32105-table-level-processing) across all rows of a table.
 2. Tools SHOULD make explicit whether they support event tables with temporal scope or only descriptor tables.
 3. Tools that support temporal scope SHOULD make explicit whether they insert rows in an event table at the times given by `Delay` tags and at the ends of the event processes given by `Duration` tags. If a tool does not, analysts can first use another HED tool to add these rows.
 ```
@@ -122,23 +122,26 @@ In this example, the `HED` column annotates each participant with the informatio
 
 BIDS also has tabular files that hold continuous timeseries data, such as the motion capture `_motion.tsv` files and the compressed `_physio.tsv.gz` and `_stim.tsv.gz` files. These files may not have column headers, but rather use other files to define the column names. The BIDS specification does not currently list a `HED` column for these files.
 
-In contrast to descriptor tables, an [**event table**](02_Terminology.md#event-table) has an `onset` (or equivalent) column and its rows represent points on a timeline. Event tables can represent both point events and event processes. They undergo additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` tags are properly matched.
+In contrast to descriptor tables, an [**event table**](02_Terminology.md#event-table) has an `onset` (or equivalent) column and its rows represent points on a timeline. Event tables can represent both point events and event processes. They undergo additional [table-level processing](./03_HED_formats.md#32105-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` tags are properly matched.
 
 ### 6.2.3. BIDS tables with sidecars
 
-A BIDS tabular file may be accompanied by a [**sidecar**](02_Terminology.md#sidecar), which is a JSON file that describes the columns of the table. Each top-level key that is the name of a column holds the description of that column, and BIDS allows this description to include a `"HED"` key that gives the HED annotation of the column. BIDS recommends annotating in sidecars rather than in the `HED` column of the table, because an annotation is then given once for each kind of event rather than repeated in every row.
+A [**sidecar**](02_Terminology.md#sidecar) contains metadata associated with another data structure such as a table. In BIDS sidecars are stored as dictionaries in JSON format. A single sidecar can apply to many files: as stated in the BIDS [inheritance principle](https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle), a sidecar placed higher in the dataset applies to the files below it that have matching names. For example, a single `task-gonogo_events.json` file at the top level of a dataset can annotate the event tables of all the participants who performed that task.
 
-A sidecar contains metadata associated with another data structure such as a table. In BIDS sidecars are stored in JSON format. A sidecar can also apply to many files: as stated in the BIDS [inheritance principle](https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle), a sidecar placed higher in the dataset applies to the files below it that have matching names. For example, a single `task-gonogo_events.json` file at the top level of a dataset can annotate the event tables of all the participants who performed that task.
+Three kinds of entries hold HED information in BIDS sidecars associated with tables. In all cases, the top-level sidecar dictionary has two types of keys:
 
-Three kinds of sidecar entries hold HED information:
+1. Keys corresponding to the column names of table columns to be annotated.
+2. Keys corresponding to other information.
 
-| Entry | Used for | Value of `"HED"` |
+In all cases related to HED, the values associated with the top-level keys are dictionaries that themselves have the word `"HED"` as a key.
+
+| Entry | Used for | Value associated with the `"HED"` key |
 | -- | -- | -- |
-| Categorical | A column that has a small number of distinct values, such as `trial_type`. | A dictionary that gives an annotation for each column value. |
-| Value | A column whose values may differ in every row, such as `response_time`. | One annotation with a `#`, which is replaced by the column value of the row. |
+| Categorical | A column with a small number of distinct values. | A dictionary that gives an annotation for each column value. |
+| Value | A column where all rows have the same annotation form. | One annotation with a `#`, which is replaced by the column value of the row. |
 | Dummy | Definitions. The key of the entry is not the name of a column. | The definitions used in the annotations. |
 
-The following sidecar has a categorical entry and a value entry. It annotates the event tables of an experiment in which the participant presses a button when a green circle appears but not when a red circle appears.
+The following sidecar has a categorical entry (`"trial_type"`) and a value entry (`"response_time"`). It annotates the event tables of an experiment in which the participant presses a button when a green circle appears but not when a red circle appears.
 
 ````{admonition} **Example:** Sidecar for the event tables of a go/no-go experiment.
 
@@ -179,7 +182,7 @@ The following event table is from the go/no-go experiment and is annotated by th
 
 ```
 
-BIDS requires the first two columns of an `events.tsv` file to be `onset` and `duration`, respectively. The `onset` is the time in seconds of an event marker relative to the start of its corresponding data recording, while the `duration` represents the duration in seconds of some aspect of the event. The `duration` column has no HED meaning of its own: it is not a `Duration` tag and does not end an event process. It contributes to a row's annotation only through a sidecar entry that annotates it, for example `"duration": {"HED": "(Duration/# s, (Sensory-event))"}`. The remaining columns are optional.
+BIDS requires the first two columns of an event table be `onset` and `duration`, respectively. The `onset` is the time in seconds of an event marker relative to the start of its corresponding data recording, while the `duration` represents the duration in seconds of some aspect of the event. The `duration` column has no HED meaning of its own: it is not a `Duration` tag and does not end an event process. It contributes to a row's annotation only through a sidecar entry that annotates it, for example `"duration": {"HED": "(Duration/# s, (Sensory-event))"}`. The remaining columns are optional.
 
 In this example, a phone beeped during the first trial, and the `HED` column of the first row annotates the beep as a separate event.
 
@@ -196,60 +199,8 @@ HED tools assemble the annotation of each row from its `HED` column and from the
 > `Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Circle), No-go-signal`
 ```
 
-The assembly procedure is stated in [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing).
+The assembly procedure is stated in [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing).
 
 ## 6.3. HED support of NWB
 
-[NWB](https://www.nwb.org/) (Neurodata Without Borders) is a data standard for neurophysiology data that stores the data of one recording session in a single file. HED annotations are stored in an NWB file with the [ndx-hed](https://github.com/hed-standard/ndx-hed) extension, which is documented in [HED integration for NWB](https://www.hedtags.org/ndx-hed). This section describes ndx-hed `0.3.0`.
-
-### 6.3.1. NWB tables
-
-A table in an NWB file is a `DynamicTable`: a set of named columns that have the same number of rows. HED treats a `DynamicTable` as a table in the same way that it treats the contents of a BIDS `.tsv` file, and the column-name rules of [3.2.10. Tables and tabular files](./03_HED_formats.md#3210-tables-and-tabular-files) apply to it.
-
-An `EventsTable` is a `DynamicTable` for events. Its `TimestampVectorData` column named `timestamp` is the equivalent of the `onset` column of a BIDS event table, and its optional `DurationVectorData` column named `duration` is the equivalent of the `duration` column. Which NWB tables are event tables is stated in [3.3.4. Event tables and descriptor tables](./03_HED_formats.md#334-event-tables-and-descriptor-tables).
-
-### 6.3.2. HED types in NWB
-
-The ndx-hed extension defines four types.
-
-| Type | Extends | Holds |
-| -- | -- | -- |
-| `HedLabMetaData` | `LabMetaData` | The HED version of the file and, optionally, HED definitions. |
-| `HedTags` | `VectorData` | A column named `HED` that has one HED string for each row. NWB allows at most one per table; NWB checks this, not HED validation. |
-| `HedValueVector` | `VectorData` | A column of values with one HED annotation, containing a `#` placeholder, that applies to every value of the column. |
-| `HedDurationVector` | `DurationVectorData` | The `duration` column of an `EventsTable` with such an annotation. |
-
-A column of categorical values has no HED type of its own. It is a `VectorData` column that is annotated by a `MeaningsTable`, which lists the values of the column, and a `HedTags` column in that `MeaningsTable` gives the HED annotation of each value.
-
-The following table shows where a BIDS dataset and an NWB file hold the same information.
-
-| Information | BIDS | NWB with ndx-hed |
-| -- | -- | -- |
-| HED annotation of a row | `HED` column of a `.tsv` file | `HedTags` column of a `DynamicTable` |
-| HED annotation of a value column | sidecar entry with a `#` placeholder | `hed` attribute of a `HedValueVector` or `HedDurationVector` |
-| HED annotation of categorical values | sidecar entry with one annotation for each value | `HedTags` column of the `MeaningsTable` that annotates the column |
-| HED version | `HEDVersion` in `dataset_description.json` | `hed_schema_version` attribute of the `HedLabMetaData` |
-| HED definitions | sidecar entries | `definitions` attribute of the `HedLabMetaData` |
-
-### 6.3.3. Annotation assembly in NWB
-
-How HED tools assemble the annotation of each row of an NWB `DynamicTable` and validate it is not yet finalized. This includes how the `HedTags` column, the `MeaningsTable` annotations of categorical columns, and the `HedValueVector` and `HedDurationVector` columns are combined, and how column references in NWB annotations are resolved.
-
-### 6.3.4. HED version in NWB
-
-The `hed_schema_version` attribute of the `HedLabMetaData` gives the HED schemas used in the file. An NWB file has at most one `HedLabMetaData`, which NWB checks, not HED validation. The value is text in one of three forms: one version, several versions of one namespace joined by commas, or a JSON array of versions.
-
-````{admonition} **Example:** The three forms of the HED version in an NWB file.
-
-```
-8.5.0
-8.5.0,score_2.2.0
-["8.5.0", "sc:score_2.2.0"]
-```
-````
-
-See [3.1.1. Version specification](./03_HED_formats.md#311-version-specification) for the schemas that may be combined.
-
-### 6.3.5. HED tools for NWB
-
-The [ndx-hed](https://pypi.org/project/ndx-hed/) Python package provides the four types for [PyNWB](https://github.com/NeurodataWithoutBorders/pynwb) and a validator, `HedNWBValidator`, which assembles the annotations of a table or of every table in a file and validates them with [hedtools](https://pypi.org/project/hedtools/).
+[NWB](https://www.nwb.org/) (Neurodata Without Borders) is a data standard for neurophysiology data that stores the data of one recording session in a single file. The [ndx-hed](https://github.com/hed-standard/ndx-hed) extension for NWB allows HED annotations to be used with NWB. See [HED integration for NWB](https://www.hedtags.org/ndx-hed) for tutorials and documentation details.
