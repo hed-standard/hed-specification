@@ -468,7 +468,7 @@ The `topLevelTagGroup` attribute marks a tag that appears only in a top-level ta
 
 #### A.1.4.21. unique
 
-The `unique` attribute marks a tag that appears at most once in an assembled annotation, as stated in [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing).
+The `unique` attribute marks a tag that appears at most once in an assembled annotation, as stated in [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing).
 
 #### A.1.4.22. unitClass
 

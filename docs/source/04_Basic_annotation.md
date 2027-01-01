@@ -133,7 +133,7 @@ However, annotating the image and the beep as separate events is usually preferr
 
 With separate events, tools can find and count each event on its own, and each event can have its own task role and duration. For example, `Target` could be added to the group for the triangle without also applying to the beep. The rules for grouping are stated in [3.3.2.1. Basic grouping rules](./03_HED_formats.md#3321-basic-grouping-rules).
 
-The parentheses are also needed when the events are in separate rows of an event table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing)).
+The parentheses are also needed when the events are in separate rows of an event table that have the same time, because the annotations of those rows are joined into a single annotation (see [3.2.10.5. Table-level processing](./03_HED_formats.md#32105-table-level-processing)).
 
 ## 4.7. A complete example
 

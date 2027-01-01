@@ -109,7 +109,7 @@ See [3.2. Annotation rules](./03_HED_formats.md#32-annotation-rules) for the rul
 
 **a.** The rows of an event table are not in time order: the time of a row is earlier than the time of a row above it. Rows whose `onset` value is not a number are not considered. The warning is reported once for the table.
 
-See [3.2.10.4. Table-level processing](./03_HED_formats.md#32104-table-level-processing) for the rule.
+See [3.2.10.5. Table-level processing](./03_HED_formats.md#32105-table-level-processing) for the rule.
 
 ### PARENTHESES_MISMATCH
 
@@ -283,7 +283,7 @@ See [3.2.6. Tag namespace prefixes](./03_HED_formats.md#326-tag-namespace-prefix
 
 **a.** A tag with the `unique` attribute and its descendants together appear more than once in an assembled annotation (`A, A` or `A, A/B` where `A` has the attribute).
 
-See [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing) for additional information on the `unique` tag.
+See [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing) for additional information on the `unique` tag.
 
 ### TAG_REQUIRES_CHILD
 
@@ -330,7 +330,7 @@ See [3.2.4 Tags that take values](./03_HED_formats.md#324-tags-that-take-values)
 **a.** A tag value is incompatible with the specified value class.\
 **b.** A tag value with no value class is assumed to be textClass and contains invalid characters.\
 **c.** The units are not separated from the value by a single blank. More than one blank (`Duration/3  ms`) MAY instead be reported as [UNITS_INVALID](#units_invalid).\
-**d.** A value in a table column annotated by a sidecar value entry is invalid (see [3.2.10.2. Table annotations](./03_HED_formats.md#32102-table-annotations)). Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
+**d.** A value in a table column annotated by a sidecar value entry is invalid (see [3.2.10.3. Table annotations](./03_HED_formats.md#32103-table-annotations)). Depending on the order of validation, such a value MAY instead be reported as [UNITS_INVALID](#units_invalid) or [CHARACTER_INVALID](#character_invalid).
 
 See [3.2.4. Tags that take values](./03_HED_formats.md#324-tags-that-take-values) for more information.
 

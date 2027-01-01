@@ -649,7 +649,7 @@ Each column of the table is a parameter of that file. This section states what e
 - **Anchor**: "yes" means the group MUST contain exactly one anchor. "no" means the group MUST NOT have a `Def` tag or `Def-expand` group at its top level: `(Duration/3 s, Def/MyDef)` is invalid. Except in a definition (see [3.2.8.1](#3281-the-definition-tag)), a `Def` tag or `Def-expand` group MAY appear inside an inner group: `(Duration/3 s, (Def/MyDef))` is valid.
 - **Other tags**: the only tags, besides the reserved tag and its anchor, that MAY appear at the top level of the group. "none" means that the group MUST NOT contain any other tag at its top level: `(Onset, Def/MyDef, Red)` is invalid.
 - **Min groups** and **Max groups**: the smallest and the largest number of inner groups that the group MUST have. A `Def-expand` group that is the anchor is not counted. `(Onset, Def/MyDef)` and `(Onset, Def/MyDef, (Red))` are valid; `(Offset, Def/MyDef, (Red))` is invalid.
-- **Event table only**: "yes" means the tag MUST NOT appear in a table without an `onset` column (or equivalent, such as the `TimestampVectorData` column named `timestamp` in NWB; see [3.3.4. Event tables and descriptor tables](#334-event-tables-and-descriptor-tables)).
+- **Event table only**: "yes" means the tag MUST NOT appear in a table without an `onset` column (or equivalent, such as the `TimestampVectorData` column named `timestamp` in NWB; see [3.2.10.2. Event and descriptor tables](#32102-event-and-descriptor-tables)).
 - **{ } allowed**: "yes" means a sidecar column reference (`{column}`) MAY appear in the group; the rules of the row are then checked on the assembled annotation (see [3.2.9.3](#3293-sidecar-curly-braces), rule 9). "no" means the group MUST NOT contain a column reference.
 
 <!-- reserved-tags:begin -->
@@ -708,7 +708,7 @@ See [5.2. Using definitions](./05_Advanced_annotation.md#52-using-definitions) f
 
 Many events are not instantaneous but unfold over time as event processes. An `Onset` group marks the start of such a process, identified by its anchor; an `Offset` group with the same anchor marks its end. A later `Onset` group with the same anchor also ends the process and starts a new one. A process that has neither does not end within the table: it is ongoing at every later time in the table, including the time of the last row. An `Onset` with no `Offset` is not an error. The inner group of an `Onset` holds the tags that are specific to that instance of the event, not to every instance. An `Inset` group marks an intermediate time point of an ongoing process, and its inner group describes that point; a process may have several.
 
-An `Offset` or `Inset` group MUST have the same anchor as an `Onset` that is ongoing at its time: an `Offset` before the corresponding `Onset`, or after an `Offset` with no `Onset` of that anchor in between, is an error. In these rules the time of a group is the time of its row plus the value of any `Delay` in the group, and "before", "after" and "later" refer to that time, not to the position of a row in the table (see [3.2.10.4. Table-level processing](#32104-table-level-processing)). An `Onset`, `Offset`, or `Inset` group MUST NOT occur at the same time as another `Onset`, `Offset`, or `Inset` group with the same anchor. Anchors with different placeholder values are different anchors.
+An `Offset` or `Inset` group MUST have the same anchor as an `Onset` that is ongoing at its time: an `Offset` before the corresponding `Onset`, or after an `Offset` with no `Onset` of that anchor in between, is an error. In these rules the time of a group is the time of its row plus the value of any `Delay` in the group, and "before", "after" and "later" refer to that time, not to the position of a row in the table (see [3.2.10.5. Table-level processing](#32105-table-level-processing)). An `Onset`, `Offset`, or `Inset` group MUST NOT occur at the same time as another `Onset`, `Offset`, or `Inset` group with the same anchor. Anchors with different placeholder values are different anchors.
 
 See [5.3.1. Using Onset and Offset](./05_Advanced_annotation.md#531-using-onset-and-offset) for examples.
 
@@ -716,9 +716,9 @@ See [5.3.1. Using Onset and Offset](./05_Advanced_annotation.md#531-using-onset-
 
 A `Duration` group represents an event that begins at the time of the row's event marker and lasts for the given time; the other tags of the group describe the event. A `Delay` group represents an event that begins at the row's time plus the given delay; if the group also contains `Duration`, the event lasts for that time, otherwise it is a point event. A `Delay` in an `Onset`, `Offset`, or `Inset` group places that marker at the row's time plus the delay. The start or end time computed this way need not coincide with any event marker in the file.
 
-A validator MUST validate a group that contains `Delay` as though the group were in a row at the delayed time, which is the time of its row plus the delay. If the table has rows at the delayed time, the group is validated as part of their event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)); otherwise it forms an event marker of its own, together with every other group delayed to a time equal to it under the rule of 3.2.10.4, and these groups are joined and checked as one assembled annotation. What is placed at the delayed time is the group without `Delay`. For a group in which `Delay` is the only reserved tag, this is its inner group: `(Delay/2 s, (Sound))` in a row at time `1.0` is validated as `(Sound)` at time `3.0`. For a group in which `Delay` accompanies `Onset`, `Offset`, `Inset`, or `Duration`, this is the group with the `Delay` tag removed. The group is moved, not copied: it takes no part in the checks of the event marker of its own row, where `(Sound), (Delay/2 s, (Sound))` is not a repeated expression. The rules for the form of the group itself ([3.2.8. Reserved tags](#328-reserved-tags)) apply to it as it is written. Validation does not add a row to the table. An error found at the delayed time SHOULD be reported for the row in which the `Delay` group appears and SHOULD give the delayed time. A tool MAY insert rows at the delayed times for analysis.
+A validator MUST validate a group that contains `Delay` as though the group were in a row at the delayed time, which is the time of its row plus the delay. If the table has rows at the delayed time, the group is validated as part of their event marker (see [3.2.10.5. Table-level processing](#32105-table-level-processing)); otherwise it forms an event marker of its own, together with every other group delayed to a time equal to it under the rule of 3.2.10.5, and these groups are joined and checked as one assembled annotation. What is placed at the delayed time is the group without `Delay`. For a group in which `Delay` is the only reserved tag, this is its inner group: `(Delay/2 s, (Sound))` in a row at time `1.0` is validated as `(Sound)` at time `3.0`. For a group in which `Delay` accompanies `Onset`, `Offset`, `Inset`, or `Duration`, this is the group with the `Delay` tag removed. The group is moved, not copied: it takes no part in the checks of the event marker of its own row, where `(Sound), (Delay/2 s, (Sound))` is not a repeated expression. The rules for the form of the group itself ([3.2.8. Reserved tags](#328-reserved-tags)) apply to it as it is written. Validation does not add a row to the table. An error found at the delayed time SHOULD be reported for the row in which the `Delay` group appears and SHOULD give the delayed time. A tool MAY insert rows at the delayed times for analysis.
 
-The value of `Duration` and `Delay` is a number, optionally followed by a unit of the `timeUnits` unit class; without a unit, the class's default unit (`s`) applies, so `Duration/3` means `Duration/3 s` (see [A.1.4.4](./Appendix_A.md#a144-defaultunits)). The value MUST NOT be negative; zero is allowed. In a sidecar the value may be a `#` placeholder for such a value. In an event table (see [3.3.4. Event tables and descriptor tables](#334-event-tables-and-descriptor-tables)) the value is placed on the timeline represented by the table, so its unit, given or default, MUST have a `conversionFactor` in the schema; `month` and `year` have none. In a descriptor table, `Duration` MAY use any unit of its unit class.
+The value of `Duration` and `Delay` is a number, optionally followed by a unit of the `timeUnits` unit class; without a unit, the class's default unit (`s`) applies, so `Duration/3` means `Duration/3 s` (see [A.1.4.4](./Appendix_A.md#a144-defaultunits)). The value MUST NOT be negative; zero is allowed. In a sidecar the value may be a `#` placeholder for such a value. In an event table (see [3.2.10.2. Event and descriptor tables](#32102-event-and-descriptor-tables)) the value is placed on the timeline represented by the table, so its unit, given or default, MUST have a `conversionFactor` in the schema; `month` and `year` have none. In a descriptor table, `Duration` MAY use any unit of its unit class.
 
 See [5.3.3. Using Duration](./05_Advanced_annotation.md#533-using-duration) and [5.3.4. Using Delay](./05_Advanced_annotation.md#534-using-delay) for examples.
 
@@ -726,7 +726,7 @@ See [5.3.3. Using Duration](./05_Advanced_annotation.md#533-using-duration) and 
 
 An `Event-context` group records the event processes that are ongoing at the time of an event marker, for example an image displayed from its `Onset` until its `Offset`. The group is generated by tools during event processing; annotators SHOULD NOT write one. This specification does not state how a tool generates the group; it states the rules that the group MUST satisfy wherever it appears.
 
-Because `Event-context` has the `unique` attribute, the annotation of an event marker contains at most one `Event-context` group (see [3.2.10.3. Table row processing](#32103-table-row-processing)). The form of the group is given by the table of [3.2.8. Reserved tags](#328-reserved-tags). In addition, an `Event-context` group MUST NOT contain a `Def-expand` group at any level: a definition is referred to there by its `Def` tag (see [3.2.8.2. `Def` and `Def-expand` tags](#3282-def-and-def-expand-tags)).
+Because `Event-context` has the `unique` attribute, the annotation of an event marker contains at most one `Event-context` group (see [3.2.10.4. Table row processing](#32104-table-row-processing)). The form of the group is given by the table of [3.2.8. Reserved tags](#328-reserved-tags). In addition, an `Event-context` group MUST NOT contain a `Def-expand` group at any level: a definition is referred to there by its `Def` tag (see [3.2.8.2. `Def` and `Def-expand` tags](#3282-def-and-def-expand-tags)).
 
 See [5.5.2. Event context](./05_Advanced_annotation.md#552-event-context) for background.
 
@@ -778,7 +778,7 @@ A top-level sidecar key corresponds to a column name only when the two strings a
 
 When annotations are assembled, sidecar entries with no `"HED"` key are ignored as are entries in the corresponding table that have `n/a` or blank values.
 
-See [3.2.9.4. A sidecar example](./03_HED_formats.md#3294-a-sidecar-example) for an elaborated example of these different types of entries and [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing) for an example of how the resulting HED annotations are assembled.
+See [3.2.9.4. A sidecar example](./03_HED_formats.md#3294-a-sidecar-example) for an elaborated example of these different types of entries and [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing) for an example of how the resulting HED annotations are assembled.
 
 #### 3.2.9.2. Sidecar validation
 
@@ -786,7 +786,7 @@ All HED-related entries in a JSON sidecar MUST have `"HED"` as a key in a second
 
 A top-level sidecar key MUST NOT begin or end with whitespace, as defined for column names in [3.2.10. Tables and tabular files](#3210-tables-and-tabular-files). The rule applies to every top-level key, whether or not its entry has a `"HED"` key.
 
-In a categorical entry, a column value listed as a key under `"HED"` (such as `go` in `{"trial": {"HED": {"go": "Sensory-event"}}}`) MUST NOT begin or end with whitespace either. Only these keys are checked; the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not. Since values are matched exactly, such a key could only match a column value that begins or ends with whitespace, which is itself an error (see [3.2.10.2. Table annotations](#32102-table-annotations)), so it could never annotate a row.
+In a categorical entry, a column value listed as a key under `"HED"` (such as `go` in `{"trial": {"HED": {"go": "Sensory-event"}}}`) MUST NOT begin or end with whitespace either. Only these keys are checked; the keys of other dictionaries in the entry, such as a BIDS `Levels` dictionary, are not. Since values are matched exactly, such a key could only match a column value that begins or ends with whitespace, which is itself an error (see [3.2.10.3. Table annotations](#32103-table-annotations)), so it could never annotate a row.
 
 An annotation in a categorical entry MUST NOT be empty or consist only of blanks. A column value that has no HED annotation is given the annotation `n/a` (as in `{"trial": {"HED": {"go": "Sensory-event", "rest": "n/a"}}}`), which contributes nothing when the annotation of a row is assembled; the column value then has an entry, so no warning is reported for it. The annotation of a value entry MUST contain a `#`, so it is never `n/a`: a value column that has no annotation has no `"HED"` key. The dictionary of a `"HED"` key MAY be empty (`{"trial": {"HED": {}}}`): such an entry annotates nothing.
 
@@ -815,7 +815,7 @@ the name of another HED-annotated column within the sidecar.
 2. The HED annotation for the column in curly braces directly replaces the curly braces and their contents in the target annotation.
 3. During assembly of a HED annotation for an event, if an `n/a` or blank value appears in a curly brace column,
 the curly brace expression including the curly braces as well as any extra parentheses or commas are removed.
-Values in a curly brace column are validated as stated in [3.2.10.2. Table annotations](#32102-table-annotations).
+Values in a curly brace column are validated as stated in [3.2.10.3. Table annotations](#32103-table-annotations).
 4. A sidecar column name MUST NOT both appear in curly braces and have
 an annotation that uses curly braces (to prevent circular references).
 5. Curly braces MUST NOT appear in a `Definition` or an `Event-context` group, and MUST NOT name an entry that holds a definition.
@@ -917,9 +917,9 @@ In the example, `Definition/Cue1` is a definition that does not use a placeholde
 
 A **table** is an array of cells arranged in rows and columns, in which each column has a name. Each row represents an item, such as an event marker or a participant. Each column represents a property of the items, such as the time of an event marker or the age of a participant. The cell in a given row and column holds the value of that property for that item.
 
-A table may be stored in a tabular (`.tsv`) file, in a spreadsheet, or in a container such as an NWB table, or it may be held in a data structure in memory. HED annotations for a table can be given in a column named `HED`, in an associated sidecar (or its equivalent), or in both.
+A table may be stored in a tabular (`.tsv`) file, in a spreadsheet, or in a container such as an NWB `.nwb` file, or in a data structure in memory. HED annotations for a table can be given in a column named `HED`, in an associated sidecar (or its equivalent), or in both.
 
-HED distinguishes two kinds of table, which are defined in [3.3.4. Event tables and descriptor tables](#334-event-tables-and-descriptor-tables):
+HED distinguishes two kinds of table, which are defined in [3.2.10.2. Event and descriptor tables](#32102-event-and-descriptor-tables):
 
 | Table type | A row represents | Example |
 | -- | -- | -- |
@@ -933,8 +933,8 @@ A validator MUST apply the rules of this section to every table that carries HED
 Validation and other processing of a table generally has three stages:
 
 1. Process the individual HED tags and HED strings (tag-level and string-level processing).
-2. Assemble the annotations for each row (see [3.2.10.3. Table row processing](#32103-table-row-processing)).
-3. Check the consistency and relationships of the annotations of different rows (see [3.2.10.4. Table-level processing](#32104-table-level-processing)).
+2. Assemble the annotations for each row (see [3.2.10.4. Table row processing](#32104-table-row-processing)).
+3. Check the consistency and relationships of the annotations of different rows (see [3.2.10.5. Table-level processing](#32105-table-level-processing)).
 
 Two terms are used in the rules that follow:
 
@@ -984,7 +984,7 @@ BIDS also has these requirements, and it also requires that a column name not be
 | Two line endings at the end of the file | The last line is empty and breaks rule 2. |
 | A line made only of tabs, with as many cells as the first line | This is allowed. It is a row of missing values. |
 | A line made only of blanks, in a table with more than one column | The line has one cell and breaks rule 3. |
-| A line made only of blanks, in a table with one column | The cell is a value made only of whitespace. This is an error if the column has categorical or value HED annotations (see [3.2.10.2. Table annotations](#32102-table-annotations)). |
+| A line made only of blanks, in a table with one column | The cell is a value made only of whitespace. This is an error if the column has categorical or value HED annotations (see [3.2.10.3. Table annotations](#32103-table-annotations)). |
 
 When a file has an empty line or a line with the wrong number of cells, every such line is reported, and the rows of the file are not validated.
 
@@ -995,9 +995,18 @@ An error in the first line of a tabular file must not hide the `HED` column. A t
 - NWB accepts an empty column name, which HED treats as a blank name.
 - NWB accepts names that differ only in leading or trailing whitespace, such as `onset` and ` onset` (with a leading blank). HED treats the name with the whitespace as an error.
 
-The rules apply to the names under which the columns are assembled, which may differ from the names in the file. The `TimestampVectorData` column named `timestamp` is assembled as an `onset` column (see [3.3.4. Event tables and descriptor tables](#334-event-tables-and-descriptor-tables)). An NWB table that has this column and also a separate column named `onset` has two columns assembled as `onset`, which HED treats as a repeated name.
+The rules apply to the names under which the columns are assembled, which may differ from the names in the file. The `TimestampVectorData` column named `timestamp` is assembled as an `onset` column (see [3.2.10.2. Event and descriptor tables](#32102-event-and-descriptor-tables)). An NWB table that has this column and also a separate column named `onset` has two columns assembled as `onset`, which HED treats as a repeated name.
 
-#### 3.2.10.2. Table annotations
+#### 3.2.10.2. Event and descriptor tables
+
+A table with an `onset` (or equivalent) column is an **event table**: each row describes what happened at the time in its `onset` column. Currently the only event tables in BIDS are in `*_events.tsv` files. In NWB the equivalent of the `onset` column is a `TimestampVectorData` column named `timestamp`, the column that an `EventsTable` requires, and a `DynamicTable` that has such a column is an event table. A table may hold other `TimestampVectorData` columns, such as the offset time of a stimulus; a `TimestampVectorData` column with any other name is an ordinary column, which does not make the table an event table and is not assembled as `onset`.
+
+A table without an `onset` or equivalent column is a **descriptor table**: each row describes the properties of an entity, such as a participant, session, or sample. An example of a descriptor table in BIDS is the table contained in the `participants.tsv` file.
+
+- In an event table, each assembled annotation SHOULD include an `Event` tag (see [3.3.2.2. Event structure](#3322-event-structure)). The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
+- In a descriptor table, annotations describe characteristics of the entity; the tags it MUST NOT use are given by the Event table only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).
+
+#### 3.2.10.3. Table annotations
 
 In BIDS, the HED annotations for a table can be in a column named `HED` within the table, in an associated JSON sidecar, or in both.
 
@@ -1014,7 +1023,7 @@ These rules do not apply to columns that have no HED annotations.
 
 The tags that a descriptor table may not contain are given by the Event table only column of [3.2.8. Reserved tags](#328-reserved-tags). Where definitions may appear is stated in [3.2.8.1. The `Definition` tag](#3281-the-definition-tag).
 
-#### 3.2.10.3. Table row processing
+#### 3.2.10.4. Table row processing
 
 After the individual HED tags and HED strings of a table and its sidecar have been processed, the HED strings associated with each row MUST be assembled into an overall annotation for the row. This is called **table row processing**.
 
@@ -1056,9 +1065,9 @@ The annotation `(Image, Face, Pathname/h234.bmp)` of the `stim_file` column has 
 
 For more examples, see the [How HED works in BIDS](https://www.hedtags.org/hed-resources/BidsAnnotationQuickstart.html#how-hed-works-in-bids) tutorial.
 
-**Unique tags.** If a tag in the HED schema has the `unique` attribute, an assembled annotation MUST NOT contain more than one occurrence of that tag and its descendants, taken together. For example, if `A` has the `unique` attribute, `A, A` and `A, A/B` are errors. The attribute is inherited, so a descendant of `A` is itself unique. In an event table the rule applies to the joined annotation of each event marker (see [3.2.10.4. Table-level processing](#32104-table-level-processing)), and in a descriptor table to the annotation of each row. Currently, only `Event-context` has the `unique` attribute.
+**Unique tags.** If a tag in the HED schema has the `unique` attribute, an assembled annotation MUST NOT contain more than one occurrence of that tag and its descendants, taken together. For example, if `A` has the `unique` attribute, `A, A` and `A, A/B` are errors. The attribute is inherited, so a descendant of `A` is itself unique. In an event table the rule applies to the joined annotation of each event marker (see [3.2.10.5. Table-level processing](#32105-table-level-processing)), and in a descriptor table to the annotation of each row. Currently, only `Event-context` has the `unique` attribute.
 
-#### 3.2.10.4. Table-level processing
+#### 3.2.10.5. Table-level processing
 
 HED allows annotations that relate the rows of a table to each other. Processing therefore generally requires that the annotations of all the rows be assembled, so that their consistency can be checked.
 
@@ -1066,12 +1075,12 @@ In an event table, a validator MUST check the rules of [3.2.8.3. `Onset`, `Offse
 
 The rules use the times of the rows, not the positions of the rows in the table:
 
-- **Time of a row.** The time of a row is the value in its `onset` column, or in the equivalent column (see [3.3.4. Event tables and descriptor tables](#334-event-tables-and-descriptor-tables)). A negative number is a time like any other.
+- **Time of a row.** The time of a row is the value in its `onset` column, or in the equivalent column (see [3.2.10.2. Event and descriptor tables](#32102-event-and-descriptor-tables)). A negative number is a time like any other.
 - **Numbers.** An `onset` value is a number when, with any spaces before and after it removed, it is a valid `numericClass` value (see [A.1.3. Value classes](./Appendix_A.md#a13-value-classes)). These are the numbers of the BIDS number format: `1.5`, `-2`, and `1e-3` are numbers, but `0x10`, `Infinity`, and `1_000` are not.
 - **Rows without a time.** A row whose `onset` value is not a number (`n/a`, an empty cell, or any other text) has no time and takes no part in the order of the rows. Its annotation MUST NOT contain `Onset`, `Offset`, `Inset`, or `Delay`, but it MAY contain `Duration`. The rest of its annotation is validated as in any other row.
 - **Order of the rows.** The rows need not be in time order, because `Onset`, `Offset`, and `Inset` groups are matched by their times. If the time of a row is earlier than the time of a row above it, the table is valid, but a validator reports a warning, once for the table.
 - **Rows with equal times.** Rows whose times are equal as numbers form one event marker, so `1.0` and `1.00` are the same time. Two times are equal when they differ by no more than `1e-9` seconds. Rows are grouped in increasing order of time: a row belongs to an event marker when its time equals the earliest time of that marker. A row without a time is never joined with another row.
-- **Annotation of an event marker.** The assembled annotations of the rows of an event marker are joined, in row order, with commas. The joined annotation is checked as one assembled annotation, so the rules for repeated expressions ([3.2.7.4. Repeated expressions](#3274-repeated-expressions)) and for unique tags ([3.2.10.3. Table row processing](#32103-table-row-processing)) apply to it. For example, `Red` in two rows at time `1.0` is a repeated expression.
+- **Annotation of an event marker.** The assembled annotations of the rows of an event marker are joined, in row order, with commas. The joined annotation is checked as one assembled annotation, so the rules for repeated expressions ([3.2.7.4. Repeated expressions](#3274-repeated-expressions)) and for unique tags ([3.2.10.4. Table row processing](#32104-table-row-processing)) apply to it. For example, `Red` in two rows at time `1.0` is a repeated expression.
 
 ## 3.3. Annotation semantics
 
@@ -1162,12 +1171,3 @@ When columns are NOT referenced in curly braces, their annotations are concatena
 When curly braces `{column_name}` appear in a sidecar annotation, the referenced column's annotation REPLACES the curly braces, allowing explicit control over grouping structure.
 
 The rules for curly braces are stated in [3.2.9.3. Sidecar curly braces](#3293-sidecar-curly-braces).
-
-### 3.3.4. Event tables and descriptor tables
-
-A table with an `onset` (or equivalent) column is an **event table**: each row describes what happened at the time in its `onset` column. Currently the only event tables in BIDS are in `*_events.tsv` files. In NWB the equivalent of the `onset` column is a `TimestampVectorData` column named `timestamp`, the column that an `EventsTable` requires, and a `DynamicTable` that has such a column is an event table. A table may hold other `TimestampVectorData` columns, such as the offset time of a stimulus; a `TimestampVectorData` column with any other name is an ordinary column, which does not make the table an event table and is not assembled as `onset`.
-
-A table without an `onset` or equivalent column is a **descriptor table**: each row describes the properties of an entity, such as a participant, session, or sample. An example of a descriptor table in BIDS is the table contained in the `participants.tsv` file.
-
-- In an event table, each assembled annotation SHOULD include an `Event` tag (see [3.3.2.2. Event structure](#3322-event-structure)). The temporal tags `Onset`, `Offset`, `Inset`, `Duration`, and `Delay` MAY be used.
-- In a descriptor table, annotations describe characteristics of the entity; the tags it MUST NOT use are given by the Event table only column of [3.2.8](#328-reserved-tags), and the units of `Duration` by [3.2.8.4](#3284-duration-and-delay).
