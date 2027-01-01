@@ -41,7 +41,7 @@ The next example gives a definition that uses a placeholder representing a prese
 
 The rules for where definitions may appear and how they are used in annotations are stated in [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) and [3.2.8.1. The `Definition` tag](./03_HED_formats.md#3281-the-definition-tag).
 
-Tools gather the definitions before HED annotations are assembled, as stated in [3.2.10.4. Table row processing](./03_HED_formats.md#32104-table-row-processing). These definitions may be given in JSON sidecars or provided externally.
+Tools gather the definitions before HED annotations are assembled, as stated in [6.4.1. Table row processing](./06_Infrastructure_and_tools.md#641-table-row-processing). These definitions may be given in JSON sidecars or provided externally.
 
 The validation checks made by HED validators when assembling and processing definitions are summarized in [Appendix B: HED errors](Appendix_B.md#b-hed-errors). In addition to syntax checks, which occur in early processing passes, HED validators check that a definition name is not defined twice with different contents.
 
@@ -360,7 +360,7 @@ The following sidecar annotates the events in the table. The `"Description"` and
 ```
 ````
 
-The `definitions` entry holds the definitions. Its name can be anything except the name of a column in the event table (see [3.2.9.1. Sidecar entries](./03_HED_formats.md#3291-sidecar-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
+The `definitions` entry holds the definitions. Its name can be anything except the name of a column in the event table (see [6.3.4. Dummy entries](./06_Infrastructure_and_tools.md#634-dummy-entries)). The annotations of the button presses, the buzzer, and the blink are the same as in [4.7. A complete example](04_Basic_annotation.md#47-a-complete-example), because these are still point events.
 
 The markers at 4.00 and 5.00 have the same anchor, `Def/GreenTriangle`, so a tool can determine that the green triangle is displayed from 4.00 to 5.00. This gives information that the point-event annotation does not:
 
