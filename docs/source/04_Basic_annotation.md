@@ -29,8 +29,7 @@ In deciding what additional information should be included, the annotator should
 
 ```{admonition} **Example:** A visual stimulus annotation with task information.
 
-> `Sensory-event, Experimental-stimulus, Visual-presentation,`\
-> `(Green, Triangle), Target, Oddball`
+> `Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Triangle), Target, Oddball`
 ```
 
 The `Target` and `Oddball` tags are examples of `Task-property` tags. `Target` indicates that the participant is looking for what is being presented, and `Oddball` indicates that it appears infrequently.
@@ -76,8 +75,7 @@ The following example illustrates a response event annotation from an experiment
 
 ```{admonition} **Example:** Agent response in an experiment with two participants.
 
-> `Agent-action, Participant-response,`\
-> `((Experiment-participant, ID/Participant-1), (Press, (Left, Mouse-button)))`
+> `Agent-action, Participant-response, ((Experiment-participant, ID/Participant-1), (Press, (Left, Mouse-button)))`
 ```
 
 The group `(Left, Mouse-button)` identifies the left mouse button. The group `(Experiment-participant, ID/Participant-1)` indicates that Participant-1 performed the action.
