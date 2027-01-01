@@ -122,13 +122,13 @@ In this example, the `HED` column annotates each participant with the informatio
 
 BIDS also has tabular files that hold continuous timeseries data, such as the motion capture `_motion.tsv` files and the compressed `_physio.tsv.gz` and `_stim.tsv.gz` files. These files may not have column headers, but rather use other files to define the column names. The BIDS specification does not currently list a `HED` column for these files.
 
-In contrast to descriptor tables, an [**event table**](02_Terminology.md#event-table) has an `onset` (or equivalent) column and its rows represent points on a timeline. Event tables can represent both point events and event processes. They undergo additional validation and assembly to assure that tags such as `Onset` and `Offset` are properly matched.
+In contrast to descriptor tables, an [**event table**](02_Terminology.md#event-table) has an `onset` (or equivalent) column and its rows represent points on a timeline. Event tables can represent both point events and event processes. They undergo additional [table-level processing](./03_HED_formats.md#32104-table-level-processing) to assure that `Onset`, `Offset`, and `Inset` tags are properly matched.
 
 ### 6.2.3. BIDS tables with sidecars
 
 A BIDS tabular file may be accompanied by a [**sidecar**](02_Terminology.md#sidecar), which is a JSON file that describes the columns of the table. Each top-level key that is the name of a column holds the description of that column, and BIDS allows this description to include a `"HED"` key that gives the HED annotation of the column. BIDS recommends annotating in sidecars rather than in the `HED` column of the table, because an annotation is then given once for each kind of event rather than repeated in every row.
 
-A sidecar has the same name as its tabular file, but with the extension `.json`. A sidecar can also apply to many files: as stated in the BIDS [inheritance principle](https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle), a sidecar placed higher in the dataset applies to the files below it that have matching names. For example, a single `task-gonogo_events.json` file at the top level of a dataset can annotate the event tables of all the participants who performed that task.
+A sidecar contains metadata associated with another data structure such as a table. In BIDS sidecars are stored in JSON format. A sidecar can also apply to many files: as stated in the BIDS [inheritance principle](https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle), a sidecar placed higher in the dataset applies to the files below it that have matching names. For example, a single `task-gonogo_events.json` file at the top level of a dataset can annotate the event tables of all the participants who performed that task.
 
 Three kinds of sidecar entries hold HED information:
 
