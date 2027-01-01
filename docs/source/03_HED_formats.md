@@ -1026,7 +1026,7 @@ class: tip
 ---
 1. Start with an empty result list.
 2. List the columns that have HED annotations in the sidecar and whose names do not appear in the curly braces of other annotations.
-3. For each column in this list, look up the annotation in the sidecar, replace its curly braces and placeholder with the values for the row, and add the annotation to the result list.
+3. For each column in this list, look up the annotation for the row in the sidecar. Replace a `#` with the value in the column. Replace each column name in curly braces, including the braces, with the annotation of that column for the row (see [3.2.9.3. Sidecar curly braces](#3293-sidecar-curly-braces)). Add the annotation to the result list.
 4. If the row has an annotation in the `HED` column, and `HED` does not appear in curly braces in the sidecar, add that annotation to the result list.
 5. Join the entries of the result list with commas.
 
