@@ -110,9 +110,9 @@ BIDS specifies which tables (tabular files) can have a `HED` column in the [tabu
 
 | participant_id | age | sex | handedness | HED |
 | -- | -- | -- | -- | -- |
-| sub-01 | 34 | M | right | Age/34 years, Male, Right-handed, Experimental-note/Wears glasses |
-| sub-02 | 28 | F | right | Age/28 years, Female, Right-handed |
-| sub-03 | 33 | F | left | Age/33 years, Female, Left-handed |
+| sub-01 | 34 | M | right | `Age/34 years, Male, Right-handed, Experimental-note/Wears glasses` |
+| sub-02 | 28 | F | right | `Age/28 years, Female, Right-handed` |
+| sub-03 | 33 | F | left | `Age/33 years, Female, Left-handed` |
 
 ```
 
@@ -174,7 +174,7 @@ The following event table is from the go/no-go experiment and is annotated by th
 
 | onset | duration | trial_type | response_time | HED |
 | -- | -- | -- | -- | -- |
-| 1.2 | 0.6 | go | 1.435 | (Sensory-event, Incidental, Auditory-presentation, Beep) |
+| 1.2 | 0.6 | go | 1.435 | `(Sensory-event, Incidental, Auditory-presentation, Beep)` |
 | 5.6 | 0.6 | stop | n/a | n/a |
 
 ```
@@ -188,12 +188,12 @@ HED tools assemble the annotation of each row from its `HED` column and from the
 ```{admonition} **Example:** Assembled annotations for the event table of the go/no-go experiment.
 
 > [onset 1.2]\
-> *Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Circle), Go-signal,*\
-> *(Delay/1.435 s, (Agent-action, Participant-response, (Press, Mouse-button))),*\
-> *(Sensory-event, Incidental, Auditory-presentation, Beep)*
+> `Sensory-event, Experimental-stimulus, Visual-presentation, (Green, Circle), Go-signal,`\
+> `(Delay/1.435 s, (Agent-action, Participant-response, (Press, Mouse-button))),`\
+> `(Sensory-event, Incidental, Auditory-presentation, Beep)`
 
 > [onset 5.6]\
-> *Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Circle), No-go-signal*
+> `Sensory-event, Experimental-stimulus, Visual-presentation, (Red, Circle), No-go-signal`
 ```
 
 The assembly procedure is stated in [3.2.10.3. Table row processing](./03_HED_formats.md#32103-table-row-processing).

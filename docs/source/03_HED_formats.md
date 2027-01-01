@@ -26,9 +26,9 @@ Namespaces are the mechanism HED uses to allow HED annotations to use HED tags f
 
 ```{admonition} **Example:** A version specification and annotation using tags from a schema in the ts namespace.
 
-**Version specification:** *['ts:8.5.0']*
+**Version specification:** `['ts:8.5.0']`
 
-**Annotation:** *ts:Sensory-event, ts:Visual-presentation, (ts:Green, ts:Triangle)*
+**Annotation:** `ts:Sensory-event, ts:Visual-presentation, (ts:Green, ts:Triangle)`
 
 Here `ts` is the namespace name and `ts:` is the namespace prefix. Every tag drawn from standard schema `8.5.0` carries the prefix. The annotation `Sensory-event` without the prefix would be invalid, because no schema of this version specification is in the default namespace.
 ```
@@ -106,18 +106,18 @@ The schemas that a version specification lists in the same namespace form a **na
 
 ```{admonition} **Example:** A version specification with two namespace groups.
 
-**Version specification:** *['lang_1.1.0', 'score_2.1.0', 'bc:mouse_1.0.0']*
+**Version specification:** `['lang_1.1.0', 'score_2.1.0', 'bc:mouse_1.0.0']`
 
-**Annotation:** *Vietnamese, Manual-eye-opening, bc:Groom*
+**Annotation:** `Vietnamese, Manual-eye-opening, bc:Groom`
 
 The default namespace group holds the LANG and SCORE library schemas, both partnered with standard schema `8.4.0`. Their tags, such as `Vietnamese` from LANG and `Manual-eye-opening` from SCORE, are written without a prefix. The `bc` namespace group holds the MOUSE library schema, which is partnered with standard schema `8.5.0`. Its tags, such as `bc:Groom`, are written with the prefix.
 ```
 
 ```{admonition} **Example:** Library schemas that cannot be in the same namespace group.
 
-**Fails to load:** *['lang_1.1.0', 'score_2.2.0']*
+**Fails to load:** `['lang_1.1.0', 'score_2.2.0']`
 
-**Loads:** *['lang_1.1.0', 'sc:score_2.2.0']*
+**Loads:** `['lang_1.1.0', 'sc:score_2.2.0']`
 
 Version `1.1.0` of lang is partnered with standard schema `8.4.0`, but version `2.2.0` of score is partnered with standard schema `8.5.0`. Giving score its own namespace puts the two library schemas in different namespace groups.
 ```
@@ -143,7 +143,7 @@ Loading does not check whether each schema is compliant. An error that concerns 
 
 ```{admonition} **Example:** Compatible library schemas.
 
-**Loads:** *['score_2.2.0', 'lang_1.2.0']*
+**Loads:** `['score_2.2.0', 'lang_1.2.0']`
 
 Both library schemas are partnered with standard schema `8.5.0`, and they have no shared items. The combined vocabulary holds the standard schema, the SCORE tags, and the LANG tags.
 
@@ -493,8 +493,8 @@ Any **intermediate form** of the tag path is also allowed as illustrated by this
 ```{Admonition} Examples of allowed forms of HED tags with and without values.
 | Short-form |  Intermediate form(s) | Long-form |
 | -----------|  ------------------ |--------- |
-| *Cough*  |  *Move/Breathe/Cough*<br/> *Breathe/Cough* | *Action/Move/Breathe/Cough* |
-| *Weight/3 lbs* | *Data-property/Data-value/Physical-value/Weight/3 lbs*<br/> *Data-value/Physical-value/Weight/3 lbs*<br/> *Physical-value/Weight/3 lbs* | *Property/Data-property/Data-value/Physical-value/Weight/3 lbs* |
+| `Cough`  |  `Move/Breathe/Cough`<br/> `Breathe/Cough` | `Action/Move/Breathe/Cough` |
+| `Weight/3 lbs` | `Data-property/Data-value/Physical-value/Weight/3 lbs`<br/> `Data-value/Physical-value/Weight/3 lbs`<br/> `Physical-value/Weight/3 lbs` | `Property/Data-property/Data-value/Physical-value/Weight/3 lbs` |
 ```
 
 The long, intermediate, and short forms of a tag are the same tag; validators and other tools MUST treat them as equivalent.
@@ -1039,7 +1039,7 @@ To illustrate the procedure, consider the following excerpt from an event table:
 
 | onset | duration | event_type | stim_file | key | symmetry | HED |
 | -- | -- | -- | -- | -- | -- | -- |
-| 3.42 | n/a | show | h234.bmp | n/a | n/a | (Recording, Label/Setup) |
+| 3.42 | n/a | show | h234.bmp | n/a | n/a | `(Recording, Label/Setup)` |
 | 3.86 | n/a | press | n/a | left-arrow | asymmetric | n/a |
 | 7.42 | n/a | show | h734.bmp | n/a | n/a | n/a |
 
@@ -1049,7 +1049,7 @@ Using the [example sidecar](example-sidecar-anchor), the first row of the table 
 
 ```{admonition} **Example:** Assembled annotation for the first row.
 
-> *Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)*
+> `Sensory-event, Visual-presentation, (Image, Face, Pathname/h234.bmp), (Recording, Label/Setup)`
 ```
 
 The annotation `(Image, Face, Pathname/h234.bmp)` of the `stim_file` column has replaced `{stim_file}` in the annotation of the `event_type` column. The annotation in the `HED` column of the table comes last. The `key` and `symmetry` columns contribute nothing, because their values are `n/a`.
