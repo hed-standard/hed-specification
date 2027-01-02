@@ -98,6 +98,10 @@ The permanent identifier of a [HED entity](#hed-entity): the prefix `HED_` follo
 
 An aspect of the experiment or task that is measured or calculated for analysis. Indicator variables, sometimes called dependent variables, can be data features that are calculated from measurements rather than aspects that are directly measured.
 
+### Lazy partnering
+
+Combining the [partnered library schemas](#partnered-library-schema) of a [namespace group](#namespace-group) with the [standard schema](#standard-schema) that is their common partner into one vocabulary when a version specification is loaded. The library schemas do not have to be combined in advance, but any [schema items](#schema-item) that they share have to agree.
+
 ### Library schema
 
 A [HED schema](#hed-schema) that holds the vocabulary of a particular research community, identified by a library name and a version (for example, `score_2.1.0`). A library schema is either a [partnered library schema](#partnered-library-schema) or an unpartnered one.

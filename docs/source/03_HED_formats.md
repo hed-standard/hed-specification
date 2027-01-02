@@ -147,7 +147,7 @@ Loading does not check whether each schema is compliant. An error that concerns 
 
 Both library schemas are partnered with standard schema `8.5.0`, and they have no shared items. The combined vocabulary holds the standard schema, the SCORE tags, and the LANG tags.
 
-See [7.3.6. Lazy partnering](./07_Library_schemas.md#736-lazy-partnering) for more examples, including library schemas that are not compatible.
+See [7.6. Examples of combining schemas](./07_Library_schemas.md#76-examples-of-combining-schemas) for more examples, including library schemas that are not compatible.
 ```
 
 ```{admonition} Rules for combining schemas.
