@@ -10,7 +10,7 @@ A **HED annotation** is a string consisting of comma-separated (and possibly par
 
 This chapter describes the requirements and formats for HED schemas and HED annotations. The rules for the tables and sidecars that hold annotations are in [6. Infrastructure and tools](./06_Infrastructure_and_tools.md). Additional details about HED schema formats can be found in appendix [A. Schema format details](./Appendix_A.md). [7. Library schemas](./07_Library_schemas.md#7-library-schemas) discusses the additional requirements and restrictions on library schemas. [B.2. Schema validation errors](./Appendix_B.md#b2-schema-validation-errors) describes the schema errors.
 
-The HED ecosystem supports a standard schema and additional discipline-specific library schemas. (See the [expandable schema viewer](https://www.hedtags.org/hed-schema-browser) to explore existing schemas.) Releases of the HED standard schema are stored in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository. Releases of HED library schemas are stored in a subdirectory of [library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
+The HED ecosystem supports a standard schema and additional discipline-specific library schemas. (See the expandable [HED schema browser](https://www.hedtags.org/hed-schema-browser) to explore existing schemas.) Releases of the HED standard schema are stored in the [standard_schema/hedxml](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema/hedxml) directory of the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository. Releases of HED library schemas are stored in a subdirectory of [library_schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) in the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 Additional examples of HED annotations can be found in [4. Basic event annotation](./04_Basic_annotation.md) and [5. Advanced annotation](./05_Advanced_annotation.md). The [Making HED meaningful](https://www.hedtags.org/hed-resources/HedAnnotationSemantics.html) tutorial explains the semantics of HED and rules for making meaningful, standardized, and complete annotations. [B.1. HED validation errors](./Appendix_B.md#b1-hed-validation-errors) gives a complete list of HED annotation validation errors.
 
@@ -292,7 +292,7 @@ See [A.2.2. MediaWiki header](./Appendix_A.md#a22-mediawiki-header) and [A.3.2. 
 
 #### 3.1.2.2. The prologue
 
-The prologue SHOULD contain a concise introduction to the schema and its purpose. Together with [the epilogue](#3129-the-epilogue) section, the contents are used by tools to provide information about the schema to the users.
+The prologue SHOULD contain a concise introduction to the schema that gives its purpose and its scope: what the vocabulary is for and which area it covers. Together with [the epilogue](#3129-the-epilogue) section, the contents are used by tools to provide information about the schema to the users.
 
 The prologue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
@@ -396,7 +396,9 @@ See [A.1.4 Schema attributes](./Appendix_A.md#a14-schema-attributes) and [A.1.5.
 
 #### 3.1.2.9. The epilogue
 
-The epilogue SHOULD give license information, acknowledgments, and references.
+The epilogue SHOULD contain the information about the schema as a whole that has to be carried with the schema, rather than kept in other files of the hed-schemas repository. Examples are the license, acknowledgments, and how to cite the schema itself.
+
+Citations of publications and other works that the schema draws on SHOULD be given in the Sources section, not in the epilogue (see [3.1.2.10. Sources, prefixes, and external annotations](#31210-sources-prefixes-and-external-annotations)).
 
 The epilogue may contain `text` characters, the comma, or `newline`. Any other character is invalid.
 
@@ -404,7 +406,7 @@ The epilogue may contain `text` characters, the comma, or `newline`. Any other c
 
 The rules in this section apply to every schema: standard schemas and partnered and unpartnered library schemas. Schemas that do not have one or more of these sections or have a different format than specified in this document do not pass schema compliance, but they can still be loaded (see [3.1.1.5. Combining schemas](#3115-combining-schemas)).
 
-The purpose of these sections is to provide a mechanism for HED to link to external sources including other ontologies. The sources section defines external sources with links, the prefixes section defines the prefixes of the external ontologies and vocabularies, and the external annotations provide the ID links to actual UUIDs within the resources specified in the sources.
+The purpose of these sections is to provide a mechanism for HED to link to external sources including other ontologies. The sources section lists the publications and other external sources that the schema draws on, each with a name, a link, and a description; the prefixes section defines the prefixes of the external ontologies and vocabularies, and the external annotations provide the ID links to actual UUIDs within the resources specified in the sources.
 
 These sections are written like every other section (see [3.1.2. Schema layout](#312-schema-layout)). See [A.2.5. MediaWiki sections after the schema section](./Appendix_A.md#a25-mediawiki-sections-after-the-schema-section), [A.3.5. XML sections after the schema section](./Appendix_A.md#a35-xml-sections-after-the-schema-section), [A.4.5. JSON sections after the schema section](./Appendix_A.md#a45-json-sections-after-the-schema-section), and [A.5.11. TSV sources, prefixes, and annotations](./Appendix_A.md#a511-tsv-sources-prefixes-and-annotations) for specific format details.
 
@@ -584,7 +586,7 @@ Only the tags of one namespace group, the schemas listed without a namespace pre
 
 A namespace prefix is recognised only at the start of a tag: it is the text before the first colon, when that colon comes before the first `/`. A colon after the first `/` does not end a prefix: it is a character of the tag's value or extension, and the character rules for that part apply. A value MAY contain a colon where its value class allows it, so `ts:Creation-date/2009-04-09T12:04:14` has the prefix `ts:` and a value with two colons. An extension term MUST contain only `name` characters (see [3.2.5. Tag extensions](#325-tag-extensions)), so `Item/Blech:Foo` is an invalid extension, not a tag with a prefix. A tag without a prefix, when every schema in the version specification has a namespace prefix, belongs to no schema and is an error, as is a prefix that names no schema in the version specification.
 
-See [7.5. Library schemas in BIDS](./07_Library_schemas.md#75-library-schemas-in-bids) for an example of how the namespace prefix notation is used in BIDS.
+See [7.2. Unpartnered library schemas](./07_Library_schemas.md#72-unpartnered-library-schemas) for an example of how the namespace prefix notation is used.
 
 ### 3.2.7. Strings and groups
 
