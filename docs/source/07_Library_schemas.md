@@ -177,11 +177,11 @@ class: tip
 ---
 1. **Check for overlap.** Which names of its standard schema partner a library schema must not repeat is stated in rule 2 of [3.1.1.3. Unmerged loading](./03_HED_formats.md#3113-unmerged-loading). No term may be rooted under a reserved tag (see [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags)).
 2. **Use the latest released version of the standard schema.** A partnered library schema follows the partnering rule of [7.3. Partnered library schemas](#73-partnered-library-schemas).
-3. **Avoid new items in the auxiliary sections.** A library schema SHOULD NOT add items to the auxiliary sections, with the possible (and rare) exception of unit classes and units. The auxiliary sections of an unmerged partnered library schema hold only the items it adds (see [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged)).
+3. **Avoid new items in the auxiliary sections.** A library schema SHOULD NOT add items to the auxiliary sections, with the possible (and rare) exception of unit classes and units. What these sections hold in an unmerged schema is stated in rules 4 and 5 of [7.3.3. Merged vs unmerged](#733-merged-vs-unmerged).
 4. **Seek reviews early in the process.** Any additions to the auxiliary sections MUST be reviewed by the HED Working Group to determine what requirements the additions would impose on downstream tools.
 ```
 
-The auxiliary sections have information for HED tools, and new items may require modification of schema validation and analysis tools. New value classes and schema attributes are allowed, but they are strongly discouraged. If a new item is needed, contact the HED Working Group (hed.maintainers@gmail.com) to see if it might be added to the standard schema instead. The auxiliary sections of a partnered library schema are therefore usually empty, but they are still written (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)).
+The auxiliary sections have information for HED tools, and new items may require modification of schema validation and analysis tools. New value classes and schema attributes are allowed, but they are strongly discouraged. If a new item is needed, contact the HED Working Group (hed.maintainers@gmail.com) to see if it might be added to the standard schema instead. The auxiliary sections of an unmerged partnered library schema are therefore usually empty, but they are still written (see [3.1.2. Schema layout](./03_HED_formats.md#312-schema-layout)).
 
 It is recognized that HED standard and library schemas will both evolve and that additions or tag reorganizations may cause conflicts. These conflicts are resolved as they occur. In general the standard schema takes precedence over any library schema in resolving these conflicts.
 
