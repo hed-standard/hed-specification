@@ -1,6 +1,6 @@
 # 7. Library schemas
 
-A HED library schema contains the vocabulary terms needed for annotation in a specialized area. An example of such a library is the [HED SCORE schema](https://github.com/hed-standard/hed-schemas/blob/main/library_schemas/score/README.md) for annotation of EEG by clinical neurologists. All officially released HED schemas, whether standard or library, are hosted on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository and can be viewed using the [hed-schema-browser](https://www.hedtags.org/hed-schema-browser).
+A HED library schema contains the vocabulary terms needed for annotation in a specialized area. An example of such a library is the [HED SCORE schema](https://github.com/hed-standard/hed-schemas/blob/main/library_schemas/score/README.md) for annotation of EEG by clinical neurologists. All officially released HED schemas, whether standard or library, are hosted on the [hed-standard/hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository and can be viewed using the [HED schema browser](https://www.hedtags.org/hed-schema-browser).
 
 ## 7.1. Why library schemas?
 
@@ -16,14 +16,16 @@ HED addresses the problem of vocabulary bloat with **HED library schemas**, whic
 
 HED library schemas were originally designed as standalone vocabularies. These **unpartnered library schemas** were self-contained schemas with all the needed schema attributes and properties. In practice however, these "standalone" schemas almost always required tags from the standard schema, and library schemas either had to duplicate items from the standard schema or use namespaces so that each schema could be used independently in an annotation without conflicts. See [3.1.1.1. Namespaces](./03_HED_formats.md#3111-namespaces) and [3.1.1.4. Namespace groups](./03_HED_formats.md#3114-namespace-groups) for more detailed explanations of namespaces and namespace groups.
 
-Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `8.4.0` is in the default namespace and `score_1.0.0` is in the `sc:` namespace:
+Using tags from schemas in different namespaces for annotation proved to be inconvenient, because the tags of each namespace carry its prefix. In the following example `8.4.0` is in the default namespace and the unpartnered `score_1.0.0` is in the `sc:` namespace:
 
 ```{admonition} **Example:** A version specification of the score library version 1.0.0 with standard schema version 8.4.0.
 
 **Version specification:** `['8.4.0', 'sc:score_1.0.0']`
+
+**Annotation:** `Data-feature, sc:Photomyogenic-response, sc:Wicket-spikes`
 ```
 
-Annotations using this version specification prefix every tag from the SCORE library with `sc:` (e.g., `sc:Wicket-spikes`). Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
+Annotations using this version specification prefix every tag from the SCORE library with `sc:`, where `sc` is the namespace name chosen for SCORE. Partnered library schemas were introduced to avoid the namespace complication for annotators in most practical use cases.
 
 ## 7.3. Partnered library schemas
 
@@ -99,7 +101,7 @@ Partnered library schemas are the strongly preferred format for HED libraries fo
 
 An unpartnered library schema has to repeat what it needs from the [auxiliary schema sections](./Appendix_A.md#a1-auxiliary-and-extra-schema-sections) appearing in standard schemas, introducing the possibility of inconsistency in usage or definition between the library schema and standard schemas. A partnered library schema automatically inherits its standard partner's auxiliary sections, assuring consistent handling by tools and preventing the introduction of inconsistently handled attributes.
 
-Although unpartnered library schemas may add additional items to the auxiliary sections, HED tools only guarantee support of standard schema auxiliary items requiring special handling. The advice on adding such items is in [7.4.3. Partnered design rules](#743-partnered-design-rules).
+Library schemas may add items to the auxiliary sections, but HED tools only guarantee support of standard schema auxiliary items requiring special handling. The advice on adding such items is in [7.4.3. Partnered design rules](#743-partnered-design-rules).
 
 #### 7.3.5.2. Reserved tags handling
 
@@ -107,9 +109,18 @@ Several tags in the standard schema have the `reserved` attribute: each has a sp
 
 #### 7.3.5.3. Annotation conciseness
 
-The most common use case for library schemas in annotation requires tags from both a standard schema and a library schema, thus requiring a namespace prefix (e.g., `xx:`) on the tags from one of the schemas when unpartnered library schemas are used.
+The most common use case for library schemas in annotation requires tags from both a standard schema and a library schema, thus requiring a namespace prefix (e.g., `xx:`) on the tags from one of the schemas when unpartnered library schemas are used (see the example in [7.2. Unpartnered library schemas](#72-unpartnered-library-schemas)).
 
 Because a partnered library schema is merged with a standard schema to form a single, unified schema, users can annotate data without the `xx:` namespace prefix. The `xx:` is still needed when multiple incompatible library schemas are used together. See [7.3.6. Lazy partnering](#736-lazy-partnering) for more information on compatibility.
+
+SCORE `1.1.0` is partnered with standard schema `8.2.0`, so the standard schema does not have to be listed and no namespace prefixes are needed.
+
+```{admonition} **Example:** Using a partnered library schema.
+
+**Version specification:** `['score_1.1.0']`
+
+**Annotation:** `Data-feature, Photomyogenic-response, Wicket-spikes`
+```
 
 #### 7.3.5.4. Library searches
 
@@ -152,24 +163,24 @@ class: tip
 1. **Follow naming conventions.** A library schema MUST be given a name containing only lowercase ASCII letters (`a`-`z`). This name MUST appear in the schema header line in the required format.
 2. **Use semantic versioning.** A library schema MUST use semantic versioning and follow the versioning update rules used by the HED standard schema as specified in [3.1.1.6. Version updates](./03_HED_formats.md#3116-version-updates).
 3. **Tag uniqueness.** The terms of a library schema follow the rules for nodes in [3.1.2.3. The schema section](./03_HED_formats.md#3123-the-schema-section), uniqueness included.
-4. **Have a meaningful prologue.** The schema SHOULD have a non-empty prologue giving an overview, purpose and scope of the library schema.
-5. **Have a meaningful epilogue.** The schema SHOULD have a non-empty epilogue containing reference, citation, and license information.
+4. **Have a meaningful prologue.** The schema SHOULD have a non-empty prologue. What it contains is stated in [3.1.2.2. The prologue](./03_HED_formats.md#3122-the-prologue).
+5. **Have a meaningful epilogue.** The schema SHOULD have a non-empty epilogue. What it contains is stated in [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue).
 6. **Be understandable.** Schema terms SHOULD be readily understood by most users. The terms SHOULD NOT be ambiguous and SHOULD be meaningful in themselves without reference to their position in the schema hierarchy.
-7. **Be well-organized.** If possible, no schema sub-tree SHOULD have more than 7 direct subordinate sub-trees.
-8. **Maintain subtree orthogonality.** Terms that are used independently of one another SHOULD be in different sub-trees (orthogonality).
+7. **Be well-organized.** If possible, no schema subtree SHOULD have more than 7 direct subordinate subtrees.
+8. **Maintain subtree orthogonality.** Terms that are used independently of one another SHOULD be in different subtrees (orthogonality).
 9. **Enforce is-a relationship between child nodes and their parents.** Every node in a HED hierarchy is a subclass of its parent node, as [3.1. Schema rules](./03_HED_formats.md#31-schema-rules) requires. This is what makes HED search generalizable.
-10. **Avoid duplicate terms.** Library schema developers SHOULD avoid adding schema terms that duplicate those found in the latest HED standard schema at the time of release. They SHOULD also try to avoid overlap of terms found in other schema libraries.
+10. **Avoid duplicate terms.** Library schema developers SHOULD avoid adding schema terms that duplicate those found in the latest HED standard schema at the time of release. They SHOULD also try to avoid overlap with terms in other library schemas.
 ```
 
 Schema compliance checking reports violations of rules 1 and 3. A schema whose version is not a semantic version does not load. The version update rules of rule 2, the content of the prologue and epilogue (rules 4 and 5), and rules 6 through 10 are the responsibility of the schema designers and review committees.
 
 ### 7.4.2. Unpartnered design rules
 
-A new library schema is partnered with the latest released standard schema ([7.3. Partnered library schemas](#73-partnered-library-schemas)). Current tools do not fully support the development of unpartnered library schemas (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)); [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. The rules of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for library schemas apply to it; definitions and temporal scope come from a standard schema that is listed separately in the version specification (see [7.5. Library schemas in BIDS](#75-library-schemas-in-bids)).
+Current tools do not fully support the development of unpartnered library schemas (see [3.1.1.2. Partnering](./03_HED_formats.md#3112-partnering)); [B.3. Differences for earlier schema versions](./Appendix_B.md#b3-differences-for-earlier-schema-versions) states how the released unpartnered library, SCORE `1.0.0`, is validated. The rules of [3.2.8. Reserved tags](./03_HED_formats.md#328-reserved-tags) for library schemas apply to it; definitions and temporal scope come from a standard schema that is listed separately in the version specification (see [7.2. Unpartnered library schemas](#72-unpartnered-library-schemas)).
 
 ### 7.4.3. Partnered design rules
 
-Partnered library schemas are now the recommended format for the reasons listed in [7.3.5. Motivation for partners](#735-motivation-for-partners). The following design rules are specifically meant for partnered library schemas. Developers usually work on their library schemas in either unmerged MediaWiki or unmerged TSV format because these formats are concise and easy to edit. The [HED online tools](https://hedtools.org/hed) convert a schema from one format to all the others, in merged or unmerged form.
+Partnered library schemas are now the recommended format for the reasons listed in [7.3.5. Motivation for partners](#735-motivation-for-partners). The following design rules are specifically meant for partnered library schemas.
 
 ```{admonition} Design rules specific to partnered HED library schemas.
 ---
@@ -190,26 +201,6 @@ It is recognized that HED standard and library schemas will both evolve and that
 The [standard schemas](https://github.com/hed-standard/hed-schemas/tree/main/standard_schema) and the [official library schemas](https://github.com/hed-standard/hed-schemas/tree/main/library_schemas) are available in the [hed-schemas](https://github.com/hed-standard/hed-schemas) GitHub repository.
 
 A BIDS dataset gives the versions of its HED schemas in the `HEDVersion` field of its `dataset_description.json` file, as described in [6.5.1. HED version in BIDS](./06_Infrastructure_and_tools.md#651-hed-version-in-bids). A standard schema is referenced by its version number (e.g., `8.5.0`), and a library schema by a combination of library name and version number (e.g., `score_2.2.0`).
-
-The following examples use two early versions of SCORE to illustrate the difference partnering makes for annotators. SCORE `1.0.0` is unpartnered. A dataset that uses its tags together with tags from a standard schema has to list both schemas, with one of them in its own namespace.
-
-```{admonition} **Example:** Using an unpartnered library schema with a standard schema.
-
-**Version specification:** `['8.1.0', 'sc:score_1.0.0']`
-
-**Annotation:** `Data-feature, sc:Photomyogenic-response, sc:Wicket-spikes`
-
-The tags drawn from SCORE are prefixed with `sc:`, where `sc` is the namespace name chosen for SCORE.
-```
-
-SCORE `1.1.0` is partnered with standard schema `8.2.0`, so the standard schema does not have to be listed and no namespace prefixes are needed.
-
-```{admonition} **Example:** Using a partnered library schema.
-
-**Version specification:** `['score_1.1.0']`
-
-**Annotation:** `Data-feature, Photomyogenic-response, Wicket-spikes`
-```
 
 ## 7.6. Examples of combining schemas
 

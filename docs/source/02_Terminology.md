@@ -176,7 +176,7 @@ The [HED schema](#hed-schema) that holds the base vocabulary of HED, identified 
 
 ### Structural element
 
-One of the three parts of a HED schema that describe the schema itself and hold none of its vocabulary: the header, which gives the version of the schema and, for a library schema, its library name; the prologue, which introduces the schema and its purpose; and the epilogue, which gives license information, acknowledgments, and references. Each is one of the [schema sections](#schema-section) and is a [HED entity](#hed-entity). A structural element is not a [schema element](#schema-element): it defines no term, and no [schema attribute](#schema-attribute) is assigned to it.
+One of the three parts of a HED schema that describe the schema itself and hold none of its vocabulary: the header, which gives the version of the schema and, for a library schema, its library name; the prologue, which introduces the schema, its purpose, and its scope; and the epilogue, which gives information that is carried with the schema, such as its license and acknowledgments. Each is one of the [schema sections](#schema-section) and is a [HED entity](#hed-entity). A structural element is not a [schema element](#schema-element): it defines no term, and no [schema attribute](#schema-attribute) is assigned to it.
 
 ### Table
 

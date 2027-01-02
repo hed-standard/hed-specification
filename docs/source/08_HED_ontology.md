@@ -16,7 +16,7 @@ The data annotator's natural view is top-down - identifying a general category a
 
 In the diagram, top-level tags `S1`, `S4`, and `L6` represent general categories and are roots of subtrees organized so that child nodes are more specific terms. HED supports "search generality", so searches may specify an exact match or matches to any term in a particular subtree. In the latter case, a search for `Event` may also match any of its descendants (e.g., `Sensory-event` or `Agent-action`).
 
-The [HED schema viewer](https://www.hedtags.org/hed-schema-browser), allows users to focus on top-level categories or expand the hierarchy view to any specified level of detail.
+The [HED schema browser](https://www.hedtags.org/hed-schema-browser), allows users to focus on top-level categories or expand the hierarchy view to any specified level of detail.
 
 ### 8.1.2. The ontologist's view
 

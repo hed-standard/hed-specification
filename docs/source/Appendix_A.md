@@ -944,7 +944,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 #### A.2.5.6. Epilogue
 
-The epilogue section is marked by `'''Epilogue'''` and contains a text block with information about the schema license, attribution, and other metadata. The epilogue text appears on lines following the header without any special formatting markers.
+The epilogue section is marked by `'''Epilogue'''` and contains a text block. What it contains is stated in [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue). The epilogue text appears on lines following the header without any special formatting markers.
 
 ````{admonition} **Example:** HED schema epilogue in .mediawiki format.
 
@@ -1438,7 +1438,7 @@ See [Schema properties](#a15-schema-properties) for a list of available schema p
 
 #### A.3.5.6. Epilogue
 
-The `<epilogue>` element contains text providing information about the schema license, attribution, and other metadata. It appears as a single child element of the root `<HED>` element.
+The `<epilogue>` element contains a text block. What it contains is stated in [3.1.2.9. The epilogue](./03_HED_formats.md#3129-the-epilogue). It appears as a single child element of the root `<HED>` element.
 
 ````{admonition} **Example:** XML layout of the epilogue section.
 ```xml
